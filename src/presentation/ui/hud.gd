@@ -24,7 +24,9 @@ var _boss: Control
 var _boss_bar: ProgressBar
 var _boss_name: Label
 var _boss_shield: Label
-var _plates: Dictionary[Enemy, Control] = {}
+## Plaques des ennemis, par identifiant d'instance : un ennemi libéré (mort,
+## changement de carte) ne laisse pas de référence invalide derrière lui.
+var _plates: Dictionary[int, Control] = {}
 var _toast: Label
 var _prompt: Label
 var _hurt: ColorRect
@@ -227,14 +229,16 @@ func _update_plates() -> void:
 		if enemy.definition.boss and enemy.engaged and not enemy.dead:
 			boss = enemy
 			continue
-		if not _plates.has(enemy):
-			_plates[enemy] = _make_plate()
-			add_child(_plates[enemy])
-	for enemy: Enemy in _plates.keys():
-		var plate := _plates[enemy]
-		if not is_instance_valid(enemy) or enemy.dead:
+		var id := enemy.get_instance_id()
+		if not _plates.has(id):
+			_plates[id] = _make_plate()
+			add_child(_plates[id])
+	for id: int in _plates.keys():
+		var plate := _plates[id]
+		var enemy := instance_from_id(id) as Enemy
+		if enemy == null or enemy.dead:
 			plate.queue_free()
-			_plates.erase(enemy)
+			_plates.erase(id)
 			continue
 		var head := enemy.global_position + Vector3.UP * (1.25 if enemy.radius < 0.8 else 4.2)
 		var visible := enemy.engaged and not camera.is_position_behind(head)
