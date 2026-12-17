@@ -21,6 +21,8 @@ var sun := DirectionalLight3D.new()
 var environment := Environment.new()
 var night_factor: float = 0.0
 var interior: bool = false
+## Ciel couvert (pluie) : moins de soleil, plus de brume, couleurs plus froides.
+var overcast: float = 0.0
 
 var _world := WorldEnvironment.new()
 var _sky := ProceduralSkyMaterial.new()
@@ -95,7 +97,13 @@ func update(hour: float) -> void:
 		night_factor = 1.0
 	# Soleil venant du fond à gauche : les ombres tombent vers le bas de l'écran, à droite.
 	sun.rotation_degrees = Vector3(-elevation, -35.0, 0.0)
-	environment.volumetric_fog_density = 0.010 + 0.012 * night_factor if not interior else 0.0
+	if overcast > 0.0:
+		sun.light_energy *= lerpf(1.0, 0.3, overcast)
+		environment.ambient_light_color = environment.ambient_light_color.lerp(Color(0.5, 0.56, 0.66), overcast * 0.6)
+		environment.fog_light_color = environment.fog_light_color.lerp(Color(0.52, 0.56, 0.62), overcast)
+		_sky.sky_top_color = _sky.sky_top_color.lerp(Color(0.4, 0.44, 0.5), overcast)
+	environment.volumetric_fog_density = (0.010 + 0.012 * night_factor + 0.02 * overcast) if not interior else 0.0
+	environment.adjustment_saturation = lerpf(1.1, 0.85, overcast)
 	environment.background_mode = Environment.BG_COLOR if interior else Environment.BG_SKY
 	environment.background_color = Color(0.02, 0.015, 0.025)
 	environment.fog_enabled = not interior

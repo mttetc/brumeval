@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Les Cendres de Brumeval"
+config/icon="res://icon.png"
 config/description="Action JRPG en HD-2D."
 config/version="0.1.0"
 run/main_scene="res://src/presentation/main.tscn"

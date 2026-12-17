@@ -5,6 +5,7 @@
 ##   --at=x,z                position de départ
 ##   --job=lame              job du héros par défaut (avec --play)
 ##   --hour=19.5             heure de départ
+##   --rain=0.8              force la pluie (0 à 1)
 ##   --screen=creator        ouvre directement un écran (title, creator, pause)
 ##   --capture=chemin.png    capture d'écran après --capture-delay secondes, puis quitte
 ##   --bot                   le héros attaque tout seul l'ennemi le plus proche
@@ -24,6 +25,8 @@ func _ready() -> void:
 		_args[parts[0]] = parts[1] if parts.size() > 1 else "true"
 	if _args.has("hour"):
 		App.session.clock.minute = float(_args["hour"]) * 60.0
+	if _args.has("rain"):
+		Weather.force_rain = float(_args["rain"])
 	match String(_args.get("screen", "")):
 		"creator":
 			_show_creator()

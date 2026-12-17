@@ -7,6 +7,7 @@ for f in $(find src tests -name '*.gd'); do
 	if [ -n "$out" ]; then echo "== $f"; echo "$out"; status=1; fi
 done
 # Les scripts qui dépendent de l'autoload App ne se vérifient qu'en lançant le jeu.
-out=$(godot --headless --path . --quit-after 120 2>&1 | grep -E "SCRIPT ERROR|ERROR|Parse Error" | grep -v "Cannot open file 'res://src/presentation/main.tscn'")
+# (Une musique encore en lecture à la fermeture forcée est signalée comme fuite : sans effet.)
+out=$(godot --headless --path . --quit-after 120 2>&1 | grep -E "SCRIPT ERROR|ERROR|Parse Error" | grep -v "resources still in use at exit")
 if [ -n "$out" ]; then echo "== lancement"; echo "$out"; status=1; fi
 exit $status

@@ -16,6 +16,7 @@ var npcs := NpcDirector.new()
 var hud := Hud.new()
 var dialogue := DialogueBox.new()
 var menu := PauseMenu.new()
+var weather := Weather.new()
 var player: Player
 var level: Level
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 	add_child(director)
 	add_child(rig)
 	add_child(npcs)
+	add_child(weather)
 	director.camera_rig = rig
 	npcs.setup(NPCS, CameraRig.PITCH)
 
@@ -38,6 +40,7 @@ func _ready() -> void:
 	player.setup(hero, HeroLook.palette(hero), CameraRig.PITCH)
 	add_child(player)
 	rig.target = player
+	weather.target = player
 
 	add_child(hud)
 	add_child(dialogue)
@@ -125,13 +128,16 @@ func _travel(destination: String) -> void:
 
 func _process(delta: float) -> void:
 	App.session.clock.advance(delta)
+	atmosphere.overcast = weather.raining
 	atmosphere.update(App.session.clock.hour())
 	RenderingServer.global_shader_parameter_set("player_position", player.global_position)
 	if level == null:
 		return
 	level.apply_night(atmosphere.night_factor)
+	var here := level.zone_at(player.global_position)
+	weather.update(App.session.clock.hour(), App.session.clock.day, String(here.get("music", level.music)), atmosphere.night_factor, level.kind == "interior")
 	if level.kind == "outdoor":
-		var zone := level.zone_at(player.global_position)
+		var zone := here
 		var name := String(zone.get("name", ""))
 		if name != _zone and not name.is_empty():
 			if not _zone.is_empty():

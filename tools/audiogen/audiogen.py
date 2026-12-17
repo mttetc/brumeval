@@ -436,7 +436,29 @@ def boss(mix, offset):
     play_melody(mix, offset, beat, 48, mel2, brass, pan=-0.15, gain=0.5, octave=-1)
 
 
+def rain():
+    """Pluie en boucle : bruit filtré, gouttes éparses, fondu circulaire pour raccorder."""
+    seconds = 8.0
+    n = int(seconds * SR)
+    left = lowpass_noise(n, 5000, 400) * 0.5
+    right = lowpass_noise(n, 5000, 400) * 0.5
+    for _ in range(260):
+        at = int(RNG.uniform(0, seconds - 0.05) * SR)
+        drop = lowpass_noise(1200, 9000, 2500) * np.exp(-np.arange(1200) / 120) * RNG.uniform(0.3, 1.0)
+        target = left if RNG.random() < 0.5 else right
+        target[at:at + 1200] += drop
+    fade = int(0.5 * SR)
+    for ch in (left, right):
+        ramp = np.linspace(0, 1, fade)
+        ch[:fade] = ch[:fade] * ramp + ch[-fade:] * (1 - ramp)
+    stereo = np.stack([left[:-fade], right[:-fade]], axis=1)
+    stereo = stereo / np.abs(stereo).max() * 0.6
+    sf.write(MUSIC / "rain.ogg", stereo.astype(np.float32), SR, format="OGG", subtype="VORBIS")
+    print("ambiance pluie")
+
+
 def music():
+    rain()
     render_loop("village", 32 * 6 * 0.30, village)
     render_loop("title", 16 * 6 * 0.30, lambda m, o: village(m, o, title=True), wet=0.3)
     render_loop("forest", 64 * 0.82, forest, wet=0.34)

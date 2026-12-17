@@ -3,16 +3,77 @@
 Action JRPG en HD-2D : pixel art japonais dans des décors 3D éclairés, combat en temps réel
 dans l'esprit de Trial of Mana et Sword of Mana. Fait avec [Godot 4.8](https://godotengine.org).
 
-Statut : prototype jouable en construction.
+Statut : démo jouable 0.1.0. Un village, une forêt, deux intérieurs, quatre classes, un boss.
 
-## Lancer
+## Contenu de la démo
+
+- **Créateur de personnage** : nom, classe (Lame errante, Arcaniste, Chasseur, Clerc), carrure, coiffure, couleurs.
+- **Combat d'action** : attaque de base en combo, attaque lourde, compétences, esquive.
+  Chaque ennemi a un bouclier et des faiblesses ; frapper une faiblesse use le bouclier,
+  à zéro il est **brisé** et encaisse double. La jauge d'**Élan** renforce le coup suivant.
+- **Brumeval** et le **Bois de la Brume** : rivière, ponts, moulin, cascade, place du marché.
+  Au fond du bois, le **Gardien moussu**.
+- **Intérieurs** : l'auberge du Héron Gris et la maison d'Aubin.
+- **Villageois avec un emploi du temps** : ils travaillent, se promènent, rentrent chez eux,
+  passent la soirée à l'auberge.
+- **Jour, nuit et météo** : une minute de jeu par seconde, lampadaires et fenêtres allumés le
+  soir, pluie certains après-midi, feuilles en forêt, lucioles la nuit.
+- **Arbres de talents** par classe, montée de niveau, sauvegarde.
+- **Musique et bruitages** originaux.
+
+## Commandes
+
+| Action | Clavier / souris | Manette |
+|---|---|---|
+| Se déplacer (8 directions) | ZQSD / WASD, flèches | Stick gauche, croix |
+| Attaque (combo) | J, clic gauche | X / □ |
+| Attaque lourde | K, clic droit | Y / △ |
+| Compétences 1, 2, 3 | 1 2 3 ou U I O | LB, RB, LT |
+| Élan (avant un coup) | L, Maj | RT |
+| Esquive | Espace | B / ○ |
+| Parler, entrer | E, Entrée | A / ✕ |
+| Menu | Échap, Tab | Start |
+
+## Installer une version
+
+Les versions se trouvent dans `build/` après `./tools/export.sh` :
+
+- **macOS** (Apple Silicon et Intel, macOS 11+) : `Les-Cendres-de-Brumeval-<version>.dmg`.
+  L'application n'est pas notariée : au premier lancement, clic droit → *Ouvrir*, ou
+  *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*.
+- **Windows** (64 bits) : `Les-Cendres-de-Brumeval-<version>.exe`, un seul fichier. SmartScreen
+  peut afficher « Windows a protégé votre ordinateur » : *Informations complémentaires →
+  Exécuter quand même*.
+
+## Développer
 
 ```sh
 godot --path .                 # jouer
 godot --path . -e              # ouvrir l'éditeur
 ./tools/test.sh                # tests unitaires (GUT)
-./tools/export.sh              # build/brumeval.dmg et build/brumeval.exe
+./tools/check.sh               # analyse de tous les scripts + lancement à blanc
+./tools/export.sh              # build/…dmg et build/…exe
 ```
+
+Options de développement, après `--` : `--play` (saute le titre), `--map=inn`,
+`--at=x,z`, `--hour=21`, `--rain=1`, `--job=arcaniste`, `--screen=creator|pause`,
+`--capture=fichier.png`, `--bot`.
+
+### Générer les ressources
+
+Tout le visuel et le son sortent de scripts Python (lancés avec [uv](https://docs.astral.sh/uv/)) :
+
+```sh
+uv run tools/spritegen/build.py        # héros, PNJ, créatures : 8 directions, sprites indexés
+uv run tools/spritegen/props.py        # arbres, rochers, mobilier…
+uv run tools/spritegen/texgen.py       # textures 64 px sans raccord
+uv run tools/spritegen/mapgen.py       # relief, chemins et décor des cartes de content/maps
+uv run tools/audiogen/audiogen.py      # musiques et bruitages
+```
+
+Les sprites sont stockés en **indices de matériau** (peau, cheveux, métal…) ; la couleur vient
+d'une palette au rendu, ce qui permet au créateur de personnage de tout recolorer sans
+regénérer d'image.
 
 ## Organisation
 
@@ -32,5 +93,9 @@ Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 ## Crédits
 
-- Moteur : Godot Engine (MIT).
+- Moteur : [Godot Engine](https://godotengine.org) (MIT).
 - Tests : [GUT](https://github.com/bitwes/Gut) (MIT), dans `addons/gut`.
+- Polices : [Cinzel](https://github.com/NDISCOVER/Cinzel) et
+  [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), sous licence SIL Open Font License
+  (textes dans `assets/fonts`).
+- Sprites, textures, cartes, musiques et bruitages : générés par les scripts de `tools/`.

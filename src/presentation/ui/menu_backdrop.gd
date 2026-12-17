@@ -3,8 +3,8 @@
 class_name MenuBackdrop
 extends Node3D
 
-const HOUR := 18.4
-const PATH: Array[Vector3] = [Vector3(-8, 0, 12), Vector3(-2, 0, 0), Vector3(10, 0, -6), Vector3(4, 0, -16), Vector3(-10, 0, -6)]
+const HOUR := 17.2
+const PATH: Array[Vector3] = [Vector3(-2, 0, 4), Vector3(6, 0, -2), Vector3(12, 0, -8), Vector3(2, 0, -12), Vector3(-8, 0, -2)]
 
 var atmosphere := Atmosphere.new()
 var rig := CameraRig.new()

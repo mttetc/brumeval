@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(root)
 	var shade := ColorRect.new()
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.02, 0.02, 0.05, 0.25)
+	shade.color = Color(0.02, 0.02, 0.05, 0.12)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(shade)
 	root.add_child(Embers.new())
@@ -26,17 +26,15 @@ func _ready() -> void:
 	var name := UiTheme.heading("de Brumeval", 120)
 	for label in [top, name]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-		label.size = Vector2(1600, 0)
-		label.position = Vector2(160, 0)
+		label.anchor_right = 1.0
 		root.add_child(label)
-	top.position.y = 150
-	name.position.y = 205
+	top.offset_top = 150
+	name.offset_top = 200
 	name.add_theme_constant_override("outline_size", 14)
 	var tagline := UiTheme.text("Une démo d'action-RPG en pixel art", 28, Color(0.92, 0.86, 0.75))
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tagline.position = Vector2(160, 370)
-	tagline.size = Vector2(1600, 0)
+	tagline.anchor_right = 1.0
+	tagline.offset_top = 370
 	root.add_child(tagline)
 
 	var menu := VBoxContainer.new()
