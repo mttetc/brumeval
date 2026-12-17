@@ -1,6 +1,6 @@
 // Anneau au sol (onde de choc, zone d'effet) : bord net, intérieur léger.
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform vec4 color : source_color = vec4(1.0, 0.8, 0.5, 1.0);
 uniform float intensity = 2.0;

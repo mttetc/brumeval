@@ -170,6 +170,26 @@ func toast(text: String, color: Color = GOLD) -> void:
 	tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
 
 
+## Nom du lieu, en grand, qui apparaît puis s'efface.
+func banner(text: String) -> void:
+	var label := _label(text, 52, Color(0.98, 0.9, 0.7))
+	label.add_theme_font_override("font", load("res://assets/fonts/Cinzel.ttf"))
+	label.add_theme_constant_override("outline_size", 10)
+	label.anchor_left = 0.5
+	label.anchor_right = 0.5
+	label.offset_left = -600
+	label.offset_right = 600
+	label.offset_top = 230
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.modulate.a = 0.0
+	add_child(label)
+	var tween := label.create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.6)
+	tween.tween_interval(1.8)
+	tween.tween_property(label, "modulate:a", 0.0, 0.9)
+	tween.tween_callback(label.queue_free)
+
+
 func prompt(text: String) -> void:
 	_prompt.text = text
 

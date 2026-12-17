@@ -1,0 +1,20 @@
+{
+	"id": "maison_aubin",
+	"name": "Maison d'Aubin",
+	"kind": "interior",
+	"music": "inn",
+	"size": [9, 7],
+	"floor": "planks",
+	"wall": "plaster_warm",
+	"trim": "timber",
+	"wainscot": "planks",
+	"exit": { "to": "brumeval", "x": 0.8 },
+	"windows": [-2.5],
+	"rugs": [[0.4, 0.4, 3, 2]],
+	"props": [
+		["bed", -3.0, -1.6], ["bed", -1.4, -1.6], ["shelf", 1.2, -3.2], ["hearth", 3.0, -3.1],
+		["table", 0.6, 0.8], ["bench", 0.6, 1.9], ["barrel", 3.6, 1.6], ["sacks", -3.4, 2.2]
+	],
+	"lights": [[3.0, 1.2, -2.5, "fire"], [0.6, 2.4, 1.0, "candle"]],
+	"spots": { "bed": [-3.0, 0.0], "bed2": [-1.4, 0.0] }
+}

@@ -2,9 +2,9 @@
 	{
 		"id": "aubin", "name": "Aubin le meunier", "sprite": "villager_m",
 		"schedule": [
-			{ "at": "06:00", "place": "village/mill", "activity": "work" },
+			{ "at": "06:00", "place": "brumeval/mill", "activity": "work" },
 			{ "at": "12:00", "place": "inn/table", "activity": "eat" },
-			{ "at": "13:30", "place": "village/mill", "activity": "work" },
+			{ "at": "13:30", "place": "brumeval/mill", "activity": "work" },
 			{ "at": "19:30", "place": "inn/table", "activity": "drink" },
 			{ "at": "22:00", "place": "maison_aubin/bed", "activity": "sleep" }
 		],
@@ -18,7 +18,7 @@
 	{
 		"id": "lise", "name": "Lise l'aubergiste", "sprite": "villager_f",
 		"schedule": [
-			{ "at": "06:30", "place": "village/market", "activity": "shop" },
+			{ "at": "06:30", "place": "brumeval/market", "activity": "shop" },
 			{ "at": "08:30", "place": "inn/counter", "activity": "work" },
 			{ "at": "23:00", "place": "inn/bed", "activity": "sleep" }
 		],
@@ -31,11 +31,11 @@
 	{
 		"id": "maelle", "name": "Maëlle la forgeronne", "sprite": "villager_f2",
 		"schedule": [
-			{ "at": "07:00", "place": "village/forge", "activity": "work" },
-			{ "at": "12:30", "place": "village/fountain", "activity": "rest" },
-			{ "at": "13:30", "place": "village/forge", "activity": "work" },
+			{ "at": "07:00", "place": "brumeval/forge", "activity": "work" },
+			{ "at": "12:30", "place": "brumeval/fountain", "activity": "rest" },
+			{ "at": "13:30", "place": "brumeval/forge", "activity": "work" },
 			{ "at": "20:00", "place": "inn/table2", "activity": "drink" },
-			{ "at": "23:30", "place": "village/forge_home", "activity": "sleep" }
+			{ "at": "23:30", "place": "brumeval/forge_home", "activity": "sleep" }
 		],
 		"lines": {
 			"work": ["Ta lame a besoin d'un bon fil. Reviens quand tu auras de quoi payer.", "Le fer chante mieux quand il fait froid."],
@@ -47,9 +47,9 @@
 	{
 		"id": "pip", "name": "Pip", "sprite": "child",
 		"schedule": [
-			{ "at": "08:00", "place": "village/plaza", "activity": "play" },
-			{ "at": "12:00", "place": "village/bridge", "activity": "fish" },
-			{ "at": "15:00", "place": "village/plaza", "activity": "play" },
+			{ "at": "08:00", "place": "brumeval/plaza", "activity": "play" },
+			{ "at": "12:00", "place": "brumeval/bridge", "activity": "fish" },
+			{ "at": "15:00", "place": "brumeval/plaza", "activity": "play" },
 			{ "at": "19:00", "place": "maison_aubin/bed2", "activity": "sleep" }
 		],
 		"lines": {
@@ -61,10 +61,10 @@
 	{
 		"id": "gaspard", "name": "Vieux Gaspard", "sprite": "elder",
 		"schedule": [
-			{ "at": "05:30", "place": "village/dock", "activity": "fish" },
-			{ "at": "11:00", "place": "village/bench", "activity": "rest" },
-			{ "at": "16:00", "place": "village/dock", "activity": "fish" },
-			{ "at": "20:00", "place": "village/gaspard_home", "activity": "sleep" }
+			{ "at": "05:30", "place": "brumeval/dock", "activity": "fish" },
+			{ "at": "11:00", "place": "brumeval/bench", "activity": "rest" },
+			{ "at": "16:00", "place": "brumeval/dock", "activity": "fish" },
+			{ "at": "20:00", "place": "brumeval/gaspard_home", "activity": "sleep" }
 		],
 		"lines": {
 			"fish": ["La rivière descend de la clairière du Gardien. L'eau y est plus froide qu'ailleurs."],

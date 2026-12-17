@@ -1,0 +1,374 @@
+{
+	"oak_a": {
+		"size": [
+			128,
+			160
+		],
+		"origin": [
+			64,
+			152
+		],
+		"sway": 1.0,
+		"footprint": 0.45
+	},
+	"oak_b": {
+		"size": [
+			112,
+			140
+		],
+		"origin": [
+			56,
+			132
+		],
+		"sway": 1.0,
+		"footprint": 0.4
+	},
+	"oak_c": {
+		"size": [
+			144,
+			184
+		],
+		"origin": [
+			72,
+			176
+		],
+		"sway": 1.0,
+		"footprint": 0.5
+	},
+	"pine_a": {
+		"size": [
+			96,
+			176
+		],
+		"origin": [
+			48,
+			168
+		],
+		"sway": 0.6,
+		"footprint": 0.4
+	},
+	"pine_b": {
+		"size": [
+			80,
+			148
+		],
+		"origin": [
+			40,
+			140
+		],
+		"sway": 0.6,
+		"footprint": 0.35
+	},
+	"bush_a": {
+		"size": [
+			64,
+			48
+		],
+		"origin": [
+			32,
+			42
+		],
+		"sway": 0.5,
+		"footprint": 0.6
+	},
+	"bush_b": {
+		"size": [
+			64,
+			48
+		],
+		"origin": [
+			32,
+			42
+		],
+		"sway": 0.5,
+		"footprint": 0.6
+	},
+	"rock_a": {
+		"size": [
+			64,
+			48
+		],
+		"origin": [
+			32,
+			42
+		],
+		"sway": 0.0,
+		"footprint": 0.55
+	},
+	"rock_b": {
+		"size": [
+			80,
+			64
+		],
+		"origin": [
+			40,
+			58
+		],
+		"sway": 0.0,
+		"footprint": 0.9
+	},
+	"stump": {
+		"size": [
+			48,
+			32
+		],
+		"origin": [
+			24,
+			26
+		],
+		"sway": 0.0,
+		"footprint": 0.4
+	},
+	"barrel": {
+		"size": [
+			32,
+			40
+		],
+		"origin": [
+			16,
+			34
+		],
+		"sway": 0.0,
+		"footprint": 0.35
+	},
+	"crate": {
+		"size": [
+			40,
+			40
+		],
+		"origin": [
+			20,
+			34
+		],
+		"sway": 0.0,
+		"footprint": 0.4
+	},
+	"lamp": {
+		"size": [
+			32,
+			80
+		],
+		"origin": [
+			12,
+			74
+		],
+		"sway": 0.0,
+		"footprint": 0.15
+	},
+	"sign": {
+		"size": [
+			48,
+			48
+		],
+		"origin": [
+			20,
+			44
+		],
+		"sway": 0.0,
+		"footprint": 0.2
+	},
+	"fence": {
+		"size": [
+			48,
+			32
+		],
+		"origin": [
+			24,
+			28
+		],
+		"sway": 0.0,
+		"footprint": 0.8
+	},
+	"sacks": {
+		"size": [
+			40,
+			32
+		],
+		"origin": [
+			20,
+			28
+		],
+		"sway": 0.0,
+		"footprint": 0.55
+	},
+	"logs": {
+		"size": [
+			40,
+			40
+		],
+		"origin": [
+			20,
+			30
+		],
+		"sway": 0.0,
+		"footprint": 0.6
+	},
+	"reeds": {
+		"size": [
+			40,
+			40
+		],
+		"origin": [
+			20,
+			36
+		],
+		"sway": 1.4,
+		"footprint": 0.0
+	},
+	"mushrooms": {
+		"size": [
+			32,
+			24
+		],
+		"origin": [
+			16,
+			20
+		],
+		"sway": 0.0,
+		"footprint": 0.0
+	},
+	"tuft": {
+		"size": [
+			24,
+			20
+		],
+		"origin": [
+			12,
+			17
+		],
+		"sway": 1.6,
+		"footprint": 0.0
+	},
+	"tuft_flowers": {
+		"size": [
+			24,
+			20
+		],
+		"origin": [
+			12,
+			17
+		],
+		"sway": 1.6,
+		"footprint": 0.0
+	},
+	"well": {
+		"size": [
+			56,
+			72
+		],
+		"origin": [
+			28,
+			64
+		],
+		"sway": 0.0,
+		"footprint": 0.75
+	},
+	"stall": {
+		"size": [
+			80,
+			80
+		],
+		"origin": [
+			40,
+			70
+		],
+		"sway": 0.0,
+		"footprint": 1.3
+	},
+	"bench": {
+		"size": [
+			48,
+			32
+		],
+		"origin": [
+			24,
+			26
+		],
+		"sway": 0.0,
+		"footprint": 0.6
+	},
+	"anvil": {
+		"size": [
+			40,
+			32
+		],
+		"origin": [
+			16,
+			26
+		],
+		"sway": 0.0,
+		"footprint": 0.35
+	},
+	"table": {
+		"size": [
+			64,
+			48
+		],
+		"origin": [
+			32,
+			40
+		],
+		"sway": 0.0,
+		"footprint": 0.8
+	},
+	"bed": {
+		"size": [
+			48,
+			64
+		],
+		"origin": [
+			24,
+			50
+		],
+		"sway": 0.0,
+		"footprint": 0.7
+	},
+	"shelf": {
+		"size": [
+			48,
+			80
+		],
+		"origin": [
+			24,
+			72
+		],
+		"sway": 0.0,
+		"footprint": 0.6
+	},
+	"counter": {
+		"size": [
+			80,
+			48
+		],
+		"origin": [
+			40,
+			38
+		],
+		"sway": 0.0,
+		"footprint": 1.1
+	},
+	"hearth": {
+		"size": [
+			64,
+			64
+		],
+		"origin": [
+			32,
+			52
+		],
+		"sway": 0.0,
+		"footprint": 0.9
+	},
+	"hay": {
+		"size": [
+			56,
+			32
+		],
+		"origin": [
+			28,
+			26
+		],
+		"sway": 0.0,
+		"footprint": 0.8
+	}
+}

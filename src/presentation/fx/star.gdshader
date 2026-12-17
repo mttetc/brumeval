@@ -1,6 +1,6 @@
 // Éclat d'impact : étoile à quatre branches, dessinée sur une grille de pixels.
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform vec4 color : source_color = vec4(1.0, 0.95, 0.8, 1.0);
 uniform float intensity = 3.0;

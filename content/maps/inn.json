@@ -1,0 +1,23 @@
+{
+	"id": "inn",
+	"name": "Au Héron Gris",
+	"kind": "interior",
+	"music": "inn",
+	"size": [14, 9],
+	"floor": "floor",
+	"wall": "plaster",
+	"trim": "timber",
+	"wainscot": "planks",
+	"exit": { "to": "brumeval", "x": 0 },
+	"windows": [-4.5, 4.5],
+	"rugs": [[0, 1.2, 4, 2.6]],
+	"props": [
+		["counter", -3.2, -2.4], ["shelf", -3.4, -4.2], ["barrel", -6.2, -3.6], ["barrel", -5.5, -4.1],
+		["hearth", 4.2, -4.1], ["logs", 6.2, -3.6],
+		["table", 3.4, 0.4], ["bench", 3.4, -0.7], ["bench", 3.4, 1.6],
+		["table", -2.6, 2.0], ["bench", -2.6, 3.2],
+		["bed", -6.0, 1.0], ["crate", 6.2, 2.4], ["sacks", 6.0, 3.4]
+	],
+	"lights": [[4.2, 1.0, -3.0, "fire"], [-3.2, 2.6, -1.6, "candle"], [3.4, 2.4, 0.6, "candle"]],
+	"spots": { "table": [1.6, 0.6], "table2": [-4.4, 2.2], "counter": [-3.2, -1.0], "bed": [-6.0, 2.6] }
+}

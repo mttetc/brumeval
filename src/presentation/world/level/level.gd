@@ -1,0 +1,71 @@
+## Un lieu chargé : décor, points de rendez-vous des PNJ, portes, ennemis.
+## Construit par OutdoorBuilder ou InteriorBuilder à partir de content/maps.
+class_name Level
+extends Node3D
+
+## Le héros a franchi une porte vers `destination`.
+signal travel_requested(destination: String)
+
+var id: String
+var title: String
+var kind: String = "outdoor"
+var music: String = ""
+var spawn_point := Vector3.ZERO
+var camera_bounds := Rect2(-1000, -1000, 2000, 2000)
+var camera_distance: float = 19.0
+## Points nommés où les PNJ se rendent (« plaza », « table »…).
+var spots: Dictionary[String, Vector3] = {}
+## Points où un PNJ arrivé disparaît (il est rentré chez lui).
+var hidden_spots: Dictionary[String, bool] = {}
+## Pour chaque lieu voisin, l'endroit d'ici par où on y va.
+var exits: Dictionary[String, Vector3] = {}
+var zones: Array = []
+var navigation := NavigationRegion3D.new()
+var lamps: Array[OmniLight3D] = []
+var window_material: StandardMaterial3D
+var _lamp_energy: Dictionary[OmniLight3D, float] = {}
+
+
+func add_lamp(light: OmniLight3D, energy: float) -> void:
+	lamps.append(light)
+	_lamp_energy[light] = energy
+
+
+## La nuit tombe : fenêtres et lanternes s'allument.
+func apply_night(night: float) -> void:
+	if window_material != null:
+		# Dehors, les fenêtres s'allument la nuit ; dedans, elles laissent entrer le jour.
+		var lit := night if kind == "outdoor" else 1.0 - night
+		window_material.emission_energy_multiplier = lerpf(0.0, 0.9, lit)
+	for lamp in lamps:
+		var energy := _lamp_energy[lamp] * (night if kind == "outdoor" else 1.0)
+		if lamp is Flicker:
+			(lamp as Flicker).base_energy = energy
+		else:
+			lamp.light_energy = energy
+		lamp.visible = energy > 0.02
+
+
+func request_travel(destination: String) -> void:
+	travel_requested.emit(destination)
+
+
+func zone_at(point: Vector3) -> Dictionary:
+	for zone: Dictionary in zones:
+		var r: Array = zone["rect"]
+		if Rect2(r[0], r[1], r[2], r[3]).has_point(Vector2(point.x, point.z)):
+			return zone
+	return {}
+
+
+func bake_navigation() -> void:
+	var mesh := NavigationMesh.new()
+	mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	mesh.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+	mesh.agent_radius = 0.5
+	mesh.agent_height = 1.5
+	mesh.agent_max_climb = 0.25
+	mesh.cell_size = 0.25
+	mesh.cell_height = 0.25
+	navigation.navigation_mesh = mesh
+	navigation.bake_navigation_mesh(true)

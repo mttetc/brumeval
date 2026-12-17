@@ -8,11 +8,14 @@ var _attacks: Dictionary[String, AttackSpec] = {}
 var _trees: Dictionary[String, TalentTree] = {}
 var _enemies: Dictionary[String, EnemyDefinition] = {}
 var _npcs: Dictionary[String, Dictionary] = {}
+var _maps: Dictionary[String, Dictionary] = {}
+var _root: String
 var _appearance: Dictionary = {}
 var _palettes: Dictionary = {}
 
 
 func _init(root: String = "res://content") -> void:
+	_root = root
 	for data: Dictionary in _read(root.path_join("jobs.json")):
 		var job := JobDefinition.from_dict(data)
 		_jobs[job.id] = job
@@ -59,6 +62,13 @@ func get_enemy(id: String) -> EnemyDefinition:
 
 func get_npc(id: String) -> Dictionary:
 	return _npcs.get(id, {})
+
+
+func get_map(id: String) -> Dictionary:
+	if not _maps.has(id):
+		var path := _root.path_join("maps/%s.json" % id)
+		_maps[id] = _read(path) if FileAccess.file_exists(path) else {}
+	return _maps[id]
 
 
 func get_appearance_options() -> Dictionary:

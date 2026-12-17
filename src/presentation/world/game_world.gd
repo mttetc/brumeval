@@ -1,47 +1,155 @@
-## Une partie en cours dans un lieu : lumière, caméra, combat, héros, interface.
-## Le lieu lui-même (village, forêt, intérieur) est construit par un `level`.
+## Une partie en cours : lumière, caméra, combat, héros, habitants, interface.
+## Les lieux (village, forêt, intérieurs) se chargent et se déchargent au
+## passage des portes ; le héros et l'heure du monde, eux, continuent.
 class_name GameWorld
 extends Node3D
+
+const NPCS := ["aubin", "lise", "maelle", "pip", "gaspard"]
+const TALK_REACH := 1.8
 
 var atmosphere := Atmosphere.new()
 var rig := CameraRig.new()
 var director := CombatDirector.new()
+var npcs := NpcDirector.new()
 var hud := Hud.new()
+var dialogue := DialogueBox.new()
 var player: Player
-var level: Node3D
+var level: Level
 
-
-func _init(level_node: Node3D) -> void:
-	level = level_node
+var _fade := ColorRect.new()
+var _traveling: bool = false
+var _talking_to: Npc
+var _zone: String = ""
 
 
 func _ready() -> void:
 	add_child(atmosphere)
 	add_child(director)
-	add_child(level)
 	add_child(rig)
+	add_child(npcs)
 	director.camera_rig = rig
+	npcs.setup(NPCS, CameraRig.PITCH)
 
 	var hero := App.session.hero
-	var palette := HeroLook.palette(hero)
 	player = Player.new()
-	player.setup(hero, palette, CameraRig.PITCH)
+	player.setup(hero, HeroLook.palette(hero), CameraRig.PITCH)
 	add_child(player)
-	player.global_position = level.get("spawn_point") if level.get("spawn_point") != null else Vector3.ZERO
 	rig.target = player
-	if level.get("camera_bounds") != null:
-		rig.bounds = level.get("camera_bounds")
-	rig.snap()
 
 	add_child(hud)
+	add_child(dialogue)
 	hud.bind(player, rig.camera)
+	dialogue.closed.connect(_end_talk)
 	director.enemy_defeated.connect(_on_enemy_defeated)
 	player.defeated.connect(_on_player_defeated)
+
+	var post := CanvasLayer.new()
+	post.layer = 1
+	var grade := ColorRect.new()
+	grade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	grade.material = ShaderMaterial.new()
+	(grade.material as ShaderMaterial).shader = preload("res://src/presentation/world/post_fx.gdshader")
+	post.add_child(grade)
+	add_child(post)
+
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.color = Color(0.02, 0.02, 0.04, 1.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_fade)
+	add_child(layer)
+
+
+func start(level_id: String) -> void:
+	_load(level_id, "")
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", 0.0, 0.8)
+
+
+func _load(level_id: String, coming_from: String) -> void:
+	if level != null:
+		level.queue_free()
+	level = LevelFactory.build(level_id, CameraRig.PITCH)
+	add_child(level)
+	level.travel_requested.connect(_travel)
+	player.global_position = level.exits.get(coming_from, level.spawn_point)
+	player.velocity = Vector3.ZERO
+	if coming_from != "" and level.kind == "outdoor":
+		player.face(Vector3.BACK)
+	elif coming_from != "":
+		player.face(Vector3.FORWARD)
+	rig.bounds = level.camera_bounds
+	rig.set_distance(level.camera_distance)
+	rig.snap()
+	atmosphere.interior = level.kind == "interior"
+	level.bake_navigation()
+	npcs.enter(level)
+	_zone = ""
+	if level.kind == "interior":
+		hud.banner(level.title)
+
+
+func _travel(destination: String) -> void:
+	if _traveling or player.dead:
+		return
+	_traveling = true
+	player.input_enabled = false
+	Sfx.play_ui("door")
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", 1.0, 0.25)
+	await tween.finished
+	_load(destination, level.id)
+	await get_tree().process_frame
+	tween = create_tween()
+	tween.tween_property(_fade, "color:a", 0.0, 0.35)
+	await tween.finished
+	player.input_enabled = true
+	_traveling = false
 
 
 func _process(delta: float) -> void:
 	App.session.clock.advance(delta)
 	atmosphere.update(App.session.clock.hour())
+	RenderingServer.global_shader_parameter_set("player_position", player.global_position)
+	if level == null:
+		return
+	level.apply_night(atmosphere.night_factor)
+	if level.kind == "outdoor":
+		var zone := level.zone_at(player.global_position)
+		var name := String(zone.get("name", ""))
+		if name != _zone and not name.is_empty():
+			if not _zone.is_empty():
+				hud.banner(name)
+			_zone = name
+	_update_talk()
+
+
+func _update_talk() -> void:
+	if dialogue.open:
+		if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("attack"):
+			dialogue.advance()
+		return
+	var npc := npcs.nearest(player.global_position, TALK_REACH)
+	hud.prompt("E  ·  Parler à %s" % String(npc.data["name"]).split(" ")[0] if npc != null else "")
+	if npc != null and player.input_enabled and Input.is_action_just_pressed("interact"):
+		_talking_to = npc
+		npc.talking = true
+		npc.face_towards(player.global_position)
+		player.face(npc.global_position - player.global_position)
+		player.input_enabled = false
+		hud.prompt("")
+		dialogue.show_line(npc.data["name"], npc.next_line(npcs.activity_of(npc.id)))
+
+
+func _end_talk() -> void:
+	if is_instance_valid(_talking_to):
+		_talking_to.talking = false
+	_talking_to = null
+	# Laisse passer l'appui qui a fermé la boîte avant de rendre la main.
+	await get_tree().process_frame
+	player.input_enabled = true
 
 
 func _on_enemy_defeated(enemy: Actor) -> void:
@@ -60,6 +168,6 @@ func _on_player_defeated() -> void:
 	await get_tree().create_timer(1.2).timeout
 	player.dead = false
 	player.combatant.hp = player.combatant.stats.max_hp
-	player.global_position = level.get("spawn_point")
+	player.global_position = level.spawn_point
 	player.invulnerable_left = 2.0
 	rig.snap()

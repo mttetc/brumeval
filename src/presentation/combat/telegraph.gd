@@ -4,7 +4,7 @@ extends MeshInstance3D
 
 const SHADER_CODE := """
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 uniform float progress = 0.0;
 uniform vec4 color : source_color = vec4(1.0, 0.2, 0.12, 1.0);
 void fragment() {

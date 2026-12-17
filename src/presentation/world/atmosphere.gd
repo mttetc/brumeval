@@ -95,4 +95,10 @@ func update(hour: float) -> void:
 		night_factor = 1.0
 	# Soleil venant du fond à gauche : les ombres tombent vers le bas de l'écran, à droite.
 	sun.rotation_degrees = Vector3(-elevation, -35.0, 0.0)
-	environment.volumetric_fog_density = 0.010 + 0.012 * night_factor if not interior else 0.004
+	environment.volumetric_fog_density = 0.010 + 0.012 * night_factor if not interior else 0.0
+	environment.background_mode = Environment.BG_COLOR if interior else Environment.BG_SKY
+	environment.background_color = Color(0.02, 0.015, 0.025)
+	environment.fog_enabled = not interior
+	if interior:
+		environment.ambient_light_color = Color(0.62, 0.5, 0.42).lerp(Color(0.3, 0.3, 0.45), night_factor * 0.5)
+		environment.ambient_light_energy = 0.55

@@ -18,3 +18,7 @@ extends RefCounted
 @abstract func get_palette(group: String, name: String) -> Dictionary
 ## Identifiants des matériaux, partagés avec les planches de sprites.
 @abstract func get_materials() -> Dictionary
+
+
+## Plan d'un lieu (village, forêt, intérieur), tel qu'écrit dans content/maps.
+@abstract func get_map(id: String) -> Dictionary

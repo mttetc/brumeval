@@ -1,7 +1,7 @@
 // Traînée d'arme : un ruban en arc, bord extérieur brillant, queue qui s'efface.
 // L'opacité est posée par paliers pour garder l'esprit pixel art.
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform vec4 core_color : source_color = vec4(1.0, 0.97, 0.85, 1.0);
 uniform vec4 edge_color : source_color = vec4(1.0, 0.85, 0.5, 1.0);

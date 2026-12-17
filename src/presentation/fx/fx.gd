@@ -23,6 +23,7 @@ const STAR_SHADER := preload("res://src/presentation/fx/star.gdshader")
 static var _font: Font
 static var _additive_quad: QuadMesh
 static var _soft_quad: QuadMesh
+static var _soft_dot: Texture2D
 
 
 static func font() -> Font:
@@ -89,10 +90,11 @@ static func _label(text: String, size: int, color: Color) -> Label3D:
 
 static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUParticles3D:
 	var particles := GPUParticles3D.new()
-	particles.one_shot = true
+	var one_shot: bool = options.get("one_shot", true)
+	particles.one_shot = one_shot
 	particles.amount = int(options.get("amount", 12))
 	particles.lifetime = float(options.get("lifetime", 0.4))
-	particles.explosiveness = float(options.get("explosiveness", 1.0))
+	particles.explosiveness = float(options.get("explosiveness", 1.0 if one_shot else 0.0))
 	particles.local_coords = false
 	var process := ParticleProcessMaterial.new()
 	process.direction = options.get("direction", Vector3.UP)
@@ -130,12 +132,34 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 	ramp_texture.gradient = ramp
 	process.color_ramp = ramp_texture
 	particles.process_material = process
-	particles.draw_pass_1 = _quad(float(options.get("size", 0.07)))
+	var quad := _quad(float(options.get("size", 0.07)))
+	if options.get("soft", false):
+		var material := (quad.material as StandardMaterial3D).duplicate() as StandardMaterial3D
+		material.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+		material.albedo_texture = soft_dot()
+		quad.material = material
+	particles.draw_pass_1 = quad
 	parent.add_child(particles)
-	particles.global_position = at
+	if particles.is_inside_tree():
+		particles.global_position = at
+	else:
+		particles.position = at
 	particles.emitting = true
-	particles.finished.connect(particles.queue_free)
+	if one_shot:
+		particles.finished.connect(particles.queue_free)
 	return particles
+
+
+## Petit disque doux en pixels (fumée, brume, poussière).
+static func soft_dot() -> Texture2D:
+	if _soft_dot == null:
+		var image := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+		for y in 8:
+			for x in 8:
+				var d := Vector2(x - 3.5, y - 3.5).length() / 4.0
+				image.set_pixel(x, y, Color(1, 1, 1, clampf(1.0 - d, 0.0, 1.0) * (1.0 if d < 0.75 else 0.5)))
+		_soft_dot = ImageTexture.create_from_image(image)
+	return _soft_dot
 
 
 static func _quad(size: float) -> QuadMesh:
@@ -146,6 +170,7 @@ static func _quad(size: float) -> QuadMesh:
 	material.vertex_color_use_as_albedo = true
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.disable_fog = true
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	quad.material = material

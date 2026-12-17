@@ -51,3 +51,10 @@ texture={
 "mipmaps/generate": false,
 "process/fix_alpha_border": false
 }
+
+[shader_globals]
+
+player_position={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
