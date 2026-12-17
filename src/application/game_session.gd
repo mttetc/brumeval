@@ -5,4 +5,4 @@ extends RefCounted
 var hero: Hero
 var clock := GameClock.new()
 var boost := BoostGauge.new()
-var place: String = "village"
+var place: String = "brumeval"

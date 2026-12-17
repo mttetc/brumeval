@@ -115,7 +115,14 @@ func _begin_strike() -> void:
 	if _p.has("trail") or _p.has("arc"):
 		var sweep := maxf(float(_active()[1]) - float(_active()[0]), 0.08)
 		SlashTrail.spawn(actor, anim, aim, _p, sweep, float(_active()[0]))
-	Sfx.play_at("swing_heavy" if spec.kind == AttackSpec.Kind.HEAVY else "swing", actor.global_position)
+	var sound := "swing_heavy" if spec.kind == AttackSpec.Kind.HEAVY else "swing"
+	if anim in ["cast"]:
+		sound = "cast"
+	elif anim in ["shoot", "shoot_up"]:
+		sound = "shoot"
+	elif actor.team == 1:
+		sound = "enemy_attack"
+	Sfx.play_at(String(_p.get("sound", sound)), actor.global_position)
 
 
 func _physics_process(delta: float) -> void:

@@ -44,6 +44,8 @@ static func play_ui(sound: String, volume_db: float = -4.0) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = audio
 	player.volume_db = volume_db
+	player.bus = &"Sfx" if AudioServer.get_bus_index(&"Sfx") >= 0 else &"Master"
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	tree.current_scene.add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()

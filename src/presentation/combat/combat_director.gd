@@ -88,6 +88,7 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 	var element := String(p.get("element_fx", ""))
 	if not element.is_empty():
 		Fx.element(self, at, element, 0.8)
+		Sfx.play_at(element, at, -3.0)
 
 	var shake := float(p.get("shake", 0.08)) + result.boost_pips * 0.1
 	if target.team == 0:
@@ -101,9 +102,14 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 		Sfx.play_at("break", at)
 	elif result.weakness:
 		Sfx.play_at("hit_weak", at)
+	elif target.team == 0:
+		Sfx.play_at("hurt", at)
+	elif result.critical:
+		Sfx.play_at("crit", at)
 	else:
 		Sfx.play_at("hit", at)
 	if result.killed and target.team == 1:
+		Sfx.play_at("enemy_die", at)
 		Fx.impact(self, target.global_position + Vector3.UP * 0.6, Color(1.6, 1.4, 1.1), 2.2)
 		if target.combatant.shield != null and target.radius > 0.8:
 			_slow_motion(0.25, 0.6)

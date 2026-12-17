@@ -1,25 +1,93 @@
-## Point d'entrée : installe les touches, puis lance l'écran voulu.
+## Point d'entrée : titre, puis créateur de personnage, puis le monde.
 ## Options de développement (après `--`) :
+##   --play                  saute les menus avec un héros par défaut
 ##   --map=inn               lieu de départ (brumeval par défaut, arena pour l'arène de test)
-##   --job=lame              job du héros par défaut
+##   --at=x,z                position de départ
+##   --job=lame              job du héros par défaut (avec --play)
 ##   --hour=19.5             heure de départ
+##   --screen=creator        ouvre directement un écran (title, creator, pause)
 ##   --capture=chemin.png    capture d'écran après --capture-delay secondes, puis quitte
 ##   --bot                   le héros attaque tout seul l'ennemi le plus proche
 extends Node
 
 var _args := {}
+var _screen: Node
 
 
 func _ready() -> void:
 	InputSetup.install()
+	Music.install_buses()
+	add_child(Music.new())
+	get_tree().root.theme = UiTheme.get_theme()
 	for raw in OS.get_cmdline_user_args():
 		var parts := raw.trim_prefix("--").split("=", true, 1)
 		_args[parts[0]] = parts[1] if parts.size() > 1 else "true"
 	if _args.has("hour"):
 		App.session.clock.minute = float(_args["hour"]) * 60.0
-	_start_dev_game()
+	match String(_args.get("screen", "")):
+		"creator":
+			_show_creator()
+		"pause":
+			_start_dev_game()
+			await get_tree().create_timer(2.0).timeout
+			(_screen as GameWorld).open_menu()
+		_:
+			if _args.has("play") or _args.has("map") or _args.has("at"):
+				_start_dev_game()
+			else:
+				_show_title()
 	if _args.has("capture"):
 		_capture(String(_args["capture"]), float(_args.get("capture-delay", "3")))
+
+
+func _swap(next: Node) -> void:
+	if _screen != null:
+		_screen.queue_free()
+	_screen = next
+	add_child(next)
+
+
+func _show_title() -> void:
+	Music.play("title")
+	var holder := Node.new()
+	holder.add_child(MenuBackdrop.new())
+	var title := TitleScreen.new()
+	title.new_game.connect(_show_creator)
+	title.continue_game.connect(_continue)
+	title.quit_game.connect(get_tree().quit)
+	holder.add_child(title)
+	_swap(holder)
+
+
+func _show_creator() -> void:
+	Music.play("title")
+	var holder := Node.new()
+	holder.add_child(MenuBackdrop.new())
+	var creator := CharacterCreator.new()
+	creator.confirmed.connect(func(hero: Hero) -> void:
+		App.session = GameSession.new()
+		if _args.has("hour"):
+			App.session.clock.minute = float(_args["hour"]) * 60.0
+		App.session.hero = hero
+		_start_world("brumeval")
+	)
+	creator.cancelled.connect(_show_title)
+	holder.add_child(creator)
+	_swap(holder)
+
+
+func _continue() -> void:
+	App.session = GameSession.new()
+	var result := App.saves.load_into(0, App.session)
+	if result.is_ok():
+		_start_world(App.session.place)
+
+
+func _start_world(level_id: String) -> void:
+	var world := GameWorld.new()
+	world.quit_to_title.connect(_show_title)
+	_swap(world)
+	world.start(level_id)
 
 
 func _start_dev_game() -> void:
@@ -30,9 +98,8 @@ func _start_dev_game() -> void:
 	look.skin_tone = 1
 	look.outfit_color = -1
 	App.session.hero = App.heroes.create("Aldric", String(_args.get("job", "lame")), look).value
-	var world := GameWorld.new()
-	add_child(world)
-	world.start(String(_args.get("map", "brumeval")))
+	_start_world(String(_args.get("map", "brumeval")))
+	var world := _screen as GameWorld
 	if _args.has("at"):
 		var at := String(_args["at"]).split(",")
 		world.player.global_position = Vector3(float(at[0]), 0.0, float(at[1]))
@@ -45,12 +112,6 @@ func _start_dev_game() -> void:
 
 func _capture(path: String, delay: float) -> void:
 	await get_tree().create_timer(delay, true, false, true).timeout
-	if _args.has("debug"):
-		var w := get_tree().root.find_children("*", "GameWorld", true, false)
-		if not w.is_empty():
-			var gw := w[0] as GameWorld
-			print("player ", gw.player.global_position, " cam ", gw.rig.camera.global_position, " level ", gw.level.id, " children ", gw.level.get_child_count(), " nav ", gw.level.navigation.get_child_count())
-		print("fade alpha: ", get_tree().root.find_children("*", "ColorRect", true, false).map(func(n: ColorRect) -> String: return "%s %.2f" % [n.get_path(), n.color.a]))
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(path)
 	get_tree().quit()

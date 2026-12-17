@@ -4,6 +4,8 @@
 class_name GameWorld
 extends Node3D
 
+signal quit_to_title
+
 const NPCS := ["aubin", "lise", "maelle", "pip", "gaspard"]
 const TALK_REACH := 1.8
 
@@ -13,6 +15,7 @@ var director := CombatDirector.new()
 var npcs := NpcDirector.new()
 var hud := Hud.new()
 var dialogue := DialogueBox.new()
+var menu := PauseMenu.new()
 var player: Player
 var level: Level
 
@@ -38,6 +41,16 @@ func _ready() -> void:
 
 	add_child(hud)
 	add_child(dialogue)
+	add_child(menu)
+	menu.talents_changed.connect(func() -> void:
+		player.reload_moveset()
+		hud.refresh_skills()
+	)
+	menu.save_requested.connect(func() -> void:
+		App.session.place = level.id if level.kind == "outdoor" else "brumeval"
+		App.saves.save(0, App.session)
+	)
+	menu.quit_to_title.connect(func() -> void: quit_to_title.emit())
 	hud.bind(player, rig.camera)
 	dialogue.closed.connect(_end_talk)
 	director.enemy_defeated.connect(_on_enemy_defeated)
@@ -89,6 +102,7 @@ func _load(level_id: String, coming_from: String) -> void:
 	_zone = ""
 	if level.kind == "interior":
 		hud.banner(level.title)
+		Music.play(level.music)
 
 
 func _travel(destination: String) -> void:
@@ -123,7 +137,22 @@ func _process(delta: float) -> void:
 			if not _zone.is_empty():
 				hud.banner(name)
 			_zone = name
+		Music.play("boss" if _boss_engaged() else String(zone.get("music", level.music)))
 	_update_talk()
+	if Input.is_action_just_pressed("menu") and not dialogue.open and not _traveling:
+		open_menu()
+
+
+func _boss_engaged() -> bool:
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Enemy
+		if enemy.definition.boss and enemy.engaged and not enemy.dead:
+			return true
+	return false
+
+
+func open_menu() -> void:
+	menu.open(App.session.hero)
 
 
 func _update_talk() -> void:

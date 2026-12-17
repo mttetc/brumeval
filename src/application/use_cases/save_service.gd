@@ -29,7 +29,7 @@ func load_into(slot: int, session: GameSession) -> Result:
 	session.hero = Hero.from_dict(data["hero"])
 	session.clock.day = int(data["clock"]["day"])
 	session.clock.minute = float(data["clock"]["minute"])
-	session.place = data.get("place", "village")
+	session.place = data.get("place", "brumeval")
 	return Result.ok(session)
 
 
