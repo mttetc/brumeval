@@ -1,0 +1,15 @@
+## Port : accès aux données du jeu (jobs, attaques, talents, ennemis, PNJ).
+@abstract
+class_name ContentCatalog
+extends RefCounted
+
+
+@abstract func list_jobs() -> Array[JobDefinition]
+@abstract func get_job(id: String) -> JobDefinition
+@abstract func get_attack(id: String) -> AttackSpec
+@abstract func get_talent_tree(id: String) -> TalentTree
+@abstract func get_enemy(id: String) -> EnemyDefinition
+## Données libres d'un PNJ : nom, répliques, emploi du temps.
+@abstract func get_npc(id: String) -> Dictionary
+## Options du créateur : coiffures, couleurs de cheveux, de peau, d'yeux.
+@abstract func get_appearance_options() -> Dictionary

@@ -1,0 +1,75 @@
+[
+	{
+		"id": "aubin", "name": "Aubin le meunier", "sprite": "villager_m",
+		"schedule": [
+			{ "at": "06:00", "place": "village/mill", "activity": "work" },
+			{ "at": "12:00", "place": "inn/table", "activity": "eat" },
+			{ "at": "13:30", "place": "village/mill", "activity": "work" },
+			{ "at": "19:30", "place": "inn/table", "activity": "drink" },
+			{ "at": "22:00", "place": "maison_aubin/bed", "activity": "sleep" }
+		],
+		"lines": {
+			"work": ["La roue tourne depuis mon grand-père. Elle tournera encore après moi.", "Si tu vas en forêt, ne suis pas les lueurs. Jamais."],
+			"eat": ["Le ragoût de Lise, c'est la seule raison de quitter le moulin."],
+			"drink": ["Le Gardien moussu ? Il veille sur la clairière depuis toujours. Ou il dort. On ne sait pas."],
+			"sleep": ["Zzz…"]
+		}
+	},
+	{
+		"id": "lise", "name": "Lise l'aubergiste", "sprite": "villager_f",
+		"schedule": [
+			{ "at": "06:30", "place": "village/market", "activity": "shop" },
+			{ "at": "08:30", "place": "inn/counter", "activity": "work" },
+			{ "at": "23:00", "place": "inn/bed", "activity": "sleep" }
+		],
+		"lines": {
+			"shop": ["Les plus beaux légumes partent avant sept heures. Après, il reste les cailloux."],
+			"work": ["Bienvenue au Héron Gris ! Ragoût, pain chaud, et des rumeurs à volonté.", "Les voyageurs se font rares depuis que la brume s'épaissit."],
+			"sleep": ["Zzz…"]
+		}
+	},
+	{
+		"id": "maelle", "name": "Maëlle la forgeronne", "sprite": "villager_f2",
+		"schedule": [
+			{ "at": "07:00", "place": "village/forge", "activity": "work" },
+			{ "at": "12:30", "place": "village/fountain", "activity": "rest" },
+			{ "at": "13:30", "place": "village/forge", "activity": "work" },
+			{ "at": "20:00", "place": "inn/table2", "activity": "drink" },
+			{ "at": "23:30", "place": "village/forge_home", "activity": "sleep" }
+		],
+		"lines": {
+			"work": ["Ta lame a besoin d'un bon fil. Reviens quand tu auras de quoi payer.", "Le fer chante mieux quand il fait froid."],
+			"rest": ["Cinq minutes au soleil. Après, retour à l'enclume."],
+			"drink": ["Le golem de la clairière ? Sa pierre est tendre aux coups de masse. Crois-moi."],
+			"sleep": ["Zzz…"]
+		}
+	},
+	{
+		"id": "pip", "name": "Pip", "sprite": "child",
+		"schedule": [
+			{ "at": "08:00", "place": "village/plaza", "activity": "play" },
+			{ "at": "12:00", "place": "village/bridge", "activity": "fish" },
+			{ "at": "15:00", "place": "village/plaza", "activity": "play" },
+			{ "at": "19:00", "place": "maison_aubin/bed2", "activity": "sleep" }
+		],
+		"lines": {
+			"play": ["Tu sais te battre ? Montre ! Non, pas sur moi !", "J'ai vu un feu follet hier soir. Il était bleu. Personne me croit."],
+			"fish": ["Chut ! Tu fais peur aux poissons."],
+			"sleep": ["Zzz…"]
+		}
+	},
+	{
+		"id": "gaspard", "name": "Vieux Gaspard", "sprite": "elder",
+		"schedule": [
+			{ "at": "05:30", "place": "village/dock", "activity": "fish" },
+			{ "at": "11:00", "place": "village/bench", "activity": "rest" },
+			{ "at": "16:00", "place": "village/dock", "activity": "fish" },
+			{ "at": "20:00", "place": "village/gaspard_home", "activity": "sleep" }
+		],
+		"lines": {
+			"fish": ["La rivière descend de la clairière du Gardien. L'eau y est plus froide qu'ailleurs."],
+			"rest": ["Les gelées n'aiment ni le fer ni le feu. Retiens ça, petit."],
+			"sleep": ["Zzz…"]
+		}
+	}
+]

@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+
+# Builds
+/build/
+
+# Outils
+__pycache__/
+.venv/
+*.tmp
+.DS_Store

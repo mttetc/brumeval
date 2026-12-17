@@ -1,0 +1,54 @@
+[
+	{
+		"id": "lame",
+		"name": "Lame errante",
+		"title": "Épéiste",
+		"description": "Combattant au corps à corps. Enchaînements rapides, frappe lourde qui fend les boucliers, lame enflammée.",
+		"weapon": "sword",
+		"base_stats": { "max_hp": 420, "max_sp": 60, "attack": 34, "magic": 12, "defense": 24, "resistance": 14, "speed": 18, "crit": 0.08 },
+		"growth": { "max_hp": 38, "max_sp": 3, "attack": 3.2, "magic": 0.8, "defense": 2.2, "resistance": 1.2, "speed": 1.0 },
+		"combo": ["lame_slash_1", "lame_slash_2", "lame_slash_3"],
+		"heavy": "lame_cleave",
+		"skills": ["lame_cross", "lame_flame"],
+		"talent_tree": "lame"
+	},
+	{
+		"id": "arcaniste",
+		"name": "Arcaniste",
+		"title": "Érudite",
+		"description": "Magie élémentaire à distance. Faible au contact, mais feu, glace et foudre brisent les boucliers.",
+		"weapon": "staff",
+		"base_stats": { "max_hp": 300, "max_sp": 120, "attack": 16, "magic": 38, "defense": 14, "resistance": 26, "speed": 16, "crit": 0.05 },
+		"growth": { "max_hp": 26, "max_sp": 7, "attack": 1.0, "magic": 3.6, "defense": 1.2, "resistance": 2.4, "speed": 1.0 },
+		"combo": ["arc_staff_1", "arc_staff_2"],
+		"heavy": "arc_nova",
+		"skills": ["arc_fire", "arc_ice"],
+		"talent_tree": "arcaniste"
+	},
+	{
+		"id": "chasseur",
+		"name": "Chasseur",
+		"title": "Archer des bois",
+		"description": "Tir rapide à l'arc. Tient l'ennemi à distance, tir chargé perçant, pluie de flèches.",
+		"weapon": "bow",
+		"base_stats": { "max_hp": 350, "max_sp": 80, "attack": 30, "magic": 14, "defense": 18, "resistance": 16, "speed": 24, "crit": 0.12 },
+		"growth": { "max_hp": 30, "max_sp": 4, "attack": 2.9, "magic": 1.0, "defense": 1.6, "resistance": 1.4, "speed": 1.6, "crit": 0.002 },
+		"combo": ["hunt_shot_1", "hunt_shot_2"],
+		"heavy": "hunt_pierce",
+		"skills": ["hunt_rain", "hunt_frost"],
+		"talent_tree": "chasseur"
+	},
+	{
+		"id": "clerc",
+		"name": "Clerc",
+		"title": "Gardien de l'aube",
+		"description": "Masse et lumière. Encaisse, soigne et frappe avec la lumière sacrée.",
+		"weapon": "staff",
+		"base_stats": { "max_hp": 400, "max_sp": 100, "attack": 26, "magic": 30, "defense": 22, "resistance": 24, "speed": 15, "crit": 0.05 },
+		"growth": { "max_hp": 34, "max_sp": 6, "attack": 2.2, "magic": 2.8, "defense": 2.0, "resistance": 2.2, "speed": 0.8 },
+		"combo": ["clerc_mace_1", "clerc_mace_2", "clerc_mace_3"],
+		"heavy": "clerc_smite",
+		"skills": ["clerc_heal", "clerc_holy"],
+		"talent_tree": "clerc"
+	}
+]
