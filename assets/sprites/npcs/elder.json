@@ -1,0 +1,25 @@
+{
+	"frame": [
+		64,
+		72
+	],
+	"origin": [
+		32.0,
+		66.0
+	],
+	"directions": 8,
+	"anims": {
+		"idle": {
+			"row": 0,
+			"frames": 4,
+			"fps": 5,
+			"loop": true
+		},
+		"walk": {
+			"row": 8,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		}
+	}
+}

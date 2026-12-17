@@ -1,0 +1,61 @@
+{
+	"frame": [
+		64,
+		72
+	],
+	"origin": [
+		32.0,
+		66.0
+	],
+	"directions": 8,
+	"anims": {
+		"idle": {
+			"row": 0,
+			"frames": 4,
+			"fps": 5,
+			"loop": true
+		},
+		"walk": {
+			"row": 8,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"hurt": {
+			"row": 16,
+			"frames": 2,
+			"fps": 8,
+			"loop": false
+		},
+		"dash": {
+			"row": 24,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"slash_a": {
+			"row": 32,
+			"frames": 4,
+			"fps": 14,
+			"loop": false
+		},
+		"slash_b": {
+			"row": 40,
+			"frames": 4,
+			"fps": 14,
+			"loop": false
+		},
+		"heavy": {
+			"row": 48,
+			"frames": 5,
+			"fps": 10,
+			"loop": false
+		},
+		"cast": {
+			"row": 56,
+			"frames": 4,
+			"fps": 10,
+			"loop": false
+		}
+	}
+}

@@ -13,3 +13,8 @@ extends RefCounted
 @abstract func get_npc(id: String) -> Dictionary
 ## Options du créateur : coiffures, couleurs de cheveux, de peau, d'yeux.
 @abstract func get_appearance_options() -> Dictionary
+## Rampes de couleurs d'un personnage ou d'une créature : {matériau: [6 couleurs hex]}.
+## `group` vaut "jobs", "npcs" ou "creatures".
+@abstract func get_palette(group: String, name: String) -> Dictionary
+## Identifiants des matériaux, partagés avec les planches de sprites.
+@abstract func get_materials() -> Dictionary

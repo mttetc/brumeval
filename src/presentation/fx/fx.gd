@@ -1,0 +1,284 @@
+## Fabrique d'effets ponctuels : chiffres, étincelles, éléments, ondes, brise.
+## Tout est créé à la volée puis se détruit seul.
+class_name Fx
+extends RefCounted
+
+const NORMAL := 0
+const CRIT := 1
+const WEAK := 2
+const HEAL := 3
+const HURT := 4
+
+const STYLE := {
+	NORMAL: {"color": Color(1.0, 0.97, 0.9), "size": 40},
+	CRIT: {"color": Color(1.0, 0.82, 0.3), "size": 56},
+	WEAK: {"color": Color(1.0, 0.62, 0.25), "size": 50},
+	HEAL: {"color": Color(0.55, 1.0, 0.6), "size": 44},
+	HURT: {"color": Color(1.0, 0.4, 0.38), "size": 44},
+}
+
+const RING_SHADER := preload("res://src/presentation/fx/ring.gdshader")
+const STAR_SHADER := preload("res://src/presentation/fx/star.gdshader")
+
+static var _font: Font
+static var _additive_quad: QuadMesh
+static var _soft_quad: QuadMesh
+
+
+static func font() -> Font:
+	if _font == null:
+		_font = load("res://assets/fonts/PixelifySans.ttf")
+	return _font
+
+
+static func color_for(damage_type: String) -> Color:
+	match damage_type:
+		"fire": return Color(2.4, 0.95, 0.3)
+		"ice": return Color(0.75, 1.7, 2.4)
+		"wind": return Color(0.9, 2.1, 1.2)
+		"lightning": return Color(2.0, 1.8, 0.6)
+		"light": return Color(2.3, 2.0, 1.1)
+		"dark": return Color(1.3, 0.5, 2.0)
+		"heal": return Color(0.9, 2.2, 1.0)
+	return Color(1.8, 1.65, 1.35)
+
+
+# --- Texte ------------------------------------------------------------------
+
+static func number(parent: Node3D, at: Vector3, text: String, style: int) -> void:
+	var info: Dictionary = STYLE[style]
+	var label := _label(text, int(info["size"]), info["color"])
+	parent.add_child(label)
+	label.global_position = at + Vector3(randf_range(-0.25, 0.25), 0.0, 0.0)
+	var tween := label.create_tween()
+	label.scale = Vector3.ONE * 1.7
+	tween.tween_property(label, "scale", Vector3.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(label, "global_position", label.global_position + Vector3.UP * 0.7, 0.75).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.3).set_delay(0.5)
+	tween.tween_callback(label.queue_free)
+
+
+static func tag(parent: Node3D, at: Vector3, text: String, style: int) -> void:
+	var label := _label(text, 26, STYLE[style]["color"])
+	parent.add_child(label)
+	label.global_position = at
+	var tween := label.create_tween()
+	tween.tween_property(label, "global_position", at + Vector3.UP * 0.35, 0.6)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.25).set_delay(0.4)
+	tween.tween_callback(label.queue_free)
+
+
+static func _label(text: String, size: int, color: Color) -> Label3D:
+	var label := Label3D.new()
+	label.text = text
+	label.font = font()
+	label.font_size = size
+	label.outline_size = 14
+	label.outline_modulate = Color(0.08, 0.05, 0.1)
+	label.modulate = color
+	label.pixel_size = 0.006
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.render_priority = 10
+	label.outline_render_priority = 9
+	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	return label
+
+
+# --- Particules -------------------------------------------------------------
+
+static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUParticles3D:
+	var particles := GPUParticles3D.new()
+	particles.one_shot = true
+	particles.amount = int(options.get("amount", 12))
+	particles.lifetime = float(options.get("lifetime", 0.4))
+	particles.explosiveness = float(options.get("explosiveness", 1.0))
+	particles.local_coords = false
+	var process := ParticleProcessMaterial.new()
+	process.direction = options.get("direction", Vector3.UP)
+	process.spread = float(options.get("spread", 180.0))
+	process.initial_velocity_min = float(options.get("speed_min", 2.0))
+	process.initial_velocity_max = float(options.get("speed_max", 5.0))
+	process.gravity = Vector3(0.0, -float(options.get("gravity", 9.0)), 0.0)
+	process.damping_min = float(options.get("damping", 2.0))
+	process.damping_max = float(options.get("damping", 2.0))
+	process.scale_min = float(options.get("scale_min", 0.6))
+	process.scale_max = float(options.get("scale_max", 1.2))
+	process.color = options.get("color", Color.WHITE)
+	if options.has("box"):
+		process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		process.emission_box_extents = options["box"]
+	elif options.has("sphere"):
+		process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+		process.emission_sphere_radius = options["sphere"]
+	elif options.has("ring"):
+		process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
+		process.emission_ring_axis = Vector3.UP
+		process.emission_ring_radius = options["ring"]
+		process.emission_ring_inner_radius = options["ring"] * 0.8
+		process.emission_ring_height = 0.1
+	if options.has("orbit"):
+		process.orbit_velocity_min = options["orbit"]
+		process.orbit_velocity_max = options["orbit"]
+	if options.has("tangential"):
+		process.tangential_accel_min = options["tangential"]
+		process.tangential_accel_max = options["tangential"]
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1, 1, 1, 1))
+	ramp.set_color(1, Color(1, 1, 1, 0))
+	var ramp_texture := GradientTexture1D.new()
+	ramp_texture.gradient = ramp
+	process.color_ramp = ramp_texture
+	particles.process_material = process
+	particles.draw_pass_1 = _quad(float(options.get("size", 0.07)))
+	parent.add_child(particles)
+	particles.global_position = at
+	particles.emitting = true
+	particles.finished.connect(particles.queue_free)
+	return particles
+
+
+static func _quad(size: float) -> QuadMesh:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(size, size)
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.vertex_color_use_as_albedo = true
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	quad.material = material
+	return quad
+
+
+static func light(parent: Node3D, at: Vector3, color: Color, energy: float, radius: float, duration: float) -> void:
+	var lamp := OmniLight3D.new()
+	lamp.light_color = color.clamp()
+	lamp.light_energy = energy
+	lamp.omni_range = radius
+	parent.add_child(lamp)
+	lamp.global_position = at
+	var tween := lamp.create_tween()
+	tween.tween_property(lamp, "light_energy", 0.0, duration)
+	tween.tween_callback(lamp.queue_free)
+
+
+static func star(parent: Node3D, at: Vector3, color: Color, size: float, duration: float) -> void:
+	var quad := MeshInstance3D.new()
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2.ONE
+	quad.mesh = mesh
+	var material := ShaderMaterial.new()
+	material.shader = STAR_SHADER
+	material.set_shader_parameter("color", color.clamp())
+	material.set_shader_parameter("intensity", maxf(color.r, maxf(color.g, color.b)) * 1.5)
+	quad.material_override = material
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(quad)
+	quad.global_position = at
+	quad.scale = Vector3.ONE * size * 0.4
+	quad.rotation.z = randf() * TAU
+	var tween := quad.create_tween()
+	tween.tween_property(quad, "scale", Vector3.ONE * size, duration * 0.35).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v), 1.0, 0.0, duration)
+	tween.tween_callback(quad.queue_free)
+
+
+static func ring(parent: Node3D, at: Vector3, radius: float, color: Color, duration: float, thickness: float = 0.12) -> void:
+	var disc := MeshInstance3D.new()
+	var mesh := PlaneMesh.new()
+	mesh.size = Vector2.ONE * 2.0
+	disc.mesh = mesh
+	var material := ShaderMaterial.new()
+	material.shader = RING_SHADER
+	material.set_shader_parameter("color", color.clamp())
+	material.set_shader_parameter("intensity", maxf(color.r, maxf(color.g, color.b)) * 1.2)
+	material.set_shader_parameter("thickness", thickness)
+	disc.material_override = material
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(disc)
+	disc.global_position = at + Vector3.UP * 0.06
+	disc.scale = Vector3.ONE * radius * 0.2
+	var tween := disc.create_tween()
+	tween.tween_property(disc, "scale", Vector3.ONE * radius, duration).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v), 1.0, 0.0, duration)
+	tween.tween_callback(disc.queue_free)
+
+
+# --- Effets composés --------------------------------------------------------
+
+static func impact(parent: Node3D, at: Vector3, color: Color, strength: float) -> void:
+	star(parent, at, color, 0.9 + strength * 0.35, 0.16)
+	burst(parent, at, {"amount": int(8 + strength * 6), "lifetime": 0.35, "speed_min": 3.0, "speed_max": 6.0 + strength * 2.0,
+		"gravity": 12.0, "color": color, "size": 0.06, "damping": 4.0})
+	light(parent, at, color, 1.6 * strength, 3.5, 0.14)
+
+
+static func charge(actor: Actor, duration: float) -> void:
+	var color := Color(1.6, 1.4, 1.0)
+	burst(actor, actor.global_position + Vector3.UP * 0.7, {"amount": 18, "lifetime": duration, "explosiveness": 0.3,
+		"speed_min": -2.4, "speed_max": -1.6, "gravity": 0.0, "sphere": 1.1, "color": color, "size": 0.05, "damping": 0.0})
+	var tween := actor.create_tween()
+	tween.tween_method(func(v: float) -> void: actor.sprite.set_emission(v), 0.0, 0.5, duration)
+	tween.tween_method(func(v: float) -> void: actor.sprite.set_emission(v), 0.5, 0.0, 0.15)
+
+
+static func dust(parent: Node3D, at: Vector3, amount: int = 6) -> void:
+	burst(parent, at + Vector3.UP * 0.05, {"amount": amount, "lifetime": 0.45, "speed_min": 0.6, "speed_max": 1.6, "gravity": -0.6,
+		"spread": 70.0, "color": Color(0.75, 0.68, 0.55, 0.7), "size": 0.09, "damping": 3.0, "box": Vector3(0.2, 0.0, 0.2)})
+
+
+static func area(parent: Node3D, center: Vector3, radius: float, element: String, hits: int) -> void:
+	var color := color_for(element)
+	ring(parent, center, radius, color, 0.45)
+	element_burst(parent, center, element, radius)
+	if hits > 1:
+		burst(parent, center + Vector3.UP * 4.0, {"amount": hits * 6, "lifetime": 0.35, "explosiveness": 0.6, "direction": Vector3.DOWN,
+			"spread": 6.0, "speed_min": 14.0, "speed_max": 18.0, "gravity": 0.0, "box": Vector3(radius * 0.8, 0.1, radius * 0.8),
+			"color": Color(1.5, 1.4, 1.1), "size": 0.08})
+
+
+static func element(parent: Node3D, at: Vector3, kind: String, scale: float) -> void:
+	element_burst(parent, at, kind, scale)
+
+
+static func element_burst(parent: Node3D, at: Vector3, kind: String, scale: float) -> void:
+	var color := color_for(kind)
+	match kind:
+		"fire":
+			burst(parent, at, {"amount": int(20 * scale) + 6, "lifetime": 0.7, "speed_min": 1.0, "speed_max": 3.5, "gravity": -3.5,
+				"color": color, "size": 0.11, "sphere": 0.35 * scale, "damping": 1.5})
+			light(parent, at, Color(1.0, 0.55, 0.2), 3.0, 5.0, 0.35)
+		"ice":
+			burst(parent, at, {"amount": int(18 * scale) + 6, "lifetime": 0.55, "speed_min": 3.0, "speed_max": 7.0, "gravity": 14.0,
+				"color": color, "size": 0.08, "damping": 2.5})
+			ring(parent, Vector3(at.x, at.y - 0.7, at.z) if at.y > 0.5 else at, 1.2 * scale, color, 0.5, 0.3)
+		"lightning":
+			Bolt.strike(parent, at, color)
+			light(parent, at, Color(0.9, 0.9, 1.0), 6.0, 8.0, 0.2)
+		"light", "heal":
+			burst(parent, at, {"amount": int(22 * scale) + 6, "lifetime": 0.9, "speed_min": 0.5, "speed_max": 2.0, "gravity": -2.5,
+				"color": color, "size": 0.07, "ring": 0.6 * scale, "damping": 0.5})
+			light(parent, at, Color(1.0, 0.9, 0.6), 2.5, 5.0, 0.5)
+		"wind":
+			burst(parent, at, {"amount": int(24 * scale) + 6, "lifetime": 0.6, "speed_min": 1.0, "speed_max": 2.0, "gravity": -1.0,
+				"color": color, "size": 0.06, "ring": 0.5 * scale, "orbit": 1.6, "damping": 0.5})
+
+
+static func break_burst(parent: Node3D, target: Actor) -> void:
+	var at := target.global_position + Vector3.UP * (0.8 if target.radius < 0.8 else 2.0)
+	var label := _label("BRISE !", 72, Color(1.0, 0.86, 0.35))
+	parent.add_child(label)
+	label.global_position = at + Vector3.UP * 1.1
+	label.scale = Vector3.ONE * 2.2
+	var tween := label.create_tween()
+	tween.tween_property(label, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(0.55)
+	tween.tween_property(label, "modulate:a", 0.0, 0.3)
+	tween.tween_callback(label.queue_free)
+	burst(parent, at, {"amount": 36, "lifetime": 0.8, "speed_min": 4.0, "speed_max": 9.0, "gravity": 10.0,
+		"color": Color(1.4, 1.6, 2.2), "size": 0.12, "damping": 1.5})
+	ring(parent, target.global_position, 3.5, Color(1.6, 1.4, 0.8), 0.6, 0.2)
+	star(parent, at, Color(2.0, 1.8, 1.2), 3.0, 0.3)
+	light(parent, at, Color(1.0, 0.9, 0.7), 8.0, 9.0, 0.35)

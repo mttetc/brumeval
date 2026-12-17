@@ -1,0 +1,117 @@
+## Fait le lien entre l'action à l'écran et les règles : chaque coup passe par
+## le cas d'usage CombatService, puis le directeur joue le retour visuel.
+class_name CombatDirector
+extends Node3D
+
+signal enemy_defeated(enemy: Actor)
+signal hero_hit(result: HitResult)
+
+static var instance: CombatDirector
+
+var camera_rig: CameraRig
+
+
+func _enter_tree() -> void:
+	instance = self
+
+
+func _exit_tree() -> void:
+	if instance == self:
+		instance = null
+
+
+func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Vector3) -> HitResult:
+	var gauge: BoostGauge = App.session.boost if attacker.team == 0 else null
+	var result := App.combat.resolve(attacker.combatant, target.combatant, spec, pips, gauge)
+	target.receive_hit(result, attacker, spec)
+	_feedback(attacker, target, spec, result, at)
+	if target.team == 0:
+		hero_hit.emit(result)
+	if result.killed and target.team == 1:
+		enemy_defeated.emit(target)
+	return result
+
+
+func fire(attacker: Actor, spec: AttackSpec, pips: int, aim: Vector3) -> void:
+	var p := spec.presentation
+	var count := int(p.get("count", 1))
+	var spread := float(p.get("spread", 0.0))
+	for i in count:
+		var offset := 0.0 if count == 1 else lerpf(-spread * 0.5, spread * 0.5, float(i) / float(count - 1))
+		var direction := aim.rotated(Vector3.UP, deg_to_rad(offset))
+		var projectile := Projectile.new()
+		projectile.setup(attacker, spec, pips, direction)
+		add_child(projectile)
+		projectile.global_position = attacker.global_position + Vector3.UP * 0.8 + direction * 0.5
+
+
+func area_strike(attacker: Actor, spec: AttackSpec, pips: int, center: Vector3, radius: float, hits: int) -> void:
+	var element := String(spec.presentation.get("element_fx", ""))
+	Fx.area(self, center, radius, element if not element.is_empty() else spec.damage_type, hits)
+	for i in hits:
+		if i > 0:
+			await get_tree().create_timer(0.12).timeout
+		if not is_instance_valid(attacker):
+			return
+		for target in attacker.hostiles():
+			var to := target.global_position - center
+			to.y = 0.0
+			if to.length() <= radius + target.radius and target.invulnerable_left <= 0.0:
+				resolve(attacker, target, spec, pips, target.global_position + Vector3.UP * 0.7)
+
+
+func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResult, at: Vector3) -> void:
+	var p := spec.presentation
+	var head := target.global_position + Vector3.UP * (1.7 if target.radius < 0.8 else 3.6)
+	if result.healed:
+		Fx.number(self, head, "+%d" % int(result.amount), Fx.HEAL)
+		Fx.element(self, target.global_position, "heal", 1.0)
+		Sfx.play_at("heal", at)
+		return
+	var stop := float(p.get("hitstop", 0.045))
+	if result.critical:
+		stop += 0.03
+	if result.just_broke:
+		stop = 0.22
+	attacker.hitstop_left = maxf(attacker.hitstop_left, stop)
+	target.hitstop_left = maxf(target.hitstop_left, stop)
+
+	var style := Fx.NORMAL
+	if target.team == 0:
+		style = Fx.HURT
+	elif result.critical:
+		style = Fx.CRIT
+	elif result.weakness:
+		style = Fx.WEAK
+	Fx.number(self, head, str(int(result.amount)), style)
+	Fx.impact(self, at, Fx.color_for(spec.damage_type), 1.0 + result.boost_pips * 0.5 + (0.8 if result.critical else 0.0))
+	var element := String(p.get("element_fx", ""))
+	if not element.is_empty():
+		Fx.element(self, at, element, 0.8)
+
+	var shake := float(p.get("shake", 0.08)) + result.boost_pips * 0.1
+	if target.team == 0:
+		shake += 0.25
+	if result.weakness and not result.just_broke and target.team == 1:
+		Fx.tag(self, head + Vector3.UP * 0.45, "FAIBLESSE", Fx.WEAK)
+	if result.just_broke:
+		shake += 0.6
+		Fx.break_burst(self, target)
+		_slow_motion(0.3, 0.32)
+		Sfx.play_at("break", at)
+	elif result.weakness:
+		Sfx.play_at("hit_weak", at)
+	else:
+		Sfx.play_at("hit", at)
+	if result.killed and target.team == 1:
+		Fx.impact(self, target.global_position + Vector3.UP * 0.6, Color(1.6, 1.4, 1.1), 2.2)
+		if target.combatant.shield != null and target.radius > 0.8:
+			_slow_motion(0.25, 0.6)
+	if camera_rig != null:
+		camera_rig.shake(shake)
+
+
+func _slow_motion(scale: float, real_seconds: float) -> void:
+	Engine.time_scale = scale
+	await get_tree().create_timer(real_seconds, true, false, true).timeout
+	Engine.time_scale = 1.0

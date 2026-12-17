@@ -9,6 +9,7 @@ var _trees: Dictionary[String, TalentTree] = {}
 var _enemies: Dictionary[String, EnemyDefinition] = {}
 var _npcs: Dictionary[String, Dictionary] = {}
 var _appearance: Dictionary = {}
+var _palettes: Dictionary = {}
 
 
 func _init(root: String = "res://content") -> void:
@@ -30,6 +31,7 @@ func _init(root: String = "res://content") -> void:
 			var tree := TalentTree.from_dict(_read(talents_dir.path_join(file_name)))
 			_trees[tree.id] = tree
 	_appearance = _read(root.path_join("appearance.json"))
+	_palettes = _read(root.path_join("palettes.json"))
 
 
 func list_jobs() -> Array[JobDefinition]:
@@ -61,6 +63,14 @@ func get_npc(id: String) -> Dictionary:
 
 func get_appearance_options() -> Dictionary:
 	return _appearance
+
+
+func get_palette(group: String, name: String) -> Dictionary:
+	return _palettes.get(group, {}).get(name, {})
+
+
+func get_materials() -> Dictionary:
+	return _palettes.get("materials", {})
 
 
 ## Vérifie que chaque référence pointe vers un contenu existant.

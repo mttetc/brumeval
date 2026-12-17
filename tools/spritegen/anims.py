@@ -1,0 +1,262 @@
+"""Animations : une fonction de pose par animation, image par image.
+
+Les positions des mains sont données dans le repère du haut du corps, relatives
+au bassin (l'épaule gauche est en (5, 11.5, 0)). Les pieds sont dans le repère
+du modèle. Les poses clés suivent les conventions des action-RPG 16 bits :
+anticipation lisible, frappe sur une image, image de suivi, retour.
+"""
+
+import math
+
+import numpy as np
+
+from humanoid import Pose, unit, v
+
+# nom : (images, images par seconde, en boucle)
+ANIMS = {
+    "idle": (4, 5, True),
+    "walk": (8, 11, True),
+    "hurt": (2, 8, False),
+    "dash": (3, 14, False),
+    "slash_a": (4, 14, False),
+    "slash_b": (4, 14, False),
+    "thrust": (4, 12, False),
+    "heavy": (5, 10, False),
+    "spin": (6, 16, False),
+    "cast": (4, 10, False),
+    "shoot": (4, 12, False),
+    "shoot_up": (4, 12, False),
+}
+
+COMMON = ["idle", "walk", "hurt", "dash"]
+JOB_ANIMS = {
+    "lame": COMMON + ["slash_a", "slash_b", "thrust", "heavy", "spin"],
+    "arcaniste": COMMON + ["slash_a", "slash_b", "cast"],
+    "chasseur": COMMON + ["shoot", "shoot_up", "slash_a"],
+    "clerc": COMMON + ["slash_a", "slash_b", "heavy", "cast"],
+}
+
+
+def rest(weapon: str) -> Pose:
+    pose = Pose()
+    if weapon == "none":
+        pose.hands["r"] = v(-6.2, 0.8, 1.4)
+    elif weapon == "staff":
+        pose.hands["r"] = v(-6.2, 3.4, 2.2)
+        pose.weapon_dir = unit(v(-0.05, 1.0, 0.12))
+    elif weapon == "mace":
+        pose.weapon_dir = unit(v(-0.25, -0.85, 0.45))
+    elif weapon == "bow":
+        pose.hands["l"] = v(6.4, 1.8, 2.2)
+        pose.weapon_dir = unit(v(0.15, 0.0, 1.0))
+    return pose
+
+
+def _lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def idle(i, n, weapon):
+    pose = rest(weapon)
+    breath = math.sin(2 * math.pi * i / n)
+    pose.pelvis_y -= 0.25 + 0.25 * breath
+    pose.lean = 1.0 + breath * 0.8
+    for k in ("l", "r"):
+        pose.hands[k] = pose.hands[k] + v(0, -0.35 * breath, 0)
+    pose.sway = v(0.0, 0.0, -0.3 * breath)
+    return pose
+
+
+def walk(i, n, weapon):
+    pose = rest(weapon)
+    phi = 2 * math.pi * i / n
+    stride, lift = 3.8, 1.9
+    for k, sign in (("l", 1.0), ("r", -1.0)):
+        swing = sign * math.sin(phi)
+        moving_forward = sign * math.cos(phi) > 0
+        pose.feet[k] = pose.feet[k] + v(0, lift * max(0.0, sign * math.cos(phi)) if moving_forward else 0.0, stride * swing)
+    pose.pelvis_y -= 0.9 * abs(math.sin(phi))
+    pose.lean = 5.0
+    pose.twist = -6.0 * math.sin(phi)
+    holds = {"sword": "r", "staff": "r", "mace": "r", "bow": "l"}.get(weapon, "")
+    for k, sign in (("l", 1.0), ("r", -1.0)):
+        amp = 1.0 if k == holds else 2.8
+        pose.hands[k] = pose.hands[k] + v(0, 0.3 * abs(math.sin(phi)), -amp * sign * math.sin(phi))
+    pose.sway = v(0.0, 0.2, -1.4 - 0.4 * abs(math.sin(phi)))
+    return pose
+
+
+def hurt(i, n, weapon):
+    pose = rest(weapon)
+    k = 1.0 if i == 0 else 0.55
+    pose.lean = -14.0 * k
+    pose.head_pitch = -12.0 * k
+    pose.hands["l"] = v(8.0, 3.5 * k + 1.0, -1.0)
+    pose.hands["r"] = v(-8.0, 3.5 * k + 1.0, -1.0)
+    pose.feet["l"] = v(2.8, 2.4, 1.4)
+    pose.feet["r"] = v(-2.6, 2.4, -1.6)
+    pose.sway = v(0, 0.5, 1.2)
+    return pose
+
+
+def dash(i, n, weapon):
+    pose = rest(weapon)
+    lean = (16.0, 24.0, 10.0)[i]
+    pose.lean = lean
+    pose.pelvis_y -= (1.2, 1.8, 0.6)[i]
+    pose.hands["l"] = v(6.0, 4.0, -4.5)
+    pose.hands["r"] = v(-6.0, 4.0, -4.5)
+    pose.feet["l"] = v(2.7, 2.4 + (0.0, 1.5, 0.5)[i], 4.0)
+    pose.feet["r"] = v(-2.6, 2.4 + (1.0, 0.0, 0.0)[i], -4.0)
+    pose.weapon_dir = unit(v(-0.3, -0.25, -0.9)) if weapon in ("sword", "mace") else pose.weapon_dir
+    pose.sway = v(0, 0.6, -3.0)
+    return pose
+
+
+def slash_a(i, n, weapon):
+    """Taille de droite à gauche : armée haute à droite, frappe devant, suivi bas à gauche."""
+    pose = rest(weapon if weapon != "staff" else "sword")
+    keys = [
+        dict(twist=-34, lean=-3, hand=v(-7.0, 13.0, -0.5), d=v(-0.45, 0.8, -0.4), off=v(4.5, 6.0, 4.0)),
+        dict(twist=8, lean=8, hand=v(-1.5, 8.5, 8.6), d=v(0.25, 0.08, 1.0), off=v(4.5, 5.0, 4.0)),
+        dict(twist=34, lean=10, hand=v(5.5, 4.0, 6.0), d=v(0.9, -0.35, 0.35), off=v(6.5, 3.0, -1.0)),
+        dict(twist=14, lean=5, hand=v(2.5, 3.0, 4.5), d=v(0.45, -0.6, 0.65), off=v(6.0, 1.5, 0.5)),
+    ][i]
+    _swing(pose, keys, weapon)
+    pose.feet["l"] = v(2.8, 2.4, 2.4)
+    pose.feet["r"] = v(-2.6, 2.4, -1.8)
+    return pose
+
+
+def slash_b(i, n, weapon):
+    """Revers de gauche à droite."""
+    pose = rest(weapon if weapon != "staff" else "sword")
+    keys = [
+        dict(twist=30, lean=4, hand=v(4.5, 3.5, 4.0), d=v(0.8, -0.45, 0.35), off=v(6.0, 2.0, 0.0)),
+        dict(twist=-4, lean=9, hand=v(0.0, 9.0, 8.6), d=v(-0.25, 0.25, 1.0), off=v(5.5, 4.0, 3.0)),
+        dict(twist=-34, lean=6, hand=v(-7.5, 10.5, 3.0), d=v(-0.85, 0.45, 0.15), off=v(5.0, 5.0, 4.0)),
+        dict(twist=-12, lean=3, hand=v(-6.0, 5.0, 3.0), d=v(-0.5, -0.4, 0.75), off=v(6.0, 2.0, 1.5)),
+    ][i]
+    _swing(pose, keys, weapon)
+    pose.feet["l"] = v(2.8, 2.4, -1.6)
+    pose.feet["r"] = v(-2.6, 2.4, 2.4)
+    return pose
+
+
+def _swing(pose, key, weapon):
+    pose.twist = key["twist"]
+    pose.lean = key["lean"]
+    pose.hands["r"] = key["hand"]
+    pose.hands["l"] = key["off"]
+    pose.weapon_dir = unit(key["d"])
+    pose.head_yaw = -key["twist"] * 0.5
+    pose.sway = v(-key["twist"] * 0.03, 0.3, -1.2)
+
+
+def thrust(i, n, weapon):
+    pose = rest(weapon)
+    keys = [
+        dict(twist=-22, lean=-5, hand=v(-5.0, 8.0, -2.6), y=0.0, fl=v(2.8, 2.4, 1.0), fr=v(-2.6, 2.4, -2.0)),
+        dict(twist=10, lean=14, hand=v(-1.5, 10.0, 10.6), y=-1.4, fl=v(2.9, 2.4, 4.8), fr=v(-2.6, 2.4, -4.0)),
+        dict(twist=10, lean=13, hand=v(-1.5, 10.0, 10.4), y=-1.3, fl=v(2.9, 2.4, 4.8), fr=v(-2.6, 2.4, -4.0)),
+        dict(twist=0, lean=6, hand=v(-4.5, 5.0, 5.0), y=-0.5, fl=v(2.8, 2.4, 2.0), fr=v(-2.6, 2.4, -1.5)),
+    ][i]
+    pose.twist, pose.lean = keys["twist"], keys["lean"]
+    pose.pelvis_y += keys["y"]
+    pose.hands["r"] = keys["hand"]
+    pose.hands["l"] = v(6.5, 5.0, -2.0)
+    pose.weapon_dir = unit(v(0.05, 0.04, 1.0))
+    pose.feet["l"], pose.feet["r"] = keys["fl"], keys["fr"]
+    pose.head_yaw = -keys["twist"] * 0.5
+    pose.sway = v(0, 0.4, -2.0)
+    return pose
+
+
+def heavy(i, n, weapon):
+    """Coup vertical à deux mains : armé au-dessus de la tête, écrasement, tenue basse."""
+    pose = rest(weapon)
+    keys = [
+        dict(lean=-8, y=0.0, r=v(-1.6, 18.5, -1.0), l=v(1.0, 18.0, -0.8), d=v(-0.1, 0.5, -0.86)),
+        dict(lean=-11, y=0.3, r=v(-1.6, 19.0, -1.8), l=v(1.0, 18.6, -1.6), d=v(-0.1, 0.3, -0.95)),
+        dict(lean=18, y=-1.6, r=v(-0.6, 7.6, 8.8), l=v(1.2, 7.2, 8.4), d=v(0.0, -0.5, 0.86)),
+        dict(lean=20, y=-2.0, r=v(-0.6, 4.8, 8.4), l=v(1.2, 4.6, 8.0), d=v(0.0, -0.85, 0.5)),
+        dict(lean=7, y=-0.6, r=v(-4.0, 3.0, 4.0), l=v(5.5, 2.0, 2.0), d=v(-0.3, -0.7, 0.65)),
+    ][i]
+    pose.lean = keys["lean"]
+    pose.pelvis_y += keys["y"]
+    pose.hands["r"], pose.hands["l"] = keys["r"], keys["l"]
+    pose.weapon_dir = unit(keys["d"])
+    wide = 1.0 if i >= 2 else 0.0
+    pose.feet["l"] = v(3.0 + wide * 0.6, 2.4, 2.4)
+    pose.feet["r"] = v(-2.8 - wide * 0.6, 2.4, -2.2)
+    pose.head_pitch = 6.0 if i >= 2 else -6.0
+    pose.sway = v(0, 1.0 if i >= 2 else -0.5, -1.0)
+    return pose
+
+
+def spin(i, n, weapon):
+    pose = rest(weapon)
+    pose.body_yaw = 360.0 * i / n
+    pose.lean = 6.0
+    pose.pelvis_y -= 1.0
+    pose.hands["r"] = v(-10.0, 9.0, 2.0)
+    pose.hands["l"] = v(7.5, 7.5, -1.5)
+    pose.weapon_dir = unit(v(-1.0, 0.05, 0.12))
+    pose.feet["l"] = v(3.2, 2.4, 1.0)
+    pose.feet["r"] = v(-3.2, 2.4, -1.0)
+    pose.sway = v(0, 0.8, -2.5)
+    return pose
+
+
+def cast(i, n, weapon):
+    pose = rest(weapon)
+    keys = [
+        dict(r=v(-2.5, 9.0, 3.6), l=v(2.5, 9.0, 3.6), d=v(0.05, 1.0, 0.25), lean=-2),
+        dict(r=v(-2.5, 12.5, 9.0), l=v(3.5, 10.5, 7.0), d=v(0.0, 0.6, 0.8), lean=7),
+        dict(r=v(-2.5, 12.8, 9.4), l=v(3.8, 10.8, 7.2), d=v(0.0, 0.55, 0.84), lean=8),
+        dict(r=v(-5.0, 5.0, 4.0), l=v(5.5, 3.0, 2.0), d=v(-0.05, 1.0, 0.2), lean=2),
+    ][i]
+    pose.hands["r"], pose.hands["l"] = keys["r"], keys["l"]
+    if weapon in ("staff", "mace"):
+        pose.weapon_dir = unit(keys["d"])
+    pose.lean = keys["lean"]
+    pose.feet["l"] = v(2.8, 2.4, 1.8)
+    pose.feet["r"] = v(-2.6, 2.4, -1.2)
+    pose.sway = v(0, 0.6 if i in (1, 2) else 0.0, -1.0)
+    return pose
+
+
+def _shoot(i, up: bool):
+    pose = rest("bow")
+    rise = 6.0 if up else 0.0
+    aim = unit(v(0.0, 0.75, 0.66)) if up else v(0.0, 0.0, 1.0)
+    pose.hands["l"] = v(1.8, 11.5 + rise, 9.4 - rise * 0.6)
+    pose.weapon_dir = aim
+    draw_hands = [v(1.0, 11.6 + rise, 8.0 - rise * 0.6), v(-0.6, 12.4 + rise * 0.6, 1.6), v(-2.8, 12.6 + rise * 0.4, -0.6), v(-5.0, 6.0, 2.0)]
+    pose.hands["r"] = draw_hands[i]
+    pose.bow_draw = (0.3, 1.0, 0.0, 0.0)[i]
+    pose.lean = -2.0 if up else 3.0
+    pose.head_pitch = -14.0 if up else 0.0
+    pose.feet["l"] = v(2.9, 2.4, 2.0)
+    pose.feet["r"] = v(-2.7, 2.4, -1.8)
+    pose.sway = v(0, 0.2, -0.8)
+    return pose
+
+
+def shoot(i, n, weapon):
+    return _shoot(i, False)
+
+
+def shoot_up(i, n, weapon):
+    return _shoot(i, True)
+
+
+POSES = {
+    "idle": idle, "walk": walk, "hurt": hurt, "dash": dash, "slash_a": slash_a, "slash_b": slash_b,
+    "thrust": thrust, "heavy": heavy, "spin": spin, "cast": cast, "shoot": shoot, "shoot_up": shoot_up,
+}
+
+
+def pose_for(anim: str, i: int, weapon: str) -> Pose:
+    n = ANIMS[anim][0]
+    return POSES[anim](i, n, weapon)
