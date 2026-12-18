@@ -21,8 +21,8 @@ func _ready() -> void:
 	root.add_child(shade)
 	root.add_child(Embers.new())
 
-	var top := UiTheme.heading("LES CENDRES", 54)
-	var name := UiTheme.heading("de Brumeval", 120)
+	var top := UiTheme.label("LES CENDRES", 54, UiTheme.TEXT, "title")
+	var name := UiTheme.label("de Brumeval", 120, UiTheme.TEXT, "title")
 	for label in [top, name]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.anchor_right = 1.0

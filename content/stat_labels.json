@@ -1,0 +1,10 @@
+{
+	"max_hp": { "name": "PV max", "glyph": "hp" },
+	"max_sp": { "name": "Ressource max", "glyph": "sp" },
+	"attack": { "name": "Attaque", "glyph": "attack" },
+	"magic": { "name": "Magie", "glyph": "magic" },
+	"defense": { "name": "Défense", "glyph": "defense" },
+	"resistance": { "name": "Résistance", "glyph": "resistance" },
+	"speed": { "name": "Vitesse", "glyph": "speed" },
+	"crit": { "name": "Critique", "glyph": "crit", "percent": true }
+}

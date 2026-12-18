@@ -56,8 +56,8 @@ func _arrow(text: String, amount: int) -> Button:
 	button.text = text
 	button.flat = true
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_color_override("font_color", UiTheme.GOLD_DIM)
-	button.add_theme_color_override("font_hover_color", UiTheme.GOLD)
+	button.add_theme_color_override("font_color", UiTheme.MUTED)
+	button.add_theme_color_override("font_hover_color", UiTheme.TEXT)
 	button.pressed.connect(func() -> void:
 		grab_focus()
 		step(amount)

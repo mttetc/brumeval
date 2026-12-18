@@ -104,6 +104,9 @@ Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTU
   [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) et
   [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), sous licence SIL Open Font License
   (textes dans `assets/fonts`).
+- Icônes : dessins de [game-icons.net](https://game-icons.net) (Lorc, Delapouite, Sbed et
+  d'autres auteurs), sous licence CC BY 3.0, mis en forme par `tools/icongen/build.py`. Le détail,
+  auteur par auteur, est dans `assets/ui/CREDITS.md`.
 - Sprites, textures, cartes et musiques : générés par les scripts de `tools/`.
 - Bruitages : montés par `tools/audiogen/sfxbank.py` à partir de prises de son en CC0 :
   [Kenney](https://kenney.nl) (Impact Sounds, RPG Audio, Interface Sounds, Music Jingles) et

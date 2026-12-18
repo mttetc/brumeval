@@ -64,13 +64,13 @@ func test_every_class_has_an_icon_for_each_action() -> void:
 
 
 func test_gauge_trail_holds_then_drains_and_heals_snap_it() -> void:
-	var gauge := Gauge.new()
+	var gauge := UiBar.new()
 	add_child_autofree(gauge)
 	gauge.snap(1.0)
 	gauge.set_ratio(0.6)
-	gauge._process(Gauge.TRAIL_DELAY * 0.5)
+	gauge._process(UiBar.TRAIL_DELAY * 0.5)
 	assert_eq(gauge._trail, 1.0, "la traînée attend avant de se vider")
-	gauge._process(Gauge.TRAIL_DELAY)
+	gauge._process(UiBar.TRAIL_DELAY)
 	gauge._process(0.2)
 	assert_lt(gauge._trail, 1.0)
 	assert_gt(gauge._trail, 0.6)
@@ -85,9 +85,9 @@ func test_bar_follows_the_device_mouse_keyboard_alone_or_pad() -> void:
 	bar.configure(_entries())
 	var attack: SkillSlot = bar.slots["attack"]
 	var dodge: SkillSlot = bar.slots["dodge"]
-	assert_true(attack._glyph.visible, "avec la souris : le pictogramme du clic")
+	assert_eq(attack._mouse, "mouse_left", "avec la souris : le pictogramme du clic")
 	bar.set_mode("keys")
-	assert_false(attack._glyph.visible)
+	assert_eq(attack._mouse, "")
 	assert_eq(attack._key.text, "J")
 	assert_eq(dodge._key.text, "K")
 	bar.set_mode("pad")

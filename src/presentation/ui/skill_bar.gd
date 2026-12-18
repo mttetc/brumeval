@@ -1,7 +1,8 @@
 class_name SkillBar
 extends PanelContainer
 
-const MARGIN_BOTTOM := 22.0
+const MARGIN_BOTTOM := 18.0
+const BAND_SIDE := 90.0
 const PIP_LIT := Color(0.86, 0.62, 0.26)
 const PIP_ARMED := Color(1.0, 0.9, 0.55)
 const CATACLYSM_GLOW := Color(0.75, 0.5, 1.0)
@@ -20,11 +21,9 @@ var _mode: String = "mouse"
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var plate := UiTheme.ornate("panel")
-	plate.content_margin_top = 4
-	add_theme_stylebox_override("panel", plate)
+	add_theme_stylebox_override("panel", _band())
 	_row = HBoxContainer.new()
-	_row.add_theme_constant_override("separation", 8)
+	_row.add_theme_constant_override("separation", 6)
 	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_row)
 	set_process(false)
@@ -39,10 +38,9 @@ func configure(entries: Array[Dictionary]) -> void:
 	for entry in entries:
 		var entry_group: int = entry.get("group", 0)
 		if group != -1 and entry_group != group:
-			var gap := Control.new()
-			gap.custom_minimum_size = Vector2(10, 0)
-			gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_row.add_child(gap)
+			var rule := UiRule.new(true, true)
+			rule.custom_minimum_size = Vector2(16, 0)
+			_row.add_child(rule)
 		group = entry_group
 		var slot := SkillSlot.new()
 		_row.add_child(slot)
@@ -76,6 +74,30 @@ func refresh() -> void:
 	entries.append(_entry("dodge", {"icon": SkillIcons.texture(player.job.mobility), "group": 2}))
 	entries.append(_entry("boost", {"icon": SkillIcons.texture("boost"), "group": 2}))
 	configure(entries)
+
+
+func _band() -> StyleBoxTexture:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.12, 0.88, 1.0])
+	gradient.colors = PackedColorArray([Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.6), Color(0, 0, 0, 0.6), Color(0, 0, 0, 0.0)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 256
+	texture.height = 4
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.content_margin_left = BAND_SIDE
+	style.content_margin_right = BAND_SIDE
+	style.content_margin_top = 2
+	style.content_margin_bottom = 10
+	return style
+
+
+func _draw() -> void:
+	for y in [0.0, size.y - 1.0]:
+		var points := PackedVector2Array([Vector2(0, y), Vector2(size.x * 0.12, y), Vector2(size.x * 0.88, y), Vector2(size.x, y)])
+		var colors := PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.26), Color(1, 1, 1, 0.26), Color(1, 1, 1, 0)])
+		draw_polyline_colors(points, colors, 1.0)
 
 
 func _entry(input: String, extra: Dictionary) -> Dictionary:

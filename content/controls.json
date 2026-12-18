@@ -1,6 +1,18 @@
 {
 	"deadzone": 0.25,
 	"hotbar": ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "skill_7", "skill_8", "skill_9", "skill_10"],
+	"names": { "Escape": "Échap", "Shift": "Maj", "Enter": "Entrée", "Up": "↑", "Down": "↓", "Left": "←", "Right": "→", "mouse_left": "Clic gauche", "mouse_right": "Clic droit", "LeftStickUp": "Stick", "DpadUp": "Croix" },
+	"help": [
+		{ "label": "Se déplacer", "actions": ["move_up", "move_left", "move_down", "move_right"] },
+		{ "label": "Attaque, enchaînement", "actions": ["attack"] },
+		{ "label": "Coup chargé (maintenir l'attaque)", "actions": ["attack"] },
+		{ "label": "Esquive, geste de classe", "actions": ["dodge"] },
+		{ "label": "Compétences 1 à 10", "actions": ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "skill_7", "skill_8", "skill_9", "skill_10"] },
+		{ "label": "Armer l'Élan", "actions": ["boost"] },
+		{ "label": "Courir (maintenir)", "actions": ["sprint"] },
+		{ "label": "Parler, entrer", "actions": ["interact"] },
+		{ "label": "Menu", "actions": ["menu"] }
+	],
 	"actions": {
 		"move_up": { "keys": ["W", "Up"], "pad": ["LeftStickUp", "DpadUp"] },
 		"move_down": { "keys": ["S", "Down"], "pad": ["LeftStickDown", "DpadDown"] },

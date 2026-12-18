@@ -37,6 +37,26 @@ static func hotbar() -> Array[String]:
 	return slots
 
 
+static func help() -> Array:
+	return data().get("help", [])
+
+
+static func display(key: String) -> String:
+	return String(data().get("names", {}).get(key, key))
+
+
+static func bindings(action: String) -> Dictionary:
+	var spec: Dictionary = actions().get(action, {})
+	var keyboard: Array[String] = []
+	for button: String in spec.get("mouse", []):
+		keyboard.append(String(MOUSE_GLYPHS.get(button, button)))
+	for key: String in spec.get("keys", []):
+		keyboard.append(key)
+	var pad: Array[String] = []
+	pad.assign(spec.get("pad", []))
+	return {"keyboard": keyboard, "pad": pad}
+
+
 static func labels(action: String) -> Dictionary:
 	var spec: Dictionary = actions().get(action, {})
 	var keys: Array = spec.get("keys", [])

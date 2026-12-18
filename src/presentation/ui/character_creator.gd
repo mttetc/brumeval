@@ -95,7 +95,7 @@ func _ready() -> void:
 	info.add_child(_preview)
 	_job_name = UiTheme.heading("", 44)
 	info.add_child(_job_name)
-	_job_title = UiTheme.text("", 26, UiTheme.GOLD_DIM)
+	_job_title = UiTheme.text("", 26, UiTheme.MUTED)
 	info.add_child(_job_title)
 	_job_text = UiTheme.text("", 25)
 	_job_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

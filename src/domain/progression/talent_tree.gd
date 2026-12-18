@@ -29,11 +29,13 @@ class Talent:
 
 var id: String
 var nodes: Dictionary[String, Talent] = {}
+var branches: Array[String] = []
 
 
 static func from_dict(data: Dictionary) -> TalentTree:
 	var tree := TalentTree.new()
 	tree.id = data["id"]
+	tree.branches.assign(data.get("branches", []))
 	for node_data: Dictionary in data.get("nodes", []):
 		var talent := Talent.from_dict(node_data)
 		tree.nodes[talent.id] = talent

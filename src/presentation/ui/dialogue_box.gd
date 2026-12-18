@@ -22,30 +22,29 @@ func _ready() -> void:
 	_panel.anchor_bottom = 1.0
 	_panel.offset_left = -620
 	_panel.offset_right = 620
-	_panel.offset_top = -250
-	_panel.offset_bottom = -40
-	_panel.add_theme_stylebox_override("panel", UiTheme.ornate("panel"))
+	_panel.offset_top = -236
+	_panel.offset_bottom = -44
+	_panel.add_theme_stylebox_override("panel", UiTheme.plate(0.0, Color(0.015, 0.015, 0.03, 0.82)))
 	add_child(_panel)
-	_name = Label.new()
-	_name.add_theme_font_override("font", UiTheme.font("title"))
-	_name.add_theme_font_size_override("font_size", 34)
-	_name.add_theme_color_override("font_color", Color(0.98, 0.84, 0.5))
-	_name.position = Vector2(36, 16)
-	_panel.add_child(_name)
-	_text = Label.new()
-	_text.add_theme_font_override("font", Fx.font())
-	_text.add_theme_font_size_override("font_size", 34)
-	_text.add_theme_color_override("font_color", Color(0.96, 0.94, 0.9))
+	var tab := PanelContainer.new()
+	tab.position = Vector2(24, -26)
+	tab.add_theme_stylebox_override("panel", UiTheme.plate(0.0, Color(0.015, 0.015, 0.03, 0.92)))
+	_panel.add_child(tab)
+	_name = UiTheme.label("", 28)
+	var margin := MarginContainer.new()
+	for side in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, 22)
+	margin.add_theme_constant_override("margin_top", 4)
+	margin.add_theme_constant_override("margin_bottom", 6)
+	margin.add_child(_name)
+	tab.add_child(margin)
+	_text = UiTheme.label("", 32)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text.position = Vector2(36, 72)
-	_text.size = Vector2(1168, 120)
+	_text.position = Vector2(40, 40)
+	_text.size = Vector2(1160, 120)
 	_panel.add_child(_text)
-	_arrow = Label.new()
-	_arrow.text = "▼"
-	_arrow.add_theme_font_override("font", Fx.font())
-	_arrow.add_theme_font_size_override("font_size", 24)
-	_arrow.add_theme_color_override("font_color", Color(0.98, 0.84, 0.5))
-	_arrow.position = Vector2(1190, 168)
+	_arrow = UiTheme.label("▼", 20, UiTheme.TEXT)
+	_arrow.position = Vector2(1196, 150)
 	_panel.add_child(_arrow)
 	visible = false
 
@@ -78,4 +77,4 @@ func advance() -> void:
 
 func _process(delta: float) -> void:
 	if _arrow.visible:
-		_arrow.position.y = 168 + sin(Time.get_ticks_msec() * 0.008) * 4.0
+		_arrow.position.y = 150 + sin(Time.get_ticks_msec() * 0.008) * 4.0

@@ -1,242 +1,242 @@
 {
-	"lame_slash": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"lame_cleave": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"lame_cross": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"lame_flame": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"lame_leap": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"lame_whirl": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"roll": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
 	"arc_bolt": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"arc_nova": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/plasma-bolt",
+		"license": "CC BY 3.0"
 	},
 	"arc_cata": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/rune-stone",
+		"license": "CC BY 3.0"
 	},
 	"arc_fire": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/fireball",
+		"license": "CC BY 3.0"
 	},
 	"arc_ice": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/ice-spear",
+		"license": "CC BY 3.0"
+	},
+	"arc_nova": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/magic-swirl",
+		"license": "CC BY 3.0"
 	},
 	"arc_storm": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/lightning-storm",
+		"license": "CC BY 3.0"
 	},
 	"arc_wind": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/wind-slap",
+		"license": "CC BY 3.0"
 	},
 	"blink": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"hunt_shot": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"hunt_pierce": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"hunt_rain": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"hunt_frost": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"hunt_blast": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"hunt_volley": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"leap": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"clerc_mace": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"clerc_smite": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"clerc_heal": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"clerc_holy": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"clerc_hammer": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"clerc_judgement": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
-	},
-	"guard": {
-		"size": [
-			32,
-			32
-		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/teleport",
+		"license": "CC BY 3.0"
 	},
 	"boost": {
 		"size": [
-			32,
-			32
+			128,
+			128
 		],
-		"source": "procédural : tools/spritegen/icongen.py",
-		"license": "projet"
+		"source": "game-icons.net lorc/aura",
+		"license": "CC BY 3.0"
+	},
+	"clerc_hammer": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net delapouite/thor-hammer",
+		"license": "CC BY 3.0"
+	},
+	"clerc_heal": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net delapouite/healing",
+		"license": "CC BY 3.0"
+	},
+	"clerc_holy": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net delapouite/sun-spear",
+		"license": "CC BY 3.0"
+	},
+	"clerc_judgement": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/sunbeams",
+		"license": "CC BY 3.0"
+	},
+	"clerc_mace": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net delapouite/flanged-mace",
+		"license": "CC BY 3.0"
+	},
+	"clerc_smite": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/hammer-drop",
+		"license": "CC BY 3.0"
+	},
+	"guard": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/checked-shield",
+		"license": "CC BY 3.0"
+	},
+	"hunt_blast": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/flaming-arrow",
+		"license": "CC BY 3.0"
+	},
+	"hunt_frost": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/frozen-arrow",
+		"license": "CC BY 3.0"
+	},
+	"hunt_pierce": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/fast-arrow",
+		"license": "CC BY 3.0"
+	},
+	"hunt_rain": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/striking-arrows",
+		"license": "CC BY 3.0"
+	},
+	"hunt_shot": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/high-shot",
+		"license": "CC BY 3.0"
+	},
+	"hunt_volley": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/imbricated-arrows",
+		"license": "CC BY 3.0"
+	},
+	"lame_cleave": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/blade-fall",
+		"license": "CC BY 3.0"
+	},
+	"lame_cross": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/crossed-slashes",
+		"license": "CC BY 3.0"
+	},
+	"lame_flame": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/fire-wave",
+		"license": "CC BY 3.0"
+	},
+	"lame_leap": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/impact-point",
+		"license": "CC BY 3.0"
+	},
+	"lame_slash": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/saber-slash",
+		"license": "CC BY 3.0"
+	},
+	"lame_whirl": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/spinning-sword",
+		"license": "CC BY 3.0"
+	},
+	"leap": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net delapouite/jump-across",
+		"license": "CC BY 3.0"
+	},
+	"roll": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/sprint",
+		"license": "CC BY 3.0"
 	}
 }
