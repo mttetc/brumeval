@@ -244,7 +244,8 @@ construit pas de version Windows depuis un Mac.
    - effets faits de vraies textures (pack de particules Kenney, CC0) : entailles, flammes,
      fumée, débris, ondes de choc, étincelles électriques *(fait)* ;
    - les coups des monstres au sol sont refaits : onde de choc, poussière, débris, fissure au
-     sol, secousse *(fait)* ; les zones d'alerte cessent d'être des aplats orange ;
+     sol, secousse *(fait)* ; les zones d'alerte cessent d'être des aplats orange *(fait :
+     liseré net, lueur vers l'intérieur, ondes puis front qui avance, éclat au coup)* ;
    - chaque coup et chaque sort est peaufiné, dans un rendu moderne ;
    - les projectiles réagissent à ce qu'ils touchent (ennemi, mur, arbre, sol) : un sort
      (feu, glace, eau, arcane) éclate sur place avec sa lumière ; une flèche, un kunaï, un
