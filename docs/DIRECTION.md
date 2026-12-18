@@ -1,0 +1,199 @@
+# Direction artistique et technique
+
+Cible : **Octopath Traveler II** pour l'image, **Sword of Mana** pour le combat,
+**Ragnarok Online** pour le butin, l'équipement et la vie des villes, **Golden Sun 2** pour
+l'exploration et les menus. Dans l'esprit, pas en copie.
+
+## 1. Comment Acquire a construit le HD-2D
+
+Sources principales :
+- la conférence d'Acquire à l'Unreal Fest East 2018, « Nintendo Switch OCTOPATH TRAVELER
+  はこうして作られた » (diapositives sur SlideShare, compte Epic Games Japan) ;
+- l'interview d'Acquire et Square Enix sur Octopath Traveler II (Unreal Engine, 2023) ;
+- le compte rendu d'Automaton sur la conférence de 2018.
+
+### Le principe
+- **Les décors sont en 3D, les personnages sont des feuilles de papier.** Ce sont des
+  sprites animés image par image (Paper2D FlipBook dans Unreal Engine 4.18).
+- La direction fixée dès le prototype tient en trois points :
+  - des matériaux riches appliqués à la pixel art ;
+  - un éclairage dynamique et riche ;
+  - des post-effets qui donnent un aspect de **maquette miniature**.
+- **Leur premier prototype « faisait vieille génération »** :
+  - effets en pixels eux aussi ;
+  - éclairage qui laissait voir les textures même dans le noir ;
+  - profondeur de champ très grande, donc des pixels nets de près comme de loin.
+
+  La correction a porté sur trois choses :
+  - éclairage, matériaux et post-effets riches ;
+  - densité de l'image et sens de l'échelle ;
+  - un équilibre « nouvelle génération » qui ne trahit pas le souvenir.
+- **Trois défauts d'échelle** identifiés et corrigés :
+  1. un angle de vue trop large ;
+  2. des maisons à l'échelle des personnages ;
+  3. un niveau sans **dénivelé**.
+- **OT2** :
+  - images en plus haute résolution, « qui ont tout juste l'air d'appartenir à un jeu en pixel art » ;
+  - personnages un peu moins grosse-tête ;
+  - cartes en plus haute résolution, « d'aspect organique » ;
+  - éclairage jour/nuit dynamique.
+
+### Personnages
+- Le personnage est découpé en parties. Des poses génériques sont faites par déformation
+  (marionnette Photoshop), puis on remplace les parties pour chaque personnage. **Les pixels
+  cassés sont retouchés à la main**, image par image.
+- Ordre de grandeur relevé sur des sprites d'OT2 : environ **30 × 45 px**, soit environ 3,3 têtes.
+  - Contraste fort : reflets presque blancs, ombres très sombres.
+  - Contours sombres colorés, jamais noirs, interrompus côté lumière.
+  - Visage lisible : un ou deux pixels d'œil avec un reflet.
+  - Costumes en couches : col, ceinture, gants, bottes de couleur contrastée.
+- Environ 350 images par personnage, multipliées par les tenues de métier.
+
+### Matériaux du décor
+Les matériaux sortent presque tous d'un même matériau maître.
+- **UV monde** : la texture est projetée depuis la position dans le monde, avec une répétition
+  tous les 2 m (le paramètre `ColorUVScale` vaut 200 cm). Un objet tourné ne fait donc pas
+  tourner ses pixels. C'est surtout crucial pour le sol.
+- **Texture sur les faces du dessus**, choisie selon la normale (mousse, herbe ou neige sur
+  le haut des murs, des rochers et des toits).
+- **Balancement** par déplacement de sommets. La couleur des sommets dit quelles parties
+  bougent, avec trois balancements possibles (rouge, vert, bleu) : linge, bannières, feuillages.
+- **Dégradé par objet**, à partir de sa position, pour casser la répétition des motifs
+  (maisons).
+- **Zones émissives** définies par un masque, avec une intensité réglable et un clignotement.
+- **Fondu circulaire** à l'écran sur ce qui passe devant le personnage.
+
+### Post-effets (« la grande clé du visuel »)
+Ils viennent tous du volume de post-traitement d'Unreal Engine, et sont réglés carte par carte :
+- étalonnage des couleurs ;
+- bloom ;
+- **profondeur de champ à bokeh** : flou fort devant et derrière, d'où l'effet maquette ;
+- reflets d'objectif ;
+- lumière ambiante par cubemap, pour que les ombres ne soient jamais toutes noires ;
+- vignettage.
+
+L'écart entre la couleur brute, puis avec éclairage, puis avec post-effets est spectaculaire
+sur leurs diapositives.
+
+### Terrain
+- Les cartes importantes sont d'abord **dessinées par-dessus une maquette grise**, puis
+  construites.
+- Leur éditeur de cartes maison travaille **par blocs de 1 m** :
+  - pentes et passages qui se croisent sur plusieurs niveaux ;
+  - chemins par mélange de matériaux ;
+  - pièces modulaires posées ensuite.
+- Le résultat est un **relief en terrasses empilées** : falaises de terre et de roche, dessus
+  en herbe. Le reste est fait avec le terrain sculpté (*Landscape*), les rivières sur courbe
+  (*spline*) et la végétation dispersée (*Foliage*) d'Unreal Engine.
+- Caméra fixe pendant l'exploration (OT2) :
+  - chaque endroit intéressant tient dans un écran ;
+  - des coffres visibles mais qu'on se demande comment atteindre ;
+  - échelles, canots, endroits qu'on ne soupçonnait pas.
+
+### Intérieurs
+- Les intérieurs sont à **l'échelle 1/2**. Le passage est sans coupure, par un déclencheur à
+  la porte qui change :
+  - les lumières ;
+  - les post-effets ;
+  - les objets affichés ;
+  - la distance de caméra ;
+  - la taille du personnage.
+
+### Combat
+- **Caméra** : légèrement de biais, avec un balancement léger en permanence. Mise en scène
+  propre pour les gros coups.
+- **Lumières** :
+  - un Élan allume une lumière aux pieds du personnage ;
+  - le soleil s'éteint pendant les effets lumineux, ce qui économise aussi du calcul ;
+  - des lumières ponctuelles propres au combat donnent des ombres dynamiques.
+- **Post-effets** : la profondeur de champ suit la caméra. Au Break, on ajoute une aberration
+  chromatique et un ralenti.
+
+## 2. Où nous en sommes (captures de décembre 2026)
+
+| Acquire | Brumeval aujourd'hui |
+|---|---|
+| Terrasses, escaliers, plusieurs niveaux | Terrain presque plat |
+| Arbres en volume (maillages 3D texturés en pixel art) | Arbres en sprites plats, clairsemés |
+| Textures riches : mousse sur le dessus, dégradé par objet | Textures simples, uniformes |
+| Lumière dure, ombres profondes, rayons, bokeh, vignettage fort | Lumière douce et plate, contraste faible |
+| Écran dense en objets | Grands espaces vides |
+| Sprites contrastés, détaillés, visage lisible | Sprites plats, visage vide |
+| Une composition par écran | Une grande carte ouverte, sans cadrage |
+
+## 3. Ce que nous faisons, techniquement
+
+Tout est faisable sous Godot 4.8 (Forward+) :
+- profondeur de champ près et loin, avec un bokeh rond ou hexagonal ;
+- bloom (glow) ;
+- brouillard volumétrique avec rayons de soleil ;
+- ombres d'éclairage indirect (SSAO), éclairage indirect calculé à l'écran (SSIL) ;
+- grand nombre de lumières ponctuelles avec ombres ;
+- shaders sur mesure (UV monde, normale du dessus, balancement par couleur de sommets) ;
+- MultiMesh pour la végétation.
+
+**Godot ne nous limite pas.** Ce qui manque, c'est la direction artistique et la qualité des
+ressources. Rester sur Godot permet en plus de tout générer depuis le code (scènes et shaders
+en texte), et d'exporter le Mac et le Windows depuis la même machine. Unreal Engine ne
+construit pas de version Windows depuis un Mac.
+
+### Décor
+1. **Éditeur de terrain par blocs de 1 m**, dans `content/maps` puis généré par `mapgen` :
+   - hauteur par case, falaises en terrasses avec flancs de terre et de roche ;
+   - escaliers, pentes, ponts reliés aux chemins.
+2. **Matériau maître** pour tout le décor :
+   - UV monde ;
+   - texture du dessus (mousse, herbe) selon la normale ;
+   - dégradé par objet, assombrissement en bas ;
+   - masques émissifs ;
+   - balancement par couleur de sommets.
+3. **Arbres en volume** :
+   - tronc et branches en maillage ;
+   - feuillage en amas de plans texturés en pixel art, éclairés et qui projettent des ombres ;
+   - sapins en étages de cônes.
+   - Une forêt **dense**, avec un sous-bois en bordure et des cimes au premier plan.
+4. **Éclairage** :
+   - soleil fort et chaud, ombres nettes et profondes, lumière ambiante froide ;
+   - rayons de lumière ;
+   - lumières ponctuelles partout (lanternes, fenêtres, forge).
+   - Réglage par zone.
+5. **Post-effets** :
+   - bokeh avant et arrière plus marqué ;
+   - bloom ;
+   - étalonnage chaud ;
+   - vignettage plus fort ;
+   - aberration chromatique au Break.
+6. **Composition par écran** : la place, le pont du moulin, la lisière, la clairière. Chaque
+   cadre est dessiné avec un premier plan, un sujet, un arrière-plan, du dénivelé et des
+   coffres. **Toutes les maisons s'ouvrent.**
+
+### Personnages
+- Proportions et taille inchangées (environ 45 px).
+- Nouveau rendu :
+  - éclairage en trois tons tranchés, reflets presque blancs ;
+  - contours colorés interrompus côté lumière, lignes intérieures entre les parties ;
+  - visage avec œil et reflet ;
+  - costumes en couches.
+- Armes **au fourreau** hors combat (épée à la hanche, arc et bâton dans le dos), dégainées en
+  combat.
+- Animations : course, roulade, parade, charge sur trois crans, tir, incantation, attaques
+  refaites avec anticipation, arc de mouvement et retour.
+
+## 4. Gameplay et systèmes
+
+- **Sword of Mana** :
+  - combat en temps réel, combo et attaque chargée ;
+  - roulade, parade et parade parfaite qui étourdit ;
+  - classes aux styles distincts (épée au corps à corps, arc et magie à distance).
+- **Ragnarok Online** :
+  - butin qui jaillit du monstre et se ramasse au sol ;
+  - inventaire et équipement à emplacements, objets à icône ;
+  - chiffres de dégâts qui rebondissent ;
+  - villes pleines de vie : PNJ nombreux, bulles de dialogue, animaux.
+- **Golden Sun 2** :
+  - menus colorés, une icône pour tout ;
+  - exploration avec des capacités utilisables sur le terrain (pousser, faire pousser, geler)
+    pour atteindre coffres et passages.
+- **Octopath Traveler II** :
+  - le Break (bouclier, faiblesses révélées) et l'Élan ;
+  - jour/nuit qui change le comportement des PNJ.
