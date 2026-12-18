@@ -784,10 +784,9 @@ ICONS = {
 }
 
 
-def slot_frame():
-    """Cadre d'emplacement, 40 × 40 : l'icône de 32 × 32 se voit au centre.
-    Liseré sombre, biseau doré éclairé en haut à gauche, filet intérieur, rivets."""
-    size = 40
+def bevel_frame(size: int, name: str):
+    """Cadre doré de `size` pixels, intérieur transparent de size - 8 : liseré sombre,
+    biseau éclairé en haut à gauche, filet intérieur, rivets aux coins et au milieu des côtés."""
     rgba = np.zeros((size, size, 4), np.uint8)
     dark = (26, 20, 32, 255)
     inner = (42, 32, 48, 255)
@@ -816,7 +815,22 @@ def slot_frame():
         for edge in (1, size - 2):
             rgba[edge, mid] = (255, 240, 180, 255) if edge == 1 else gold
             rgba[mid, edge] = (255, 240, 180, 255) if edge == 1 else gold
-    Image.fromarray(rgba, "RGBA").save(OUT.parent / "slot_frame.png")
+    Image.fromarray(rgba, "RGBA").save(OUT.parent / f"{name}.png")
+
+
+def portrait_background(size: int = 40):
+    """Fond de portrait en gris, teinté en jeu par la couleur de la classe : halo
+    clair derrière la tête, quatre tons tramés, bord assombri."""
+    ramp = np.array([[0.16] * 3, [0.3] * 3, [0.48] * 3, [0.68] * 3, [0.86] * 3], np.float32)
+    ys, xs = np.mgrid[0:size, 0:size].astype(np.float32) + 0.5
+    d = np.hypot(xs - size * 0.5, ys - size * 0.42) / (size * 0.62)
+    value = (1.0 - d) * 4.2 + (noise(7.0, 5, (size, size)) - 0.5) * 0.3
+    rim = np.minimum.reduce([xs, ys, size - xs, size - ys])
+    value -= np.clip(3.0 - rim, 0.0, 3.0) * 0.4
+    dither = (np.tile(BAYER, (size // 4, size // 4)) - 0.5) * 0.4
+    tone = np.clip(np.floor(value + 0.5 + dither), 0, 4).astype(int)
+    rgb = (ramp[tone] * 255).round().astype(np.uint8)
+    Image.fromarray(rgb, "RGB").save(OUT.parent / "portrait_bg.png")
 
 
 def sheet(names, scale=6):
@@ -832,15 +846,18 @@ def sheet(names, scale=6):
 
 def main():
     wanted = sys.argv[1:] or list(ICONS)
-    slot_frame()
+    bevel_frame(40, "slot_frame")
+    bevel_frame(48, "portrait_frame")
+    portrait_background()
     for name in wanted:
         icon = Icon(sum(map(ord, name)))
         ICONS[name](icon)
         icon.save(name)
-    board = sheet(wanted)
-    sheet_dir = ROOT / "docs" / "art"
-    sheet_dir.mkdir(parents=True, exist_ok=True)
-    board.save(sheet_dir / "icon_sheet.png")
+    if len(wanted) == len(ICONS):
+        # Planche de contrôle de toute la famille, seulement quand tout est refait.
+        sheet_dir = ROOT / "docs" / "art"
+        sheet_dir.mkdir(parents=True, exist_ok=True)
+        sheet(wanted).save(sheet_dir / "icon_sheet.png")
     manifest = {name: {"size": [S, S], "source": "procédural : tools/spritegen/icongen.py", "license": "projet"} for name in ICONS}
     (OUT / "icons.json").write_text(json.dumps(manifest, ensure_ascii=False, indent="\t") + "\n")
     print("icônes :", ", ".join(wanted))

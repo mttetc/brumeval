@@ -64,3 +64,19 @@ func test_every_class_has_an_icon_for_each_action() -> void:
 			assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.png" % SkillIcons._base(id)), "%s : icône de %s" % [job_id, id])
 	assert_true(ResourceLoader.exists("res://assets/ui/icons/arc_cata.png"))
 	assert_true(ResourceLoader.exists("res://assets/ui/icons/boost.png"))
+
+
+func test_gauge_trail_holds_then_drains_and_heals_snap_it() -> void:
+	var gauge := Gauge.new()
+	add_child_autofree(gauge)
+	gauge.snap(1.0)
+	gauge.set_ratio(0.6)
+	gauge._process(Gauge.TRAIL_DELAY * 0.5)
+	assert_eq(gauge._trail, 1.0, "la traînée attend avant de se vider")
+	gauge._process(Gauge.TRAIL_DELAY)
+	gauge._process(0.2)
+	assert_lt(gauge._trail, 1.0)
+	assert_gt(gauge._trail, 0.6)
+	gauge.set_ratio(0.9)
+	assert_eq(gauge._trail, 0.9, "un soin rattrape la traînée")
+	assert_gt(gauge._flash, 0.0, "un gain franc fait briller la jauge")

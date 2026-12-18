@@ -8,6 +8,8 @@ const SHADER := preload("res://src/presentation/ui/sprite_preview.gdshader")
 var anim: String = "idle"
 var direction: int = 0
 var turn_every: float = 0.0
+## Partie de la case à montrer (portrait) ; vide = la case entière.
+var crop := Rect2()
 var _layout: Dictionary
 var _time: float = 0.0
 var _turn_time: float = 0.0
@@ -27,9 +29,9 @@ func show_sprite(sheet_path: String, palette: Texture2D) -> void:
 	(material as ShaderMaterial).set_shader_parameter("sheet", sheet)
 	(material as ShaderMaterial).set_shader_parameter("palette", palette)
 	# Image de la bonne proportion pour que le cadre garde la forme d'une case.
-	var frame := Vector2i(_layout["frame"][0], _layout["frame"][1])
+	var frame := Vector2(_layout["frame"][0], _layout["frame"][1])
 	texture = PlaceholderTexture2D.new()
-	(texture as PlaceholderTexture2D).size = frame
+	(texture as PlaceholderTexture2D).size = crop.size if crop.has_area() else frame
 	_apply()
 
 
@@ -50,4 +52,7 @@ func _apply() -> void:
 	var frame_index := int(_time * float(info["fps"])) % int(info["frames"])
 	var size := Vector2(_layout["frame"][0], _layout["frame"][1])
 	var row := int(info["row"]) + direction
-	(material as ShaderMaterial).set_shader_parameter("frame_rect", Vector4(frame_index * size.x, row * size.y, size.x, size.y))
+	var rect := Rect2(Vector2(frame_index * size.x, row * size.y), size)
+	if crop.has_area():
+		rect = Rect2(rect.position + crop.position, crop.size)
+	(material as ShaderMaterial).set_shader_parameter("frame_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))

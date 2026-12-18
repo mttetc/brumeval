@@ -13,14 +13,11 @@ const TYPE_ICONS := {
 var player: Player
 var camera: Camera3D
 
-var _hp: ProgressBar
-var _sp: ProgressBar
-var _hp_text: Label
-var _name: Label
+var _card := HeroCard.new()
 var _skill_bar := SkillBar.new()
 var _clock: Label
 var _boss: Control
-var _boss_bar: ProgressBar
+var _boss_bar: Gauge
 var _boss_name: Label
 var _boss_shield: Label
 ## Plaques des ennemis, par identifiant d'instance : un ennemi libéré (mort,
@@ -44,18 +41,8 @@ func _ready() -> void:
 	_hurt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_hurt)
 
-	var card := _panel(Vector2(36, 30), Vector2(420, 104))
-	root.add_child(card)
-	_name = _label("", 30, GOLD)
-	_name.position = Vector2(18, 8)
-	card.add_child(_name)
-	_hp = _bar(Vector2(18, 52), Vector2(384, 18), Color(0.45, 0.85, 0.45))
-	card.add_child(_hp)
-	_hp_text = _label("", 18, Color(0.95, 0.95, 0.9))
-	_hp_text.position = Vector2(300, 28)
-	card.add_child(_hp_text)
-	_sp = _bar(Vector2(18, 78), Vector2(384, 10), Color(0.45, 0.7, 1.0))
-	card.add_child(_sp)
+	root.add_child(_card)
+	_card.position = Vector2(28, 24)
 	root.add_child(_skill_bar)
 
 	_clock = _label("", 26, Color(0.95, 0.92, 0.85))
@@ -80,7 +67,10 @@ func _ready() -> void:
 	_boss_shield = _label("", 22, Color(0.75, 0.88, 1.0))
 	_boss_shield.position = Vector2(600, 4)
 	_boss.add_child(_boss_shield)
-	_boss_bar = _bar(Vector2(16, 38), Vector2(788, 14), Color(0.9, 0.35, 0.3))
+	_boss_bar = Gauge.new(Color(0.84, 0.28, 0.24), 18.0)
+	_boss_bar.set_look(0.6, 0.14, 10)
+	_boss_bar.position = Vector2(16, 36)
+	_boss_bar.size = Vector2(788, 18)
 	_boss.add_child(_boss_bar)
 
 	_toast = _label("", 34, GOLD)
@@ -115,9 +105,7 @@ func bind(hero_player: Player, world_camera: Camera3D) -> void:
 	player.action_refused.connect(func(reason: String) -> void:
 		toast(("Pas assez de " + player.job.resource.name) if reason == "sp" else "Compétence en recharge", Color(0.9, 0.6, 0.5))
 	)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color.html(player.job.resource.color)
-	_sp.add_theme_stylebox_override("fill", fill)
+	_card.bind(player)
 	_skill_bar.bind(player)
 
 
@@ -161,13 +149,6 @@ func prompt(text: String) -> void:
 func _process(delta: float) -> void:
 	if player == null:
 		return
-	var c := player.combatant
-	_name.text = "%s  ·  Niv. %d" % [player.hero.name, player.hero.level]
-	_hp.max_value = c.stats.max_hp
-	_hp.value = c.hp
-	_hp_text.text = "%d / %d" % [int(c.hp), int(c.stats.max_hp)]
-	_sp.max_value = c.stats.max_sp
-	_sp.value = c.sp
 	_clock.text = "Jour %d  %s" % [App.session.clock.day, App.session.clock.label()]
 	_hurt.color.a = maxf(_hurt.color.a - delta * 0.9, 0.0)
 	_update_plates()
@@ -200,15 +181,17 @@ func _update_plates() -> void:
 	_boss.visible = boss != null
 	if boss != null:
 		_boss_name.text = boss.definition.name
-		_boss_bar.max_value = boss.combatant.stats.max_hp
-		_boss_bar.value = boss.combatant.hp
+		_boss_bar.set_ratio(boss.combatant.hp / maxf(boss.combatant.stats.max_hp, 1.0))
 		_boss_shield.text = _shield_text(boss.combatant.shield)
 
 
 func _make_plate() -> Control:
 	var plate := Control.new()
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bar := _bar(Vector2(0, 26), Vector2(140, 8), Color(0.9, 0.35, 0.3))
+	var bar := Gauge.new(Color(0.84, 0.28, 0.24), 10.0)
+	bar.set_look(0.6, 0.12)
+	bar.position = Vector2(0, 26)
+	bar.size = Vector2(140, 10)
 	bar.name = "Bar"
 	plate.add_child(bar)
 	var shield := _label("", 18, Color(0.8, 0.9, 1.0))
@@ -219,9 +202,7 @@ func _make_plate() -> Control:
 
 
 func _fill_plate(plate: Control, enemy: Enemy) -> void:
-	var bar := plate.get_node("Bar") as ProgressBar
-	bar.max_value = enemy.combatant.stats.max_hp
-	bar.value = enemy.combatant.hp
+	(plate.get_node("Bar") as Gauge).set_ratio(enemy.combatant.hp / maxf(enemy.combatant.stats.max_hp, 1.0))
 	(plate.get_node("Shield") as Label).text = _shield_text(enemy.combatant.shield)
 
 
@@ -248,25 +229,6 @@ func _panel(at: Vector2, size: Vector2) -> Panel:
 	style.shadow_size = 4
 	panel.add_theme_stylebox_override("panel", style)
 	return panel
-
-
-func _bar(at: Vector2, size: Vector2, fill: Color) -> ProgressBar:
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.add_theme_font_size_override("font_size", 1)
-	bar.custom_minimum_size = size
-	bar.position = at
-	bar.size = size
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.03, 0.03, 0.05, 0.9)
-	back.border_color = Color(0.35, 0.3, 0.25)
-	back.set_border_width_all(1)
-	var front := StyleBoxFlat.new()
-	front.bg_color = fill
-	bar.add_theme_stylebox_override("background", back)
-	bar.add_theme_stylebox_override("fill", front)
-	return bar
 
 
 func _label(text: String, size: int, color: Color) -> Label:
