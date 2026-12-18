@@ -346,12 +346,6 @@
 			"rotate": 180,
 			"size": 44,
 			"hotspot": "tip"
-		},
-		"aim": {
-			"glyph": "delapouite/crosshair",
-			"rotate": 0,
-			"size": 40,
-			"hotspot": "center"
 		}
 	}
 }
