@@ -27,38 +27,44 @@
 			"fps": 15,
 			"loop": true
 		},
-		"hurt": {
+		"swim": {
 			"row": 24,
+			"frames": 8,
+			"fps": 8,
+			"loop": true
+		},
+		"hurt": {
+			"row": 32,
 			"frames": 2,
 			"fps": 8,
 			"loop": false
 		},
 		"dash": {
-			"row": 32,
+			"row": 40,
 			"frames": 3,
 			"fps": 14,
 			"loop": false
 		},
 		"slash_a": {
-			"row": 40,
-			"frames": 4,
-			"fps": 14,
-			"loop": false
-		},
-		"slash_b": {
 			"row": 48,
 			"frames": 4,
 			"fps": 14,
 			"loop": false
 		},
-		"heavy": {
+		"slash_b": {
 			"row": 56,
+			"frames": 4,
+			"fps": 14,
+			"loop": false
+		},
+		"heavy": {
+			"row": 64,
 			"frames": 5,
 			"fps": 10,
 			"loop": false
 		},
 		"cast": {
-			"row": 64,
+			"row": 72,
 			"frames": 4,
 			"fps": 10,
 			"loop": false

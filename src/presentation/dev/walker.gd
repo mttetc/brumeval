@@ -15,6 +15,10 @@ const SKIP := 2.5
 
 var player_world: GameWorld
 var wander_lines: int = 0
+## Avec --river-exits : le héros part du milieu de la rivière, tous les quelques mètres,
+## et doit en sortir par chaque rive.
+var river_exits: bool = false
+var _river_lines: int = 0
 var _path_count: int = 0
 var _paths: Array[PackedVector3Array] = []
 var _path: int = -1
@@ -42,6 +46,38 @@ func _ready() -> void:
 		_paths.append(line)
 		_paths.append(_reversed(line))
 	_path_count = _paths.size()
+	var river = player_world.level.river
+	if river_exits and river != null:
+		var center: Array = river["center"]
+		var since := INF
+		for i in range(1, center.size() - 1):
+			var here := Vector2(center[i][0], center[i][1])
+			since += here.distance_to(Vector2(center[i - 1][0], center[i - 1][1]))
+			if since < 6.0:
+				continue
+			since = 0.0
+			var along := (Vector2(center[i + 1][0], center[i + 1][1]) - Vector2(center[i - 1][0], center[i - 1][1])).normalized()
+			for side: float in [-1.0, 1.0]:
+				var out: Vector2 = Vector2(-along.y, along.x) * side
+				var line := PackedVector3Array()
+				for k in 15:
+					var p: Vector2 = here + out * k * 0.5
+					line.append(Vector3(p.x, 0.0, p.y))
+				_paths.append(line)
+		# Puis des départs au hasard dans l'eau, dans une direction quelconque.
+		var dice := RandomNumberGenerator.new()
+		dice.seed = 11
+		for n in 160:
+			var i := dice.randi_range(1, center.size() - 2)
+			var c := Vector2(center[i][0], center[i][1]) + Vector2(dice.randf_range(-1.8, 1.8), dice.randf_range(-1.8, 1.8))
+			var heading := Vector2.RIGHT.rotated(dice.randf() * TAU)
+			var line := PackedVector3Array()
+			for k in 17:
+				var p: Vector2 = c + heading * k * 0.5
+				line.append(Vector3(p.x, 0.0, p.y))
+			_paths.append(line)
+		_river_lines = _paths.size() - _path_count
+		_path_count = _paths.size()
 	var bounds: Array = plan["bounds"]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -110,6 +146,8 @@ func _escape_tick(delta: float) -> void:
 
 
 func _label() -> String:
+	if _path >= _path_count - _river_lines and _path < _path_count:
+		return "sortie de rivière %d" % (_path - (_path_count - _river_lines))
 	return "chemin %d" % (_path / 2) if _path < _path_count else "errance %d" % (_path - _path_count)
 
 
@@ -163,7 +201,7 @@ func _release() -> void:
 
 
 func _finish() -> void:
-	print("Marche : %d chemins dans les deux sens et %d errances, %.0f m parcourus, %d arrêts dont %d où le héros est coincé" % [_path_count / 2, _paths.size() - _path_count, _walked, _stalls.size(), _trapped])
+	print("Marche : %d chemins dans les deux sens (dont %d sorties de rivière) et %d errances, %.0f m parcourus, %d arrêts dont %d où le héros est coincé" % [_path_count / 2, _river_lines, _paths.size() - _path_count, _walked, _stalls.size(), _trapped])
 	for line in _stalls:
 		print("  " + line)
 	get_tree().quit()

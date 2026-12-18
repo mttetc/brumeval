@@ -28,10 +28,10 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 	if level.splat.is_compressed():
 		level.splat.decompress()
 	level.splat_rect = Rect2(splat_info["origin"][0], splat_info["origin"][1], splat_info["size"][0], splat_info["size"][1])
-	level.spawn_point = terrain.on_ground(Vector3(plan["spawn"][0], 0.0, plan["spawn"][1]))
+	level.spawn_point = _on_ground(terrain, data, Vector3(plan["spawn"][0], 0.0, plan["spawn"][1]))
 	for name: String in plan.get("spots", {}):
 		var at: Array = plan["spots"][name]
-		level.spots[name] = terrain.on_ground(Vector3(at[0], 0.0, at[1]))
+		level.spots[name] = _on_ground(terrain, data, Vector3(at[0], 0.0, at[1]))
 
 	var world := level.navigation
 	level.add_child(world)
@@ -206,7 +206,9 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 	# que le héros ignore : lui entre dans l'eau, passe à gué sur les bords et nage au milieu.
 	var spans: Array[Vector2] = []
 	for bridge: Dictionary in data["bridges"]:
-		var reach := float(bridge["width"]) * 0.5 / 0.5 + 0.4
+		# Le lit reste ouvert sur toute la largeur du pont (deux points par mètre), plus une
+		# marge : un pont qui croise en biais couvre plus de rivière que sa largeur.
+		var reach := float(bridge["width"]) * 0.5 / 0.5 + 2.0
 		spans.append(Vector2(float(bridge["index"]) - reach, float(bridge["index"]) + reach))
 		_bridge(parent, bridge)
 	var body := StaticBody3D.new()
@@ -216,7 +218,7 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 	for i in range(0, points.size() - 1, 2):
 		var blocked := true
 		for span in spans:
-			if i >= span.x and i <= span.y:
+			if i + 2 >= span.x and i <= span.y:
 				blocked = false
 		if not blocked:
 			continue
@@ -233,6 +235,19 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 
 static func along_prev(along: float, points: PackedVector2Array, i: int) -> float:
 	return along - points[i].distance_to(points[i - 1])
+
+
+## Le sol sous un point, ponts compris : un lieu posé sur un pont est sur son tablier,
+## pas dans le lit de la rivière en dessous.
+static func _on_ground(terrain: Terrain, data: Dictionary, point: Vector3) -> Vector3:
+	var ground := terrain.on_ground(point)
+	for bridge: Dictionary in data.get("bridges", []):
+		var rad := deg_to_rad(float(bridge["angle"]))
+		var along := Vector2(sin(rad), cos(rad))
+		var offset := Vector2(point.x - float(bridge["pos"][0]), point.z - float(bridge["pos"][1]))
+		if absf(offset.dot(along)) < float(bridge["length"]) * 0.5 and absf(offset.dot(Vector2(along.y, -along.x))) < float(bridge["width"]) * 0.5:
+			ground.y = maxf(ground.y, float(bridge["deck"]) + 0.08)
+	return ground
 
 
 static func _bridge(parent: Node3D, bridge: Dictionary) -> void:

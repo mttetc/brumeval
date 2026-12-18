@@ -255,6 +255,15 @@ SOUNDS = {
          L("kenney_impact", "footstep_snow_002.ogg", gain=-6)],
     ]),
 
+    "swim": dict(note="brasse : l'eau qu'on écarte", level=-25, variants=[
+        [spell("lentikula_basic", "Water", 3, start="peak", pre=0.04, length=0.42, pitch=4, fade=0.2, hp=300)],
+        [spell("lentikula_basic", "Water", 5, start="peak", pre=0.04, length=0.42, pitch=5, fade=0.2, hp=300)],
+    ]),
+    "splash": dict(note="on entre dans l'eau profonde", level=-18, variants=[
+        [spell("lentikula_basic", "Water", 1, start="peak", pre=0.03, length=0.7, pitch=-2, fade=0.35),
+         impact("soft_medium", 0, gain=-8, pitch=-4)],
+    ]),
+
     # --- Monde et interface.
     "door": dict(note="porte", level=-16, ui=True, variants=[[L("kenney_rpg", "door_open_1.ogg")]]),
     "open": dict(note="menu ouvert : livre qu'on ouvre", level=-20, ui=True, variants=[[L("kenney_rpg", "book_flip_2.ogg")]]),

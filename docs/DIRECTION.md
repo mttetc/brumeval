@@ -242,15 +242,22 @@ construit pas de version Windows depuis un Mac.
      (feu, glace, eau, arcane) éclate sur place avec sa lumière ; une flèche, un kunaï, un
      shuriken se plante et reste un instant planté ; chaque cas a son bruitage ;
    - image moins terne : plus de contraste entre la lumière et l'ombre.
-4. **Interface** : encore trop pauvre, à reprendre en grand (cadres, textures, typographie,
+4. **Moteur de pixel art** (demande du 18 décembre) : un vrai moteur de personnage, de
+   bruitages, d'effets, et non des pixels posés au hasard par le code ; il s'appuie sur les
+   ressources fournies (dossier Téléchargements, pour l'analyse seulement : rien d'Octopath
+   dans le dépôt). Gestes de combat propres à l'arme d'abord (la masse frappe en masse, le
+   bâton tournoie, la dague pique), puis à la classe qui la porte ; rien de générique.
+   L'arme est une couche à part, dessinée d'après l'objet équipé : un sabre ramassé se voit
+   sur le personnage, dans chaque geste (de même, plus tard, bouclier et tenue).
+5. **Interface** : encore trop pauvre, à reprendre en grand (cadres, textures, typographie,
    menus, info-bulles).
-5. **Vie du village et du décor** :
+6. **Vie du village et du décor** :
    - le forgeron frappe l'enclume, chaque PNJ fait quelque chose ;
    - les maisons ne se ressemblent plus : des modèles avec leurs variantes (forge, écurie,
      auberge, taverne, échoppe, moulin…) ;
    - ruisseaux vivants : grenouilles, poissons, plusieurs profondeurs (gué, eau où l'on nage) ;
    - fleurs et végétation plus abondantes.
-6. **Contenu** :
+7. **Contenu** :
    - monstres élites, embuscades, camps de bandits dans la forêt (feux, tentes, palissades,
      sentinelles) ;
    - familles d'armes par classe (voir la section 7).

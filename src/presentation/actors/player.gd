@@ -59,6 +59,9 @@ var _move := Vector3.ZERO
 var water_depth: float = 0.0
 var _splash_left: float = 0.0
 var _swim_clock: float = 0.0
+var _was_swimming: bool = false
+var _stroke_frame: int = -1
+var _against_bank: float = 0.0
 var _attack_hold: float = 0.0
 var _charge_started: bool = false
 var _stride_left: float = 0.0
@@ -149,6 +152,7 @@ func _act(delta: float) -> Vector3:
 
 	if swimming() and _dash.is_empty():
 		return _swim(delta)
+	_was_swimming = false
 	if not _dash.is_empty():
 		var velocity_now := _dash_step(delta)
 		if _dash.get("actions", false) and not _buffered.is_empty() and not runner.busy():
@@ -255,25 +259,78 @@ func swimming() -> bool:
 	return water_depth >= SWIM_DEPTH
 
 
-## Nage : pas d'attaque ni de geste de classe, on avance lentement en ondulant,
-## avec un sillage et des ronds dans l'eau.
+## Nage, dans les fosses seulement (le gué se passe à pied, arme en main) : pas
+## d'attaque ni de geste de classe ; le héros flotte, la ligne d'eau à la poitrine, et
+## avance à la brasse, une éclaboussure et un bruit d'eau à chaque mouvement de bras.
 func _swim(delta: float) -> Vector3:
 	kit.release_all()
 	_buffered = ""
 	if runner.busy():
 		runner.cancel()
+	if not _was_swimming:
+		_was_swimming = true
+		Sfx.play_at("splash", global_position)
+		Fx.burst(get_parent() as Node3D, global_position + Vector3.UP * water_depth, {"amount": 14, "lifetime": 0.5,
+			"speed_min": 1.5, "speed_max": 3.2, "gravity": 9.0, "spread": 40.0, "size": 0.05,
+			"ramp": [Color(0.95, 1.0, 1.0, 0.9), Color(0.8, 0.92, 1.0, 0.0)]})
 	_swim_clock += delta
-	sprite.position.y = sin(_swim_clock * 4.2) * 0.035
+	sprite.position.y = maxf(water_depth - 0.95, 0.0) + sin(_swim_clock * 3.1) * 0.03
+	var swim_anim := "swim" if sprite.has_anim("swim") else "walk"
+	sprite.play(swim_anim)
 	if moving:
 		face(_move)
-		sprite.play("walk")
-		sprite.speed_scale = 0.55
-		_wake(delta, 0.42, 1.0)
+		sprite.speed_scale = clampf(_move.length(), 0.6, 1.0)
+		_stroke()
+		_climb_out(delta)
 		return _move.normalized() * SPEED * SWIM_FACTOR * minf(_move.length(), 1.0)
-	sprite.play("idle")
-	sprite.speed_scale = 0.7
-	_wake(delta, 0.9, 0.6)
+	# Sur place : on se maintient à la surface, à petits gestes.
+	sprite.speed_scale = 0.35
+	_wake(delta, 0.9, 0.5)
 	return Vector3.ZERO
+
+
+## Une brasse : quand les bras s'ouvrent, l'eau gicle de chaque côté.
+func _stroke() -> void:
+	var stroke := sprite.frame == 2
+	if not stroke:
+		_stroke_frame = -1
+		return
+	if _stroke_frame == sprite.frame:
+		return
+	_stroke_frame = sprite.frame
+	var surface := global_position + Vector3.UP * water_depth
+	Sfx.play_at("swim", surface, -2.0)
+	Fx.ring(get_parent() as Node3D, surface + Vector3.UP * 0.03, 1.3, Color(0.85, 0.95, 1.0), 0.8, 0.08)
+	var side := _move.normalized().cross(Vector3.UP)
+	for s in [-1.0, 1.0]:
+		Fx.burst(get_parent() as Node3D, surface + side * s * 0.35, {"amount": 6, "lifetime": 0.4, "speed_min": 1.0,
+			"speed_max": 2.0, "gravity": 9.0, "spread": 30.0, "size": 0.04, "direction": (Vector3.UP + side * s * 0.6).normalized(),
+			"ramp": [Color(0.95, 1.0, 1.0, 0.9), Color(0.8, 0.92, 1.0, 0.0)]})
+
+
+## Si le héros nage contre une berge sans avancer, il s'y hisse : on ne reste jamais
+## prisonnier de l'eau.
+func _climb_out(delta: float) -> void:
+	var pushing := _move.normalized()
+	var progress := Vector2(get_real_velocity().x, get_real_velocity().z).length()
+	if progress > SPEED * SWIM_FACTOR * 0.3:
+		_against_bank = 0.0
+		return
+	_against_bank += delta
+	if _against_bank < 0.35:
+		return
+	_against_bank = 0.0
+	var space := get_world_3d().direct_space_state
+	var ahead := global_position + pushing * 0.9
+	var query := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 2.5, ahead + Vector3.DOWN * 1.0, collision_mask)
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var top: Vector3 = hit["position"]
+	if top.y - global_position.y < 0.15 or top.y - global_position.y > 1.9:
+		return
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", top + Vector3.UP * 0.05, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## Rides et gouttes autour du héros, à la surface de l'eau.

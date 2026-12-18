@@ -13,6 +13,8 @@
 ##   --log-hits              écrit chaque coup dans la console
 ##   --walk-paths            le héros parcourt chaque chemin et liste où il se coince
 ##   --wander=200            avec --walk-paths : autant de marches au hasard dans le lieu
+##   --river-exits           avec --walk-paths : sortir de la rivière par chaque rive, tout du long
+##   --npc-routes            un habitant fait chaque trajet entre deux lieux ; liste où il cale
 ##   --fx=slam               rejoue un effet devant le héros toutes les --fx-every secondes
 extends Node
 
@@ -124,7 +126,12 @@ func _start_dev_game() -> void:
 		var walker: Node = load("res://src/presentation/dev/walker.gd").new()
 		walker.set("player_world", world)
 		walker.set("wander_lines", int(_args.get("wander", "0")))
+		walker.set("river_exits", _args.has("river-exits"))
 		add_child(walker)
+	if _args.has("npc-routes"):
+		var routes: Node = load("res://src/presentation/dev/npc_routes.gd").new()
+		routes.set("player_world", world)
+		add_child(routes)
 	if _args.has("fx"):
 		var preview: Node = load("res://src/presentation/dev/fx_preview.gd").new()
 		preview.set("player_world", world)

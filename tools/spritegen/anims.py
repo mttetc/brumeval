@@ -17,6 +17,7 @@ ANIMS = {
     "idle": (4, 5, True),
     "walk": (8, 11, True),
     "run": (8, 15, True),
+    "swim": (8, 8, True),
     "hurt": (2, 8, False),
     "dash": (3, 14, False),
     "slash_a": (4, 14, False),
@@ -29,7 +30,7 @@ ANIMS = {
     "shoot_up": (4, 12, False),
 }
 
-COMMON = ["idle", "walk", "run", "hurt", "dash"]
+COMMON = ["idle", "walk", "run", "swim", "hurt", "dash"]
 JOB_ANIMS = {
     "lame": COMMON + ["slash_a", "slash_b", "thrust", "heavy", "spin"],
     "arcaniste": COMMON + ["slash_a", "slash_b", "cast"],
@@ -108,6 +109,34 @@ def run(i, n, weapon):
         amp = 1.4 if k == holds else 4.2
         pose.hands[k] = pose.hands[k] + v(-0.6 * sign, 1.6 + 0.9 * max(0.0, -sign * math.sin(phi)), -amp * sign * math.sin(phi))
     pose.sway = v(0.0, 0.4, -2.2 - 0.5 * abs(math.sin(phi)))
+    return pose
+
+
+def swim(i, n, weapon):
+    """Brasse : le buste penché vers l'avant, la tête hors de l'eau ; les bras s'allongent
+    ensemble, s'ouvrent en arc, reviennent sous la poitrine ; les jambes battent en
+    grenouille derrière. L'arme pend dans la main, sous l'eau."""
+    pose = rest(weapon)
+    t = (i / n) % 1.0
+    # Mains (côté gauche ; le droit en miroir) : allongées, ouvertes, ramenées, allongées.
+    keys = [(0.0, v(2.4, 11.0, 9.0)), (0.35, v(9.5, 11.6, 4.0)), (0.6, v(4.0, 9.4, 1.8)), (0.8, v(2.6, 10.2, 5.5)), (1.0, v(2.4, 11.0, 9.0))]
+    for (t0, a), (t1, b) in zip(keys[:-1], keys[1:]):
+        if t0 <= t <= t1:
+            k = (t - t0) / (t1 - t0)
+            k = k * k * (3 - 2 * k)
+            hand = _lerp(a, b, k)
+            break
+    pose.hands["l"] = hand
+    pose.hands["r"] = v(-hand[0], hand[1], hand[2])
+    # Jambes : ouvertes pendant que les bras reviennent, serrées pendant la glisse.
+    kick = 0.5 - 0.5 * math.cos(2 * math.pi * t)
+    for k, sign in (("l", 1.0), ("r", -1.0)):
+        pose.feet[k] = v(sign * (1.6 + 2.8 * kick), 6.0 - 1.4 * kick, -6.0 + 1.5 * kick)
+    pose.lean = 32.0
+    pose.head_pitch = -24.0
+    pose.pelvis_y -= 1.2 + 0.5 * math.sin(2 * math.pi * t)
+    pose.weapon_dir = unit(v(-0.2, -0.9, -0.4))
+    pose.sway = v(0.0, -0.4, -2.6)
     return pose
 
 
@@ -277,7 +306,7 @@ def shoot_up(i, n, weapon):
 
 
 POSES = {
-    "idle": idle, "walk": walk, "run": run, "hurt": hurt, "dash": dash, "slash_a": slash_a, "slash_b": slash_b,
+    "idle": idle, "walk": walk, "run": run, "swim": swim, "hurt": hurt, "dash": dash, "slash_a": slash_a, "slash_b": slash_b,
     "thrust": thrust, "heavy": heavy, "spin": spin, "cast": cast, "shoot": shoot, "shoot_up": shoot_up,
 }
 

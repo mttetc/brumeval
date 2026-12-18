@@ -976,6 +976,42 @@
 				}
 			]
 		},
+		"swim": {
+			"note": "brasse : l'eau qu'on écarte",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "swim.ogg",
+					"seconds": 0.41,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 3.wav"
+					]
+				},
+				{
+					"file": "swim_v2.ogg",
+					"seconds": 0.4,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 5.wav"
+					]
+				}
+			]
+		},
+		"splash": {
+			"note": "on entre dans l'eau profonde",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "splash.ogg",
+					"seconds": 0.67,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 1.wav",
+						"Impact Sounds / impact_soft_medium_000.ogg"
+					]
+				}
+			]
+		},
 		"door": {
 			"note": "porte",
 			"ui": true,

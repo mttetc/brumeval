@@ -126,5 +126,9 @@ func bake_navigation() -> void:
 	mesh.agent_max_climb = 0.25
 	mesh.cell_size = 0.25
 	mesh.cell_height = 0.25
+	# Les points de passage suivent le sol de près (par défaut, jusqu'à 1 m d'écart, et
+	# un habitant visait un point en l'air au pied d'un tertre).
+	mesh.detail_sample_distance = 1.0
+	mesh.detail_sample_max_error = 0.2
 	navigation.navigation_mesh = mesh
 	navigation.bake_navigation_mesh(true)

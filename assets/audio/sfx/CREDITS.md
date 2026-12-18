@@ -100,6 +100,9 @@ transposition, filtrage et superposition de ces prises.
 | `step_wood_v5.ogg` | pas sur le bois | Impact Sounds / footstep_wood_004.ogg |
 | `step_water.ogg` | pas dans l'eau peu profonde | Basic Spell Impacts / Water Spell Impact 1.wav + Impact Sounds / footstep_snow_000.ogg |
 | `step_water_v2.ogg` | pas dans l'eau peu profonde | Basic Spell Impacts / Water Spell Impact 2.wav + Impact Sounds / footstep_snow_002.ogg |
+| `swim.ogg` | brasse : l'eau qu'on écarte | Basic Spell Impacts / Water Spell Impact 3.wav |
+| `swim_v2.ogg` | brasse : l'eau qu'on écarte | Basic Spell Impacts / Water Spell Impact 5.wav |
+| `splash.ogg` | on entre dans l'eau profonde | Basic Spell Impacts / Water Spell Impact 1.wav + Impact Sounds / impact_soft_medium_000.ogg |
 | `door.ogg` | porte | RPG Audio / door_open_1.ogg |
 | `open.ogg` | menu ouvert : livre qu'on ouvre | RPG Audio / book_flip_2.ogg |
 | `talk.ogg` | réplique qui s'affiche | Interface Sounds / select_002.wav |
