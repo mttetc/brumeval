@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode blend_mix, cull_disabled, depth_draw_never, shadows_disabled, specular_disabled;
-#include "res:
+#include "res://src/presentation/fx/fx_card.gdshaderinc"
 
 void fragment() {
 	ALBEDO = color.rgb;
