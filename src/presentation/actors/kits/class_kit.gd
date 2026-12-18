@@ -55,6 +55,17 @@ func holding() -> bool:
 	return false
 
 
+## Vrai si le coup chargé se tient (charge, arc bandé) plutôt que de partir d'un coup.
+func charges() -> bool:
+	return false
+
+
+## Vrai si la charge commence dès l'appui sur l'attaque (l'arc : un appui bref décoche
+## un tir vif au relâchement, un appui long bande l'arc).
+func charge_on_press() -> bool:
+	return false
+
+
 ## Vitesse de marche pendant la posture.
 func move_factor() -> float:
 	return 1.0

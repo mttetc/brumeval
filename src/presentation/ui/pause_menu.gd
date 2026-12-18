@@ -11,11 +11,12 @@ signal quit_to_title
 const TABS := ["Talents", "Héros", "Commandes", "Système"]
 const CONTROLS := [
 	["Se déplacer", "ZQSD / flèches", "Stick gauche"],
+	["Courir (maintenir)", "Maj", "L3"],
 	["Attaque (enchaînement)", "J / clic gauche", "X"],
-	["Attaque lourde", "K / clic droit", "Y"],
-	["Compétences 1 · 2 · 3", "1 2 3 / U I O", "LB · RB · LT"],
-	["Armer l'Élan (x1 à x3)", "L / Maj", "RT"],
-	["Esquive", "Espace", "B"],
+	["Coup chargé (maintenir l'attaque)", "J / clic gauche", "X"],
+	["Esquive, geste de classe", "K / clic droit", "B"],
+	["Compétences 1 · 2 · 3 · 4", "1 2 3 4 / U I O P", "LB · RB · LT · Y"],
+	["Armer l'Élan (x1 à x3)", "R / L", "RT"],
 	["Parler, entrer", "E / Entrée", "A"],
 	["Menu", "Échap / Tab", "Start"],
 ]

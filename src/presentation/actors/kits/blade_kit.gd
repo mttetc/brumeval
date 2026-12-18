@@ -28,6 +28,10 @@ func holding() -> bool:
 	return charging
 
 
+func charges() -> bool:
+	return true
+
+
 func move_factor() -> float:
 	return 0.33
 

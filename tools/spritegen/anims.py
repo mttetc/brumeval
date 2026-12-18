@@ -16,6 +16,7 @@ from humanoid import Pose, unit, v
 ANIMS = {
     "idle": (4, 5, True),
     "walk": (8, 11, True),
+    "run": (8, 15, True),
     "hurt": (2, 8, False),
     "dash": (3, 14, False),
     "slash_a": (4, 14, False),
@@ -28,7 +29,7 @@ ANIMS = {
     "shoot_up": (4, 12, False),
 }
 
-COMMON = ["idle", "walk", "hurt", "dash"]
+COMMON = ["idle", "walk", "run", "hurt", "dash"]
 JOB_ANIMS = {
     "lame": COMMON + ["slash_a", "slash_b", "thrust", "heavy", "spin"],
     "arcaniste": COMMON + ["slash_a", "slash_b", "cast"],
@@ -83,6 +84,30 @@ def walk(i, n, weapon):
         amp = 1.0 if k == holds else 2.8
         pose.hands[k] = pose.hands[k] + v(0, 0.3 * abs(math.sin(phi)), -amp * sign * math.sin(phi))
     pose.sway = v(0.0, 0.2, -1.4 - 0.4 * abs(math.sin(phi)))
+    return pose
+
+
+def run(i, n, weapon):
+    """Course : buste penché, grande foulée avec une phase en l'air, bras qui pompent,
+    l'arme ramenée contre le corps."""
+    pose = rest(weapon)
+    phi = 2 * math.pi * i / n
+    stride, lift = 5.4, 3.4
+    for k, sign in (("l", 1.0), ("r", -1.0)):
+        swing = sign * math.sin(phi)
+        recovering = sign * math.cos(phi) > 0
+        # La jambe qui revient se plie haut sous le bassin ; celle d'appui pousse loin derrière.
+        pose.feet[k] = pose.feet[k] + v(0, lift * max(0.0, sign * math.cos(phi)) if recovering else 0.0, stride * swing)
+    # Deux appuis par cycle : le bassin descend à l'impact et remonte pendant le vol.
+    pose.pelvis_y += 0.6 - 1.4 * abs(math.cos(phi))
+    pose.lean = 13.0
+    pose.head_pitch = -5.0
+    pose.twist = -9.0 * math.sin(phi)
+    holds = {"sword": "r", "staff": "r", "mace": "r", "bow": "l"}.get(weapon, "")
+    for k, sign in (("l", 1.0), ("r", -1.0)):
+        amp = 1.4 if k == holds else 4.2
+        pose.hands[k] = pose.hands[k] + v(-0.6 * sign, 1.6 + 0.9 * max(0.0, -sign * math.sin(phi)), -amp * sign * math.sin(phi))
+    pose.sway = v(0.0, 0.4, -2.2 - 0.5 * abs(math.sin(phi)))
     return pose
 
 
@@ -252,7 +277,7 @@ def shoot_up(i, n, weapon):
 
 
 POSES = {
-    "idle": idle, "walk": walk, "hurt": hurt, "dash": dash, "slash_a": slash_a, "slash_b": slash_b,
+    "idle": idle, "walk": walk, "run": run, "hurt": hurt, "dash": dash, "slash_a": slash_a, "slash_b": slash_b,
     "thrust": thrust, "heavy": heavy, "spin": spin, "cast": cast, "shoot": shoot, "shoot_up": shoot_up,
 }
 

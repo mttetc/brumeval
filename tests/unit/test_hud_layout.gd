@@ -9,12 +9,12 @@ const SIZES: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(2560, 1080), Vect
 func _entries() -> Array[Dictionary]:
 	var icon := SkillIcons.texture("lame_slash")
 	var entries: Array[Dictionary] = [
-		{"action": "attack", "icon": icon, "keyboard": "mouse_left", "pad": "X", "group": 0},
-		{"action": "heavy", "icon": icon, "keyboard": "mouse_right", "pad": "Y", "group": 0},
+		{"action": "attack", "icon": icon, "keyboard": "mouse_left", "keys": "J", "pad": "X", "group": 0},
+		{"action": "heavy", "input": "", "icon": icon, "keyboard": "mouse_left", "keys": "J", "pad": "X", "hold": true, "group": 0},
 	]
 	for i in 4:
 		entries.append({"action": "skill_%d" % (i + 1), "icon": icon, "keyboard": str(i + 1), "pad": "LB", "cost": 45, "group": 1})
-	entries.append({"action": "dodge", "icon": icon, "keyboard": "Maj", "pad": "B", "group": 2})
+	entries.append({"action": "dodge", "icon": icon, "keyboard": "mouse_right", "keys": "K", "pad": "B", "group": 2})
 	entries.append({"action": "boost", "icon": icon, "keyboard": "R", "pad": "RT", "group": 2})
 	return entries
 
@@ -80,3 +80,39 @@ func test_gauge_trail_holds_then_drains_and_heals_snap_it() -> void:
 	gauge.set_ratio(0.9)
 	assert_eq(gauge._trail, 0.9, "un soin rattrape la traînée")
 	assert_gt(gauge._flash, 0.0, "un gain franc fait briller la jauge")
+
+
+func test_bar_follows_the_device_mouse_keyboard_alone_or_pad() -> void:
+	var bar := SkillBar.new()
+	add_child_autofree(bar)
+	bar.configure(_entries())
+	var attack: SkillSlot = bar.slots["attack"]
+	var dodge: SkillSlot = bar.slots["dodge"]
+	assert_true(attack._glyph.visible, "avec la souris : le pictogramme du clic")
+	bar.set_mode("keys")
+	assert_false(attack._glyph.visible)
+	assert_eq(attack._key.text, "J")
+	assert_eq(dodge._key.text, "K")
+	bar.set_mode("pad")
+	assert_eq(dodge._key.text, "B")
+	assert_true(bar.slots["heavy"].hold, "le coup chargé s'annonce comme une touche à maintenir")
+	assert_eq(bar.slots["heavy"].input_action, "", "le coup chargé n'a pas d'action à lui")
+
+
+func test_every_key_and_button_drives_a_single_action() -> void:
+	InputSetup.install()
+	var seen := {}
+	for action: String in InputSetup.BINDINGS:
+		for event in InputMap.action_get_events(action):
+			var id := ""
+			if event is InputEventKey:
+				id = "key %d" % (event as InputEventKey).physical_keycode
+			elif event is InputEventMouseButton:
+				id = "souris %d" % (event as InputEventMouseButton).button_index
+			elif event is InputEventJoypadButton:
+				id = "bouton %d" % (event as InputEventJoypadButton).button_index
+			elif event is InputEventJoypadMotion:
+				id = "axe %d %s" % [(event as InputEventJoypadMotion).axis, signf((event as InputEventJoypadMotion).axis_value)]
+			assert_false(seen.has(id), "%s sert à la fois à %s et à %s" % [id, seen.get(id, ""), action])
+			seen[id] = action
+	assert_false(seen.has("key %d" % KEY_SPACE), "Espace reste libre pour le saut")

@@ -26,11 +26,12 @@ Statut : démo jouable 0.1.0. Un village, une forêt, deux intérieurs, quatre c
 | Action | Clavier / souris | Manette |
 |---|---|---|
 | Se déplacer (8 directions) | ZQSD / WASD, flèches | Stick gauche, croix |
-| Attaque (combo) | J, clic gauche | X / □ |
-| Attaque lourde | K, clic droit | Y / △ |
-| Compétences 1, 2, 3 | 1 2 3 ou U I O | LB, RB, LT |
-| Élan (avant un coup) | L, Maj | RT |
-| Esquive | Espace | B / ○ |
+| Courir (maintenir) | Maj | L3 |
+| Attaque (enchaînement) | J, clic gauche | X / □ |
+| Coup chargé (maintenir l'attaque) | J, clic gauche | X / □ |
+| Esquive, geste de classe | K, clic droit | B / ○ |
+| Compétences 1 à 4 | 1 2 3 4 ou U I O P | LB, RB, LT, Y / △ |
+| Élan (avant un coup) | R, L | RT |
 | Parler, entrer | E, Entrée | A / ✕ |
 | Menu | Échap, Tab | Start |
 

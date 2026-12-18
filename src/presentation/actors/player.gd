@@ -16,10 +16,14 @@ const WADE_DEPTH := 0.3
 const SWIM_DEPTH := 0.75
 const WADE_FACTOR := 0.75
 const SWIM_FACTOR := 0.55
+## Course (Maj maintenue) : plus vite, poussière aux pieds.
+const SPRINT_FACTOR := 1.55
+## Au-delà de cette durée, l'attaque maintenue devient le coup chargé de la classe.
+const HOLD_TIME := 0.22
 const COMBO_GRACE := 0.35
 const BUFFER_TIME := 0.28
 const SKILL_SLOTS := 4
-const BUFFERED: Array[String] = ["attack", "skill_1", "skill_2", "skill_3", "skill_4"]
+const BUFFERED: Array[String] = ["skill_1", "skill_2", "skill_3", "skill_4"]
 ## Aide à la visée à la manette : angle et portée où l'on se cale sur un ennemi.
 const PAD_ASSIST := Vector2(70.0, 5.5)
 
@@ -42,6 +46,7 @@ var veil: float = 0.0
 var since_spend: float = 99.0
 var since_combat: float = 99.0
 var moving: bool = false
+var sprinting: bool = false
 
 var _combo_step: int = 0
 var _combo_timer: float = 0.0
@@ -54,6 +59,9 @@ var _move := Vector3.ZERO
 var water_depth: float = 0.0
 var _splash_left: float = 0.0
 var _swim_clock: float = 0.0
+var _attack_hold: float = 0.0
+var _charge_started: bool = false
+var _stride_left: float = 0.0
 
 
 func setup(player_hero: Hero, palette: Texture2D, camera_pitch: float) -> void:
@@ -89,8 +97,11 @@ func reload_moveset() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion or event is InputEventMouseButton:
+	if event is InputEventMouseButton or (event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0):
 		mouse_aim = true
+	elif event is InputEventKey and (event.is_action_pressed("attack") or event.is_action_pressed("dodge")):
+		# Frapper ou esquiver au clavier : on joue sans souris, la visée suit le héros.
+		mouse_aim = false
 	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4):
 		mouse_aim = false
 
@@ -122,7 +133,7 @@ func _act(delta: float) -> Vector3:
 				_buffered = action
 				_buffer_left = BUFFER_TIME
 		if not swimming():
-			kit.heavy_input(Input.is_action_just_pressed("heavy"), Input.is_action_pressed("heavy"), Input.is_action_just_released("heavy"))
+			_attack_input(delta)
 			kit.mobility_input(Input.is_action_just_pressed("dodge"), Input.is_action_pressed("dodge"), Input.is_action_just_released("dodge"))
 		if Input.is_action_just_pressed("boost"):
 			_arm_boost()
@@ -157,18 +168,61 @@ func _act(delta: float) -> Vector3:
 		return runner.motion()
 
 	sprite.position.y = 0.0
+	sprinting = false
 	if moving:
 		face(_move)
-		sprite.play("walk")
-		sprite.speed_scale = clampf(_move.length(), 0.5, 1.0)
 		var factor := 1.0
 		if water_depth >= WADE_DEPTH:
 			factor = WADE_FACTOR
 			_wake(delta, 0.3, 0.6)
+		elif input_enabled and Input.is_action_pressed("sprint") and _move.length() > 0.5:
+			sprinting = true
+			factor = SPRINT_FACTOR
+			_stride(delta)
+		sprite.play("run" if sprinting else "walk")
+		sprite.speed_scale = 1.0 if sprinting else clampf(_move.length(), 0.5, 1.0)
 		return _move.normalized() * SPEED * factor * minf(_move.length(), 1.0)
 	sprite.play("idle")
 	sprite.speed_scale = 1.0
 	return Vector3.ZERO
+
+
+## Le bouton d'attaque : appui bref, l'enchaînement (dès l'appui, pour la réactivité) ;
+## maintenu au-delà de HOLD_TIME, le coup chargé de la classe prend le relais, une fois
+## le coup en cours fini, comme l'épée tournoyante de Zelda. Une classe dont la charge
+## commence dès l'appui (l'arc) décide seule entre tir vif et tir bandé.
+func _attack_input(delta: float) -> void:
+	var pressed := Input.is_action_just_pressed("attack")
+	var held := Input.is_action_pressed("attack")
+	var released := Input.is_action_just_released("attack")
+	if kit.charge_on_press():
+		kit.heavy_input(pressed, held, released)
+		return
+	if pressed:
+		queue_action("attack")
+		_attack_hold = 0.0
+		_charge_started = false
+	if held:
+		_attack_hold += delta
+		if not _charge_started and _attack_hold >= HOLD_TIME:
+			kit.heavy_input(true, true, false)
+			# Une charge qui se tient (Lame) attend que le héros soit libre ; un coup
+			# lourd immédiat (Arcaniste, Clerc) part une fois, par la file d'actions.
+			_charge_started = kit.holding() or not kit.charges()
+	if released:
+		if _charge_started:
+			kit.heavy_input(false, false, true)
+		_charge_started = false
+		_attack_hold = 0.0
+
+
+## Poussière soulevée à chaque foulée de course.
+func _stride(delta: float) -> void:
+	_stride_left -= delta
+	if _stride_left > 0.0:
+		return
+	_stride_left = 0.27
+	Fx.dust(get_parent() as Node3D, global_position - _move.normalized() * 0.2, 3)
 
 
 func swimming() -> bool:

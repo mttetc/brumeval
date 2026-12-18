@@ -1,6 +1,6 @@
 ## Barre de compétences à la MMORPG, en bas au centre : attaque, attaque lourde,
 ## compétences 1 à 4, mobilité, Élan. Les touches suivent le dernier appareil
-## utilisé (clavier et souris, ou manette).
+## utilisé : clavier et souris, clavier seul (J, K...) ou manette.
 ##
 ## La barre se construit à partir d'entrées simples (configure), ce qui permet de
 ## la tester sans héros ; bind() la relie au héros et la tient à jour.
@@ -9,7 +9,8 @@ extends PanelContainer
 
 const MARGIN_BOTTOM := 22.0
 const SKILL_KEYS := ["1", "2", "3", "4"]
-const SKILL_PADS := ["LB", "RB", "LT", "L3"]
+const SKILL_PADS := ["LB", "RB", "LT", "Y"]
+const SKILL_KEYS_ONLY := ["U", "I", "O", "P"]
 const PIP_LIT := Color(0.86, 0.62, 0.26)
 const PIP_ARMED := Color(1.0, 0.9, 0.55)
 const CATACLYSM_GLOW := Color(0.75, 0.5, 1.0)
@@ -23,7 +24,7 @@ var slots: Dictionary[String, SkillSlot] = {}
 var player: Player
 
 var _row: HBoxContainer
-var _pad: bool = false
+var _mode: String = "mouse"
 
 
 func _init() -> void:
@@ -66,7 +67,7 @@ func configure(entries: Array[Dictionary]) -> void:
 		var slot := SkillSlot.new()
 		_row.add_child(slot)
 		slot.setup(entry)
-		slot.show_keys(_pad)
+		slot.show_keys(_mode)
 		slots[slot.action] = slot
 	_place()
 
@@ -85,17 +86,18 @@ func refresh() -> void:
 	var entries: Array[Dictionary] = []
 	if not player.combo.is_empty():
 		entries.append({"action": "attack", "icon": SkillIcons.texture(player.combo[0].id),
-			"keyboard": "mouse_left", "pad": "X", "group": 0})
+			"keyboard": "mouse_left", "keys": "J", "pad": "X", "group": 0})
 	if player.heavy != null:
-		entries.append({"action": "heavy", "icon": SkillIcons.texture(player.heavy.id),
-			"keyboard": "mouse_right", "pad": "Y", "group": 0})
+		# Le coup chargé n'a pas de touche à lui : c'est l'attaque, maintenue.
+		entries.append({"action": "heavy", "input": "", "icon": SkillIcons.texture(player.heavy.id),
+			"keyboard": "mouse_left", "keys": "J", "pad": "X", "hold": true, "group": 0})
 	for i in mini(player.skills.size(), Player.SKILL_SLOTS):
 		var skill := player.skills[i]
 		entries.append({"action": "skill_%d" % (i + 1), "icon": SkillIcons.texture(skill.id),
-			"keyboard": SKILL_KEYS[i], "pad": SKILL_PADS[i], "cost": skill.sp_cost, "cost_color": color, "group": 1})
+			"keyboard": SKILL_KEYS[i], "keys": SKILL_KEYS_ONLY[i], "pad": SKILL_PADS[i], "cost": skill.sp_cost, "cost_color": color, "group": 1})
 	entries.append({"action": "dodge", "icon": SkillIcons.texture(player.job.mobility),
-		"keyboard": "Maj", "pad": "B", "group": 2})
-	entries.append({"action": "boost", "icon": SkillIcons.texture("boost"), "keyboard": "R", "pad": "RT", "group": 2})
+		"keyboard": "mouse_right", "keys": "K", "pad": "B", "group": 2})
+	entries.append({"action": "boost", "icon": SkillIcons.texture("boost"), "keyboard": "R", "keys": "L", "pad": "RT", "group": 2})
 	configure(entries)
 
 
@@ -115,18 +117,30 @@ func _place() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var pad := _pad
+	var mode := _mode
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
-		pad = true
-	elif event is InputEventKey or event is InputEventMouseButton:
-		pad = false
-	if pad != _pad:
-		_pad = pad
-		for slot: SkillSlot in slots.values():
-			slot.show_keys(_pad)
-	for action: String in slots:
-		if event.is_action_pressed(action):
-			slots[action].press()
+		mode = "pad"
+	elif event is InputEventMouseButton:
+		mode = "mouse"
+	elif event is InputEventKey and event.pressed:
+		# Frapper ou esquiver au clavier : on joue sans souris. Les autres touches
+		# (déplacement, compétences) servent aussi avec la souris et ne disent rien.
+		if event.is_action("attack") or event.is_action("dodge"):
+			mode = "keys"
+		elif mode == "pad":
+			mode = "mouse"
+	set_mode(mode)
+	for slot: SkillSlot in slots.values():
+		if not slot.input_action.is_empty() and event.is_action_pressed(slot.input_action):
+			slot.press()
+
+
+func set_mode(mode: String) -> void:
+	if mode == _mode:
+		return
+	_mode = mode
+	for slot: SkillSlot in slots.values():
+		slot.show_keys(_mode)
 
 
 func _process(_delta: float) -> void:

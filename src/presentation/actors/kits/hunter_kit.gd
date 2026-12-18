@@ -6,6 +6,8 @@ class_name HunterKit
 extends ClassKit
 
 const DRAW_TIME := 0.7
+## En deçà, l'appui est un tir vif : ni jauge, ni bruit de corde.
+const QUICK_TIME := 0.2
 const PERFECT_WINDOW := 0.2
 const LEAP_DISTANCE := 3.5
 const LEAP_TIME := 0.36
@@ -34,6 +36,14 @@ func holding() -> bool:
 	return drawing
 
 
+func charges() -> bool:
+	return true
+
+
+func charge_on_press() -> bool:
+	return true
+
+
 func move_factor() -> float:
 	return 0.4
 
@@ -45,14 +55,21 @@ func detach() -> void:
 # --- Tir bandé ---------------------------------------------------------------
 
 func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
+	if pressed and not (not drawing and player.can_act()):
+		# Héros occupé (tir en cours) : l'appui reste en file comme un tir vif.
+		player.queue_action("attack")
+		return
+	if released and drawing and draw < QUICK_TIME:
+		# Appui bref : tir vif de l'enchaînement, pas une flèche à demi bandée.
+		release_all()
+		player.queue_action("attack")
+		return
 	if pressed and not drawing and player.can_act():
 		player.runner.cancel()
 		drawing = true
 		draw = 0.0
 		_signalled = false
 		player.sprite.hold("shoot", 1)
-		_make_gauge()
-		Sfx.play_at("draw", player.global_position, -3.0)
 	elif released and drawing:
 		_loose()
 
@@ -70,6 +87,11 @@ func tick(delta: float) -> void:
 		return
 	draw += delta
 	player.sprite.hold("shoot", 1)
+	if _gauge == null:
+		if draw < QUICK_TIME:
+			return
+		_make_gauge()
+		Sfx.play_at("draw", player.global_position, -3.0)
 	var progress := clampf(draw / DRAW_TIME, 0.0, 1.0)
 	var perfect := draw >= DRAW_TIME and draw <= DRAW_TIME + PERFECT_WINDOW
 	var late := draw > DRAW_TIME + PERFECT_WINDOW

@@ -4,10 +4,10 @@
 extends Node
 
 const PLANS := {
-	"charge": [["attack", 0.0], ["attack", 0.0], ["attack", 0.0], ["heavy", 1.15], ["skill_1", 0.0], ["skill_3", 0.0], ["skill_2", 0.0], ["dodge", 0.0]],
-	"resonance": [["skill_2", 0.0], ["skill_1", 0.0], ["skill_3", 0.0], ["heavy", 0.0], ["attack", 0.0], ["attack", 0.0], ["dodge", 0.0], ["attack", 0.0]],
-	"draw": [["heavy", 0.78], ["attack", 0.0], ["attack", 0.0], ["skill_3", 0.0], ["skill_2", 0.0], ["dodge", 0.0], ["attack", 0.0], ["skill_1", 0.0]],
-	"seals": [["attack", 0.0], ["attack", 0.0], ["attack", 0.0], ["heavy", 0.0], ["dodge", 0.9], ["attack", 0.0], ["skill_3", 0.0], ["skill_1", 0.0]],
+	"charge": [["attack", 0.0], ["attack", 0.0], ["attack", 0.0], ["attack", 1.6], ["skill_1", 0.0], ["skill_3", 0.0], ["skill_2", 0.0], ["dodge", 0.0]],
+	"resonance": [["skill_2", 0.0], ["skill_1", 0.0], ["skill_3", 0.0], ["attack", 0.4], ["attack", 0.0], ["attack", 0.0], ["dodge", 0.0], ["attack", 0.0]],
+	"draw": [["attack", 0.78], ["attack", 0.0], ["attack", 0.0], ["skill_3", 0.0], ["skill_2", 0.0], ["dodge", 0.0], ["attack", 0.0], ["skill_1", 0.0]],
+	"seals": [["attack", 0.0], ["attack", 0.0], ["attack", 0.0], ["attack", 0.4], ["dodge", 0.9], ["attack", 0.0], ["skill_3", 0.0], ["skill_1", 0.0]],
 }
 
 var player_world: GameWorld
@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		if target == null or enemy.global_position.distance_to(player.global_position) < target.global_position.distance_to(player.global_position):
 			target = enemy
-	for action in ["move_left", "move_right", "move_up", "move_down"]:
+	for action in ["move_left", "move_right", "move_up", "move_down", "sprint"]:
 		Input.action_release(action)
 	if target == null:
 		return
@@ -56,6 +56,8 @@ func _physics_process(delta: float) -> void:
 		if step.z < -0.3: Input.action_press("move_up")
 		if step.z > 0.3: Input.action_press("move_down")
 		if to.length() > wanted + 1.5:
+			if to.length() > wanted + 4.0:
+				Input.action_press("sprint")
 			return
 	player.aim_point = target.global_position
 	_t -= delta

@@ -16,8 +16,13 @@ const REFUSED := Color(1.0, 0.45, 0.38)
 const COST := Color(0.98, 0.95, 0.86)
 
 var action: String = ""
+## L'action dont l'appui fait réagir l'emplacement (vide : aucune).
+var input_action: String = ""
 var keyboard_key: String = ""
+var keys_key: String = ""
 var pad_key: String = ""
+## Coup à maintenir : un anneau entoure la touche, comme les invites « maintenir ».
+var hold: bool = false
 var cost: int = 0
 var cost_color := Color.WHITE
 
@@ -26,6 +31,7 @@ var _sweep: TextureProgressBar
 var _seconds: Label
 var _key: Label
 var _glyph: TextureRect
+var _hold_mark: Control
 var _cost: Label
 var _cooling: bool = false
 var _affordable: bool = true
@@ -70,6 +76,11 @@ func _init() -> void:
 	add_child(_key)
 	_glyph = _picture(null, Vector2(INSET + 1.0, STRIP + INSET + 1.0), Vector2(18, 22))
 	add_child(_glyph)
+	_hold_mark = Control.new()
+	_hold_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hold_mark.size = Vector2(FRAME, FRAME + STRIP)
+	_hold_mark.draw.connect(_draw_hold)
+	add_child(_hold_mark)
 
 	_cost = _label(20, Color.WHITE)
 	_cost.position = Vector2(INSET, STRIP + FRAME - INSET - 26.0)
@@ -79,20 +90,25 @@ func _init() -> void:
 	set_process(false)
 
 
-## entry : action, icon (Texture2D), keyboard ("mouse_left", "mouse_right" ou texte),
-## pad (texte), cost (entier, 0 = rien), cost_color (couleur de la ressource : elle
-## teinte le contour du coût ; un coût hors de portée passe en rouge et l'icône s'assombrit).
+## entry : action, input (l'action qui fait réagir l'emplacement, par défaut action),
+## icon (Texture2D), keyboard (avec la souris : "mouse_left", "mouse_right" ou texte),
+## keys (au clavier seul, par défaut keyboard), pad (texte), hold (coup à maintenir),
+## cost (entier, 0 = rien), cost_color (couleur de la ressource : elle teinte le contour
+## du coût ; un coût hors de portée passe en rouge et l'icône s'assombrit).
 func setup(entry: Dictionary) -> void:
 	action = entry.get("action", "")
+	input_action = entry.get("input", action)
 	keyboard_key = entry.get("keyboard", "")
+	keys_key = entry.get("keys", keyboard_key)
 	pad_key = entry.get("pad", "")
+	hold = entry.get("hold", false)
 	cost = entry.get("cost", 0)
 	cost_color = entry.get("cost_color", Color.WHITE)
 	_icon.texture = entry.get("icon")
 	_cost.text = str(cost) if cost > 0 else ""
 	_cost.add_theme_color_override("font_color", COST)
 	_cost.add_theme_color_override("font_outline_color", cost_color.darkened(0.55))
-	show_keys(false)
+	show_keys("mouse")
 
 
 func set_icon(texture: Texture2D) -> void:
@@ -102,12 +118,28 @@ func set_icon(texture: Texture2D) -> void:
 
 
 ## Touches affichées : clavier et souris, ou manette.
-func show_keys(pad: bool) -> void:
-	var text := pad_key if pad else keyboard_key
-	var mouse := not pad and text.begins_with("mouse_")
+## mode : "mouse" (clavier et souris), "keys" (clavier seul) ou "pad" (manette).
+func show_keys(mode: String) -> void:
+	var text: String = {"pad": pad_key, "keys": keys_key}.get(mode, keyboard_key)
+	var mouse := text.begins_with("mouse_")
 	_glyph.visible = mouse
 	_glyph.texture = SkillIcons.mouse(text == "mouse_left") if mouse else null
 	_key.text = "" if mouse else text
+	_hold_mark.queue_redraw()
+
+
+## Anneau aux trois quarts autour de la touche : « maintenir ».
+func _draw_hold() -> void:
+	if not hold:
+		return
+	var center: Vector2
+	if _glyph.visible:
+		center = _glyph.position + _glyph.size * 0.5
+	else:
+		center = _key.position + _key.get_minimum_size() * 0.5
+	var radius := 15.0
+	_hold_mark.draw_arc(center, radius, 0.0, TAU, 32, Color(0.04, 0.03, 0.06, 0.85), 5.0, true)
+	_hold_mark.draw_arc(center, radius, -PI * 0.5, PI, 28, KEY_COLOR, 2.5, true)
 
 
 ## Recharge : secondes restantes sur la durée totale.

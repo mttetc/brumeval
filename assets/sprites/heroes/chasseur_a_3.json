@@ -21,32 +21,38 @@
 			"fps": 11,
 			"loop": true
 		},
-		"hurt": {
+		"run": {
 			"row": 16,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"hurt": {
+			"row": 24,
 			"frames": 2,
 			"fps": 8,
 			"loop": false
 		},
 		"dash": {
-			"row": 24,
+			"row": 32,
 			"frames": 3,
 			"fps": 14,
 			"loop": false
 		},
 		"shoot": {
-			"row": 32,
-			"frames": 4,
-			"fps": 12,
-			"loop": false
-		},
-		"shoot_up": {
 			"row": 40,
 			"frames": 4,
 			"fps": 12,
 			"loop": false
 		},
-		"slash_a": {
+		"shoot_up": {
 			"row": 48,
+			"frames": 4,
+			"fps": 12,
+			"loop": false
+		},
+		"slash_a": {
+			"row": 56,
 			"frames": 4,
 			"fps": 14,
 			"loop": false
