@@ -313,3 +313,33 @@ le tout en abondance.
   - fin : blessure, à genoux (vie basse), au sol, victoire, objet.
 - À retenir pour nos mages : un coup au corps à corps avec l'objet du métier (livre, bâton,
   fiole), dégainé seulement pendant le coup, en plus des sorts à distance.
+
+**Paquet de planches d'OT2** (Hikari et Throne au choix du héros, PNJ et invités Malaya, Jigo,
+Kazan et Oboro, Mugen et Rai Mei, boss Zeto, Kaldena, Claude et Vide)
+- **Héros (Hikari)** :
+  - un sprite d'environ 32 × 50 px et un liseré d'un pixel, toujours coloré (prune, brun,
+    bordeaux) ;
+  - la peau sur quatre tons, l'œil fait d'un pixel sombre et d'un reflet ;
+  - des cheveux noir-violet relevés de grappes gris-bleu, un rouge sur trois tons, le métal
+    posé en reflets isolés et des points d'or sur les bordures ;
+  - de 1 200 à 1 400 couleurs par planche.
+- **PNJ (Malaya)** :
+  - marche et repos dans quatre directions ;
+  - une dizaine de gestes de dialogue : bras croisés, mains sur la tête, bras levés, poing
+    serré, désigner ;
+  - course, chute et position assise.
+  - C'est ce répertoire qui donne de la vie aux habitants. Il nous faut le même pour nos PNJ,
+    couplé aux bulles d'émotion.
+- **Boss (Zeto, Claude)** :
+  - trois à six fois la taille d'un héros, dessinés avec la même finesse ;
+  - des poses d'attaque tenues sur plusieurs images ;
+  - les traînées (chaîne, lame, tir) sont peintes dans le sprite : arcs blancs, éclairs jaunes
+    au bout du canon. Le décor de la pose (rocher, trône) fait partie du sprite.
+- **Invitée (Rai Mei)** : une arme d'hast, une monture avec son propre cycle de galop, des
+  projectiles lancés sous forme de petits sprites à part.
+- **Ce qu'on en tire** :
+  - nos sprites passent à environ 32 × 50 px avec liseré coloré, reflets isolés et 4 tons par
+    matière ;
+  - chaque PNJ reçoit des gestes ;
+  - les traînées d'attaque sont dessinées dans les images de coup ;
+  - les boss sont de grands sprites peints.
