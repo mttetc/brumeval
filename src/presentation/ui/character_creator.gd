@@ -94,7 +94,6 @@ func _ready() -> void:
 	right.add_child(info)
 	_preview.custom_minimum_size = Vector2(800, 470)
 	_preview.turn_every = 0.9
-	_preview.anim = "walk"
 	info.add_child(_preview)
 	_job_name = UiTheme.heading("", 44)
 	info.add_child(_job_name)
@@ -133,7 +132,9 @@ func _color_stepper(parent: Control, title: String, entries: Array, start: int, 
 
 func _refresh() -> void:
 	var job := _jobs[_job_index]
-	_preview.show_sprite("heroes/%s_%s_%d" % [job.id, _look.body, _look.hair_style], HeroLook.palette_for(job.id, _look))
+	_preview.anim = HeroLook.job_anim(job.id, App.catalog.get_weapon_family(App.catalog.get_weapon(job.starting_weapon).family), "walk")
+	_preview.show_sprite("heroes/%s_%s_%d" % [job.id, _look.body, _look.hair_style], HeroLook.palette_for(job.id, _look),
+		HeroLook.weapon_sheet_for(job.starting_weapon, _look.body), HeroLook.weapon_palette(job.starting_weapon))
 	_job_name.text = job.name
 	_job_title.text = job.title
 	_job_text.text = job.description

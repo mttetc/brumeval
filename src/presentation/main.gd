@@ -4,6 +4,8 @@
 ##   --map=inn               lieu de départ (brumeval par défaut, arena pour l'arène de test)
 ##   --at=x,z                position de départ
 ##   --job=lame              job du héros par défaut (avec --play)
+##   --weapon=sabre          arme équipée au départ (content/weapons.json)
+##   --loot                  chaque ennemi vaincu lâche une arme (tant qu'il en reste à trouver)
 ##   --hour=19.5             heure de départ
 ##   --rain=0.8              force la pluie (0 à 1)
 ##   --screen=creator        ouvre directement un écran (title, creator, pause)
@@ -109,6 +111,8 @@ func _start_dev_game() -> void:
 	look.skin_tone = 1
 	look.outfit_color = -1
 	App.session.hero = App.heroes.create("Aldric", String(_args.get("job", "lame")), look).value
+	if _args.has("weapon"):
+		App.session.hero.weapon_id = String(_args["weapon"])
 	_start_world(String(_args.get("map", "brumeval")))
 	var world := _screen as GameWorld
 	if _args.has("at"):
@@ -119,6 +123,8 @@ func _start_dev_game() -> void:
 		world.player.global_position = spot + Vector3.UP * 0.1
 		world.rig.snap()
 	CombatDirector.log_hits = _args.has("log-hits")
+	if _args.has("loot"):
+		GameWorld.loot_bonus = 100.0
 	if _args.has("bot"):
 		var bot: Node = load("res://src/presentation/dev/bot.gd").new()
 		bot.set("player_world", world)

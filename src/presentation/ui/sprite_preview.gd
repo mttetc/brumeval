@@ -11,6 +11,7 @@ var turn_every: float = 0.0
 ## Partie de la case à montrer (portrait) ; vide = la case entière.
 var crop := Rect2()
 var _layout: Dictionary
+var _weapon_layout: Dictionary = {}
 var _time: float = 0.0
 var _turn_time: float = 0.0
 
@@ -23,8 +24,13 @@ func _init() -> void:
 	(material as ShaderMaterial).shader = SHADER
 
 
-func show_sprite(sheet_path: String, palette: Texture2D) -> void:
+## `weapon_path` : planche de l'arme tenue (vide = aucune), avec sa palette.
+func show_sprite(sheet_path: String, palette: Texture2D, weapon_path: String = "", weapon_palette: Texture2D = null) -> void:
 	_layout = SpriteLibrary.layout(sheet_path)
+	_weapon_layout = {} if weapon_path.is_empty() else SpriteLibrary.layout(weapon_path)
+	if not weapon_path.is_empty():
+		(material as ShaderMaterial).set_shader_parameter("weapon_sheet", SpriteLibrary.sheet(weapon_path))
+		(material as ShaderMaterial).set_shader_parameter("weapon_palette", weapon_palette)
 	var sheet := SpriteLibrary.sheet(sheet_path)
 	(material as ShaderMaterial).set_shader_parameter("sheet", sheet)
 	(material as ShaderMaterial).set_shader_parameter("palette", palette)
@@ -48,7 +54,8 @@ func _process(delta: float) -> void:
 
 
 func _apply() -> void:
-	var info: Dictionary = _layout["anims"].get(anim, _layout["anims"]["idle"])
+	var anims: Dictionary = _layout["anims"]
+	var info: Dictionary = anims.get(anim, anims.values()[0])
 	var frame_index := int(_time * float(info["fps"])) % int(info["frames"])
 	var size := Vector2(_layout["frame"][0], _layout["frame"][1])
 	var row := int(info["row"]) + direction
@@ -56,3 +63,10 @@ func _apply() -> void:
 	if crop.has_area():
 		rect = Rect2(rect.position + crop.position, crop.size)
 	(material as ShaderMaterial).set_shader_parameter("frame_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+	var held: Dictionary = _weapon_layout.get("anims", {}).get(anim, {})
+	(material as ShaderMaterial).set_shader_parameter("has_weapon", not held.is_empty())
+	if not held.is_empty():
+		var weapon_rect := Rect2(Vector2(mini(frame_index, int(held["frames"]) - 1) * size.x, (int(held["row"]) + direction) * size.y), size)
+		if crop.has_area():
+			weapon_rect = Rect2(weapon_rect.position + crop.position, crop.size)
+		(material as ShaderMaterial).set_shader_parameter("weapon_rect", Vector4(weapon_rect.position.x, weapon_rect.position.y, weapon_rect.size.x, weapon_rect.size.y))

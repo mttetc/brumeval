@@ -1,0 +1,26 @@
+{
+	"deadzone": 0.25,
+	"hotbar": ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "skill_7", "skill_8", "skill_9", "skill_10"],
+	"actions": {
+		"move_up": { "keys": ["W", "Up"], "pad": ["LeftStickUp", "DpadUp"] },
+		"move_down": { "keys": ["S", "Down"], "pad": ["LeftStickDown", "DpadDown"] },
+		"move_left": { "keys": ["A", "Left"], "pad": ["LeftStickLeft", "DpadLeft"] },
+		"move_right": { "keys": ["D", "Right"], "pad": ["LeftStickRight", "DpadRight"] },
+		"attack": { "keys": ["J"], "mouse": ["Left"], "pad": ["X"] },
+		"skill_1": { "keys": ["1", "U"], "pad": ["LB"] },
+		"skill_2": { "keys": ["2", "I"], "pad": ["RB"] },
+		"skill_3": { "keys": ["3", "O"], "pad": ["LT"] },
+		"skill_4": { "keys": ["4", "P"], "pad": ["Y"] },
+		"skill_5": { "keys": ["5"] },
+		"skill_6": { "keys": ["6"] },
+		"skill_7": { "keys": ["7"] },
+		"skill_8": { "keys": ["8"] },
+		"skill_9": { "keys": ["9"] },
+		"skill_10": { "keys": ["0"] },
+		"boost": { "keys": ["R", "L"], "pad": ["RT"] },
+		"dodge": { "keys": ["K"], "mouse": ["Right"], "pad": ["B"] },
+		"sprint": { "keys": ["Shift"], "pad": ["LS"] },
+		"interact": { "keys": ["E", "Enter"], "pad": ["A"] },
+		"menu": { "keys": ["Escape", "Tab"], "pad": ["Start"] }
+	}
+}

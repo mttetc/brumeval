@@ -20,7 +20,11 @@ var _age: float = 0.0
 var _aim: Vector3
 
 
-static func spawn(actor: Actor, anim: String, aim: Vector3, p: Dictionary, sweep: float, delay: float) -> void:
+static func spawn(actor: Actor, shape: String, aim: Vector3, p: Dictionary, sweep: float, delay: float) -> void:
+	var family := actor.weapon_family()
+	var style := family.trail if family != null else "bright"
+	if style == "none":
+		return
 	var trail := SlashTrail.new()
 	var reach := float(p.get("reach", 1.6))
 	var arc := float(p.get("arc", 120.0))
@@ -30,17 +34,17 @@ static func spawn(actor: Actor, anim: String, aim: Vector3, p: Dictionary, sweep
 	trail._inner = 0.35
 	trail._outer = reach + 0.25
 	trail._height = 0.8
-	match anim:
-		"slash_b":
+	match shape:
+		"arc_left":
 			trail._from = arc * 0.5
 			trail._to = -arc * 0.5
 			trail._tilt = 22.0
-		"thrust", "dash":
+		"thrust":
 			trail._from = -7.0
 			trail._to = 7.0
 			trail._inner = 0.2
 			trail._outer = reach + 0.6
-		"heavy":
+		"overhead":
 			trail._vertical = true
 			trail._from = 115.0
 			trail._to = -25.0
@@ -54,6 +58,13 @@ static func spawn(actor: Actor, anim: String, aim: Vector3, p: Dictionary, sweep
 			trail._tilt = 22.0
 	trail._material.shader = SHADER
 	var tint := Color.html(String(p.get("trail", "#fff3d0")))
+	if style == "dull":
+		# Arme contondante : pas de croissant lumineux, une traînée de mouvement étroite et
+		# sourde sur le chemin de la tête de l'arme.
+		trail._inner = maxf(trail._outer - 0.55, 0.3)
+		trail._material.set_shader_parameter("intensity", 0.9)
+		trail._material.set_shader_parameter("core_color", Color(0.86, 0.86, 0.84))
+		tint = Color(0.62, 0.64, 0.68)
 	trail._material.set_shader_parameter("edge_color", tint)
 	trail.mesh = trail._mesh
 	trail.material_override = trail._material

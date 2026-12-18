@@ -22,8 +22,6 @@ const SPRINT_FACTOR := 1.55
 const HOLD_TIME := 0.22
 const COMBO_GRACE := 0.35
 const BUFFER_TIME := 0.28
-const SKILL_SLOTS := 4
-const BUFFERED: Array[String] = ["skill_1", "skill_2", "skill_3", "skill_4"]
 ## Aide à la visée à la manette : angle et portée où l'on se cale sur un ennemi.
 const PAD_ASSIST := Vector2(70.0, 5.5)
 ## Ciblage automatique : portée de recherche, et cône autour de la visée au-delà
@@ -34,13 +32,18 @@ const TARGET_CONE := 62.0
 const TARGET_CONE_MOVING := 80.0
 ## Une nouvelle cible ne remplace l'ancienne que si elle est nettement meilleure.
 const TARGET_SWITCH := 0.75
+const DRAWN_AFTER_COMBAT := 5.0
+const DRAW_RANGE := 9.0
 
 var hero: Hero
 var job: JobDefinition
+var family: WeaponFamily
+var drawn: bool = false
 var kit: ClassKit
 var combo: Array[AttackSpec] = []
 var heavy: AttackSpec
 var skills: Array[AttackSpec] = []
+var hotbar: Array[String] = InputSetup.hotbar()
 var cooldowns: Dictionary[String, float] = {}
 var armed: int = 0
 var input_enabled: bool = true
@@ -90,7 +93,8 @@ func setup(player_hero: Hero, palette: Texture2D, camera_pitch: float) -> void:
 	combatant.sp = combatant.stats.max_sp * job.resource.start
 	var appearance := hero.appearance
 	attach_sprite("heroes/%s_%s_%d" % [hero.job_id, appearance.body, appearance.hair_style], palette, camera_pitch)
-	kit = ClassKit.create(job.signature)
+	_show_weapon()
+	kit = KitRegistry.create(job.signature)
 	kit.attach(self)
 	reload_moveset()
 
@@ -102,8 +106,8 @@ func reload_moveset() -> void:
 		combo.append(App.catalog.get_attack(id))
 	heavy = App.catalog.get_attack(moveset["heavy"])
 	skills.clear()
-	for id: String in moveset["skills"].slice(0, SKILL_SLOTS):
-		skills.append(App.catalog.get_attack(id))
+	for id in App.heroes.hotbar_of(hero, hotbar.size()):
+		skills.append(App.catalog.get_attack(id) if not id.is_empty() else null)
 	var stats := App.heroes.stats_of(hero)
 	var hp_ratio := combatant.hp / maxf(combatant.stats.max_hp, 1.0)
 	combatant.stats = stats
@@ -134,6 +138,7 @@ func _act(delta: float) -> Vector3:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	since_spend += delta
 	since_combat += delta
+	_update_drawn()
 	if _combo_timer == 0.0 and not runner.busy():
 		_combo_step = 0
 
@@ -144,7 +149,7 @@ func _act(delta: float) -> Vector3:
 		_move = Vector3(stick.x, 0.0, stick.y)
 		_update_aim()
 		_update_target()
-		for action in BUFFERED:
+		for action in hotbar:
 			if Input.is_action_just_pressed(action):
 				_buffered = action
 				_buffer_left = BUFFER_TIME
@@ -196,11 +201,11 @@ func _act(delta: float) -> Vector3:
 			sprinting = true
 			factor = SPRINT_FACTOR
 			_stride(delta)
-		sprite.play("run" if sprinting else "walk")
+		sprite.play(anim_for("run" if sprinting else "walk"))
 		sprite.speed_scale = 1.0 if sprinting else clampf(_move.length(), 0.5, 1.0)
 		_footstep()
 		return _move.normalized() * SPEED * factor * minf(_move.length(), 1.0)
-	sprite.play("idle")
+	sprite.play(anim_for("idle"))
 	sprite.speed_scale = 1.0
 	return Vector3.ZERO
 
@@ -263,8 +268,74 @@ func _stride(delta: float) -> void:
 	Fx.dust(get_parent() as Node3D, global_position - _move.normalized() * 0.2, 3)
 
 
-func weapon_family() -> String:
-	return job.weapon_family
+func weapon_family() -> WeaponFamily:
+	return family
+
+
+func impact_style() -> String:
+	return family.impact if family != null else ""
+
+
+func anim_for(role: String) -> String:
+	if not drawn:
+		var stowed := WeaponFamily.sheathed_anim(role)
+		if sprite.has_anim(stowed):
+			return stowed
+	var held := family.anim(role) if family != null else ""
+	return held if not held.is_empty() else role
+
+
+func move_for(role: String) -> MoveDefinition:
+	if family != null and family.has_role(role):
+		return App.catalog.get_move(family.move_id(role))
+	return super(role)
+
+
+func _update_drawn() -> void:
+	var wanted := not swimming() and (since_combat < DRAWN_AFTER_COMBAT or runner.busy() or kit.holding() or _threat_near())
+	_set_drawn(wanted)
+
+
+func _set_drawn(value: bool) -> void:
+	if value == drawn:
+		return
+	drawn = value
+	if family != null:
+		Sfx.play_at(family.sound("draw" if drawn else "sheathe"), global_position)
+
+
+func _threat_near() -> bool:
+	for enemy in hostiles():
+		if not enemy.dead and enemy.global_position.distance_to(global_position) < DRAW_RANGE:
+			return true
+	return false
+
+
+## Équipe une arme possédée : elle se voit aussitôt dans chaque geste.
+func equip_weapon(weapon_id: String) -> bool:
+	if not App.heroes.equip_weapon(hero, weapon_id).is_ok():
+		return false
+	_show_weapon()
+	return true
+
+
+## Ramasse une arme au sol ; vrai si le héros l'a empoignée.
+func pick_up_weapon(weapon_id: String) -> bool:
+	var result := App.heroes.pick_up_weapon(hero, weapon_id)
+	if result.is_ok() and bool(result.value):
+		_show_weapon()
+		return true
+	return false
+
+
+func _show_weapon() -> void:
+	var weapon_id := hero.weapon_for(job)
+	family = App.heroes.family_of(hero)
+	var path := HeroLook.weapon_sheet(hero)
+	if App.catalog.get_weapon(weapon_id) == null or not ResourceLoader.exists("res://assets/sprites/%s.png" % path):
+		sprite.clear_weapon()
+		return
+	sprite.set_weapon(SpriteLibrary.sheet(path), SpriteLibrary.layout(path), HeroLook.weapon_palette(weapon_id))
 
 
 func swimming() -> bool:
@@ -287,8 +358,7 @@ func _swim(delta: float) -> Vector3:
 			"ramp": [Color(0.95, 1.0, 1.0, 0.9), Color(0.8, 0.92, 1.0, 0.0)]})
 	_swim_clock += delta
 	sprite.position.y = maxf(water_depth - 0.95, 0.0) + sin(_swim_clock * 3.1) * 0.03
-	var swim_anim := "swim" if sprite.has_anim("swim") else "walk"
-	sprite.play(swim_anim)
+	sprite.play(anim_for("swim"))
 	if moving:
 		face(_move)
 		sprite.speed_scale = clampf(_move.length(), 0.6, 1.0)
@@ -400,11 +470,10 @@ func _try(action: String) -> bool:
 			perform("heavy", heavy, spend_boost())
 			_combo_step = 0
 			return true
-		"skill_1", "skill_2", "skill_3", "skill_4":
-			var index := int(action.right(1)) - 1
-			if index >= skills.size():
+		_ when action in hotbar:
+			var skill := skills[hotbar.find(action)]
+			if skill == null:
 				return false
-			var skill := skills[index]
 			if cooldowns.get(skill.id, 0.0) > 0.0:
 				action_refused.emit("cooldown")
 				return false
@@ -423,6 +492,8 @@ func _try(action: String) -> bool:
 ## Lance une attaque : le kit peut la transformer (tir aérien, Cataclysme...).
 func perform(action: String, spec: AttackSpec, pips: int) -> void:
 	spec = kit.transform(action, spec)
+	since_combat = 0.0
+	_set_drawn(true)
 	runner.cancel()
 	var direction := _attack_aim()
 	runner.target_point = _cursor_target(spec, direction)
@@ -584,7 +655,7 @@ func dash(direction: Vector3, speed: float, duration: float, options: Dictionary
 	if options.get("ghost", false):
 		sprite.visible = false
 	if options.has("anim"):
-		sprite.play(String(options["anim"]), true)
+		sprite.play(anim_for(String(options["anim"])), true)
 
 
 func dashing() -> bool:
@@ -653,7 +724,8 @@ func receive_hit(result: HitResult, from: Actor, spec: AttackSpec) -> void:
 	kit.release_all()
 	runner.cancel()
 	_stun_left = 0.22
-	sprite.play("hurt", true)
+	_set_drawn(true)
+	sprite.play(anim_for("hurt"), true)
 
 
 func _die() -> void:

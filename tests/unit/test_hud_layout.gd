@@ -102,7 +102,7 @@ func test_bar_follows_the_device_mouse_keyboard_alone_or_pad() -> void:
 func test_every_key_and_button_drives_a_single_action() -> void:
 	InputSetup.install()
 	var seen := {}
-	for action: String in InputSetup.BINDINGS:
+	for action: String in InputSetup.actions():
 		for event in InputMap.action_get_events(action):
 			var id := ""
 			if event is InputEventKey:

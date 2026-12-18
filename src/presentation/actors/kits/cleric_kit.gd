@@ -58,7 +58,7 @@ func mobility_input(pressed: bool, held: bool, released: bool) -> void:
 		player.runner.cancel()
 		guarding = true
 		guard_time = 0.0
-		player.sprite.hold("cast", 0)
+		player.sprite.hold(player.anim_for("cast"), 0)
 		_ward = Fx.glyph_sprite("ward", GOLD, 1.05)
 		_ward.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		_ward.no_depth_test = false
@@ -86,7 +86,7 @@ func tick(delta: float) -> void:
 	counter_left = maxf(counter_left - delta, 0.0)
 	if guarding:
 		guard_time += delta
-		player.sprite.hold("cast", 0)
+		player.sprite.hold(player.anim_for("cast"), 0)
 		var aim := player.facing
 		_ward.global_position = player.global_position + Vector3.UP * 0.75 + aim * 0.5
 		_ward.look_at(_ward.global_position + aim, Vector3.UP)
@@ -97,9 +97,10 @@ func tick(delta: float) -> void:
 	if player.veil > 0.0:
 		_veil_timer -= delta
 		if _veil_timer <= 0.0:
-			_veil_timer = 0.2
-			Fx.burst(world(), player.global_position + Vector3.UP * 0.7, {"amount": 3, "lifetime": 0.7, "speed_min": 0.2, "speed_max": 0.6,
-				"gravity": -1.2, "color": Color(2.0, 1.8, 1.0), "size": 0.045, "ring": 0.45})
+			# Voile de Grâce : quelques paillettes qui montent lentement, sans éblouir.
+			_veil_timer = 0.4
+			Fx.burst(world(), player.global_position + Vector3.UP * 0.7, {"amount": 2, "lifetime": 0.8, "speed_min": 0.15, "speed_max": 0.4,
+				"gravity": -0.8, "color": Color(1.25, 1.1, 0.75), "size": 0.035, "ring": 0.45})
 	for id in _seal_marks.keys():
 		var mark := _seal_marks[id]
 		if not is_instance_valid(mark):
@@ -218,7 +219,10 @@ func _show_seals(target: Actor, count: int) -> void:
 		var angle := TAU * i / count
 		sprite.position = Vector3(cos(angle), 0.0, sin(angle)) * (0.0 if count == 1 else 0.38)
 		mark.add_child(sprite)
-	Fx.star(world(), target.global_position + Vector3.UP * mark.position.y, GOLD, 0.7, 0.15)
+		if i == count - 1:
+			# Le nouveau sceau se frappe comme un tampon : il arrive grand et s'imprime.
+			sprite.scale = Vector3.ONE * 1.8
+			sprite.create_tween().tween_property(sprite, "scale", Vector3.ONE, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 func _clear_seals(id: int) -> void:

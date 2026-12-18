@@ -303,6 +303,27 @@ SOUNDS = {
     "unlock": dict(note="talent appris", level=-18, ui=True, variants=[[L("kenney_jingles", "jingles_pizzi_16.ogg")]]),
     "level_up": dict(note="niveau gagné", level=-16, ui=True, variants=[[L("kenney_jingles", "jingles_pizzi_2.ogg")]]),
     "coins": dict(note="pièces ramassées", level=-20, ui=True, variants=[[L("kenney_rpg", "handle_coins.ogg")]]),
+    "loot_drop": dict(note="arme lâchée par un ennemi : elle tombe et sonne au sol", level=-21, variants=[
+        [L("kenney_rpg", "metal_pot_2.ogg", start="onset", thr=0.1, length=0.45, pitch=-4, fade=0.2),
+         L("kenney_rpg", "drop_leather.ogg", start="onset", thr=0.1, length=0.35, gain=-6)],
+        [L("kenney_rpg", "metal_pot_3.ogg", start="onset", thr=0.1, length=0.45, pitch=-5, fade=0.2),
+         L("kenney_rpg", "drop_leather.ogg", start="onset", thr=0.1, length=0.35, gain=-6)],
+    ]),
+    "draw_blade": dict(note="lame tirée du fourreau", level=-24, variants=[
+        [L("kenney_rpg", "draw_knife_1.ogg")], [L("kenney_rpg", "draw_knife_2.ogg")], [L("kenney_rpg", "draw_knife_3.ogg")],
+    ]),
+    "draw_gear": dict(note="arme décrochée de la ceinture ou du dos", level=-25, variants=[
+        [L("kenney_rpg", "belt_handle_1.ogg"), cloth(2, gain=-8, delay=0.05)],
+        [L("kenney_rpg", "belt_handle_2.ogg"), cloth(3, gain=-8, delay=0.05)],
+    ]),
+    "sheathe": dict(note="arme rangée", level=-27, variants=[
+        [L("kenney_rpg", "cloth_belt.ogg"), L("kenney_rpg", "metal_latch.ogg", gain=-10, delay=0.12)],
+        [L("kenney_rpg", "cloth_belt_2.ogg"), L("kenney_rpg", "metal_latch.ogg", gain=-10, delay=0.1)],
+    ]),
+    "equip": dict(note="arme ramassée et empoignée : on la tire, la poignée claque dans la main", level=-19, ui=True, variants=[
+        [L("kenney_rpg", "draw_knife_1.ogg"), L("kenney_rpg", "belt_handle_1.ogg", gain=-8, delay=0.12)],
+        [L("kenney_rpg", "draw_knife_2.ogg"), L("kenney_rpg", "belt_handle_2.ogg", gain=-8, delay=0.12)],
+    ]),
 }
 
 # Anciens noms encore employés par le code, vers leur bruitage.

@@ -1,0 +1,58 @@
+{
+	"roles": {
+		"_": "Rôles de geste : une attaque désigne un rôle, chaque famille le traduit en geste (content/moves.json).",
+		"idle": "au repos, arme en main", "walk": "marche", "run": "course", "hurt": "touché", "dash": "roulade",
+		"strike_1": "1er coup de l'enchaînement", "strike_2": "2e coup", "strike_3": "coup final",
+		"heavy": "coup chargé", "spin": "coup tournoyant", "lunge": "coup en fonçant",
+		"cast": "sort", "bolt": "sort lancé droit devant", "area": "sort de zone",
+		"shoot": "tir", "shoot_up": "tir en cloche"
+	},
+	"common_moves": { "idle": "idle", "walk": "walk", "run": "run", "hurt": "hurt", "dash": "dash" },
+	"sheathed_moves": { "idle": "idle", "walk": "walk", "run": "run", "swim": "swim", "hurt": "hurt", "dash": "dash" },
+	"families": [
+		{
+			"id": "sword_1h",
+			"name": "Épée à une main",
+			"damage_type": "sword",
+			"grip": "one_hand",
+			"sheath": "hip_left",
+			"impact": "blade",
+			"trail": "bright",
+			"sounds": { "swing": "swing_sword", "swing_heavy": "swing_sword_heavy", "hit": "hit_sword", "draw": "draw_blade", "sheathe": "sheathe" },
+			"moves": { "strike_1": "slash_a", "strike_2": "slash_b", "strike_3": "thrust", "heavy": "heavy", "spin": "spin", "lunge": "dash", "cast": "cast" }
+		},
+		{
+			"id": "mace",
+			"name": "Masse",
+			"damage_type": "mace",
+			"grip": "one_hand_heavy",
+			"sheath": "belt_back",
+			"impact": "blunt",
+			"trail": "dull",
+			"sounds": { "swing": "swing_mace", "hit": "hit_mace", "draw": "draw_gear", "sheathe": "sheathe" },
+			"moves": { "strike_1": "mace_a", "strike_2": "mace_b", "strike_3": "mace_c", "heavy": "mace_c", "cast": "cast" }
+		},
+		{
+			"id": "staff",
+			"name": "Bâton",
+			"damage_type": "staff",
+			"grip": "long",
+			"sheath": "back",
+			"impact": "blunt",
+			"trail": "dull",
+			"sounds": { "swing": "swing_staff", "hit": "hit_staff", "draw": "draw_gear", "sheathe": "sheathe" },
+			"moves": { "strike_1": "staff_a", "bolt": "staff_point", "area": "staff_slam", "cast": "cast" }
+		},
+		{
+			"id": "bow",
+			"name": "Arc",
+			"damage_type": "bow",
+			"grip": "bow",
+			"sheath": "back",
+			"impact": "pierce",
+			"trail": "none",
+			"sounds": { "swing": "swing_sword", "hit": "hit_bow", "draw": "draw_gear", "sheathe": "sheathe" },
+			"moves": { "shoot": "shoot", "shoot_up": "shoot_up", "strike_1": "slash_a" }
+		}
+	]
+}

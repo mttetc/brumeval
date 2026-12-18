@@ -10,6 +10,8 @@ var shield_points: int = 3
 var weaknesses: Array[String] = []
 var attacks: Array[String] = []
 var experience: int = 10
+## Chance de lâcher une arme que la classe du héros manie et qu'il n'a pas encore.
+var weapon_drop: float = 0.1
 var boss: bool = false
 var presentation: Dictionary = {}
 
@@ -24,6 +26,7 @@ static func from_dict(data: Dictionary) -> EnemyDefinition:
 	enemy.weaknesses.assign(data.get("weaknesses", []))
 	enemy.attacks.assign(data.get("attacks", []))
 	enemy.experience = int(data.get("experience", 10))
+	enemy.weapon_drop = float(data.get("weapon_drop", 0.1))
 	enemy.boss = bool(data.get("boss", false))
 	enemy.presentation = data.get("presentation", {})
 	return enemy

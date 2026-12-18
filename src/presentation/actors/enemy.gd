@@ -18,6 +18,10 @@ var _stars: Node3D
 var _bob: float = 0.0
 
 
+func impact_style() -> String:
+	return String(definition.presentation.get("impact", "claw"))
+
+
 func setup(enemy: EnemyDefinition, camera_pitch: float) -> void:
 	definition = enemy
 	_p = enemy.presentation

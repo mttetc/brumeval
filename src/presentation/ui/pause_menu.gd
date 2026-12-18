@@ -174,7 +174,9 @@ func _hero_sheet() -> void:
 	var preview := SpritePreview.new()
 	preview.custom_minimum_size = Vector2(420, 520)
 	preview.turn_every = 1.2
-	preview.show_sprite("heroes/%s_%s_%d" % [hero.job_id, hero.appearance.body, hero.appearance.hair_style], HeroLook.palette(hero))
+	preview.anim = HeroLook.anim(hero, "idle")
+	preview.show_sprite("heroes/%s_%s_%d" % [hero.job_id, hero.appearance.body, hero.appearance.hair_style], HeroLook.palette(hero),
+		HeroLook.weapon_sheet(hero), HeroLook.weapon_palette(hero.weapon_for(App.catalog.get_job(hero.job_id))))
 	row.add_child(preview)
 	var info := VBoxContainer.new()
 	info.add_theme_constant_override("separation", 10)

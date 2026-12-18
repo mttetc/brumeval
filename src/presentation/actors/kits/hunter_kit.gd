@@ -69,7 +69,7 @@ func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
 		drawing = true
 		draw = 0.0
 		_signalled = false
-		player.sprite.hold("shoot", 1)
+		player.sprite.hold(player.anim_for("shoot"), 1)
 	elif released and drawing:
 		_loose()
 
@@ -86,7 +86,7 @@ func tick(delta: float) -> void:
 	if not drawing:
 		return
 	draw += delta
-	player.sprite.hold("shoot", 1)
+	player.sprite.hold(player.anim_for("shoot"), 1)
 	if _gauge == null:
 		if draw < QUICK_TIME:
 			return

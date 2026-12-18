@@ -17,19 +17,6 @@ var mobility_cooldown: float = 0.0
 var mobility_cooldown_total: float = 0.0
 
 
-static func create(signature: String) -> ClassKit:
-	match signature:
-		"charge":
-			return BladeKit.new()
-		"resonance":
-			return ArcanistKit.new()
-		"draw":
-			return HunterKit.new()
-		"seals":
-			return ClericKit.new()
-	return ClassKit.new()
-
-
 func attach(hero_player: Player) -> void:
 	player = hero_player
 

@@ -1,0 +1,121 @@
+{
+	"frame": [
+		64,
+		72
+	],
+	"origin": [
+		32.0,
+		66.0
+	],
+	"directions": 8,
+	"anims": {
+		"sheathed/idle": {
+			"row": 0,
+			"frames": 4,
+			"fps": 5,
+			"loop": true
+		},
+		"sheathed/walk": {
+			"row": 8,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"sheathed/run": {
+			"row": 16,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"sheathed/swim": {
+			"row": 24,
+			"frames": 8,
+			"fps": 8,
+			"loop": true
+		},
+		"sheathed/hurt": {
+			"row": 32,
+			"frames": 2,
+			"fps": 8,
+			"loop": false
+		},
+		"sheathed/dash": {
+			"row": 40,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"sword_1h/idle": {
+			"row": 48,
+			"frames": 4,
+			"fps": 5,
+			"loop": true
+		},
+		"sword_1h/walk": {
+			"row": 56,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"sword_1h/run": {
+			"row": 64,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"sword_1h/hurt": {
+			"row": 72,
+			"frames": 2,
+			"fps": 8,
+			"loop": false
+		},
+		"sword_1h/dash": {
+			"row": 80,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"sword_1h/strike_1": {
+			"row": 88,
+			"frames": 4,
+			"fps": 14,
+			"loop": false
+		},
+		"sword_1h/strike_2": {
+			"row": 96,
+			"frames": 4,
+			"fps": 14,
+			"loop": false
+		},
+		"sword_1h/strike_3": {
+			"row": 104,
+			"frames": 4,
+			"fps": 12,
+			"loop": false
+		},
+		"sword_1h/heavy": {
+			"row": 112,
+			"frames": 5,
+			"fps": 10,
+			"loop": false
+		},
+		"sword_1h/spin": {
+			"row": 120,
+			"frames": 6,
+			"fps": 16,
+			"loop": false
+		},
+		"sword_1h/lunge": {
+			"row": 128,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"sword_1h/cast": {
+			"row": 136,
+			"frames": 4,
+			"fps": 10,
+			"loop": false
+		}
+	}
+}

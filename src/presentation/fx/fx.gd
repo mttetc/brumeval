@@ -33,9 +33,6 @@ const SHEETS := {
 const SLASH_ARCS := [0, 1, 2, 3]
 const SLASH_TWIRLS := [4, 5, 6]
 const SLASH_CLAW := 7
-## Familles d'arme et la forme de leur éclat à l'impact.
-const BLADES := ["sword", "dagger", "axe", "spear"]
-const BLUNT := ["mace", "staff", "hammer", "flail", "fist"]
 
 static var _font: Font
 static var _additive_quad: QuadMesh
@@ -493,15 +490,23 @@ static func ring(parent: Node3D, at: Vector3, radius: float, color: Color, durat
 
 ## Impact d'un coup. Sa forme dit l'arme : une lame laisse une entaille de lumière en
 ## travers de la cible, une arme contondante un éclat rond, une griffe trois sillons.
-static func impact(parent: Node3D, at: Vector3, color: Color, strength: float, family: String = "") -> void:
+static func impact(parent: Node3D, at: Vector3, color: Color, strength: float, style: String = "") -> void:
 	var hot := Color(minf(color.r * 1.4 + 0.4, 2.4), minf(color.g * 1.4 + 0.4, 2.4), minf(color.b * 1.4 + 0.4, 2.4))
 	card(parent, at, "star", [1, 2, 3].pick_random(), 1.1 + strength * 0.45, hot, 0.13, {"from": 0.35, "grow": 1.0, "expand": 0.4})
-	if family in BLADES:
+	if style == "blade":
 		card(parent, at, "slash", SLASH_ARCS.pick_random(), 1.5 + strength * 0.4, Color(2.2, 2.1, 1.9), 0.17,
 			{"from": 0.8, "grow": 1.15, "angle": randf_range(-0.9, 0.9) + (PI if randf() < 0.5 else 0.0)})
-	elif family in BLUNT:
-		card(parent, at, "crater", randi() % 3, 1.2 + strength * 0.4, hot, 0.15, {"blend": "add", "from": 0.4, "grow": 1.1, "expand": 0.5})
-	elif family == "claw":
+	elif style == "blunt":
+		# Coup sourd : une onde de choc brève, la poussière chassée et quelques éclats, pas
+		# de grande lueur (une masse écrase, elle ne brille pas).
+		card(parent, at, "shock", randi() % 4, 1.0 + strength * 0.35, Color(1.3, 1.2, 1.05, 0.7), 0.16, {"from": 0.25, "grow": 1.0, "expand": 0.9})
+		burst(parent, at, {"sheet": "smoke", "amount": 4, "lifetime": 0.5, "spread": 90.0, "speed_min": 0.6, "speed_max": 1.6,
+			"gravity": -0.4, "damping": 3.0, "size": 0.2 + strength * 0.05, "grow": 1.8,
+			"ramp": [Color(0.75, 0.72, 0.66, 0.0), Color(0.75, 0.72, 0.66, 0.55), Color(0.75, 0.72, 0.66, 0.0)]})
+		burst(parent, at, {"sheet": "debris", "amount": 3 + int(strength * 2), "lifetime": 0.45, "spread": 70.0, "speed_min": 2.5,
+			"speed_max": 4.5, "gravity": 16.0, "damping": 0.8, "size": 0.06, "spin": 500.0,
+			"ramp": [Color(0.42, 0.4, 0.38, 1.0), Color(0.42, 0.4, 0.38, 1.0), Color(0.42, 0.4, 0.38, 0.0)]})
+	elif style == "claw":
 		card(parent, at, "slash", SLASH_CLAW, 1.3 + strength * 0.3, Color(2.0, 1.7, 1.6), 0.2, {"from": 0.9, "grow": 1.05})
 	burst(parent, at, {"amount": int(8 + strength * 6), "lifetime": 0.35, "speed_min": 3.0, "speed_max": 6.0 + strength * 2.0,
 		"gravity": 12.0, "color": color, "size": 0.05, "damping": 4.0, "texture": "spark", "shrink": true})

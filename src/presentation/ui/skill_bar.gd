@@ -8,9 +8,6 @@ class_name SkillBar
 extends PanelContainer
 
 const MARGIN_BOTTOM := 22.0
-const SKILL_KEYS := ["1", "2", "3", "4"]
-const SKILL_PADS := ["LB", "RB", "LT", "Y"]
-const SKILL_KEYS_ONLY := ["U", "I", "O", "P"]
 const PIP_LIT := Color(0.86, 0.62, 0.26)
 const PIP_ARMED := Color(1.0, 0.9, 0.55)
 const CATACLYSM_GLOW := Color(0.75, 0.5, 1.0)
@@ -85,20 +82,25 @@ func refresh() -> void:
 	var color := Color.html(player.job.resource.color).lightened(0.3)
 	var entries: Array[Dictionary] = []
 	if not player.combo.is_empty():
-		entries.append({"action": "attack", "icon": SkillIcons.texture(player.combo[0].id),
-			"keyboard": "mouse_left", "keys": "J", "pad": "X", "group": 0})
+		entries.append(_entry("attack", {"icon": SkillIcons.texture(player.combo[0].id), "group": 0}))
 	if player.heavy != null:
-		# Le coup chargé n'a pas de touche à lui : c'est l'attaque, maintenue.
-		entries.append({"action": "heavy", "input": "", "icon": SkillIcons.texture(player.heavy.id),
-			"keyboard": "mouse_left", "keys": "J", "pad": "X", "hold": true, "group": 0})
-	for i in mini(player.skills.size(), Player.SKILL_SLOTS):
+		entries.append(_entry("attack", {"action": "heavy", "input": "", "icon": SkillIcons.texture(player.heavy.id), "hold": true, "group": 0}))
+	for i in player.hotbar.size():
 		var skill := player.skills[i]
-		entries.append({"action": "skill_%d" % (i + 1), "icon": SkillIcons.texture(skill.id),
-			"keyboard": SKILL_KEYS[i], "keys": SKILL_KEYS_ONLY[i], "pad": SKILL_PADS[i], "cost": skill.sp_cost, "cost_color": color, "group": 1})
-	entries.append({"action": "dodge", "icon": SkillIcons.texture(player.job.mobility),
-		"keyboard": "mouse_right", "keys": "K", "pad": "B", "group": 2})
-	entries.append({"action": "boost", "icon": SkillIcons.texture("boost"), "keyboard": "R", "keys": "L", "pad": "RT", "group": 2})
+		var slot := {"group": 1, "empty": skill == null}
+		if skill != null:
+			slot.merge({"icon": SkillIcons.texture(skill.id), "cost": skill.sp_cost, "cost_color": color})
+		entries.append(_entry(player.hotbar[i], slot))
+	entries.append(_entry("dodge", {"icon": SkillIcons.texture(player.job.mobility), "group": 2}))
+	entries.append(_entry("boost", {"icon": SkillIcons.texture("boost"), "group": 2}))
 	configure(entries)
+
+
+func _entry(input: String, extra: Dictionary) -> Dictionary:
+	var entry := {"action": input}
+	entry.merge(InputSetup.labels(input))
+	entry.merge(extra, true)
+	return entry
 
 
 func _place() -> void:
@@ -147,11 +149,11 @@ func _process(_delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	var combatant := player.combatant
-	for i in mini(player.skills.size(), Player.SKILL_SLOTS):
-		var slot: SkillSlot = slots.get("skill_%d" % (i + 1))
-		if slot == null:
-			continue
+	for i in player.hotbar.size():
+		var slot: SkillSlot = slots.get(player.hotbar[i])
 		var skill := player.skills[i]
+		if slot == null or skill == null:
+			continue
 		slot.set_cooldown(player.cooldowns.get(skill.id, 0.0), skill.cooldown)
 		slot.set_affordable(combatant.can_pay(skill.sp_cost))
 	if slots.has("dodge"):

@@ -96,7 +96,9 @@ func bind(hero_player: Player) -> void:
 	player = hero_player
 	var hero := player.hero
 	var color := Color.html(player.job.resource.color)
-	_portrait.show_sprite("heroes/%s_%s_%d" % [hero.job_id, hero.appearance.body, hero.appearance.hair_style], HeroLook.palette(hero))
+	_portrait.anim = HeroLook.anim(hero, "idle")
+	_portrait.show_sprite("heroes/%s_%s_%d" % [hero.job_id, hero.appearance.body, hero.appearance.hair_style], HeroLook.palette(hero),
+		HeroLook.weapon_sheet(hero), HeroLook.weapon_palette(hero.weapon_for(App.catalog.get_job(hero.job_id))))
 	_portrait.direction = PORTRAIT_DIRECTION
 	_backdrop.modulate = color.lerp(Color(0.5, 0.5, 0.55), 0.35)
 	_sp.set_fill(color)

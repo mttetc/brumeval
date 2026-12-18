@@ -201,8 +201,21 @@ func _end_talk() -> void:
 	player.input_enabled = true
 
 
+## Multiplie la chance de butin (outil de test : --loot la met à 100 %).
+static var loot_bonus: float = 1.0
+
+
 func _on_enemy_defeated(enemy: Actor) -> void:
 	var definition := (enemy as Enemy).definition
+	var weapon_id := App.heroes.weapon_drop(App.session.hero, randf(), randf(), definition.weapon_drop * loot_bonus)
+	if not weapon_id.is_empty():
+		var away := enemy.global_position - player.global_position
+		away.y = 0.0
+		var land := enemy.global_position + (away.normalized() if away.length() > 0.1 else Vector3.FORWARD) * 0.9
+		if level.terrain != null:
+			land = level.terrain.on_ground(land)
+		var drop := WeaponDrop.spawn(level, enemy.global_position + Vector3.UP * 0.6, land, weapon_id, CameraRig.PITCH)
+		drop.picked.connect(_on_weapon_picked)
 	var gained := App.heroes.grant_experience(App.session.hero, definition.experience)
 	if gained > 0:
 		player.reload_moveset()
@@ -210,6 +223,14 @@ func _on_enemy_defeated(enemy: Actor) -> void:
 		hud.toast("Niveau %d !  +%d point de talent" % [App.session.hero.level, gained])
 		Fx.element(director, player.global_position, "light", 1.4)
 		Sfx.play_ui("level_up")
+
+
+func _on_weapon_picked(weapon_id: String) -> void:
+	var weapon := App.catalog.get_weapon(weapon_id)
+	var held := App.session.hero.weapon_id == weapon_id
+	if CombatDirector.log_hits:
+		print("[butin] %s %s" % [weapon_id, "en main" if held else "ramassée"])
+	hud.toast("%s %s" % [weapon.name, "en main" if held else "ramassée"], Color(0.95, 0.85, 0.6))
 
 
 func _on_player_defeated() -> void:

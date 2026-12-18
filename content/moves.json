@@ -1,0 +1,22 @@
+[
+	{ "id": "idle", "frames": 4, "fps": 5, "loop": true },
+	{ "id": "walk", "frames": 8, "fps": 11, "loop": true },
+	{ "id": "run", "frames": 8, "fps": 15, "loop": true },
+	{ "id": "swim", "frames": 8, "fps": 8, "loop": true },
+	{ "id": "hurt", "frames": 2, "fps": 8 },
+	{ "id": "dash", "frames": 3, "fps": 14, "trail": "thrust", "sound": "swing" },
+	{ "id": "slash_a", "frames": 4, "fps": 14, "trail": "arc_right", "sound": "swing" },
+	{ "id": "slash_b", "frames": 4, "fps": 14, "trail": "arc_left", "sound": "swing" },
+	{ "id": "thrust", "frames": 4, "fps": 12, "trail": "thrust", "sound": "swing" },
+	{ "id": "heavy", "frames": 5, "fps": 10, "windup": 2, "trail": "overhead", "sound": "swing" },
+	{ "id": "spin", "frames": 6, "fps": 16, "trail": "spin", "sound": "swing" },
+	{ "id": "cast", "frames": 4, "fps": 10, "windup": 1, "sound": "cast" },
+	{ "id": "shoot", "frames": 4, "fps": 12, "windup": 2, "sound": "shoot" },
+	{ "id": "shoot_up", "frames": 4, "fps": 12, "windup": 2, "sound": "shoot" },
+	{ "id": "mace_a", "frames": 5, "fps": 14, "trail": "overhead", "sound": "swing" },
+	{ "id": "mace_b", "frames": 5, "fps": 14, "trail": "arc_left", "sound": "swing" },
+	{ "id": "mace_c", "frames": 6, "fps": 14, "windup": 1, "trail": "overhead", "sound": "swing" },
+	{ "id": "staff_a", "frames": 6, "fps": 16, "trail": "overhead", "sound": "swing" },
+	{ "id": "staff_point", "frames": 4, "fps": 12, "sound": "cast" },
+	{ "id": "staff_slam", "frames": 5, "fps": 11, "windup": 1, "sound": "cast" }
+]

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from sdf import box, capsule, cone, ellipsoid, frame_from_axis, rot_x, rot_y, sphere
+from sdf import box, capsule, cone, ellipsoid, rot_x, rot_y, sphere
 
 L_UPPER, L_FORE = 6.0, 5.6
 L_THIGH, L_SHIN = 8.4, 7.6
@@ -44,6 +44,10 @@ class Pose:
     feet: dict = field(default_factory=lambda: {"l": v(2.6, 2.4, 0.3), "r": v(-2.6, 2.4, 0.3)})
     weapon_dir: np.ndarray = field(default_factory=lambda: v(-0.35, -0.55, 0.76))
     bow_draw: float = 0.0
+    # Prise sur une arme longue : distance de la main au pied (None = prise habituelle).
+    grip: float | None = None
+    # Arme rangée (au côté, à la ceinture, dans le dos) : hors combat, et à la nage.
+    sheathed: bool = False
     # Traîne des cheveux et des capes, dans le repère du modèle.
     sway: np.ndarray = field(default_factory=lambda: v(0.0, 0.0, 0.0))
 
@@ -198,58 +202,8 @@ def _rot_z(deg):
 
 
 # --- Armes -----------------------------------------------------------------
-
-def sword(hand, d, s=1.0) -> list:
-    f = frame_from_axis(d)
-    return [
-        capsule(hand - d * 1.8 * s, hand + d * 1.6 * s, 0.75 * s, "leather", group="weapon"),
-        sphere(hand - d * 2.2 * s, 0.9 * s, "gold", group="weapon"),
-        box(hand + d * 2.2 * s, (2.3 * s, 0.5 * s, 0.6 * s), "gold", rot=f, round=0.2, group="weapon"),
-        box(hand + d * 9.4 * s, (0.75 * s, 6.8 * s, 0.3 * s), "blade", rot=f, round=0.15, group="weapon"),
-        cone(hand + d * 16.0 * s, hand + d * 17.8 * s, 0.75 * s, 0.05, "blade", squash=(1.0, 0.4), group="weapon"),
-    ]
-
-
-def staff(hand, d, s=1.0) -> list:
-    return [
-        capsule(hand - d * 10.0 * s, hand + d * 13.5 * s, 0.75 * s, "wood", group="weapon"),
-        capsule(hand + d * 12.8 * s, hand + d * 13.8 * s, 1.15 * s, "gold", group="weapon"),
-        ellipsoid(hand + d * 15.8 * s, (1.7 * s, 2.2 * s, 1.7 * s), "gem", rot=frame_from_axis(d), group="gem"),
-        capsule(hand + d * 14.0 * s, hand + d * 17.4 * s, 0.45 * s, "gold", group="weapon"),
-    ]
-
-
-def mace(hand, d, s=1.0) -> list:
-    f = frame_from_axis(d)
-    head = hand + d * 7.4 * s
-    prims = [
-        capsule(hand - d * 1.8 * s, hand + d * 6.0 * s, 0.75 * s, "wood", group="weapon"),
-        capsule(hand + d * 5.4 * s, hand + d * 6.2 * s, 1.1 * s, "gold", group="weapon"),
-        sphere(head, 2.0 * s, "metal", group="mace_head", blend=0.5),
-    ]
-    for ang in (0, 90, 180, 270):
-        dirn = f @ (rot_y(ang) @ v(1, 0, 0))
-        prims.append(box(head + dirn * 1.6 * s, (1.0 * s, 1.6 * s, 0.35 * s), "metal", rot=f @ rot_y(ang), round=0.2, group="mace_head", blend=0.5))
-    return prims
-
-
-def bow(rig: Rig, hand, aim, draw: float, s=1.0) -> list:
-    up = unit(np.cross(np.cross(aim, rig.upper @ v(0, 1, 0)), aim))
-    if float(up @ v(0, 1, 0)) < 0:
-        up = -up
-    pts = []
-    for t in np.linspace(-1.0, 1.0, 7):
-        pts.append(hand + up * (t * 9.5 * s) - aim * ((t * t) * 2.6 * s) + aim * 0.6 * s)
-    prims = [capsule(pts[i], pts[i + 1], 0.7 * s, "wood", rb=0.7 * s, group="bow") for i in range(6)]
-    prims.append(capsule(hand - up * 1.4 * s, hand + up * 1.4 * s, 0.95 * s, "leather", group="bow"))
-    top, bottom = pts[0], pts[-1]
-    nock = rig.hand["r"] if draw > 0.2 else (top + bottom) / 2
-    prims.append(capsule(top, nock, 0.28 * s, "white", group="string"))
-    prims.append(capsule(nock, bottom, 0.28 * s, "white", group="string"))
-    if draw > 0.2:
-        prims.append(capsule(nock, hand + aim * 3.5 * s, 0.35 * s, "wood", group="arrow"))
-        prims.append(cone(hand + aim * 3.5 * s, hand + aim * 5.0 * s, 0.6 * s, 0.05, "metal", group="arrow"))
-    return prims
+# Les modèles d'armes sont dans weapons.py, décrits par content/weapons.json : le corps et
+# l'arme sont rendus sur deux planches séparées que le jeu superpose (voir build.py).
 
 
 # --- Tenues ----------------------------------------------------------------
@@ -325,23 +279,28 @@ def outfit_clerc(rig: Rig) -> tuple[dict, list]:
 
 
 OUTFITS = {"lame": outfit_lame, "arcaniste": outfit_arcaniste, "chasseur": outfit_chasseur, "clerc": outfit_clerc}
-WEAPONS = {"lame": "sword", "arcaniste": "staff", "chasseur": "bow", "clerc": "mace"}
 
 
-def build(job: str, build_id: str, hair_style: int, pose: Pose):
-    return build_custom(OUTFITS[job], build_id, hair_style, pose, WEAPONS[job])
+def build_body(job: str, build_id: str, hair_style: int, pose: Pose):
+    """Le corps seul (tenue, cheveux), sans l'arme : couche du dessous."""
+    return build_custom(OUTFITS[job], build_id, hair_style, pose)
+
+
+def build_weapon(item: dict, build_id: str, pose: Pose):
+    import weapons
+    return weapons.build(item, Rig(BUILDS[build_id], pose)), []
+
+
+def build(job: str, build_id: str, hair_style: int, pose: Pose, item: dict | None = None):
+    import content
+    import weapons
+    prims, eye_points = build_body(job, build_id, hair_style, pose)
+    item = item or content.weapon(content.job(job)["starting_weapon"])
+    return prims + weapons.build(item, Rig(BUILDS[build_id], pose)), eye_points
 
 
 def build_custom(outfit, build_id: str, hair_style: int, pose: Pose, kind: str = "none"):
     rig = Rig(BUILDS[build_id], pose)
     mats, prims = outfit(rig)
     prims = body(rig, mats) + prims + (hair(rig, hair_style) if hair_style >= 0 else [])
-    if kind == "sword":
-        prims += sword(rig.hand["r"], rig.weapon_dir, rig.s)
-    elif kind == "staff":
-        prims += staff(rig.hand["r"], rig.weapon_dir, rig.s)
-    elif kind == "mace":
-        prims += mace(rig.hand["r"], rig.weapon_dir, rig.s)
-    elif kind == "bow":
-        prims += bow(rig, rig.hand["l"], rig.weapon_dir, pose.bow_draw, rig.s)
     return prims, eyes(rig)

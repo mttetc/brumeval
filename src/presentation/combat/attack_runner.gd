@@ -9,7 +9,6 @@ signal finished(spec: AttackSpec)
 enum Phase { IDLE, WINDUP, STRIKE }
 
 ## Images d'anticipation des planches de héros : la frappe démarre après elles.
-const HERO_WINDUP_FRAMES := {"heavy": 2, "shoot": 2, "cast": 1}
 
 var actor: Actor
 var spec: AttackSpec
@@ -91,8 +90,12 @@ func _duration() -> float:
 	return float(_p.get("duration", 0.4))
 
 
+func _role() -> String:
+	return String(_p.get("anim", "attack"))
+
+
 func _begin_windup() -> void:
-	var anim := String(_p.get("anim", "attack"))
+	var anim := actor.anim_for(_role())
 	if actor.team == 0:
 		if actor.sprite.has_anim(anim):
 			actor.sprite.hold(anim, 0)
@@ -108,9 +111,10 @@ func _begin_strike() -> void:
 	if _telegraph != null:
 		_telegraph.queue_free()
 		_telegraph = null
-	var anim := String(_p.get("anim", "attack"))
+	var anim := actor.anim_for(_role())
+	var move := actor.move_for(_role())
 	if actor.sprite.has_anim(anim):
-		var start := int(HERO_WINDUP_FRAMES.get(anim, 0)) if actor.team == 0 and _windup() > 0.0 else 0
+		var start := move.windup_frame if move != null and actor.team == 0 and _windup() > 0.0 else 0
 		actor.sprite.play(anim, true)
 		actor.sprite.frame = mini(start, actor.sprite.frame_count() - 1)
 		var info: Dictionary = actor.sprite.layout["anims"][anim]
@@ -118,23 +122,24 @@ func _begin_strike() -> void:
 		actor.sprite.speed_scale = maxf(natural / maxf(_duration() * 0.9, 0.05), 0.3)
 	if _p.has("trail") or _p.has("arc"):
 		var sweep := maxf(float(_active()[1]) - float(_active()[0]), 0.08)
-		SlashTrail.spawn(actor, anim, aim, _p, sweep, float(_active()[0]))
-	Sfx.play_at(String(_p.get("sound", _swing_sound(anim))), actor.global_position)
+		SlashTrail.spawn(actor, move.trail if move != null else "", aim, _p, sweep, float(_active()[0]))
+	Sfx.play_at(String(_p.get("sound", _swing_sound(move))), actor.global_position)
 
 
 ## Le souffle du geste : celui de la famille d'arme du héros (épée, bâton, masse...),
 ## plus ample pour un coup lourd ; la corde pour un tir, le scintillement pour un sort.
-func _swing_sound(anim: String) -> String:
-	if anim == "cast":
-		return "cast"
-	if anim in ["shoot", "shoot_up"]:
-		return "shoot"
+func _swing_sound(move: MoveDefinition) -> String:
+	var kind := move.sound if move != null else ""
+	if kind in ["cast", "shoot"]:
+		return kind
 	if actor.team == 1:
 		return "enemy_attack"
 	var family := actor.weapon_family()
-	if spec.kind == AttackSpec.Kind.HEAVY and Sfx.has("swing_%s_heavy" % family):
-		return "swing_%s_heavy" % family
-	return "swing_" + family if Sfx.has("swing_" + family) else "swing"
+	if family == null:
+		return "swing"
+	if spec.kind == AttackSpec.Kind.HEAVY and not family.sound("swing_heavy").is_empty():
+		return family.sound("swing_heavy")
+	return family.sound("swing", "swing")
 
 
 func _physics_process(delta: float) -> void:

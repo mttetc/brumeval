@@ -15,7 +15,8 @@ import numpy as np
 from PIL import Image
 
 import humanoid
-from anims import ANIMS, JOB_ANIMS, pose_for
+import content
+from anims import pose_for
 from palette import JOB_COLORS, build_palette
 from render import MATERIALS, Camera, colorize, render
 from sdf import Scene
@@ -24,8 +25,12 @@ SCALE = 4
 cam = Camera()
 
 
-def tile(job, build_id, style, anim, index, direction):
-    pose = pose_for(anim, index, humanoid.WEAPONS[job])
+def clip_named(job, name):
+    return next(c for c in content.job_clips(job) if c.name == name)
+
+
+def tile(job, build_id, style, clip, index, direction):
+    pose = pose_for(clip.move, index, clip.grip, clip.sheathed)
     prims, eye_pts = humanoid.build(job, build_id, style, pose)
     frame = render(Scene(prims, MATERIALS), direction * 45.0, cam, eyes=eye_pts)
     return colorize(frame, build_palette(JOB_COLORS[job]))
@@ -45,13 +50,13 @@ out = sys.argv[1]
 rows = []
 if sys.argv[2] == "--anims":
     job, build_id, style, direction = sys.argv[3].split(":")
-    for anim in JOB_ANIMS[job]:
-        rows.append(np.concatenate([tile(job, build_id, int(style), anim, i, int(direction)) for i in range(ANIMS[anim][0])], axis=1))
+    for clip in content.job_clips(job):
+        rows.append(np.concatenate([tile(job, build_id, int(style), clip, i, int(direction)) for i in range(clip.frames)], axis=1))
 else:
     for spec in sys.argv[2:]:
         job, build_id, style, *rest = spec.split(":")
-        anim = rest[0] if rest else "idle"
+        clip = clip_named(job, rest[0] if rest else content.job(job)["weapon_families"][0] + "/idle")
         index = int(rest[1]) if len(rest) > 1 else 0
-        rows.append(np.concatenate([tile(job, build_id, int(style), anim, index, k) for k in range(8)], axis=1))
+        rows.append(np.concatenate([tile(job, build_id, int(style), clip, index, k) for k in range(8)], axis=1))
 save(rows, out)
 print(f"{out} {time.time() - t0:.1f}s")

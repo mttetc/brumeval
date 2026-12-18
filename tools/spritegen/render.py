@@ -242,10 +242,20 @@ def colorize(frame: Frame, palette: dict[int, np.ndarray]) -> np.ndarray:
     return rgba
 
 
+# Profondeur codée dans le vert : distance le long du rayon de la caméra, en pixels,
+# autour de DEPTH_ZERO, DEPTH_SCALE codes par pixel (de -42 à +42 pixels). Le jeu
+# superpose ainsi les couches (corps, arme) pixel par pixel : la plus proche l'emporte.
+DEPTH_ZERO = 80.0
+DEPTH_SCALE = 3.0
+
+
 def encode_indexed(frame: Frame) -> np.ndarray:
-    """Image RGBA (H, W, 4) : rouge = matériau * 16 + ton, alpha = couverture."""
+    """Image RGBA (H, W, 4) : rouge = matériau * 16 + ton, vert = profondeur (1 = le plus
+    proche, 255 = le plus loin), alpha = couverture."""
     H, W = frame.material.shape
     rgba = np.zeros((H, W, 4), np.uint8)
     rgba[..., 0] = (frame.material * 16 + frame.tone).astype(np.uint8)
+    depth = np.clip(np.round(128.0 + (frame.depth - DEPTH_ZERO) * DEPTH_SCALE), 1, 255)
+    rgba[..., 1] = np.where(frame.alpha, depth, 0).astype(np.uint8)
     rgba[..., 3] = np.where(frame.alpha, 255, 0)
     return rgba

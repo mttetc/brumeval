@@ -9,56 +9,92 @@
 	],
 	"directions": 8,
 	"anims": {
-		"idle": {
+		"sheathed/idle": {
 			"row": 0,
 			"frames": 4,
 			"fps": 5,
 			"loop": true
 		},
-		"walk": {
+		"sheathed/walk": {
 			"row": 8,
 			"frames": 8,
 			"fps": 11,
 			"loop": true
 		},
-		"run": {
+		"sheathed/run": {
 			"row": 16,
 			"frames": 8,
 			"fps": 15,
 			"loop": true
 		},
-		"swim": {
+		"sheathed/swim": {
 			"row": 24,
 			"frames": 8,
 			"fps": 8,
 			"loop": true
 		},
-		"hurt": {
+		"sheathed/hurt": {
 			"row": 32,
 			"frames": 2,
 			"fps": 8,
 			"loop": false
 		},
-		"dash": {
+		"sheathed/dash": {
 			"row": 40,
 			"frames": 3,
 			"fps": 14,
 			"loop": false
 		},
-		"slash_a": {
+		"staff/idle": {
 			"row": 48,
 			"frames": 4,
-			"fps": 14,
-			"loop": false
+			"fps": 5,
+			"loop": true
 		},
-		"slash_b": {
+		"staff/walk": {
 			"row": 56,
-			"frames": 4,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"staff/run": {
+			"row": 64,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"staff/hurt": {
+			"row": 72,
+			"frames": 2,
+			"fps": 8,
+			"loop": false
+		},
+		"staff/dash": {
+			"row": 80,
+			"frames": 3,
 			"fps": 14,
 			"loop": false
 		},
-		"cast": {
-			"row": 64,
+		"staff/strike_1": {
+			"row": 88,
+			"frames": 6,
+			"fps": 16,
+			"loop": false
+		},
+		"staff/bolt": {
+			"row": 96,
+			"frames": 4,
+			"fps": 12,
+			"loop": false
+		},
+		"staff/area": {
+			"row": 104,
+			"frames": 5,
+			"fps": 11,
+			"loop": false
+		},
+		"staff/cast": {
+			"row": 112,
 			"frames": 4,
 			"fps": 10,
 			"loop": false

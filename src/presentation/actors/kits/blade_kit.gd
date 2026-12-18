@@ -42,7 +42,7 @@ func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
 		charging = true
 		charge_time = 0.0
 		level = 1
-		player.sprite.hold("heavy", 0)
+		player.sprite.hold(player.anim_for("heavy"), 0)
 		_level_fx()
 	elif released and charging:
 		_release()
@@ -62,7 +62,7 @@ func tick(delta: float) -> void:
 		if reached > level:
 			level = reached
 			_level_fx()
-		player.sprite.hold("heavy", 0)
+		player.sprite.hold(player.anim_for("heavy"), 0)
 		var pulse := 0.5 + 0.5 * sin(charge_time * (10.0 + level * 6.0))
 		player.sprite.set_emission(0.15 + 0.2 * level + 0.15 * pulse)
 		_pull_timer -= delta

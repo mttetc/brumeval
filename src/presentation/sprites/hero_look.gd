@@ -18,6 +18,29 @@ static func palette_for(job_id: String, look: Appearance) -> ImageTexture:
 	return SpriteLibrary.palette(App.catalog.get_palette("jobs", job_id), App.catalog.get_materials(), overrides)
 
 
+static func anim(hero: Hero, role: String) -> String:
+	return job_anim(hero.job_id, App.heroes.family_of(hero), role)
+
+
+static func job_anim(job_id: String, family: WeaponFamily, role: String) -> String:
+	if family == null:
+		family = App.catalog.get_weapon_family(App.catalog.get_job(job_id).weapon_families[0])
+	return family.anim(role)
+
+
+## Planche de l'arme tenue par ce héros (même carrure que son corps).
+static func weapon_sheet(hero: Hero) -> String:
+	return weapon_sheet_for(hero.weapon_for(App.catalog.get_job(hero.job_id)), hero.appearance.body)
+
+
+static func weapon_sheet_for(weapon_id: String, body: String) -> String:
+	return "weapons/%s_%s" % [weapon_id, body]
+
+
+static func weapon_palette(weapon_id: String) -> Texture2D:
+	return SpriteLibrary.cached_palette("weapon:" + weapon_id, App.catalog.get_palette("weapons", weapon_id), App.catalog.get_materials())
+
+
 static func _pick(overrides: Dictionary, material: String, choices: Array, index: int) -> void:
 	if index >= 0 and index < choices.size():
 		overrides[material] = choices[index]["ramp"]

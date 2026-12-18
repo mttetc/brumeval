@@ -1,0 +1,109 @@
+{
+	"frame": [
+		64,
+		72
+	],
+	"origin": [
+		32.0,
+		66.0
+	],
+	"directions": 8,
+	"anims": {
+		"sheathed/idle": {
+			"row": 0,
+			"frames": 4,
+			"fps": 5,
+			"loop": true
+		},
+		"sheathed/walk": {
+			"row": 8,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"sheathed/run": {
+			"row": 16,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"sheathed/swim": {
+			"row": 24,
+			"frames": 8,
+			"fps": 8,
+			"loop": true
+		},
+		"sheathed/hurt": {
+			"row": 32,
+			"frames": 2,
+			"fps": 8,
+			"loop": false
+		},
+		"sheathed/dash": {
+			"row": 40,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"mace/idle": {
+			"row": 48,
+			"frames": 4,
+			"fps": 5,
+			"loop": true
+		},
+		"mace/walk": {
+			"row": 56,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"mace/run": {
+			"row": 64,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"mace/hurt": {
+			"row": 72,
+			"frames": 2,
+			"fps": 8,
+			"loop": false
+		},
+		"mace/dash": {
+			"row": 80,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"mace/strike_1": {
+			"row": 88,
+			"frames": 5,
+			"fps": 14,
+			"loop": false
+		},
+		"mace/strike_2": {
+			"row": 96,
+			"frames": 5,
+			"fps": 14,
+			"loop": false
+		},
+		"mace/strike_3": {
+			"row": 104,
+			"frames": 6,
+			"fps": 14,
+			"loop": false
+		},
+		"mace/heavy": {
+			"row": 112,
+			"frames": 6,
+			"fps": 14,
+			"loop": false
+		},
+		"mace/cast": {
+			"row": 120,
+			"frames": 4,
+			"fps": 10,
+			"loop": false
+		}
+	}
+}

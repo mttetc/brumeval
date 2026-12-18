@@ -12,6 +12,7 @@ const INSET := 8.0
 const STRIP := 16.0
 const KEY_COLOR := Color(0.98, 0.86, 0.55)
 const DIM := Color(0.42, 0.42, 0.5)
+const EMPTY := Color(1.0, 1.0, 1.0, 0.45)
 const REFUSED := Color(1.0, 0.45, 0.38)
 const COST := Color(0.98, 0.95, 0.86)
 
@@ -108,6 +109,8 @@ func setup(entry: Dictionary) -> void:
 	_cost.text = str(cost) if cost > 0 else ""
 	_cost.add_theme_color_override("font_color", COST)
 	_cost.add_theme_color_override("font_outline_color", cost_color.darkened(0.55))
+	if entry.get("empty", false):
+		modulate = EMPTY
 	show_keys("mouse")
 
 

@@ -2,25 +2,25 @@
 	{
 		"id": "slime", "name": "Gelée des brumes", "level": 1,
 		"stats": { "max_hp": 190, "attack": 18, "magic": 8, "defense": 8, "resistance": 12, "speed": 8 },
-		"shield": 2, "weaknesses": ["sword", "fire"], "attacks": ["slime_bump"], "experience": 14,
+		"shield": 2, "weaknesses": ["sword", "fire"], "attacks": ["slime_bump"], "experience": 14, "weapon_drop": 0.06,
 		"presentation": { "sprite": "slime", "radius": 0.45, "move_speed": 1.6, "aggro": 7.0, "attack_range": 2.6 }
 	},
 	{
 		"id": "wolf", "name": "Loup de brume", "level": 2,
 		"stats": { "max_hp": 240, "attack": 24, "magic": 6, "defense": 10, "resistance": 8, "speed": 22 },
-		"shield": 3, "weaknesses": ["bow", "fire", "staff"], "attacks": ["wolf_bite"], "experience": 22,
+		"shield": 3, "weaknesses": ["bow", "fire", "staff"], "attacks": ["wolf_bite"], "experience": 22, "weapon_drop": 0.1,
 		"presentation": { "sprite": "wolf", "radius": 0.5, "move_speed": 4.2, "aggro": 9.0, "attack_range": 3.4 }
 	},
 	{
 		"id": "wisp", "name": "Feu follet", "level": 2,
 		"stats": { "max_hp": 150, "attack": 8, "magic": 22, "defense": 6, "resistance": 18, "speed": 16 },
-		"shield": 3, "weaknesses": ["ice", "light", "staff"], "attacks": ["wisp_flame"], "experience": 20,
+		"shield": 3, "weaknesses": ["ice", "light", "staff"], "attacks": ["wisp_flame"], "experience": 20, "weapon_drop": 0.1,
 		"presentation": { "sprite": "wisp", "radius": 0.4, "move_speed": 2.4, "aggro": 10.0, "attack_range": 7.0, "keep_distance": 5.0, "floats": true }
 	},
 	{
 		"id": "golem", "name": "Gardien moussu", "level": 5, "boss": true,
 		"stats": { "max_hp": 2600, "attack": 34, "magic": 10, "defense": 22, "resistance": 16, "speed": 6 },
-		"shield": 8, "weaknesses": ["axe", "staff", "ice", "lightning"], "attacks": ["golem_slam", "golem_sweep"], "experience": 320,
+		"shield": 8, "weaknesses": ["axe", "staff", "ice", "lightning"], "attacks": ["golem_slam", "golem_sweep"], "experience": 320, "weapon_drop": 1.0,
 		"presentation": { "sprite": "golem", "radius": 1.1, "move_speed": 1.3, "aggro": 12.0, "attack_range": 3.6 }
 	}
 ]

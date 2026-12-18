@@ -6,9 +6,9 @@ var id: String
 var name: String
 var title: String
 var description: String
-var weapon: String
-## Famille d'arme (épée, bâton, masse, arc, dague...) ; `weapon` est son type de dégâts.
-var weapon_family: String
+## Arme équipée au départ (identifiant de content/weapons.json).
+var starting_weapon: String
+var weapon_families: Array[String] = []
 var base_stats: Stats
 ## Gain de statistiques par niveau.
 var growth: Stats
@@ -25,14 +25,18 @@ var mobility: String = "roll"
 var signature: String = ""
 
 
+func can_wield(weapon: WeaponDefinition) -> bool:
+	return weapon != null and weapon.family in weapon_families
+
+
 static func from_dict(data: Dictionary) -> JobDefinition:
 	var job := JobDefinition.new()
 	job.id = data["id"]
 	job.name = data.get("name", job.id)
 	job.title = data.get("title", "")
 	job.description = data.get("description", "")
-	job.weapon = data.get("weapon", "sword")
-	job.weapon_family = data.get("weapon_family", job.weapon)
+	job.starting_weapon = data.get("starting_weapon", "")
+	job.weapon_families.assign(data.get("weapon_families", []))
 	job.base_stats = Stats.from_dict(data.get("base_stats", {}))
 	job.growth = Stats.from_dict(data.get("growth", {}))
 	job.combo.assign(data.get("combo", []))

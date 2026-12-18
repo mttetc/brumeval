@@ -133,5 +133,16 @@ transposition, filtrage et superposition de ces prises.
 | `unlock.ogg` | talent appris | Music Jingles / jingles_pizzi_16.ogg |
 | `level_up.ogg` | niveau gagné | Music Jingles / jingles_pizzi_2.ogg |
 | `coins.ogg` | pièces ramassées | RPG Audio / handle_coins.ogg |
+| `loot_drop.ogg` | arme lâchée par un ennemi : elle tombe et sonne au sol | RPG Audio / metal_pot_2.ogg + RPG Audio / drop_leather.ogg |
+| `loot_drop_v2.ogg` | arme lâchée par un ennemi : elle tombe et sonne au sol | RPG Audio / metal_pot_3.ogg + RPG Audio / drop_leather.ogg |
+| `draw_blade.ogg` | lame tirée du fourreau | RPG Audio / draw_knife_1.ogg |
+| `draw_blade_v2.ogg` | lame tirée du fourreau | RPG Audio / draw_knife_2.ogg |
+| `draw_blade_v3.ogg` | lame tirée du fourreau | RPG Audio / draw_knife_3.ogg |
+| `draw_gear.ogg` | arme décrochée de la ceinture ou du dos | RPG Audio / belt_handle_1.ogg + RPG Audio / cloth_2.ogg |
+| `draw_gear_v2.ogg` | arme décrochée de la ceinture ou du dos | RPG Audio / belt_handle_2.ogg + RPG Audio / cloth_3.ogg |
+| `sheathe.ogg` | arme rangée | RPG Audio / cloth_belt.ogg + RPG Audio / metal_latch.ogg |
+| `sheathe_v2.ogg` | arme rangée | RPG Audio / cloth_belt_2.ogg + RPG Audio / metal_latch.ogg |
+| `equip.ogg` | arme ramassée et empoignée : on la tire, la poignée claque dans la main | RPG Audio / draw_knife_1.ogg + RPG Audio / belt_handle_1.ogg |
+| `equip_v2.ogg` | arme ramassée et empoignée : on la tire, la poignée claque dans la main | RPG Audio / draw_knife_2.ogg + RPG Audio / belt_handle_2.ogg |
 
 Alias employés par le code : `swing` → `swing_sword`, `swing_heavy` → `swing_sword_heavy`, `hit` → `hit_sword`.

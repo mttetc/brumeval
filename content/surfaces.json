@@ -1,0 +1,8 @@
+[
+	{ "id": "wood", "stick_depth": 0.2, "stick_sound": "stick_wood", "thud_sound": "thud_wood" },
+	{ "id": "soft", "stick_depth": 0.3, "stick_sound": "stick_ground", "thud_sound": "thud_ground" },
+	{ "id": "ground", "stick_depth": 0.3, "stick_sound": "stick_ground", "thud_sound": "thud_ground" },
+	{ "id": "stone", "stick_depth": 0.07, "stick_sound": "stick_stone", "thud_sound": "thud_stone" },
+	{ "id": "metal", "stick_depth": 0.0, "stick_sound": "stick_stone", "thud_sound": "thud_stone", "glances": true },
+	{ "id": "water", "stick_depth": 0.0, "stick_sound": "stick_water", "thud_sound": "stick_water" }
+]

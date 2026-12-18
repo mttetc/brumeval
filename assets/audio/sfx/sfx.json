@@ -1353,6 +1353,126 @@
 					]
 				}
 			]
+		},
+		"loot_drop": {
+			"note": "arme lâchée par un ennemi : elle tombe et sonne au sol",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "loot_drop.ogg",
+					"seconds": 0.44,
+					"layers": [
+						"RPG Audio / metal_pot_2.ogg",
+						"RPG Audio / drop_leather.ogg"
+					]
+				},
+				{
+					"file": "loot_drop_v2.ogg",
+					"seconds": 0.43,
+					"layers": [
+						"RPG Audio / metal_pot_3.ogg",
+						"RPG Audio / drop_leather.ogg"
+					]
+				}
+			]
+		},
+		"draw_blade": {
+			"note": "lame tirée du fourreau",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "draw_blade.ogg",
+					"seconds": 0.37,
+					"layers": [
+						"RPG Audio / draw_knife_1.ogg"
+					]
+				},
+				{
+					"file": "draw_blade_v2.ogg",
+					"seconds": 0.37,
+					"layers": [
+						"RPG Audio / draw_knife_2.ogg"
+					]
+				},
+				{
+					"file": "draw_blade_v3.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"RPG Audio / draw_knife_3.ogg"
+					]
+				}
+			]
+		},
+		"draw_gear": {
+			"note": "arme décrochée de la ceinture ou du dos",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "draw_gear.ogg",
+					"seconds": 0.33,
+					"layers": [
+						"RPG Audio / belt_handle_1.ogg",
+						"RPG Audio / cloth_2.ogg"
+					]
+				},
+				{
+					"file": "draw_gear_v2.ogg",
+					"seconds": 0.46,
+					"layers": [
+						"RPG Audio / belt_handle_2.ogg",
+						"RPG Audio / cloth_3.ogg"
+					]
+				}
+			]
+		},
+		"sheathe": {
+			"note": "arme rangée",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "sheathe.ogg",
+					"seconds": 0.7,
+					"layers": [
+						"RPG Audio / cloth_belt.ogg",
+						"RPG Audio / metal_latch.ogg"
+					]
+				},
+				{
+					"file": "sheathe_v2.ogg",
+					"seconds": 0.56,
+					"layers": [
+						"RPG Audio / cloth_belt_2.ogg",
+						"RPG Audio / metal_latch.ogg"
+					]
+				}
+			]
+		},
+		"equip": {
+			"note": "arme ramassée et empoignée : on la tire, la poignée claque dans la main",
+			"ui": true,
+			"variants": 2,
+			"files": [
+				{
+					"file": "equip.ogg",
+					"seconds": 0.38,
+					"layers": [
+						"RPG Audio / draw_knife_1.ogg",
+						"RPG Audio / belt_handle_1.ogg"
+					]
+				},
+				{
+					"file": "equip_v2.ogg",
+					"seconds": 0.56,
+					"layers": [
+						"RPG Audio / draw_knife_2.ogg",
+						"RPG Audio / belt_handle_2.ogg"
+					]
+				}
+			]
 		}
 	}
 }

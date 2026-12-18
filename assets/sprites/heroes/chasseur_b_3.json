@@ -9,56 +9,86 @@
 	],
 	"directions": 8,
 	"anims": {
-		"idle": {
+		"sheathed/idle": {
 			"row": 0,
 			"frames": 4,
 			"fps": 5,
 			"loop": true
 		},
-		"walk": {
+		"sheathed/walk": {
 			"row": 8,
 			"frames": 8,
 			"fps": 11,
 			"loop": true
 		},
-		"run": {
+		"sheathed/run": {
 			"row": 16,
 			"frames": 8,
 			"fps": 15,
 			"loop": true
 		},
-		"swim": {
+		"sheathed/swim": {
 			"row": 24,
 			"frames": 8,
 			"fps": 8,
 			"loop": true
 		},
-		"hurt": {
+		"sheathed/hurt": {
 			"row": 32,
 			"frames": 2,
 			"fps": 8,
 			"loop": false
 		},
-		"dash": {
+		"sheathed/dash": {
 			"row": 40,
 			"frames": 3,
 			"fps": 14,
 			"loop": false
 		},
-		"shoot": {
+		"bow/idle": {
 			"row": 48,
 			"frames": 4,
-			"fps": 12,
+			"fps": 5,
+			"loop": true
+		},
+		"bow/walk": {
+			"row": 56,
+			"frames": 8,
+			"fps": 11,
+			"loop": true
+		},
+		"bow/run": {
+			"row": 64,
+			"frames": 8,
+			"fps": 15,
+			"loop": true
+		},
+		"bow/hurt": {
+			"row": 72,
+			"frames": 2,
+			"fps": 8,
 			"loop": false
 		},
-		"shoot_up": {
-			"row": 56,
+		"bow/dash": {
+			"row": 80,
+			"frames": 3,
+			"fps": 14,
+			"loop": false
+		},
+		"bow/shoot": {
+			"row": 88,
 			"frames": 4,
 			"fps": 12,
 			"loop": false
 		},
-		"slash_a": {
-			"row": 64,
+		"bow/shoot_up": {
+			"row": 96,
+			"frames": 4,
+			"fps": 12,
+			"loop": false
+		},
+		"bow/strike_1": {
+			"row": 104,
 			"frames": 4,
 			"fps": 14,
 			"loop": false

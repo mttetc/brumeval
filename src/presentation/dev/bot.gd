@@ -31,14 +31,24 @@ func _physics_process(delta: float) -> void:
 			Input.action_release(_holding)
 			_holding = ""
 		return
+	for action in ["move_left", "move_right", "move_up", "move_down", "sprint"]:
+		Input.action_release(action)
+	# Une arme au sol tout près : on va la ramasser avant de reprendre le combat.
+	for loot: Node3D in player.get_tree().get_nodes_in_group("loot"):
+		var to_loot := loot.global_position - player.global_position
+		to_loot.y = 0.0
+		if to_loot.length() < 10.0:
+			if to_loot.x < -0.2: Input.action_press("move_left")
+			if to_loot.x > 0.2: Input.action_press("move_right")
+			if to_loot.z < -0.2: Input.action_press("move_up")
+			if to_loot.z > 0.2: Input.action_press("move_down")
+			return
 	var target: Actor = null
 	for enemy in player.hostiles():
 		if enemy.definition.boss:
 			continue
 		if target == null or enemy.global_position.distance_to(player.global_position) < target.global_position.distance_to(player.global_position):
 			target = enemy
-	for action in ["move_left", "move_right", "move_up", "move_down", "sprint"]:
-		Input.action_release(action)
 	if target == null:
 		return
 	var to := target.global_position - player.global_position

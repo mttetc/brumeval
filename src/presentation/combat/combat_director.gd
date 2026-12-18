@@ -123,8 +123,9 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 		style = Fx.WEAK
 	Fx.number(self, head, str(int(result.amount)), style)
 	var element := String(p.get("element_fx", ""))
+	var family := attacker.weapon_family()
 	Fx.impact(self, at, Fx.color_for(spec.damage_type), 1.0 + result.boost_pips * 0.5 + (0.8 if result.critical else 0.0),
-		attacker.weapon_family() if element.is_empty() else "")
+		attacker.impact_style() if element.is_empty() else "")
 	if not element.is_empty():
 		Fx.element(self, at, element, 0.8)
 		Sfx.play_at(element, at, -3.0)
@@ -146,9 +147,8 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 	else:
 		# L'impact a la matière de l'arme : lame qui entaille, masse qui écrase,
 		# flèche qui se plante ; un sort élémentaire a déjà son propre son.
-		var family := attacker.weapon_family()
-		var hit := "hit_magic" if not element.is_empty() else "hit_" + family
-		Sfx.play_at(hit if Sfx.has(hit) else "hit", at, -4.0 if not element.is_empty() else 0.0)
+		var hit := "hit_magic" if not element.is_empty() else (family.sound("hit", "hit") if family != null else "hit")
+		Sfx.play_at(hit, at, -4.0 if not element.is_empty() else 0.0)
 		if result.critical:
 			Sfx.play_at("crit", at, -3.0)
 	if result.executed:

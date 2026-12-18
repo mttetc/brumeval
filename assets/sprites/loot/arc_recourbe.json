@@ -1,0 +1,19 @@
+{
+	"frame": [
+		64,
+		72
+	],
+	"origin": [
+		32.0,
+		66.0
+	],
+	"directions": 8,
+	"anims": {
+		"ground": {
+			"row": 0,
+			"frames": 1,
+			"fps": 1,
+			"loop": true
+		}
+	}
+}

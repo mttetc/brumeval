@@ -5,11 +5,14 @@
 """Génère les planches de sprites indexées et les palettes du jeu.
 
   uv run tools/spritegen/build.py            tout
-  uv run tools/spritegen/build.py heroes     une seule famille (heroes, npcs, creatures)
+  uv run tools/spritegen/build.py heroes     une seule famille (heroes, weapons, npcs, creatures)
   uv run tools/spritegen/build.py --quick    une coiffure et un corps par job, pour itérer
 
 Sorties :
-  assets/sprites/<famille>/<nom>.png   planche indexée (rouge = matériau * 16 + ton)
+  assets/sprites/<famille>/<nom>.png   planche indexée (rouge = matériau * 16 + ton, vert =
+                                       profondeur, pour superposer le corps et l'arme)
+  assets/sprites/weapons/<arme>_<carrure>.png   l'arme seule, mêmes gestes que le corps
+  assets/sprites/loot/<arme>.png        l'arme posée au sol (butin), une pose par direction
   assets/sprites/<famille>/<nom>.json  disposition : taille d'image, origine, animations
   content/palettes.json                rampes de couleurs par personnage et options du créateur
 """
@@ -27,7 +30,9 @@ from PIL import Image
 import anims
 import creatures
 import humanoid
+import content
 import npcs
+import weapons
 from color import ramp
 from palette import CONTRAST, DEFAULT, JOB_COLORS
 from render import MATERIALS, Camera, encode_indexed, render
@@ -57,19 +62,17 @@ def full_ramps(colors: dict) -> dict:
 
 
 def render_sheet(task):
-    family, name, frames_for, anim_list, camera = task
+    family, name, frames_for, tracks, camera = task
     cam = camera or Camera()
     layout = {"frame": [cam.width, cam.height], "origin": [cam.feet_x, cam.feet_y], "directions": DIRECTIONS, "anims": {}}
-    width = max(anims.ANIMS[a][0] if a in anims.ANIMS else creatures.ANIMS[a][0] for a in anim_list) * cam.width
+    width = max(track[1] for track in tracks) * cam.width
     rows = []
-    for anim in anim_list:
-        spec = anims.ANIMS.get(anim) or creatures.ANIMS[anim]
-        count, fps, loop = spec
-        layout["anims"][anim] = {"row": len(rows), "frames": count, "fps": fps, "loop": loop}
+    for track_name, count, fps, loop, key in tracks:
+        layout["anims"][track_name] = {"row": len(rows), "frames": count, "fps": fps, "loop": loop}
         for d in range(DIRECTIONS):
             row = np.zeros((cam.height, width, 4), np.uint8)
             for i in range(count):
-                prims, eyes = frames_for(anim, i)
+                prims, eyes = frames_for(key, i)
                 frame = render(Scene(prims, MATERIALS), d * 45.0, cam, eyes=eyes)
                 row[:, i * cam.width:(i + 1) * cam.width] = encode_indexed(frame)
             rows.append(row)
@@ -80,30 +83,72 @@ def render_sheet(task):
     return f"{family}/{name}"
 
 
+def clip_tracks(clips):
+    return [(clip.name, clip.frames, clip.fps, clip.loop, clip) for clip in clips]
+
+
+def named_tracks(names, table):
+    return [(name, *table[name], name) for name in names]
+
+
 class HeroFrames:
     def __init__(self, job, build_id, style):
         self.job, self.build_id, self.style = job, build_id, style
 
-    def __call__(self, anim, i):
-        return humanoid.build(self.job, self.build_id, self.style, anims.pose_for(anim, i, humanoid.WEAPONS[self.job]))
+    def __call__(self, clip, i):
+        return humanoid.build_body(self.job, self.build_id, self.style, anims.pose_for(clip.move, i, clip.grip, clip.sheathed))
+
+
+class WeaponFrames:
+    def __init__(self, item, build_id):
+        self.item, self.build_id = item, build_id
+
+    def __call__(self, clip, i):
+        return humanoid.build_weapon(self.item, self.build_id, anims.pose_for(clip.move, i, clip.grip, clip.sheathed))
+
+
+class LootFrames:
+    def __init__(self, item):
+        self.item = item
+
+    def __call__(self, key, i):
+        return weapons.ground(self.item), []
+
+
+def builds(quick: bool):
+    return ("a",) if quick else ("a", "b")
 
 
 def hero_tasks(quick: bool):
     tasks = []
-    for job in humanoid.OUTFITS:
-        for build_id in ("a",) if quick else ("a", "b"):
+    for job in content.jobs():
+        for build_id in builds(quick):
             for style in (0,) if quick else range(len(HAIR_STYLES)):
-                tasks.append(("heroes", f"{job}_{build_id}_{style}", HeroFrames(job, build_id, style), anims.JOB_ANIMS[job], None))
+                tasks.append(("heroes", f"{job['id']}_{build_id}_{style}", HeroFrames(job["id"], build_id, style),
+                              clip_tracks(content.job_clips(job["id"])), None))
     return tasks
 
 
-def npc_tasks():
-    return [("npcs", name, npcs.NpcFrames(name), npcs.ANIM_LIST, None) for name in npcs.NPCS]
+def weapon_tasks(quick: bool):
+    tasks = []
+    for item in content.weapons():
+        tasks.append(("loot", item["id"], LootFrames(item), [("ground", 1, 1, True, None)], None))
+        for build_id in builds(quick):
+            tasks.append(("weapons", f"{item['id']}_{build_id}", WeaponFrames(item, build_id),
+                          clip_tracks(content.weapon_clips(item["id"])), None))
+    return tasks
 
 
-def creature_tasks():
-    return [("creatures", name, creatures.CreatureFrames(name), list(spec["anims"]), creatures.camera_for(name))
-            for name, spec in creatures.CREATURES.items()]
+def npc_tasks(quick: bool):
+    return [("npcs", name, npcs.NpcFrames(name), named_tracks(npcs.ANIM_LIST, anims.ANIMS), None) for name in npcs.NPCS]
+
+
+def creature_tasks(quick: bool):
+    return [("creatures", name, creatures.CreatureFrames(name), named_tracks(list(spec["anims"]), creatures.ANIMS),
+             creatures.camera_for(name)) for name, spec in creatures.CREATURES.items()]
+
+
+SHEETS = {"heroes": hero_tasks, "weapons": weapon_tasks, "npcs": npc_tasks, "creatures": creature_tasks}
 
 
 def write_palettes():
@@ -112,6 +157,7 @@ def write_palettes():
         "jobs": {job: full_ramps(colors) for job, colors in JOB_COLORS.items()},
         "npcs": {name: full_ramps(spec["colors"]) for name, spec in npcs.NPCS.items()},
         "creatures": {name: full_ramps(spec["colors"]) for name, spec in creatures.CREATURES.items()},
+        "weapons": {item["id"]: full_ramps(item["colors"]) for item in content.weapons()},
     }
     (ROOT / "content" / "palettes.json").write_text(json.dumps(data, indent="\t", ensure_ascii=False))
 
@@ -132,14 +178,9 @@ def write_palettes():
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     quick = "--quick" in sys.argv
-    families = args or ["heroes", "npcs", "creatures"]
-    tasks = []
-    if "heroes" in families:
-        tasks += hero_tasks(quick)
-    if "npcs" in families:
-        tasks += npc_tasks()
-    if "creatures" in families:
-        tasks += creature_tasks()
+    anims.check()
+    weapons.check()
+    tasks = [task for group in (args or SHEETS) for task in SHEETS[group](quick)]
     write_palettes()
     t0 = time.time()
     with Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:

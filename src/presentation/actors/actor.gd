@@ -38,9 +38,20 @@ func _init_body(body_radius: float, height: float) -> void:
 	add_child(runner)
 
 
-## Famille de l'arme tenue (épée, bâton, masse, arc...) : sons et gestes en dépendent.
-func weapon_family() -> String:
+func weapon_family() -> WeaponFamily:
+	return null
+
+
+func impact_style() -> String:
 	return "claw"
+
+
+func anim_for(role: String) -> String:
+	return role
+
+
+func move_for(role: String) -> MoveDefinition:
+	return App.catalog.get_move(role)
 
 
 func attach_sprite(sheet_path: String, palette: Texture2D, camera_pitch: float) -> void:

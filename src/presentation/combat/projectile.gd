@@ -3,40 +3,6 @@
 class_name Projectile
 extends Node3D
 
-## Apparence de chaque projectile. kind : orb (orbe de sort, orb.gdshader),
-## arrow (flèche en volume), crystal (éclat de glace éclairé), spin (objet qui
-## tournoie). tip : petit orbe à la pointe d'une flèche. trail : rampe de la traînée.
-const LOOKS := {
-	"fireball": {"kind": "orb", "size": 0.62, "core": Color(1.0, 0.93, 0.7), "rim": Color(1.0, 0.36, 0.08), "flames": 1.0,
-		"light": Color(1.0, 0.55, 0.2), "trail": [Color(1.6, 1.0, 0.4, 1.0), Color(1.2, 0.35, 0.08, 0.8), Color(0.4, 0.08, 0.02, 0.0)],
-		"trail_size": 0.12, "smoke": true},
-	"wisp_fire": {"kind": "orb", "size": 0.55, "core": Color(0.85, 0.97, 1.0), "rim": Color(0.25, 0.6, 1.0), "flames": 1.0,
-		"light": Color(0.4, 0.7, 1.0), "trail": [Color(0.8, 1.4, 2.0, 1.0), Color(0.3, 0.6, 1.4, 0.0)], "trail_size": 0.1},
-	"spark": {"kind": "orb", "size": 0.42, "core": Color(1.0, 0.95, 1.0), "rim": Color(0.62, 0.36, 1.0), "swirl": 1.0,
-		"light": Color(0.7, 0.5, 1.0), "trail": [Color(1.5, 1.2, 2.2, 1.0), Color(0.8, 0.4, 1.6, 0.0)], "trail_size": 0.06,
-		"trail_texture": "spark"},
-	"holy": {"kind": "orb", "size": 0.55, "core": Color(1.0, 0.98, 0.9), "rim": Color(1.0, 0.78, 0.35), "rays": 1.0,
-		"light": Color(1.0, 0.88, 0.55), "trail": [Color(2.0, 1.8, 1.2, 1.0), Color(1.4, 1.1, 0.5, 0.0)], "trail_size": 0.06,
-		"trail_texture": "spark"},
-	"wind_blade": {"kind": "orb", "size": 0.5, "core": Color(0.9, 1.0, 0.92), "rim": Color(0.3, 0.85, 0.5), "swirl": 1.6,
-		"light": Color(0.5, 1.0, 0.6), "trail": [Color(1.0, 2.0, 1.2, 0.9), Color(0.5, 1.4, 0.7, 0.0)], "trail_size": 0.07},
-	"ice_shard": {"kind": "crystal", "size": 0.5, "core": Color(0.9, 0.97, 1.0), "rim": Color(0.35, 0.7, 1.0),
-		"light": Color(0.5, 0.8, 1.0), "trail": [Color(0.9, 1.5, 2.0, 0.8), Color(0.5, 0.9, 1.6, 0.0)], "trail_size": 0.06,
-		"trail_texture": "shard"},
-	"arrow": {"kind": "arrow", "length": 0.8, "trail": [Color(1.0, 1.0, 0.95, 0.35), Color(1.0, 1.0, 0.95, 0.0)], "trail_size": 0.03},
-	"arrow_big": {"kind": "arrow", "length": 1.0, "tip": {"core": Color(1.0, 0.98, 0.85), "rim": Color(1.0, 0.8, 0.35), "rays": 0.8, "size": 0.5},
-		"light": Color(1.0, 0.85, 0.5), "trail": [Color(2.0, 1.8, 1.2, 1.0), Color(1.6, 1.2, 0.5, 0.0)], "trail_size": 0.06,
-		"trail_texture": "spark"},
-	"arrow_ice": {"kind": "arrow", "length": 0.85, "tip": {"core": Color(0.9, 0.97, 1.0), "rim": Color(0.3, 0.65, 1.0), "swirl": 0.5, "size": 0.38},
-		"light": Color(0.5, 0.8, 1.0), "trail": [Color(0.9, 1.5, 2.0, 0.9), Color(0.5, 0.9, 1.6, 0.0)], "trail_size": 0.06,
-		"trail_texture": "shard"},
-	"arrow_fire": {"kind": "arrow", "length": 0.85, "tip": {"core": Color(1.0, 0.93, 0.7), "rim": Color(1.0, 0.36, 0.08), "flames": 1.0, "size": 0.42},
-		"light": Color(1.0, 0.55, 0.2), "trail": [Color(1.6, 1.0, 0.4, 1.0), Color(1.0, 0.3, 0.06, 0.0)], "trail_size": 0.08},
-	"holy_hammer": {"kind": "spin", "size": 0.75, "sprite": "res://assets/fx/holy_hammer.png",
-		"halo": {"core": Color(1.0, 0.98, 0.9), "rim": Color(1.0, 0.78, 0.35), "rays": 1.0, "size": 1.1},
-		"light": Color(1.0, 0.88, 0.55), "trail": [Color(2.0, 1.8, 1.2, 1.0), Color(1.4, 1.1, 0.5, 0.0)], "trail_size": 0.07,
-		"trail_texture": "spark"},
-}
 const ORB_SHADER := preload("res://src/presentation/fx/orb.gdshader")
 const SPIN_SHADER := preload("res://src/presentation/fx/spin_sprite.gdshader")
 
@@ -51,13 +17,13 @@ var splash: float
 var _struck: Dictionary = {}
 var _look: Dictionary
 var _kind: String
+var _sticks: bool = false
+var _element: String = "arcane"
 var _projectile_id: String
 var _velocity := Vector3.ZERO
 var _falling: bool = false
 var _fall_left: float = 2.0
 
-## Projectiles qui se plantent (flèches ; plus tard kunaïs et shurikens).
-const STICKS := ["arrow"]
 ## Hauteur de vol au-dessus des pentes qu'il suit, et pente qui ne l'arrête pas.
 const CLEARANCE := 0.8
 const CLIMB_NORMAL := 0.55
@@ -65,17 +31,8 @@ const FALL_GRAVITY := 22.0
 ## Temps qu'une flèche reste plantée dans le décor, et combien en restent au plus.
 const PLANTED_TIME := 6.0
 const MAX_PLANTED := 24
-## Profondeur à laquelle la pointe s'enfonce, selon la matière.
-const STICK_DEPTH := {"wood": 0.2, "soft": 0.3, "ground": 0.3, "stone": 0.07}
 ## Vibration du fût à l'impact, en degrés.
 const QUIVER := [5.0, -3.5, 2.2, -1.2, 0.5, 0.0]
-## Bruit de la flèche qui se plante, et de l'impact sourd d'un sort, selon la matière.
-const STICK_SOUNDS := {"wood": "wood", "soft": "ground", "ground": "ground", "stone": "stone", "metal": "stone", "water": "water"}
-const THUD_SOUNDS := {"wood": "wood", "soft": "ground", "ground": "ground", "stone": "stone", "metal": "stone"}
-## Élément de l'éclat des projectiles de sort dont l'attaque n'en donne pas.
-const SPELL_ELEMENTS := {"spark": "arcane", "holy": "light", "holy_hammer": "light", "wind_blade": "wind",
-	"fireball": "fire", "wisp_fire": "fire", "ice_shard": "ice"}
-
 ## Flèches plantées encore visibles (non typé : certaines sont libérées avec leur porteur).
 static var _planted: Array = []
 
@@ -91,13 +48,16 @@ func setup(from: Actor, attack: AttackSpec, boost_pips: int, aim: Vector3) -> vo
 	pierce = bool(p.get("pierce", false))
 	splash = float(p.get("splash", 0.0))
 	_projectile_id = String(p.get("projectile", "spark"))
-	_look = LOOKS.get(_projectile_id, LOOKS["spark"])
-	_kind = String(_look.get("kind", "orb"))
+	var data := App.catalog.get_projectile(_projectile_id)
+	_look = ContentColors.decode(data.get("look", {}))
+	_kind = String(data.get("kind", "orb"))
+	_sticks = bool(data.get("sticks", false))
+	_element = String(data.get("element", "arcane"))
 	_build(_look)
 
 
 func _build(look: Dictionary) -> void:
-	match String(look.get("kind", "orb")):
+	match _kind:
 		"orb":
 			add_child(orb(look, look["size"]))
 		"arrow":
@@ -295,8 +255,7 @@ func _physics_process(delta: float) -> void:
 		return
 	range_left -= (to - from).length()
 	if range_left <= 0.0 and not _falling:
-		if _kind in STICKS:
-			# Une flèche à bout de course retombe et se plante où elle tombe.
+		if _sticks:
 			_falling = true
 			_velocity *= 0.5
 		else:
@@ -329,7 +288,7 @@ func _strike_enemies() -> bool:
 			_struck[target] = true
 			CombatDirector.instance.resolve(shooter, target, spec, pips, global_position)
 			if not pierce:
-				if _kind in STICKS:
+				if _sticks:
 					_plant_in(target, global_position, 1.6)
 				_explode(global_position)
 				queue_free()
@@ -346,14 +305,13 @@ func _hit_world(hit: Dictionary) -> void:
 		_fizzle()
 		return
 	var director := CombatDirector.instance
-	if _kind in STICKS:
+	var surface := App.catalog.get_surface(material)
+	if _sticks:
 		Fx.surface_hit(director, point, normal, material, 0.8)
-		Sfx.play_at("stick_" + STICK_SOUNDS.get(material, "ground"), point, -2.0)
-		if material == "water":
-			pass
-		elif material == "metal":
+		Sfx.play_at(String(surface.get("stick_sound", "stick_ground")), point, -2.0)
+		if surface.get("glances", false):
 			_glance(point, normal)
-		else:
+		elif float(surface.get("stick_depth", 0.2)) > 0.0:
 			_plant_in(hit["collider"] as Node3D, point, PLANTED_TIME, material)
 		if _tip_element() != "":
 			Fx.element(director, point + normal * 0.2, _tip_element(), 0.5)
@@ -368,7 +326,7 @@ func _hit_world(hit: Dictionary) -> void:
 		if _look.has("light"):
 			Fx.light(director, at, _look["light"], 4.0, 5.0, 0.3)
 		Sfx.play_at(element if Sfx.has(element) else "hit_magic", point, -2.0)
-		Sfx.play_at("thud_" + THUD_SOUNDS.get(material, "ground") if material != "water" else "stick_water", point, -4.0)
+		Sfx.play_at(String(surface.get("thud_sound", "thud_ground")), point, -4.0)
 	_explode(point)
 	queue_free()
 
@@ -378,7 +336,7 @@ func _spell_element() -> String:
 	var element := String(spec.presentation.get("element_fx", ""))
 	if not element.is_empty():
 		return element
-	return String(SPELL_ELEMENTS.get(_projectile_id, "arcane"))
+	return _element
 
 
 ## Élément d'une flèche enchantée (pointe de glace, de feu, de lumière), ou "".
@@ -405,7 +363,7 @@ func _explode(center: Vector3) -> void:
 ## Sort à bout de portée : il s'éteint en un petit éclat de son élément.
 func _fizzle() -> void:
 	var director := CombatDirector.instance
-	if director != null and _kind not in STICKS:
+	if director != null and not _sticks:
 		Fx.element(director, global_position, _spell_element(), 0.35)
 	queue_free()
 
@@ -419,7 +377,7 @@ func _plant_in(holder: Node3D, point: Vector3, time: float, material: String = "
 	holder.add_child(stuck)
 	var forward := -global_basis.z.normalized()
 	var length := float(_look.get("length", 0.8))
-	var depth := float(STICK_DEPTH.get(material, 0.2))
+	var depth := float(App.catalog.get_surface(material).get("stick_depth", 0.2))
 	if holder is Actor:
 		# Dans un combattant, la pointe va jusqu'au plan de son image, en son milieu.
 		var to_center := holder.global_position - point

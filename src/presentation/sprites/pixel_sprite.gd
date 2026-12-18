@@ -21,6 +21,7 @@ var _material: ShaderMaterial
 var _visual: MeshInstance3D
 var _shadow: MeshInstance3D
 var _time: float = 0.0
+var _weapon_layout: Dictionary = {}
 
 
 func setup(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D, camera_pitch_deg: float) -> void:
@@ -53,6 +54,20 @@ func setup(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D, camer
 
 func set_palette(palette: Texture2D) -> void:
 	_material.set_shader_parameter("palette", palette)
+
+
+## Arme tenue : sa planche (mêmes animations que le corps), sa disposition et sa palette.
+## La couche la plus proche de la caméra l'emporte pixel par pixel.
+func set_weapon(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D) -> void:
+	_weapon_layout = sheet_layout
+	_material.set_shader_parameter("weapon_sheet", sheet)
+	_material.set_shader_parameter("weapon_palette", palette)
+	_apply()
+
+
+func clear_weapon() -> void:
+	_weapon_layout = {}
+	_material.set_shader_parameter("has_weapon", false)
 
 
 func has_anim(name: String) -> bool:
@@ -136,6 +151,12 @@ func _apply() -> void:
 	var size := Vector2(layout["frame"][0], layout["frame"][1])
 	var row := int(info["row"]) + direction
 	_material.set_shader_parameter("frame_rect", Vector4(frame * size.x, row * size.y, size.x, size.y))
+	var held: Dictionary = _weapon_layout.get("anims", {}).get(anim, {})
+	_material.set_shader_parameter("has_weapon", not held.is_empty())
+	if not held.is_empty():
+		var weapon_row := int(held["row"]) + direction
+		var weapon_frame := mini(frame, int(held["frames"]) - 1)
+		_material.set_shader_parameter("weapon_rect", Vector4(weapon_frame * size.x, weapon_row * size.y, size.x, size.y))
 
 
 ## Direction de sprite (0 = face caméra, sens horaire vu du dessus) pour un vecteur au sol.
