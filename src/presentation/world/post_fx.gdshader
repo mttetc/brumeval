@@ -3,7 +3,7 @@
 shader_type canvas_item;
 
 uniform sampler2D screen : hint_screen_texture, filter_linear;
-uniform float vignette = 0.62;
+uniform float vignette = 0.45;
 uniform vec3 shadow_tint : source_color = vec3(0.84, 0.93, 1.08);
 uniform vec3 light_tint : source_color = vec3(1.08, 1.03, 0.9);
 

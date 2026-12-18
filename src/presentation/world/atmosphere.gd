@@ -9,9 +9,9 @@ const KEYS := [
 	[0.0, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
 	[4.5, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
 	[6.0, 6.0, Color(1.0, 0.56, 0.38), 1.1, Color(0.42, 0.4, 0.58), 0.5, Color(0.62, 0.5, 0.52)],
-	[8.5, 28.0, Color(1.0, 0.85, 0.64), 1.9, Color(0.44, 0.54, 0.72), 0.5, Color(0.7, 0.74, 0.78)],
-	[12.5, 58.0, Color(1.0, 0.95, 0.84), 2.2, Color(0.46, 0.57, 0.74), 0.5, Color(0.74, 0.8, 0.86)],
-	[16.5, 32.0, Color(1.0, 0.83, 0.58), 2.0, Color(0.48, 0.52, 0.68), 0.48, Color(0.78, 0.72, 0.66)],
+	[8.5, 28.0, Color(1.0, 0.85, 0.64), 2.5, Color(0.4, 0.52, 0.78), 0.36, Color(0.7, 0.74, 0.78)],
+	[12.5, 58.0, Color(1.0, 0.95, 0.84), 2.9, Color(0.42, 0.55, 0.82), 0.34, Color(0.74, 0.8, 0.86)],
+	[16.5, 32.0, Color(1.0, 0.83, 0.58), 2.6, Color(0.44, 0.5, 0.76), 0.34, Color(0.78, 0.72, 0.66)],
 	[19.0, 7.0, Color(1.0, 0.48, 0.28), 1.2, Color(0.44, 0.36, 0.56), 0.48, Color(0.66, 0.42, 0.42)],
 	[20.8, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
 	[24.0, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
@@ -36,12 +36,16 @@ func _ready() -> void:
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
-	environment.tonemap_exposure = 1.05
+	environment.tonemap_exposure = 1.12
+	# Courbe AgX plus tendue : noirs plus profonds, lumières plus franches (mieux que le
+	# contraste d'étalonnage, qui écrase les couleurs).
+	environment.tonemap_agx_contrast = 1.55
 	environment.glow_enabled = true
 	environment.glow_intensity = 0.9
 	environment.glow_strength = 1.0
-	environment.glow_bloom = 0.07
-	environment.glow_hdr_threshold = 0.85
+	# Lueur réservée aux vraies sources (lampes, sorts) : pas de halo sur le sol au soleil.
+	environment.glow_bloom = 0.02
+	environment.glow_hdr_threshold = 1.1
 	environment.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	for level in 7:
 		environment.set_glow_level(level, 1.0 if level in [1, 2, 3, 4] else 0.0)
@@ -59,7 +63,7 @@ func _ready() -> void:
 	environment.volumetric_fog_length = 48.0
 	environment.adjustment_enabled = true
 	environment.adjustment_saturation = 1.1
-	environment.adjustment_contrast = 1.12
+	environment.adjustment_contrast = 1.04
 	_world.environment = environment
 	add_child(_world)
 
@@ -102,7 +106,9 @@ func update(hour: float) -> void:
 		environment.ambient_light_color = environment.ambient_light_color.lerp(Color(0.5, 0.56, 0.66), overcast * 0.6)
 		environment.fog_light_color = environment.fog_light_color.lerp(Color(0.52, 0.56, 0.62), overcast)
 		_sky.sky_top_color = _sky.sky_top_color.lerp(Color(0.4, 0.44, 0.5), overcast)
-	environment.volumetric_fog_density = (0.010 + 0.012 * night_factor + 0.02 * overcast) if not interior else 0.0
+	# De jour, l'air reste clair : la brume monte le soir, la nuit et sous la pluie.
+	environment.volumetric_fog_density = (0.004 + 0.018 * night_factor + 0.02 * overcast) if not interior else 0.0
+	environment.fog_density = 0.0025 + 0.0045 * maxf(night_factor, overcast)
 	environment.adjustment_saturation = lerpf(1.1, 0.85, overcast)
 	environment.background_mode = Environment.BG_COLOR if interior else Environment.BG_SKY
 	environment.background_color = Color(0.02, 0.015, 0.025)
