@@ -26,6 +26,14 @@ const SKILL_SLOTS := 4
 const BUFFERED: Array[String] = ["skill_1", "skill_2", "skill_3", "skill_4"]
 ## Aide à la visée à la manette : angle et portée où l'on se cale sur un ennemi.
 const PAD_ASSIST := Vector2(70.0, 5.5)
+## Ciblage automatique : portée de recherche, et cône autour de la visée au-delà
+## duquel on « vise ailleurs » (la cible change, ou la visée devient libre).
+const TARGET_RANGE_MELEE := 7.0
+const TARGET_RANGE_RANGED := 15.0
+const TARGET_CONE := 62.0
+const TARGET_CONE_MOVING := 80.0
+## Une nouvelle cible ne remplace l'ancienne que si elle est nettement meilleure.
+const TARGET_SWITCH := 0.75
 
 var hero: Hero
 var job: JobDefinition
@@ -40,6 +48,9 @@ var input_enabled: bool = true
 var aim_point := Vector3.ZERO
 ## Vrai tant que la souris est le dernier outil de visée utilisé.
 var mouse_aim: bool = false
+## Ennemi visé par le ciblage automatique, ou null (visée libre).
+var target: Actor = null
+var target_marker := TargetMarker.new()
 ## Voile de lumière (clerc) : absorbe les coups avant les PV.
 var veil: float = 0.0
 ## Secondes depuis la dernière dépense de ressource, et depuis le dernier échange de coups.
@@ -132,6 +143,7 @@ func _act(delta: float) -> Vector3:
 		var stick := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		_move = Vector3(stick.x, 0.0, stick.y)
 		_update_aim()
+		_update_target()
 		for action in BUFFERED:
 			if Input.is_action_just_pressed(action):
 				_buffered = action
@@ -162,7 +174,7 @@ func _act(delta: float) -> Vector3:
 		_stun_left -= delta
 		return Vector3.ZERO
 	if kit.holding():
-		face(aim_direction())
+		face(_attack_aim())
 		return _move.normalized() * SPEED * kit.move_factor() * minf(_move.length(), 1.0) if moving else Vector3.ZERO
 
 	if runner.busy():
@@ -447,8 +459,63 @@ func aim_direction() -> Vector3:
 	return to.normalized() if to.length() > 0.2 else facing
 
 
-## Direction d'une attaque : la visée, attirée vers un ennemi proche de l'axe.
+## Choisit la cible : parmi les ennemis à portée et dans le cône de la visée (tout autour
+## si l'on ne vise rien de précis), celui que préfère le joueur. La cible tient tant
+## qu'elle reste valable, sauf si une autre est nettement meilleure.
+func _update_target() -> void:
+	if target_marker.get_parent() == null and get_parent() != null:
+		get_parent().add_child(target_marker)
+	var reach := TARGET_RANGE_RANGED if kit.ranged() else TARGET_RANGE_MELEE
+	var aim := aim_direction()
+	var cone := 360.0
+	if mouse_aim:
+		cone = TARGET_CONE
+	elif _move.length() > 0.5:
+		cone = TARGET_CONE_MOVING
+	var preference := GameSettings.targeting()
+	var best: Actor = null
+	var best_score := INF
+	var current_score := INF
+	for enemy in hostiles():
+		var to := enemy.global_position - global_position
+		to.y = 0.0
+		var distance := to.length()
+		var limit := reach * (1.2 if enemy == target else 1.0)
+		if distance > limit:
+			continue
+		if cone < 360.0 and distance > enemy.radius + 0.6 and rad_to_deg(aim.angle_to(to)) > cone * (1.15 if enemy == target else 1.0):
+			continue
+		var score := _target_score(enemy, distance, reach, preference)
+		if enemy == target:
+			current_score = score
+		if score < best_score:
+			best_score = score
+			best = enemy
+	if target != null and current_score < INF and best != target and best_score > current_score * TARGET_SWITCH:
+		best = target
+	target = best
+	target_marker.target = target
+
+
+## Plus le score est bas, plus l'ennemi est préféré.
+func _target_score(enemy: Actor, distance: float, reach: float, preference: String) -> float:
+	match preference:
+		"far":
+			return reach - distance + 0.1
+		"weak":
+			var stats := enemy.combatant.stats
+			return (enemy.combatant.hp / maxf(stats.max_hp, 1.0)) * 10.0 + distance * 0.05 + 0.1
+	return distance + 0.1
+
+
+## Direction d'une attaque : vers la cible s'il y en a une, sinon la visée, attirée
+## vers un ennemi proche de l'axe.
 func _attack_aim() -> Vector3:
+	if target != null and is_instance_valid(target) and not target.dead:
+		var to_target := target.global_position - global_position
+		to_target.y = 0.0
+		if to_target.length() > 0.05:
+			return to_target.normalized()
 	var wanted := aim_direction()
 	var assist := kit.assist() if mouse_aim else PAD_ASSIST
 	if not mouse_aim and kit.ranged():
@@ -481,6 +548,8 @@ func _cursor_target(spec: AttackSpec, direction: Vector3) -> Vector3:
 	if p.get("target", "") != "cursor":
 		return Vector3.INF
 	var reach := float(p.get("max_distance", 8.0))
+	if target != null and is_instance_valid(target) and not target.dead and target.global_position.distance_to(global_position) <= reach + 1.0:
+		return target.global_position
 	if mouse_aim:
 		var to := aim_point - global_position
 		to.y = 0.0

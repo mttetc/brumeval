@@ -212,6 +212,15 @@ func _controls() -> void:
 	for line: Array in CONTROLS:
 		for i in 3:
 			grid.add_child(UiTheme.text(line[i], 26, UiTheme.TEXT if i == 0 else UiTheme.MUTED))
+	var targeting := OptionStepper.new("Ciblage", GameSettings.TARGETING_NAMES)
+	targeting.index = maxi(GameSettings.TARGETING.find(GameSettings.targeting()), 0)
+	targeting._refresh()
+	targeting.changed.connect(func(index: int) -> void: GameSettings.set_targeting(GameSettings.TARGETING[index]))
+	_content.add_child(targeting)
+	var aim_tip := UiTheme.text("Coups et sorts partent vers l'ennemi ciblé (marqué au sol) ; visez franchement ailleurs pour changer de cible ou viser librement.", 24, UiTheme.MUTED)
+	aim_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	aim_tip.custom_minimum_size = Vector2(1400, 0)
+	_content.add_child(aim_tip)
 	var tip := UiTheme.text("Frapper un ennemi avec son point faible use son bouclier. À zéro, il est brisé : il ne peut plus agir et subit le double de dégâts. Les coups remplissent l'Élan ; armez-le avant une attaque lourde ou une compétence pour la renforcer.", 24, UiTheme.TEXT)
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip.custom_minimum_size = Vector2(1400, 0)

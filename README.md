@@ -35,6 +35,10 @@ Statut : démo jouable 0.1.0. Un village, une forêt, deux intérieurs, quatre c
 | Parler, entrer | E, Entrée | A / ✕ |
 | Menu | Échap, Tab | Start |
 
+Ciblage automatique : coups et sorts partent vers l'ennemi marqué d'un anneau doré au sol
+(le plus proche par défaut ; le plus loin ou le moins de PV dans Menu › Commandes). Viser
+franchement ailleurs change de cible ou libère la visée.
+
 ## Installer une version
 
 Les versions se trouvent dans `build/` après `./tools/export.sh` :
