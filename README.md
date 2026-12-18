@@ -19,7 +19,7 @@ Statut : démo jouable 0.1.0. Un village, une forêt, deux intérieurs, quatre c
 - **Jour, nuit et météo** : une minute de jeu par seconde, lampadaires et fenêtres allumés le
   soir, pluie certains après-midi, feuilles en forêt, lucioles la nuit.
 - **Arbres de talents** par classe, montée de niveau, sauvegarde.
-- **Musique et bruitages** originaux.
+- **Musique** originale, **bruitages** montés à partir de vraies prises de son libres.
 
 ## Commandes
 
@@ -99,4 +99,8 @@ Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTU
 - Polices : [Cinzel](https://github.com/NDISCOVER/Cinzel) et
   [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), sous licence SIL Open Font License
   (textes dans `assets/fonts`).
-- Sprites, textures, cartes, musiques et bruitages : générés par les scripts de `tools/`.
+- Sprites, textures, cartes et musiques : générés par les scripts de `tools/`.
+- Bruitages : montés par `tools/audiogen/sfxbank.py` à partir de prises de son en CC0 :
+  [Kenney](https://kenney.nl) (Impact Sounds, RPG Audio, Interface Sounds, Music Jingles) et
+  [lentikula](https://lentikula.itch.io) (Basic, Druid et Healing Spell Impacts). Le détail,
+  fichier par fichier, est dans `assets/audio/sfx/CREDITS.md`.

@@ -138,10 +138,14 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 		Sfx.play_at("hit_weak", at)
 	elif target.team == 0:
 		Sfx.play_at("hurt", at)
-	elif result.critical:
-		Sfx.play_at("crit", at)
 	else:
-		Sfx.play_at("hit", at)
+		# L'impact a la matière de l'arme : lame qui entaille, masse qui écrase,
+		# flèche qui se plante ; un sort élémentaire a déjà son propre son.
+		var family := attacker.weapon_family()
+		var hit := "hit_magic" if not element.is_empty() else "hit_" + family
+		Sfx.play_at(hit if Sfx.has(hit) else "hit", at, -4.0 if not element.is_empty() else 0.0)
+		if result.critical:
+			Sfx.play_at("crit", at, -3.0)
 	if result.executed:
 		Fx.tag(self, head + Vector3.UP * 0.5, "EXÉCUTION", Fx.CRIT)
 		Fx.star(self, at, Color(2.6, 1.6, 0.9), 4.0, 0.4)

@@ -1,22 +1,54 @@
-## Bruitages ponctuels. Charge assets/audio/sfx/<nom>.ogg s'il existe.
+## Bruitages ponctuels, montés à partir de vraies prises de son (voir
+## assets/audio/sfx/CREDITS.md et tools/audiogen/sfxbank.py).
+## sfx.json donne, pour chaque bruitage, son nombre de variantes : à chaque lecture
+## on en tire une autre que la précédente, pour que rien ne sonne en boucle.
 class_name Sfx
 extends RefCounted
 
+const FOLDER := "res://assets/audio/sfx/"
+
 static var _cache: Dictionary[String, AudioStream] = {}
-static var _missing: Dictionary[String, bool] = {}
+static var _variants: Dictionary = {}
+static var _aliases: Dictionary = {}
+static var _last: Dictionary[String, int] = {}
+static var _loaded: bool = false
+
+
+static func _load_manifest() -> void:
+	_loaded = true
+	var file := FileAccess.open(FOLDER + "sfx.json", FileAccess.READ)
+	if file == null:
+		return
+	var data: Dictionary = JSON.parse_string(file.get_as_text())
+	_aliases = data.get("aliases", {})
+	for sound: String in data.get("sounds", {}):
+		_variants[sound] = int(data["sounds"][sound]["variants"])
+
+
+## Vrai si ce bruitage existe (alias compris).
+static func has(sound: String) -> bool:
+	if not _loaded:
+		_load_manifest()
+	return _variants.has(String(_aliases.get(sound, sound)))
 
 
 static func stream(sound: String) -> AudioStream:
-	if _cache.has(sound):
-		return _cache[sound]
-	if _missing.has(sound):
+	if not _loaded:
+		_load_manifest()
+	sound = String(_aliases.get(sound, sound))
+	var count: int = _variants.get(sound, 0)
+	if count == 0:
 		return null
-	var path := "res://assets/audio/sfx/%s.ogg" % sound
-	if not ResourceLoader.exists(path):
-		_missing[sound] = true
-		return null
-	_cache[sound] = load(path)
-	return _cache[sound]
+	var index := 0
+	if count > 1:
+		index = randi() % (count - 1)
+		if index >= _last.get(sound, -1):
+			index += 1
+	_last[sound] = index
+	var path := FOLDER + sound + (".ogg" if index == 0 else "_v%d.ogg" % (index + 1))
+	if not _cache.has(path):
+		_cache[path] = load(path)
+	return _cache[path]
 
 
 static func play_at(sound: String, at: Vector3, volume_db: float = 0.0) -> void:

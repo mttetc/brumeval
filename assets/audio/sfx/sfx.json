@@ -1,0 +1,1106 @@
+{
+	"aliases": {
+		"swing": "swing_sword",
+		"swing_heavy": "swing_sword_heavy",
+		"hit": "hit_sword"
+	},
+	"sounds": {
+		"swing_sword": {
+			"note": "épée qui fend l'air, avec un frisson de lame",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "swing_sword.ogg",
+					"seconds": 0.32,
+					"layers": [
+						"RPG Audio / cloth_1.ogg",
+						"RPG Audio / draw_knife_2.ogg"
+					]
+				},
+				{
+					"file": "swing_sword_v2.ogg",
+					"seconds": 0.22,
+					"layers": [
+						"RPG Audio / cloth_2.ogg",
+						"RPG Audio / draw_knife_1.ogg"
+					]
+				},
+				{
+					"file": "swing_sword_v3.ogg",
+					"seconds": 0.29,
+					"layers": [
+						"RPG Audio / cloth_4.ogg",
+						"RPG Audio / draw_knife_2.ogg"
+					]
+				}
+			]
+		},
+		"swing_sword_heavy": {
+			"note": "grand revers d'épée : souffle grave et vent",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "swing_sword_heavy.ogg",
+					"seconds": 0.53,
+					"layers": [
+						"RPG Audio / cloth_1.ogg",
+						"Druid Spell Impacts / Wind Spell Impact 5.wav",
+						"RPG Audio / draw_knife_3.ogg"
+					]
+				}
+			]
+		},
+		"swing_staff": {
+			"note": "bâton qui tourne : souffle rond, sans métal",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "swing_staff.ogg",
+					"seconds": 0.33,
+					"layers": [
+						"RPG Audio / cloth_3.ogg"
+					]
+				},
+				{
+					"file": "swing_staff_v2.ogg",
+					"seconds": 0.36,
+					"layers": [
+						"RPG Audio / cloth_1.ogg"
+					]
+				}
+			]
+		},
+		"swing_mace": {
+			"note": "masse : souffle lourd",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "swing_mace.ogg",
+					"seconds": 0.4,
+					"layers": [
+						"RPG Audio / cloth_1.ogg",
+						"RPG Audio / cloth_3.ogg"
+					]
+				},
+				{
+					"file": "swing_mace_v2.ogg",
+					"seconds": 0.4,
+					"layers": [
+						"RPG Audio / cloth_2.ogg",
+						"RPG Audio / cloth_3.ogg"
+					]
+				}
+			]
+		},
+		"swing_dagger": {
+			"note": "dague : coup sec et rapide",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "swing_dagger.ogg",
+					"seconds": 0.18,
+					"layers": [
+						"RPG Audio / cloth_4.ogg",
+						"RPG Audio / draw_knife_1.ogg"
+					]
+				},
+				{
+					"file": "swing_dagger_v2.ogg",
+					"seconds": 0.15,
+					"layers": [
+						"RPG Audio / cloth_2.ogg"
+					]
+				}
+			]
+		},
+		"swing_axe": {
+			"note": "hache : souffle appuyé",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "swing_axe.ogg",
+					"seconds": 0.36,
+					"layers": [
+						"RPG Audio / cloth_2.ogg",
+						"RPG Audio / cloth_3.ogg"
+					]
+				}
+			]
+		},
+		"swing_spear": {
+			"note": "lance : estocade qui siffle",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "swing_spear.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"RPG Audio / cloth_4.ogg"
+					]
+				}
+			]
+		},
+		"shoot": {
+			"note": "corde lâchée et flèche qui part",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "shoot.ogg",
+					"seconds": 0.2,
+					"layers": [
+						"Impact Sounds / impact_wood_light_000.ogg",
+						"RPG Audio / cloth_4.ogg"
+					]
+				},
+				{
+					"file": "shoot_v2.ogg",
+					"seconds": 0.17,
+					"layers": [
+						"Impact Sounds / impact_wood_light_002.ogg",
+						"RPG Audio / cloth_2.ogg"
+					]
+				}
+			]
+		},
+		"draw": {
+			"note": "arc que l'on bande : craquement du bois",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "draw.ogg",
+					"seconds": 0.4,
+					"layers": [
+						"RPG Audio / creak_1.ogg"
+					]
+				}
+			]
+		},
+		"enemy_attack": {
+			"note": "monstre qui frappe : souffle grave",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "enemy_attack.ogg",
+					"seconds": 0.45,
+					"layers": [
+						"RPG Audio / cloth_1.ogg",
+						"Impact Sounds / impact_punch_medium_000.ogg"
+					]
+				},
+				{
+					"file": "enemy_attack_v2.ogg",
+					"seconds": 0.42,
+					"layers": [
+						"RPG Audio / cloth_3.ogg"
+					]
+				}
+			]
+		},
+		"slam": {
+			"note": "monstre qui frappe le sol : choc sourd, terre qui se fend",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "slam.ogg",
+					"seconds": 0.79,
+					"layers": [
+						"Impact Sounds / impact_soft_heavy_000.ogg",
+						"Impact Sounds / impact_wood_heavy_000.ogg",
+						"Druid Spell Impacts / Earth Spell Impact 2.wav"
+					]
+				}
+			]
+		},
+		"cast": {
+			"note": "sort qui part : scintillement",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "cast.ogg",
+					"seconds": 0.42,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 10.wav"
+					]
+				},
+				{
+					"file": "cast_v2.ogg",
+					"seconds": 0.43,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"hit_sword": {
+			"note": "lame qui entaille",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "hit_sword.ogg",
+					"seconds": 0.29,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_000.ogg",
+						"RPG Audio / knife_slice_2.ogg"
+					]
+				},
+				{
+					"file": "hit_sword_v2.ogg",
+					"seconds": 0.36,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_002.ogg",
+						"RPG Audio / knife_slice.ogg"
+					]
+				},
+				{
+					"file": "hit_sword_v3.ogg",
+					"seconds": 0.29,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_001.ogg",
+						"RPG Audio / knife_slice_2.ogg"
+					]
+				}
+			]
+		},
+		"hit_dagger": {
+			"note": "dague qui pique",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "hit_dagger.ogg",
+					"seconds": 0.25,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_003.ogg",
+						"RPG Audio / chop.ogg"
+					]
+				}
+			]
+		},
+		"hit_axe": {
+			"note": "hache qui mord",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "hit_axe.ogg",
+					"seconds": 0.55,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_000.ogg",
+						"RPG Audio / chop.ogg"
+					]
+				}
+			]
+		},
+		"hit_spear": {
+			"note": "lance qui transperce",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "hit_spear.ogg",
+					"seconds": 0.36,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_004.ogg",
+						"RPG Audio / chop.ogg"
+					]
+				}
+			]
+		},
+		"hit_staff": {
+			"note": "bâton qui cogne",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "hit_staff.ogg",
+					"seconds": 0.42,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_002.ogg",
+						"Impact Sounds / impact_wood_medium_000.ogg"
+					]
+				},
+				{
+					"file": "hit_staff_v2.ogg",
+					"seconds": 0.46,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_001.ogg",
+						"Impact Sounds / impact_wood_medium_002.ogg"
+					]
+				}
+			]
+		},
+		"hit_mace": {
+			"note": "masse qui écrase",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "hit_mace.ogg",
+					"seconds": 0.56,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_000.ogg",
+						"Impact Sounds / impact_plate_medium_000.ogg"
+					]
+				},
+				{
+					"file": "hit_mace_v2.ogg",
+					"seconds": 0.44,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_003.ogg",
+						"Impact Sounds / impact_plate_medium_002.ogg"
+					]
+				}
+			]
+		},
+		"hit_bow": {
+			"note": "flèche qui se plante",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "hit_bow.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"RPG Audio / chop.ogg",
+						"Impact Sounds / impact_punch_medium_001.ogg"
+					]
+				},
+				{
+					"file": "hit_bow_v2.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"Impact Sounds / impact_wood_light_001.ogg",
+						"Impact Sounds / impact_punch_medium_000.ogg"
+					]
+				}
+			]
+		},
+		"hit_magic": {
+			"note": "sort qui touche sans élément",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "hit_magic.ogg",
+					"seconds": 0.36,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_002.ogg",
+						"Healing Spell Impacts / Healing Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"crit": {
+			"note": "coup critique : choc lourd, lame et éclat de métal",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "crit.ogg",
+					"seconds": 0.59,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_000.ogg",
+						"RPG Audio / knife_slice_2.ogg",
+						"Impact Sounds / impact_metal_light_000.ogg"
+					]
+				}
+			]
+		},
+		"hit_weak": {
+			"note": "faiblesse touchée : choc net et éclat cristallin",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "hit_weak.ogg",
+					"seconds": 0.42,
+					"layers": [
+						"Impact Sounds / impact_punch_heavy_002.ogg",
+						"Impact Sounds / impact_glass_light_000.ogg"
+					]
+				}
+			]
+		},
+		"break": {
+			"note": "bouclier brisé : verre et métal qui volent en éclats",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "break.ogg",
+					"seconds": 0.66,
+					"layers": [
+						"Impact Sounds / impact_glass_heavy_000.ogg",
+						"Impact Sounds / impact_metal_heavy_000.ogg",
+						"Impact Sounds / impact_punch_heavy_000.ogg",
+						"Impact Sounds / impact_glass_medium_002.ogg"
+					]
+				}
+			]
+		},
+		"hurt": {
+			"note": "le héros encaisse",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "hurt.ogg",
+					"seconds": 0.4,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_002.ogg",
+						"Impact Sounds / impact_soft_medium_000.ogg"
+					]
+				},
+				{
+					"file": "hurt_v2.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"Impact Sounds / impact_punch_medium_000.ogg",
+						"Impact Sounds / impact_soft_medium_002.ogg"
+					]
+				}
+			]
+		},
+		"enemy_die": {
+			"note": "monstre qui s'effondre",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "enemy_die.ogg",
+					"seconds": 0.56,
+					"layers": [
+						"Impact Sounds / impact_soft_heavy_002.ogg",
+						"Impact Sounds / impact_punch_heavy_001.ogg",
+						"Impact Sounds / impact_wood_medium_000.ogg"
+					]
+				}
+			]
+		},
+		"block": {
+			"note": "coup paré au bouclier",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "block.ogg",
+					"seconds": 0.47,
+					"layers": [
+						"Impact Sounds / impact_metal_medium_000.ogg",
+						"Impact Sounds / impact_plate_heavy_000.ogg"
+					]
+				},
+				{
+					"file": "block_v2.ogg",
+					"seconds": 0.48,
+					"layers": [
+						"Impact Sounds / impact_metal_medium_002.ogg",
+						"Impact Sounds / impact_plate_heavy_002.ogg"
+					]
+				}
+			]
+		},
+		"parry": {
+			"note": "parade parfaite : choc de métal qui sonne",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "parry.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"Impact Sounds / impact_metal_heavy_000.ogg",
+						"Impact Sounds / impact_bell_heavy_002.ogg",
+						"Impact Sounds / impact_metal_light_000.ogg"
+					]
+				}
+			]
+		},
+		"guard": {
+			"note": "on lève la garde",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "guard.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"RPG Audio / metal_latch.ogg",
+						"RPG Audio / cloth_2.ogg"
+					]
+				}
+			]
+		},
+		"dodge": {
+			"note": "roulade : tissu et appui au sol",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "dodge.ogg",
+					"seconds": 0.43,
+					"layers": [
+						"RPG Audio / cloth_1.ogg",
+						"RPG Audio / footstep_3.ogg"
+					]
+				},
+				{
+					"file": "dodge_v2.ogg",
+					"seconds": 0.44,
+					"layers": [
+						"RPG Audio / cloth_3.ogg",
+						"RPG Audio / footstep_1.ogg"
+					]
+				}
+			]
+		},
+		"blink": {
+			"note": "clignement : souffle magique",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "blink.ogg",
+					"seconds": 0.48,
+					"layers": [
+						"Druid Spell Impacts / Wind Spell Impact 5.wav",
+						"Healing Spell Impacts / Healing Spell Impact 10.wav"
+					]
+				}
+			]
+		},
+		"boost": {
+			"note": "Élan armé : souffle qui monte et anneau",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "boost.ogg",
+					"seconds": 0.44,
+					"layers": [
+						"Druid Spell Impacts / Wind Spell Impact 3.wav",
+						"Impact Sounds / impact_bell_heavy_002.ogg"
+					]
+				}
+			]
+		},
+		"charge_1": {
+			"note": "Lame, premier cran de charge : la lame chante",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "charge_1.ogg",
+					"seconds": 0.29,
+					"layers": [
+						"RPG Audio / draw_knife_3.ogg"
+					]
+				}
+			]
+		},
+		"charge_2": {
+			"note": "Lame, deuxième cran",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "charge_2.ogg",
+					"seconds": 0.2,
+					"layers": [
+						"RPG Audio / draw_knife_3.ogg",
+						"Impact Sounds / impact_metal_light_002.ogg"
+					]
+				}
+			]
+		},
+		"charge_3": {
+			"note": "Lame, charge pleine : lame et flamme",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "charge_3.ogg",
+					"seconds": 0.48,
+					"layers": [
+						"RPG Audio / draw_knife_3.ogg",
+						"Impact Sounds / impact_metal_light_000.ogg",
+						"Basic Spell Impacts / Fire Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"rune": {
+			"note": "Arcaniste, rune posée : tintement de cristal",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "rune.ogg",
+					"seconds": 0.33,
+					"layers": [
+						"Impact Sounds / impact_glass_light_000.ogg",
+						"Healing Spell Impacts / Healing Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"perfect": {
+			"note": "Chasseur, tir parfait : éclat clair",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "perfect.ogg",
+					"seconds": 0.39,
+					"layers": [
+						"Impact Sounds / impact_glass_light_002.ogg",
+						"Healing Spell Impacts / Healing Spell Impact 10.wav"
+					]
+				}
+			]
+		},
+		"seal_burst": {
+			"note": "Clerc, sceaux qui éclatent",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "seal_burst.ogg",
+					"seconds": 0.79,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 9.wav",
+						"Impact Sounds / impact_punch_medium_000.ogg"
+					]
+				}
+			]
+		},
+		"heal": {
+			"note": "soin",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "heal.ogg",
+					"seconds": 0.97,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 2.wav"
+					]
+				}
+			]
+		},
+		"fire": {
+			"note": "impact de feu",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "fire.ogg",
+					"seconds": 0.83,
+					"layers": [
+						"Basic Spell Impacts / Fire Spell Impact 4.wav"
+					]
+				},
+				{
+					"file": "fire_v2.ogg",
+					"seconds": 0.84,
+					"layers": [
+						"Basic Spell Impacts / Fire Spell Impact 5.wav"
+					]
+				}
+			]
+		},
+		"ice": {
+			"note": "impact de glace",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "ice.ogg",
+					"seconds": 0.72,
+					"layers": [
+						"Basic Spell Impacts / Ice Spell Impact 5.wav"
+					]
+				},
+				{
+					"file": "ice_v2.ogg",
+					"seconds": 0.67,
+					"layers": [
+						"Basic Spell Impacts / Ice Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"lightning": {
+			"note": "impact de foudre",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "lightning.ogg",
+					"seconds": 0.98,
+					"layers": [
+						"Basic Spell Impacts / Lightning Spell Impact 1.wav"
+					]
+				},
+				{
+					"file": "lightning_v2.ogg",
+					"seconds": 0.97,
+					"layers": [
+						"Basic Spell Impacts / Lightning Spell Impact 3.wav"
+					]
+				}
+			]
+		},
+		"wind": {
+			"note": "impact de vent",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "wind.ogg",
+					"seconds": 0.86,
+					"layers": [
+						"Druid Spell Impacts / Wind Spell Impact 5.wav"
+					]
+				},
+				{
+					"file": "wind_v2.ogg",
+					"seconds": 0.87,
+					"layers": [
+						"Druid Spell Impacts / Wind Spell Impact 1.wav"
+					]
+				}
+			]
+		},
+		"light": {
+			"note": "impact de lumière",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "light.ogg",
+					"seconds": 0.7,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 12.wav"
+					]
+				}
+			]
+		},
+		"water": {
+			"note": "impact d'eau",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "water.ogg",
+					"seconds": 0.75,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"earth": {
+			"note": "impact de terre",
+			"ui": false,
+			"variants": 1,
+			"files": [
+				{
+					"file": "earth.ogg",
+					"seconds": 0.85,
+					"layers": [
+						"Druid Spell Impacts / Earth Spell Impact 4.wav"
+					]
+				}
+			]
+		},
+		"step_grass": {
+			"note": "pas dans l'herbe",
+			"ui": false,
+			"variants": 5,
+			"files": [
+				{
+					"file": "step_grass.ogg",
+					"seconds": 0.24,
+					"layers": [
+						"Impact Sounds / footstep_grass_000.ogg"
+					]
+				},
+				{
+					"file": "step_grass_v2.ogg",
+					"seconds": 0.24,
+					"layers": [
+						"Impact Sounds / footstep_grass_001.ogg"
+					]
+				},
+				{
+					"file": "step_grass_v3.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"Impact Sounds / footstep_grass_002.ogg"
+					]
+				},
+				{
+					"file": "step_grass_v4.ogg",
+					"seconds": 0.24,
+					"layers": [
+						"Impact Sounds / footstep_grass_003.ogg"
+					]
+				},
+				{
+					"file": "step_grass_v5.ogg",
+					"seconds": 0.25,
+					"layers": [
+						"Impact Sounds / footstep_grass_004.ogg"
+					]
+				}
+			]
+		},
+		"step_stone": {
+			"note": "pas sur les pavés",
+			"ui": false,
+			"variants": 5,
+			"files": [
+				{
+					"file": "step_stone.ogg",
+					"seconds": 0.08,
+					"layers": [
+						"Impact Sounds / footstep_concrete_000.ogg"
+					]
+				},
+				{
+					"file": "step_stone_v2.ogg",
+					"seconds": 0.09,
+					"layers": [
+						"Impact Sounds / footstep_concrete_001.ogg"
+					]
+				},
+				{
+					"file": "step_stone_v3.ogg",
+					"seconds": 0.09,
+					"layers": [
+						"Impact Sounds / footstep_concrete_002.ogg"
+					]
+				},
+				{
+					"file": "step_stone_v4.ogg",
+					"seconds": 0.09,
+					"layers": [
+						"Impact Sounds / footstep_concrete_003.ogg"
+					]
+				},
+				{
+					"file": "step_stone_v5.ogg",
+					"seconds": 0.09,
+					"layers": [
+						"Impact Sounds / footstep_concrete_004.ogg"
+					]
+				}
+			]
+		},
+		"step_wood": {
+			"note": "pas sur le bois",
+			"ui": false,
+			"variants": 5,
+			"files": [
+				{
+					"file": "step_wood.ogg",
+					"seconds": 0.21,
+					"layers": [
+						"Impact Sounds / footstep_wood_000.ogg"
+					]
+				},
+				{
+					"file": "step_wood_v2.ogg",
+					"seconds": 0.2,
+					"layers": [
+						"Impact Sounds / footstep_wood_001.ogg"
+					]
+				},
+				{
+					"file": "step_wood_v3.ogg",
+					"seconds": 0.21,
+					"layers": [
+						"Impact Sounds / footstep_wood_002.ogg"
+					]
+				},
+				{
+					"file": "step_wood_v4.ogg",
+					"seconds": 0.22,
+					"layers": [
+						"Impact Sounds / footstep_wood_003.ogg"
+					]
+				},
+				{
+					"file": "step_wood_v5.ogg",
+					"seconds": 0.21,
+					"layers": [
+						"Impact Sounds / footstep_wood_004.ogg"
+					]
+				}
+			]
+		},
+		"step_water": {
+			"note": "pas dans l'eau peu profonde",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "step_water.ogg",
+					"seconds": 0.29,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 1.wav",
+						"Impact Sounds / footstep_snow_000.ogg"
+					]
+				},
+				{
+					"file": "step_water_v2.ogg",
+					"seconds": 0.29,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 2.wav",
+						"Impact Sounds / footstep_snow_002.ogg"
+					]
+				}
+			]
+		},
+		"door": {
+			"note": "porte",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "door.ogg",
+					"seconds": 0.9,
+					"layers": [
+						"RPG Audio / door_open_1.ogg"
+					]
+				}
+			]
+		},
+		"open": {
+			"note": "menu ouvert : livre qu'on ouvre",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "open.ogg",
+					"seconds": 0.41,
+					"layers": [
+						"RPG Audio / book_flip_2.ogg"
+					]
+				}
+			]
+		},
+		"talk": {
+			"note": "réplique qui s'affiche",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "talk.ogg",
+					"seconds": 0.04,
+					"layers": [
+						"Interface Sounds / select_002.wav"
+					]
+				}
+			]
+		},
+		"cursor": {
+			"note": "curseur",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "cursor.ogg",
+					"seconds": 0.02,
+					"layers": [
+						"Interface Sounds / tick_002.wav"
+					]
+				}
+			]
+		},
+		"confirm": {
+			"note": "valider",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "confirm.ogg",
+					"seconds": 0.28,
+					"layers": [
+						"Interface Sounds / confirmation_001.wav"
+					]
+				}
+			]
+		},
+		"cancel": {
+			"note": "annuler",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "cancel.ogg",
+					"seconds": 0.07,
+					"layers": [
+						"Interface Sounds / back_002.wav"
+					]
+				}
+			]
+		},
+		"unlock": {
+			"note": "talent appris",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "unlock.ogg",
+					"seconds": 0.45,
+					"layers": [
+						"Music Jingles / jingles_pizzi_16.ogg"
+					]
+				}
+			]
+		},
+		"level_up": {
+			"note": "niveau gagné",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "level_up.ogg",
+					"seconds": 0.94,
+					"layers": [
+						"Music Jingles / jingles_pizzi_2.ogg"
+					]
+				}
+			]
+		},
+		"coins": {
+			"note": "pièces ramassées",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "coins.ogg",
+					"seconds": 0.76,
+					"layers": [
+						"RPG Audio / handle_coins.ogg"
+					]
+				}
+			]
+		}
+	}
+}

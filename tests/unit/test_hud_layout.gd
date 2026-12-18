@@ -116,3 +116,21 @@ func test_every_key_and_button_drives_a_single_action() -> void:
 			assert_false(seen.has(id), "%s sert à la fois à %s et à %s" % [id, seen.get(id, ""), action])
 			seen[id] = action
 	assert_false(seen.has("key %d" % KEY_SPACE), "Espace reste libre pour le saut")
+
+
+func test_sound_bank_has_every_sound_the_game_asks_for() -> void:
+	for sound in ["swing", "swing_heavy", "hit", "swing_sword", "swing_staff", "swing_mace", "hit_sword", "hit_staff",
+			"hit_mace", "hit_bow", "hit_magic", "shoot", "cast", "enemy_attack", "slam", "crit", "hit_weak", "break",
+			"hurt", "enemy_die", "block", "parry", "guard", "dodge", "blink", "boost", "charge_1", "charge_2", "charge_3",
+			"rune", "perfect", "seal_burst", "heal", "fire", "ice", "lightning", "wind", "light", "step_grass",
+			"step_stone", "step_wood", "step_water", "door", "open", "talk", "cursor", "confirm", "cancel", "unlock", "level_up"]:
+		assert_true(Sfx.has(sound), "bruitage manquant : " + sound)
+		assert_not_null(Sfx.stream(sound), "bruitage illisible : " + sound)
+
+
+func test_sound_variants_never_repeat_twice_in_a_row() -> void:
+	var previous: AudioStream = null
+	for i in 12:
+		var stream := Sfx.stream("hit_sword")
+		assert_ne(stream, previous, "la même variante deux fois de suite")
+		previous = stream

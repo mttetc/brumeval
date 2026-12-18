@@ -12,6 +12,8 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 	level.id = plan["id"]
 	level.title = plan.get("name", "")
 	level.kind = "interior"
+	var floor_name := String(plan.get("floor", ""))
+	level.floor_kind = "stone" if floor_name.contains("stone") or floor_name.contains("cobble") else "wood"
 	level.music = plan.get("music", "")
 	level.camera_distance = 13.0
 	var w := float(plan["size"][0])

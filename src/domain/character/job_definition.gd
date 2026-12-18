@@ -7,6 +7,8 @@ var name: String
 var title: String
 var description: String
 var weapon: String
+## Famille d'arme (épée, bâton, masse, arc, dague...) ; `weapon` est son type de dégâts.
+var weapon_family: String
 var base_stats: Stats
 ## Gain de statistiques par niveau.
 var growth: Stats
@@ -30,6 +32,7 @@ static func from_dict(data: Dictionary) -> JobDefinition:
 	job.title = data.get("title", "")
 	job.description = data.get("description", "")
 	job.weapon = data.get("weapon", "sword")
+	job.weapon_family = data.get("weapon_family", job.weapon)
 	job.base_stats = Stats.from_dict(data.get("base_stats", {}))
 	job.growth = Stats.from_dict(data.get("growth", {}))
 	job.combo.assign(data.get("combo", []))

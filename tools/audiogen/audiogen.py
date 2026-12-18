@@ -2,14 +2,15 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "soundfile"]
 # ///
-"""Musiques et bruitages du jeu, synthétisés de zéro.
+"""Musiques du jeu, synthétisées de zéro. Les bruitages, eux, sont montés à partir de
+vraies prises de son libres : voir sfxbank.py.
 
 Instruments additifs (harpe, luth, flûte, cordes, célesta, accordéon, cuivres,
 tambours), réverbération par convolution, boucles sans couture : chaque
 morceau est rendu deux fois de suite et l'on garde la seconde, qui contient
 déjà la queue de réverbération de la première.
 
-Usage : uv run tools/audiogen/audiogen.py [music] [sfx]
+Usage : uv run tools/audiogen/audiogen.py [music]
 """
 
 import re
@@ -23,7 +24,6 @@ import soundfile as sf
 SR = 44100
 ROOT = Path(__file__).resolve().parents[2]
 MUSIC = ROOT / "assets" / "audio" / "music"
-SFX = ROOT / "assets" / "audio" / "sfx"
 RNG = np.random.default_rng(7)
 
 NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -466,176 +466,7 @@ def music():
     render_loop("boss", 64 * 0.43, boss, wet=0.2)
 
 
-# --- Bruitages -----------------------------------------------------------------
-
-def save_sfx(name, mono, wet=0.12, seconds=1.0, limit=None):
-    pad_len = int(seconds * SR)
-    mono = np.concatenate([mono, np.zeros(pad_len)])
-    left, right = reverb(mono.copy(), mono.copy(), seconds=seconds, wet=wet)
-    stereo = np.stack([left, right], axis=1)
-    peak = np.max(np.abs(stereo)) or 1.0
-    stereo = stereo / peak * 0.85
-    # Coupe le silence de fin.
-    energy = np.abs(stereo).max(axis=1)
-    last = np.nonzero(energy > 0.002)[0]
-    stereo = stereo[: (last[-1] + 1 if len(last) else len(stereo))]
-    if limit is not None and len(stereo) > int(limit * SR):
-        # Queue de réverbération écourtée : un son fréquent ne doit pas s'empiler.
-        stereo = stereo[: int(limit * SR)].copy()
-        fade = int(limit * SR * 0.35)
-        stereo[-fade:] *= np.linspace(1.0, 0.0, fade)[:, None] ** 2
-    SFX.mkdir(parents=True, exist_ok=True)
-    sf.write(SFX / f"{name}.ogg", stereo.astype(np.float32), SR, format="OGG", subtype="VORBIS")
-
-
-def whoosh(length, low, high, gain=1.0):
-    n = int(length * SR)
-    t = np.arange(n) / SR
-    noise = RNG.standard_normal(n)
-    out = np.zeros(n)
-    chunk = 512
-    for i in range(0, n, chunk):
-        part = noise[i:i + chunk]
-        progress = i / n
-        center = low + (high - low) * np.sin(np.pi * progress)
-        spectrum = np.fft.rfft(part, chunk)
-        freqs = np.fft.rfftfreq(chunk, 1 / SR)
-        mask = np.exp(-((freqs - center) / (center * 0.6)) ** 2)
-        out[i:i + len(part)] = np.fft.irfft(spectrum * mask, chunk)[: len(part)]
-    env = np.sin(np.pi * np.clip(t / length, 0, 1)) ** 1.5
-    return out * env * gain
-
-
-def thump(freq=110, length=0.25, drop=2.0):
-    t = t_axis(length)
-    f = freq * (1 + drop * np.exp(-t * 30))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14)
-
-
-def click(length=0.03):
-    t = t_axis(length)
-    return lowpass_noise(len(t), 6000, 1500) * np.exp(-t * 120)
-
-
-def tone(freq, length, kind="sine", decay=8.0, attack=0.004):
-    t = t_axis(length)
-    if kind == "square":
-        wave = np.sign(np.sin(2 * np.pi * freq * t)) * 0.5
-    elif kind == "tri":
-        wave = 2 / np.pi * np.arcsin(np.sin(2 * np.pi * freq * t))
-    else:
-        wave = np.sin(2 * np.pi * freq * t)
-    return wave * np.exp(-t * decay) * np.clip(t / attack, 0, 1)
-
-
-def seq(*parts):
-    """Assemble des sons décalés : (décalage en secondes, signal)."""
-    length = max(int(o * SR) + len(s) for o, s in parts)
-    out = np.zeros(length)
-    for o, s in parts:
-        start = int(o * SR)
-        out[start:start + len(s)] += s
-    return out
-
-
-def sfx():
-    save_sfx("swing", whoosh(0.17, 900, 3200, 0.9), 0.05, 0.3)
-    save_sfx("swing_heavy", seq((0, whoosh(0.32, 350, 1500)), (0.02, thump(70, 0.2) * 0.3)), 0.06, 0.4)
-    save_sfx("dodge", whoosh(0.2, 1500, 4500, 0.7), 0.05, 0.3)
-    save_sfx("enemy_attack", seq((0, whoosh(0.22, 500, 1800)), (0, tone(180, 0.18, "tri", 10) * 0.25)), 0.05, 0.3)
-    save_sfx("hit", seq((0, thump(120, 0.2) * 0.9), (0, click(0.05) * 0.8), (0.005, lowpass_noise(int(0.08 * SR), 3000) * np.exp(-t_axis(0.08) * 40) * 0.6)), 0.06, 0.4)
-    save_sfx("crit", seq((0, thump(110, 0.25)), (0, click(0.06)), (0.01, bell(84, 0.3) * 0.9)), 0.12, 0.6)
-    save_sfx("hit_weak", seq((0, thump(130, 0.2)), (0, click(0.05)), (0.0, celesta(91, 0.2) * 1.2), (0.05, celesta(96, 0.2) * 0.8)), 0.15, 0.6)
-    shards = [(RNG.uniform(0, 0.25), _bell(int(RNG.integers(88, 104)), 0.1, 3.7, 2.5, 7.0) * RNG.uniform(0.4, 0.9)) for _ in range(14)]
-    save_sfx("break", seq((0, thump(60, 0.6, 3.0) * 1.2), (0, lowpass_noise(int(0.4 * SR), 8000, 1500) * np.exp(-t_axis(0.4) * 9) * 0.8), *shards), 0.25, 1.2)
-    save_sfx("hurt", seq((0, thump(90, 0.3) * 1.0), (0, tone(150, 0.2, "tri", 14) * 0.4), (0, click(0.05))), 0.05, 0.3)
-    save_sfx("enemy_die", seq((0, whoosh(0.5, 2500, 400, 0.8)), (0, thump(80, 0.4) * 0.5), (0.1, celesta(76, 0.3) * 0.4)), 0.2, 0.8)
-    save_sfx("heal", seq(*[(i * 0.07, celesta(m, 0.4) * 0.8) for i, m in enumerate([72, 76, 79, 84, 88])]), 0.3, 1.2)
-    save_sfx("cast", seq((0, whoosh(0.4, 800, 5000, 0.4)), *[(i * 0.04, _bell(m, 0.2, 2.0, 1.0, 6.0) * 0.5) for i, m in enumerate([79, 83, 86, 91])]), 0.25, 0.8)
-    save_sfx("shoot", seq((0, pluck(45, 0.15, 1.3, 9.0) * 1.6), (0.01, whoosh(0.18, 2000, 5000, 0.5))), 0.05, 0.3)
-    fire_n = int(0.6 * SR)
-    crackle = lowpass_noise(fire_n, 2500, 200) * np.exp(-t_axis(0.6) * 4)
-    pops = np.zeros(fire_n)
-    for _ in range(12):
-        p = int(RNG.uniform(0, 0.5) * SR)
-        pops[p:p + 200] += RNG.uniform(0.3, 1) * np.exp(-np.arange(200) / 30)
-    save_sfx("fire", crackle + pops * 0.6, 0.1, 0.5)
-    save_sfx("ice", seq(*[(RNG.uniform(0, 0.15), _bell(int(RNG.integers(93, 106)), 0.1, 5.2, 2.0, 5.0) * 0.7) for _ in range(8)], (0, whoosh(0.3, 3000, 7000, 0.4))), 0.3, 0.8)
-    save_sfx("lightning", seq((0, lowpass_noise(int(0.35 * SR), 9000, 300) * np.exp(-t_axis(0.35) * 10) * 1.2), (0.02, thump(50, 0.6, 1.0))), 0.3, 1.0)
-    save_sfx("wind", whoosh(0.6, 400, 1800, 1.0), 0.2, 0.6)
-    save_sfx("light", seq(*[(i * 0.05, bell(m, 0.5) * 0.6) for i, m in enumerate([79, 86, 91])]), 0.35, 1.2)
-    save_sfx("boost", seq(*[(i * 0.045, tone(440 * 2 ** (n / 12), 0.2, "tri", 10) * 0.5) for i, n in enumerate([0, 4, 7, 12])]), 0.15, 0.5)
-    save_sfx("cursor", tone(1320, 0.05, "square", 40) * 0.35, 0.02, 0.1)
-    save_sfx("confirm", seq((0, tone(988, 0.08, "square", 30) * 0.3), (0.06, tone(1480, 0.14, "square", 22) * 0.3)), 0.05, 0.2)
-    save_sfx("cancel", seq((0, tone(740, 0.08, "square", 30) * 0.3), (0.06, tone(494, 0.12, "square", 22) * 0.3)), 0.05, 0.2)
-    save_sfx("open", seq((0, whoosh(0.18, 1200, 3000, 0.4)), (0.05, celesta(84, 0.2) * 0.6)), 0.12, 0.4)
-    save_sfx("unlock", seq(*[(i * 0.06, celesta(m, 0.5) * 0.7) for i, m in enumerate([79, 83, 86, 91])], (0.25, bell(91, 0.6) * 0.5)), 0.3, 1.0)
-    save_sfx("talk", tone(880, 0.04, "tri", 50) * 0.5, 0.02, 0.1)
-    save_sfx("door", seq((0, thump(95, 0.25, 0.6) * 0.9), (0, click(0.04) * 0.6), (0.03, lowpass_noise(int(0.25 * SR), 1200, 300) * np.exp(-t_axis(0.25) * 12) * 0.4)), 0.15, 0.4)
-    fanfare = [(0.0, 67, 0.12), (0.12, 71, 0.12), (0.24, 74, 0.12), (0.36, 79, 0.5)]
-    save_sfx("level_up", seq(*[(o, brass(m, d) * 0.9) for o, m, d in fanfare], *[(o, celesta(m + 12, d) * 0.5) for o, m, d in fanfare]), 0.3, 1.0)
-    print("bruitages :", len(list(SFX.glob("*.ogg"))))
-
-
-def metal(freq, length, decay=6.0, partials=(1.0, 2.76, 5.40, 8.93), amps=(1.0, 0.6, 0.4, 0.22)):
-    """Résonance métallique : partiels inharmoniques (plaque, lame), les aigus s'éteignent plus vite."""
-    t = t_axis(length)
-    out = np.zeros(len(t))
-    for i, (ratio, amp) in enumerate(zip(partials, amps)):
-        out += np.sin(2 * np.pi * freq * ratio * t + i) * amp * np.exp(-t * decay * (1 + i * 0.6))
-    return out * np.clip(t / 0.002, 0, 1)
-
-
-def creak(length, rate0, rate1, pitch0, pitch1):
-    """Grincement (corde d'arc, bois) : frottements dont la cadence accélère, sur une plainte grave."""
-    n = int(length * SR)
-    t = np.arange(n) / SR
-    rate = rate0 + (rate1 - rate0) * t / length
-    phase = np.cumsum(rate) / SR
-    ticks = np.zeros(n)
-    edges = np.nonzero(np.diff(np.floor(phase)) > 0)[0]
-    for e in edges:
-        burst = lowpass_noise(220, 2600, 500) * np.exp(-np.arange(220) / 40)
-        ticks[e:e + 220] += burst[: max(0, min(220, n - e))]
-    groan = np.sin(2 * np.pi * np.cumsum(pitch0 + (pitch1 - pitch0) * t / length) / SR)
-    groan *= 0.25 * (1 + 0.3 * np.sin(2 * np.pi * 7 * t))
-    env = np.clip(t / 0.05, 0, 1) * np.clip((length - t) / 0.06, 0, 1)
-    return (ticks * 0.8 + groan) * env
-
-
-def class_sfx():
-    """Bruitages des mécaniques de classe. Chaque geste a une signature reconnaissable :
-    la charge monte par paliers, le tir parfait tinte haut et court, la parade sonne
-    plus clair et plus longtemps qu'un simple blocage."""
-    # Lame : trois paliers de charge, de plus en plus aigus ; le dernier gronde.
-    for level, (note, extra) in enumerate(((64, 0.0), (69, 0.0), (76, 1.0)), start=1):
-        parts = [(0, click(0.03) * 0.6), (0, tone(hz(note), 0.28, "tri", 9) * 0.6), (0.01, metal(hz(note + 12), 0.4, 7.0) * 0.35)]
-        if extra:
-            parts += [(0, thump(55, 0.5, 1.5) * 0.8), (0.03, seq(*[(i * 0.03, celesta(m, 0.35) * 0.5) for i, m in enumerate((88, 91, 95))]))]
-        save_sfx(f"charge_{level}", seq(*parts), 0.15 + 0.05 * level, 0.6, limit=1.4)
-    # Arcaniste : la téléportation aspire puis claque ; la rune tinte, doublée à la quinte.
-    zip_ = whoosh(0.16, 6000, 1200, 0.8)[::-1].copy()
-    drop = np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 300, int(0.14 * SR))) / SR) * np.exp(-t_axis(0.14) * 18)
-    save_sfx("blink", seq((0, zip_), (0.12, drop * 0.5), (0.13, celesta(96, 0.25) * 0.5), (0.13, click(0.03) * 0.4)), 0.25, 0.6, limit=1.0)
-    save_sfx("rune", seq((0, celesta(84, 0.5) * 0.7), (0.014, celesta(91, 0.45) * 0.35), (0.0, whoosh(0.22, 2500, 6000, 0.25))), 0.35, 0.8, limit=1.1)
-    # Chasseur : la corde grince en se tendant ; le tir parfait tinte haut, avec la quinte.
-    save_sfx("draw", creak(0.62, 14, 46, 95, 150), 0.08, 0.3)
-    save_sfx("perfect", seq((0, bell(93, 0.5) * 0.8), (0.0, bell(100, 0.45) * 0.55), (0.02, tone(hz(105), 0.15, "sine", 20) * 0.3)), 0.3, 0.8, limit=1.4)
-    # Clerc : la garde se lève, le blocage cogne, la parade sonne clair et longtemps.
-    save_sfx("guard", seq((0, whoosh(0.18, 700, 2200, 0.5)), (0.1, thump(130, 0.15, 0.5) * 0.5), (0.1, metal(330, 0.25, 14.0) * 0.25)), 0.08, 0.3)
-    save_sfx("block", seq((0, thump(150, 0.18, 1.0)), (0, click(0.04) * 0.9), (0, metal(260, 0.3, 11.0) * 0.5)), 0.08, 0.4)
-    save_sfx("parry", seq((0, click(0.03)), (0, metal(620, 0.9, 3.2) * 0.9), (0, thump(120, 0.2) * 0.6),
-                         (0.005, whoosh(0.12, 5000, 9000, 0.5)), (0.04, bell(98, 0.5) * 0.4)), 0.3, 1.0, limit=1.6)
-    burst = [(i * 0.035, bell(m, 0.6) * 0.6) for i, m in enumerate((79, 83, 86, 91, 95))]
-    save_sfx("seal_burst", seq((0, thump(70, 0.4, 2.0) * 0.9), (0, lowpass_noise(int(0.3 * SR), 7000, 1500) * np.exp(-t_axis(0.3) * 10) * 0.5), *burst), 0.35, 1.2, limit=1.8)
-    print("bruitages de classe : charge_1-3, blink, rune, draw, perfect, guard, block, parry, seal_burst")
-
-
 if __name__ == "__main__":
-    targets = sys.argv[1:] or ["music", "sfx", "class_sfx"]
-    if "sfx" in targets:
-        sfx()
-    if "class_sfx" in targets:
-        class_sfx()
+    targets = sys.argv[1:] or ["music"]
     if "music" in targets:
         music()

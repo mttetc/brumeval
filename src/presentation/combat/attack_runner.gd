@@ -119,14 +119,22 @@ func _begin_strike() -> void:
 	if _p.has("trail") or _p.has("arc"):
 		var sweep := maxf(float(_active()[1]) - float(_active()[0]), 0.08)
 		SlashTrail.spawn(actor, anim, aim, _p, sweep, float(_active()[0]))
-	var sound := "swing_heavy" if spec.kind == AttackSpec.Kind.HEAVY else "swing"
-	if anim in ["cast"]:
-		sound = "cast"
-	elif anim in ["shoot", "shoot_up"]:
-		sound = "shoot"
-	elif actor.team == 1:
-		sound = "enemy_attack"
-	Sfx.play_at(String(_p.get("sound", sound)), actor.global_position)
+	Sfx.play_at(String(_p.get("sound", _swing_sound(anim))), actor.global_position)
+
+
+## Le souffle du geste : celui de la famille d'arme du héros (épée, bâton, masse...),
+## plus ample pour un coup lourd ; la corde pour un tir, le scintillement pour un sort.
+func _swing_sound(anim: String) -> String:
+	if anim == "cast":
+		return "cast"
+	if anim in ["shoot", "shoot_up"]:
+		return "shoot"
+	if actor.team == 1:
+		return "enemy_attack"
+	var family := actor.weapon_family()
+	if spec.kind == AttackSpec.Kind.HEAVY and Sfx.has("swing_%s_heavy" % family):
+		return "swing_%s_heavy" % family
+	return "swing_" + family if Sfx.has("swing_" + family) else "swing"
 
 
 func _physics_process(delta: float) -> void:

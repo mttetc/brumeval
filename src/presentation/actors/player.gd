@@ -62,6 +62,7 @@ var _swim_clock: float = 0.0
 var _attack_hold: float = 0.0
 var _charge_started: bool = false
 var _stride_left: float = 0.0
+var _step_frame: int = -1
 
 
 func setup(player_hero: Hero, palette: Texture2D, camera_pitch: float) -> void:
@@ -181,6 +182,7 @@ func _act(delta: float) -> Vector3:
 			_stride(delta)
 		sprite.play("run" if sprinting else "walk")
 		sprite.speed_scale = 1.0 if sprinting else clampf(_move.length(), 0.5, 1.0)
+		_footstep()
 		return _move.normalized() * SPEED * factor * minf(_move.length(), 1.0)
 	sprite.play("idle")
 	sprite.speed_scale = 1.0
@@ -216,6 +218,26 @@ func _attack_input(delta: float) -> void:
 		_attack_hold = 0.0
 
 
+## Un pas à chaque appui du cycle (images 0 et 4 de la marche et de la course), avec
+## le son du sol sous le pied : herbe, pavés, bois d'un pont ou d'un plancher, eau.
+func _footstep() -> void:
+	var count := sprite.frame_count()
+	var contact := sprite.frame % maxi(count / 2, 1) == 0
+	if not contact or sprite.frame == _step_frame:
+		if not contact:
+			_step_frame = -1
+		return
+	_step_frame = sprite.frame
+	var surface := "grass"
+	for i in get_slide_collision_count():
+		var hit := get_slide_collision(i)
+		if hit.get_normal().y > 0.7 and hit.get_collider() is Node and (hit.get_collider() as Node).has_meta("surface"):
+			surface = String((hit.get_collider() as Node).get_meta("surface"))
+	if surface == "grass" and Level.active != null:
+		surface = Level.active.surface_at(global_position)
+	Sfx.play_at("step_" + surface, global_position, -2.0 if sprinting else -6.0)
+
+
 ## Poussière soulevée à chaque foulée de course.
 func _stride(delta: float) -> void:
 	_stride_left -= delta
@@ -223,6 +245,10 @@ func _stride(delta: float) -> void:
 		return
 	_stride_left = 0.27
 	Fx.dust(get_parent() as Node3D, global_position - _move.normalized() * 0.2, 3)
+
+
+func weapon_family() -> String:
+	return job.weapon_family
 
 
 func swimming() -> bool:

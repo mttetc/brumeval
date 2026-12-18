@@ -38,6 +38,11 @@ func _init_body(body_radius: float, height: float) -> void:
 	add_child(runner)
 
 
+## Famille de l'arme tenue (épée, bâton, masse, arc...) : sons et gestes en dépendent.
+func weapon_family() -> String:
+	return "claw"
+
+
 func attach_sprite(sheet_path: String, palette: Texture2D, camera_pitch: float) -> void:
 	sprite = PixelSprite.new()
 	add_child(sprite)

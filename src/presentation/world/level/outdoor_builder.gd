@@ -22,6 +22,12 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 	var terrain := Terrain.from_data(data["ground"])
 	level.terrain = terrain
 	level.river = data.get("river")
+	var splat_info: Dictionary = data["splat"]
+	var splat_texture: Texture2D = load("res://assets/maps/%s_splat.png" % level.id)
+	level.splat = splat_texture.get_image()
+	if level.splat.is_compressed():
+		level.splat.decompress()
+	level.splat_rect = Rect2(splat_info["origin"][0], splat_info["origin"][1], splat_info["size"][0], splat_info["size"][1])
 	level.spawn_point = terrain.on_ground(Vector3(plan["spawn"][0], 0.0, plan["spawn"][1]))
 	for name: String in plan.get("spots", {}):
 		var at: Array = plan["spots"][name]
@@ -253,6 +259,7 @@ static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 				BuildingBuilder.beam(root, Vector3(x, minf(foot, -1.2), z), Vector3(x, 0.85, z), side, 0.18)
 			BuildingBuilder.beam(root, Vector3(x, 0.8, -length * 0.5), Vector3(x, 0.8, length * 0.5), side, 0.14)
 	var body := StaticBody3D.new()
+	body.set_meta("surface", "wood")
 	root.add_child(body)
 	for x in [-width * 0.5 - 0.1, width * 0.5 + 0.1]:
 		var shape := CollisionShape3D.new()

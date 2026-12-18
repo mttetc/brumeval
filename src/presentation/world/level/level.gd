@@ -29,6 +29,11 @@ var lamps: Array[OmniLight3D] = []
 var window_material: ShaderMaterial
 var _lamp_energy: Dictionary[OmniLight3D, float] = {}
 var _river_points := PackedVector2Array()
+## Sol par défaut (le plancher d'un intérieur, l'herbe dehors), et la carte des couches
+## du sol (R chemin, G pavés, B sous-bois, A berge) pour le son des pas.
+var floor_kind: String = "grass"
+var splat: Image
+var splat_rect := Rect2()
 
 ## Couche de collision des berges : les monstres et les PNJ la voient, pas le héros.
 const BANKS_LAYER := 1 << 3
@@ -43,6 +48,19 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	if active == self:
 		active = null
+
+
+## Nature du sol sous un point : "water", "stone", "wood" ou "grass".
+func surface_at(point: Vector3) -> String:
+	if water_depth(point) > 0.05:
+		return "water"
+	if splat != null and splat_rect.has_point(Vector2(point.x, point.z)):
+		var uv := (Vector2(point.x, point.z) - splat_rect.position) / splat_rect.size
+		var px := Vector2i(uv * Vector2(splat.get_size()))
+		var layers := splat.get_pixelv(px.clamp(Vector2i.ZERO, splat.get_size() - Vector2i.ONE))
+		if layers.g > 0.5:
+			return "stone"
+	return floor_kind
 
 
 ## Profondeur d'eau au-dessus d'un point (les pieds), en mètres ; 0 hors de l'eau.
