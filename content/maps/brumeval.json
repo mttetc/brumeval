@@ -152,7 +152,7 @@
 	],
 	"scatter": [
 		{ "props": ["oak_a", "oak_b", "oak_c"], "rect": [-40, -18, 80, 52], "spacing": 5.0, "keep": 2.8, "seed": 1, "density": 0.55 },
-		{ "props": ["oak_a", "oak_c", "pine_a", "pine_b", "pine_a"], "rect": [-40, -96, 80, 80], "spacing": 3.4, "keep": 2.4, "seed": 2, "density": 0.85 },
+		{ "props": ["oak_a", "oak_c", "pine_a", "pine_b", "pine_a"], "rect": [-40, -96, 80, 80], "spacing": 4.0, "keep": 2.4, "seed": 2, "density": 0.62 },
 		{ "props": ["bush_a", "bush_b", "rock_a", "stump"], "rect": [-40, -96, 80, 128], "spacing": 6.0, "keep": 1.4, "seed": 3, "density": 0.35 },
 		{ "props": ["tuft", "tuft", "tuft_flowers"], "rect": [-40, -96, 80, 128], "spacing": 2.2, "keep": 0.6, "seed": 4, "density": 0.5, "walkable": true }
 	],
