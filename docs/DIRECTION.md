@@ -548,6 +548,11 @@ Les affinités élémentaires ne sont réservées à aucune classe.
 - En marchant dessus on la ramasse. Elle passe en main seulement si elle est plus rare (ou de
   même rareté et de plus haut niveau) et que la classe la manie. Une notification à droite montre
   l'icône de l'arme (son vrai sprite), son nom coloré, sa rareté et ce qui s'est passé.
+- En main aussi, l'élément se voit : la lame prend la teinte de l'élément et des pixels de
+  flamme, d'éclair ou de givre la lèchent ; des particules suivent la lame et laissent une
+  traînée pendant les coups ; l'arc de l'attaque prend la couleur de l'élément et sème des
+  éclats ; chaque coup d'arme enchantée éclate dans son élément. Réglages par élément dans
+  `content/element_looks.json`.
 - Le sac (menu Équipement) liste tout, trié par rareté, avec une fiche qui compare chaque objet
   à l'arme en main.
 - Données : `content/rarities.json` (raretés, poids, puissance, faisceau),

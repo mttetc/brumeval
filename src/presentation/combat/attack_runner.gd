@@ -115,7 +115,8 @@ func _begin_strike() -> void:
 		actor.sprite.speed_scale = maxf(natural / maxf(_duration() * 0.9, 0.05), 0.3)
 	if _p.has("trail") or _p.has("arc"):
 		var sweep := maxf(float(_active()[1]) - float(_active()[0]), 0.08)
-		SlashTrail.spawn(actor, move.trail if move != null else "", aim, _p, sweep, float(_active()[0]))
+		var element := actor.weapon_element() if spec.kind != AttackSpec.Kind.SKILL else ""
+		SlashTrail.spawn(actor, move.trail if move != null else "", aim, _p, sweep, float(_active()[0]), element)
 	Sfx.play_at(String(_p.get("sound", _swing_sound(move))), actor.global_position)
 
 

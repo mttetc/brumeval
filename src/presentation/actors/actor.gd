@@ -40,6 +40,10 @@ func weapon_family() -> WeaponFamily:
 	return null
 
 
+func weapon_element() -> String:
+	return ""
+
+
 func impact_style() -> String:
 	return "claw"
 

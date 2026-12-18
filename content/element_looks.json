@@ -1,0 +1,8 @@
+{
+	"fire": { "glow": "#ff4d12", "core": "#ffb347", "energy": 1.6, "rise": 3, "flicker": 10.0, "density": 0.55, "sheet": "flame", "amount": 30, "lifetime": 0.55, "gravity": -2.4, "speed": [0.2, 0.9], "size": 0.24 },
+	"ice": { "glow": "#4fc0ff", "core": "#d4f4ff", "energy": 1.4, "rise": 1, "flicker": 3.0, "density": 0.35, "sheet": "star", "amount": 16, "lifetime": 0.8, "gravity": 0.8, "speed": [0.1, 0.4], "size": 0.16 },
+	"lightning": { "glow": "#ffcf2e", "core": "#fff4b8", "energy": 1.8, "rise": 2, "flicker": 24.0, "density": 0.3, "sheet": "bolt", "amount": 14, "lifetime": 0.22, "gravity": 0.0, "speed": [0.4, 1.6], "size": 0.2 },
+	"wind": { "glow": "#3dffaa", "core": "#cfffe6", "energy": 1.3, "rise": 2, "flicker": 5.0, "density": 0.35, "sheet": "streak", "amount": 14, "lifetime": 0.6, "gravity": -0.6, "speed": [0.6, 1.4], "size": 0.22 },
+	"light": { "glow": "#ffd866", "core": "#fff8d8", "energy": 1.5, "rise": 1, "flicker": 3.0, "density": 0.35, "sheet": "star", "amount": 16, "lifetime": 0.7, "gravity": -0.8, "speed": [0.1, 0.5], "size": 0.16 },
+	"dark": { "glow": "#9255ff", "core": "#d4baff", "energy": 1.5, "rise": 2, "flicker": 6.0, "density": 0.45, "sheet": "flame", "amount": 22, "lifetime": 0.7, "gravity": -1.2, "speed": [0.1, 0.6], "size": 0.22 }
+}

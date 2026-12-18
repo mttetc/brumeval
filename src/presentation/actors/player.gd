@@ -29,6 +29,7 @@ var family: WeaponFamily
 var drawn: bool = false
 var kit: ClassKit
 var passives := Passives.new()
+var _aura: GPUParticles3D
 var combo: Array[AttackSpec] = []
 var heavy: AttackSpec
 var skills: Array[AttackSpec] = []
@@ -245,6 +246,11 @@ func weapon_family() -> WeaponFamily:
 	return family
 
 
+func weapon_element() -> String:
+	var held := hero.equipped_item() if hero != null else null
+	return held.element if held != null else ""
+
+
 func impact_style() -> String:
 	return family.impact if family != null else ""
 
@@ -314,6 +320,29 @@ func _show_weapon() -> void:
 		sprite.clear_weapon()
 		return
 	sprite.set_weapon(SpriteLibrary.sheet(path), SpriteLibrary.layout(path), HeroLook.weapon_palette(weapon_id))
+	var element := weapon_element()
+	sprite.set_weapon_glow(element)
+	if _aura != null:
+		_aura.queue_free()
+		_aura = null
+	if not element.is_empty():
+		_aura = ElementLook.emitter(self, global_position, element, Vector3.ONE * 0.1)
+		_follow_blade()
+
+
+func _process(_delta: float) -> void:
+	if _aura != null:
+		_follow_blade()
+
+
+func _follow_blade() -> void:
+	var box := sprite.weapon_box()
+	var shown := box.size.x > 0.0 and visible and not dead
+	_aura.emitting = shown
+	if not shown:
+		return
+	_aura.global_position = sprite.to_world(box.get_center())
+	(_aura.process_material as ParticleProcessMaterial).emission_box_extents = Vector3(box.size.x * 0.5, box.size.y * 0.4, 0.06)
 
 
 func swimming() -> bool:

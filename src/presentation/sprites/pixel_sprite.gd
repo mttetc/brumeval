@@ -19,6 +19,8 @@ var _visual: MeshInstance3D
 var _shadow: MeshInstance3D
 var _time: float = 0.0
 var _weapon_layout: Dictionary = {}
+var _weapon_image: Image
+var _weapon_boxes: Dictionary[Vector4i, Rect2i] = {}
 
 
 func setup(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D, camera_pitch_deg: float) -> void:
@@ -56,9 +58,50 @@ func set_palette(palette: Texture2D) -> void:
 
 func set_weapon(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D) -> void:
 	_weapon_layout = sheet_layout
+	_weapon_image = null
+	_weapon_boxes.clear()
 	_material.set_shader_parameter("weapon_sheet", sheet)
 	_material.set_shader_parameter("weapon_palette", palette)
 	_apply()
+
+
+func set_weapon_glow(element: String) -> void:
+	var look := ElementLook.of(element)
+	if look.is_empty():
+		_material.set_shader_parameter("glow_energy", 0.0)
+		return
+	_material.set_shader_parameter("weapon_glow", Color.html(String(look["glow"])))
+	_material.set_shader_parameter("weapon_core", ElementLook.core(element))
+	_material.set_shader_parameter("glow_energy", float(look["energy"]))
+	_material.set_shader_parameter("glow_rise", int(look["rise"]))
+	_material.set_shader_parameter("glow_flicker", float(look["flicker"]))
+	_material.set_shader_parameter("glow_density", float(look["density"]))
+
+
+func weapon_box() -> AABB:
+	var held: Dictionary = _weapon_layout.get("anims", {}).get(anim, {})
+	if held.is_empty():
+		return AABB()
+	var rect: Vector4 = _material.get_shader_parameter("weapon_rect")
+	var key := Vector4i(rect)
+	if not _weapon_boxes.has(key):
+		if _weapon_image == null:
+			_weapon_image = (_material.get_shader_parameter("weapon_sheet") as Texture2D).get_image()
+			if _weapon_image.is_compressed():
+				_weapon_image.decompress()
+		_weapon_boxes[key] = _weapon_image.get_region(Rect2i(key.x, key.y, key.z, key.w)).get_used_rect()
+	var used := _weapon_boxes[key]
+	if not used.has_area():
+		return AABB()
+	var origin := Vector2(layout["origin"][0], layout["origin"][1])
+	var pixel := 1.0 / float(layout.get("pixels_per_meter", PIXELS_PER_METER))
+	var low := Vector3((used.position.x - origin.x) * pixel, (origin.y - used.end.y) * pixel, 0.0)
+	var high := Vector3((used.end.x - origin.x) * pixel, (origin.y - used.position.y) * pixel, 0.0)
+	return AABB(low, high - low)
+
+
+func to_world(local: Vector3) -> Vector3:
+	return _visual.to_global(local)
 
 
 func clear_weapon() -> void:

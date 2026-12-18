@@ -16,16 +16,12 @@ const LIGHT_ENERGY := 1.6
 const LIGHT_RANGE := 3.4
 const LABEL_RANGE := 7.0
 const LABEL_HEIGHT := 1.0
-const AURA_AMOUNT := 28
-const AURA_LIFETIME := 0.85
-const AURA_SIZE := 0.34
 const AURA_BOX := Vector3(0.36, 0.04, 0.14)
-const AURA_RAMPS := {"fire": [Color(1.6, 1.45, 1.0, 0.0), Color(1.9, 0.85, 0.25, 1.0), Color(1.1, 0.25, 0.06, 0.75), Color(0.4, 0.05, 0.02, 0.0)]}
+const AURA_SCALE := 1.3
 const MOTES := 22
 const MOTE_LIFETIME := 1.6
 const MOTE_SIZE := 0.07
 const MOTE_RING := 0.2
-const ELEMENT_CARDS := {"fire": "flame", "ice": "star", "lightning": "bolt", "wind": "streak", "light": "star", "dark": "flame"}
 const BEAM := preload("res://src/presentation/world/loot_beam.gdshader")
 const GLOW := preload("res://src/presentation/world/loot_glow.gdshader")
 
@@ -169,13 +165,7 @@ func _make_beam() -> void:
 
 
 func _make_aura() -> void:
-	var color := Fx.color_for(item.element)
-	var sheet := String(ELEMENT_CARDS.get(item.element, "star"))
-	var cells := int(Fx.SHEETS[sheet][0]) * int(Fx.SHEETS[sheet][1])
-	Fx.burst(self, global_position + Vector3.UP * 0.08, {"one_shot": false, "amount": AURA_AMOUNT, "lifetime": AURA_LIFETIME,
-		"speed_min": 0.2, "speed_max": 0.8, "gravity": -1.4, "spread": 22.0, "damping": 0.6, "box": AURA_BOX,
-		"sheet": sheet, "frames": [0, cells - 1], "size": AURA_SIZE, "shrink": true,
-		"ramp": AURA_RAMPS.get(item.element, [Color(color, 0.0), Color(color, 0.95), Color(color * 0.6, 0.55), Color(color * 0.3, 0.0)])})
+	ElementLook.emitter(self, global_position + Vector3.UP * 0.08, item.element, AURA_BOX, AURA_SCALE)
 
 
 func _player_distance() -> float:

@@ -3,6 +3,8 @@ extends MeshInstance3D
 
 const SHADER := preload("res://src/presentation/fx/slash_trail.gdshader")
 const SEGMENTS := 28
+const SPARK_EVERY := 0.022
+const ELEMENT_INTENSITY := 2.4
 
 var _mesh := ImmediateMesh.new()
 var _material := ShaderMaterial.new()
@@ -17,12 +19,15 @@ var _sweep: float
 var _delay: float
 var _age: float = 0.0
 var _aim: Vector3
+var _element: String = ""
+var _world: Node3D
+var _spark_left: float = 0.0
 
 
-static func spawn(actor: Actor, shape: String, aim: Vector3, p: Dictionary, sweep: float, delay: float) -> void:
+static func spawn(actor: Actor, shape: String, aim: Vector3, p: Dictionary, sweep: float, delay: float, element: String = "") -> void:
 	var family := actor.weapon_family()
 	var style := family.trail if family != null else "bright"
-	if style == "none":
+	if style == "none" and element.is_empty():
 		return
 	var trail := SlashTrail.new()
 	var reach := float(p.get("reach", 1.6))
@@ -57,6 +62,13 @@ static func spawn(actor: Actor, shape: String, aim: Vector3, p: Dictionary, swee
 			trail._tilt = 22.0
 	trail._material.shader = SHADER
 	var tint := Color.html(String(p.get("trail", "#fff3d0")))
+	trail._element = element
+	trail._world = actor.get_parent() as Node3D
+	if not element.is_empty():
+		style = "bright"
+		tint = ElementLook.base(element)
+		trail._material.set_shader_parameter("core_color", ElementLook.core(element))
+		trail._material.set_shader_parameter("intensity", ELEMENT_INTENSITY)
 	if style == "dull":
 		trail._inner = maxf(trail._outer - 0.55, 0.3)
 		trail._material.set_shader_parameter("intensity", 0.9)
@@ -82,6 +94,22 @@ func _process(delta: float) -> void:
 		return
 	_material.set_shader_parameter("fade", fade)
 	_build(_ease(tail), _ease(head))
+	if not _element.is_empty() and t <= 1.0 and _world != null:
+		_spark_left -= delta
+		while _spark_left <= 0.0:
+			_spark_left += SPARK_EVERY
+			_spark(lerpf(_from, _to, _ease(head)))
+
+
+func _spark(angle: float) -> void:
+	var look := ElementLook.of(_element)
+	var sheet := String(look.get("sheet", "star"))
+	var cells := int(Fx.SHEETS[sheet][0]) * int(Fx.SHEETS[sheet][1])
+	var at := to_global(_point(angle + randf_range(-6.0, 6.0), lerpf(_inner, _outer, randf_range(0.45, 1.0))))
+	var card := Fx.card(_world, at, sheet, randi() % cells, float(look.get("size", 0.2)) * randf_range(1.1, 1.8),
+		Color(ElementLook.glow(_element), 0.95), float(look.get("lifetime", 0.5)) * 0.8, {"from": 0.7, "grow": 1.0, "expand": 0.4})
+	var drift := card.create_tween()
+	drift.tween_property(card, "global_position:y", at.y - float(look.get("gravity", 0.0)) * 0.18 + 0.1, float(look.get("lifetime", 0.5)) * 0.8)
 
 
 func _ease(x: float) -> float:
