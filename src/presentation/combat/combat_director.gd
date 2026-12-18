@@ -81,7 +81,11 @@ func fire(attacker: Actor, spec: AttackSpec, pips: int, aim: Vector3) -> void:
 
 func area_strike(attacker: Actor, spec: AttackSpec, pips: int, center: Vector3, radius: float, hits: int) -> void:
 	var element := String(spec.presentation.get("element_fx", ""))
-	Fx.area(self, center, radius, element if not element.is_empty() else spec.damage_type, hits)
+	if spec.presentation.get("ground_fx", "") == "slam":
+		Fx.ground_slam(self, center, radius)
+		Sfx.play_at("slam", center)
+	else:
+		Fx.area(self, center, radius, element if not element.is_empty() else spec.damage_type, hits)
 	for i in hits:
 		if i > 0:
 			await get_tree().create_timer(0.12).timeout
@@ -118,8 +122,9 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 	elif result.weakness:
 		style = Fx.WEAK
 	Fx.number(self, head, str(int(result.amount)), style)
-	Fx.impact(self, at, Fx.color_for(spec.damage_type), 1.0 + result.boost_pips * 0.5 + (0.8 if result.critical else 0.0))
 	var element := String(p.get("element_fx", ""))
+	Fx.impact(self, at, Fx.color_for(spec.damage_type), 1.0 + result.boost_pips * 0.5 + (0.8 if result.critical else 0.0),
+		attacker.weapon_family() if element.is_empty() else "")
 	if not element.is_empty():
 		Fx.element(self, at, element, 0.8)
 		Sfx.play_at(element, at, -3.0)

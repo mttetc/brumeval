@@ -14,7 +14,7 @@
 	{ "id": "lame_whirl", "name": "Tourbillon", "description": "Tournoie et frappe tout autour.", "kind": "skill", "damage_type": "sword", "power": 1.3, "shield_hits": 1, "sp_cost": 45, "cooldown": 6.0,
 	  "presentation": { "anim": "spin", "arc": 360, "reach": 2.6, "duration": 0.7, "active": [0.1, 0.5], "lunge": 0.0, "hits": 3, "hitstop": 0.04, "knockback": 3.0, "trail": "#e8f4ff", "shake": 0.3 } },
 	{ "id": "lame_leap", "name": "Bond fendant", "description": "Bondit sur la zone visée et l'écrase.", "kind": "skill", "damage_type": "sword", "power": 1.8, "shield_hits": 1, "sp_cost": 30, "cooldown": 4.0,
-	  "presentation": { "anim": "heavy", "duration": 0.6, "active": [0.3, 0.32], "lunge": 16.0, "hop": 0.9, "aoe": 2.3, "at_distance": 0.6, "hitstop": 0.1, "knockback": 5.0, "trail": "#ffd27a", "shake": 0.55 } },
+	  "presentation": { "ground_fx": "slam", "anim": "heavy", "duration": 0.6, "active": [0.3, 0.32], "lunge": 16.0, "hop": 0.9, "aoe": 2.3, "at_distance": 0.6, "hitstop": 0.1, "knockback": 5.0, "trail": "#ffd27a", "shake": 0.55 } },
 
 	{ "id": "arc_staff_1", "name": "Coup de bâton", "kind": "light", "damage_type": "staff", "power": 0.8,
 	  "presentation": { "anim": "slash_a", "arc": 130, "reach": 1.6, "duration": 0.34, "active": [0.08, 0.17], "lunge": 2.0, "hitstop": 0.04, "knockback": 1.4, "trail": "#e3d6ff" } },
@@ -86,7 +86,7 @@
 	{ "id": "wisp_flame", "name": "Flammèche", "kind": "light", "damage_type": "fire", "scaling": "magic", "power": 1.0,
 	  "presentation": { "windup": 0.7, "duration": 0.4, "active": [0.0, 0.02], "projectile": "wisp_fire", "speed": 9, "range": 10, "element_fx": "fire" } },
 	{ "id": "golem_slam", "name": "Écrasement", "kind": "heavy", "damage_type": "axe", "power": 1.4,
-	  "presentation": { "windup": 1.1, "duration": 0.6, "active": [0.0, 0.1], "aoe": 3.0, "at_distance": 1.6, "knockback": 7.0, "shake": 0.8, "telegraph": true } },
+	  "presentation": { "ground_fx": "slam", "windup": 1.1, "duration": 0.6, "active": [0.0, 0.1], "aoe": 3.0, "at_distance": 1.6, "knockback": 7.0, "shake": 0.8, "telegraph": true } },
 	{ "id": "golem_sweep", "name": "Balayage", "kind": "light", "damage_type": "axe", "power": 1.0,
 	  "presentation": { "windup": 0.8, "duration": 0.5, "active": [0.0, 0.2], "reach": 3.2, "arc": 200, "knockback": 6.0, "shake": 0.4, "telegraph": true } }
 ]

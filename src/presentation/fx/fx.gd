@@ -19,6 +19,23 @@ const STYLE := {
 
 const RING_SHADER := preload("res://src/presentation/fx/ring.gdshader")
 const STAR_SHADER := preload("res://src/presentation/fx/star.gdshader")
+const CARD_ADD := preload("res://src/presentation/fx/fx_card_add.gdshader")
+const CARD_MIX := preload("res://src/presentation/fx/fx_card_mix.gdshader")
+
+## Planches de particules (Kenney, CC0 ; tools/fxgen/particles.py) : colonnes, lignes,
+## et mélange par défaut : "add" pour ce qui brille, "mix" pour la matière.
+const SHEETS := {
+	"smoke": [4, 2, "mix"], "dust_ring": [2, 1, "mix"], "debris": [3, 1, "mix"], "crater": [3, 1, "mix"],
+	"shock": [2, 2, "add"], "flame": [3, 2, "add"], "tongue": [4, 1, "add"], "bolt": [4, 1, "add"],
+	"star": [4, 2, "add"], "slash": [4, 2, "add"], "streak": [4, 1, "add"],
+}
+## Cases de la planche "slash" : coups de lame, volutes, griffures.
+const SLASH_ARCS := [0, 1, 2, 3]
+const SLASH_TWIRLS := [4, 5, 6]
+const SLASH_CLAW := 7
+## Familles d'arme et la forme de leur éclat à l'impact.
+const BLADES := ["sword", "dagger", "axe", "spear"]
+const BLUNT := ["mace", "staff", "hammer", "flail", "fist"]
 
 static var _font: Font
 static var _additive_quad: QuadMesh
@@ -26,6 +43,7 @@ static var _soft_quad: QuadMesh
 static var _soft_dot: Texture2D
 static var _glyphs: Dictionary[String, Texture2D] = {}
 static var _particle_textures: Dictionary[String, Texture2D] = {}
+static var _sheets: Dictionary[String, Texture2D] = {}
 
 
 static func font() -> Font:
@@ -121,6 +139,19 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 		process.emission_ring_radius = options["ring"]
 		process.emission_ring_inner_radius = options["ring"] * 0.8
 		process.emission_ring_height = 0.1
+	# Planche : chaque particule tire une case au hasard et une orientation.
+	var sheet := String(options.get("sheet", "smoke" if options.get("soft", false) else ""))
+	if not sheet.is_empty():
+		var layout: Array = SHEETS[sheet]
+		var total := int(layout[0]) * int(layout[1])
+		var cells: Array = options.get("frames", [0, total - 1])
+		process.anim_offset_min = float(cells[0]) / total
+		process.anim_offset_max = (float(cells[1]) + 0.999) / total
+		process.angle_min = -180.0
+		process.angle_max = 180.0
+		var spin := float(options.get("spin", 20.0))
+		process.angular_velocity_min = -spin
+		process.angular_velocity_max = spin
 	if options.has("orbit"):
 		process.orbit_velocity_min = options["orbit"]
 		process.orbit_velocity_max = options["orbit"]
@@ -146,8 +177,10 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 		curve_texture.curve = curve
 		process.scale_curve = curve_texture
 	particles.process_material = process
-	var kind: String = "smoke" if options.get("soft", false) else String(options.get("texture", "glow"))
-	particles.draw_pass_1 = _quad(float(options.get("size", 0.07)), kind)
+	if sheet.is_empty():
+		particles.draw_pass_1 = _quad(float(options.get("size", 0.07)), String(options.get("texture", "glow")))
+	else:
+		particles.draw_pass_1 = _sheet_quad(float(options.get("size", 0.07)), sheet, String(options.get("blend", SHEETS[sheet][2])))
 	parent.add_child(particles)
 	if particles.is_inside_tree():
 		particles.global_position = at
@@ -285,6 +318,83 @@ static func _quad(size: float, kind: String = "glow") -> QuadMesh:
 	return quad
 
 
+## Particule tirée d'une planche. La matière (fumée, terre) prend la lumière du décor ;
+## ce qui brille s'ajoute à l'image.
+static func _sheet_quad(size: float, sheet: String, blend: String) -> QuadMesh:
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * size * 2.4
+	var material := StandardMaterial3D.new()
+	var additive := blend == "add"
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if additive else BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	material.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	material.vertex_color_use_as_albedo = true
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if additive else BaseMaterial3D.BLEND_MODE_MIX
+	material.disable_fog = additive
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.particles_anim_h_frames = int(SHEETS[sheet][0])
+	material.particles_anim_v_frames = int(SHEETS[sheet][1])
+	material.particles_anim_loop = false
+	material.albedo_texture = sheet_texture(sheet)
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	quad.material = material
+	return quad
+
+
+static func sheet_texture(sheet: String) -> Texture2D:
+	if not _sheets.has(sheet):
+		_sheets[sheet] = load("res://assets/fx/particles/%s.png" % sheet)
+	return _sheets[sheet]
+
+
+## Une case de planche, seule : un éclat face à la caméra, ou une trace à plat au sol
+## (options "ground"). Elle passe de "from" à "grow" fois sa taille, tient "hold" de sa
+## durée puis s'efface. "spin" la fait tourner (radians par seconde).
+static func card(parent: Node3D, at: Vector3, sheet: String, cell: int, size: float, color: Color, duration: float, options: Dictionary = {}) -> MeshInstance3D:
+	var ground: bool = options.get("ground", false)
+	var node := MeshInstance3D.new()
+	if ground:
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE
+		node.mesh = plane
+	else:
+		var quad := QuadMesh.new()
+		quad.size = Vector2.ONE
+		node.mesh = quad
+	var material := ShaderMaterial.new()
+	var additive := String(options.get("blend", SHEETS[sheet][2])) == "add"
+	material.shader = CARD_ADD if additive else CARD_MIX
+	material.set_shader_parameter("sheet", sheet_texture(sheet))
+	material.set_shader_parameter("frames", Vector2(SHEETS[sheet][0], SHEETS[sheet][1]))
+	material.set_shader_parameter("frame", float(cell))
+	material.set_shader_parameter("color", Color(color.r, color.g, color.b, 1.0).clamp() if additive else Color(color.r, color.g, color.b, 1.0))
+	material.set_shader_parameter("intensity", maxf(maxf(color.r, color.g), maxf(color.b, 1.0)) * float(options.get("intensity", 1.0)))
+	material.set_shader_parameter("billboard", not ground)
+	var angle := float(options.get("angle", randf() * TAU))
+	material.set_shader_parameter("angle", angle)
+	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(node)
+	node.global_position = at + (Vector3.UP * 0.05 if ground else Vector3.ZERO)
+	if ground:
+		node.rotation.y = angle
+	var start := float(options.get("from", 0.6))
+	var end := float(options.get("grow", 1.0))
+	node.scale = Vector3.ONE * size * start
+	var alpha := color.a
+	var tween := node.create_tween()
+	tween.tween_property(node, "scale", Vector3.ONE * size * end, duration * float(options.get("expand", 0.6))) \
+		.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	var hold := float(options.get("hold", 0.0))
+	tween.parallel().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v * alpha), 1.0, 1.0, duration * hold)
+	tween.parallel().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v * alpha), 1.0, 0.0, duration * (1.0 - hold)) \
+		.set_delay(duration * hold)
+	if options.has("spin"):
+		tween.parallel().tween_method(func(v: float) -> void: material.set_shader_parameter("angle", v), angle, angle + float(options["spin"]) * duration, duration)
+	tween.tween_callback(node.queue_free)
+	return node
+
+
 ## Formes des particules : halo rond (glow), étincelle à quatre branches (spark),
 ## éclat de glace effilé (shard), volute de fumée irrégulière (smoke).
 static func particle_texture(kind: String) -> Texture2D:
@@ -374,11 +484,40 @@ static func ring(parent: Node3D, at: Vector3, radius: float, color: Color, durat
 
 # --- Effets composés --------------------------------------------------------
 
-static func impact(parent: Node3D, at: Vector3, color: Color, strength: float) -> void:
-	star(parent, at, color, 0.9 + strength * 0.35, 0.16)
+## Impact d'un coup. Sa forme dit l'arme : une lame laisse une entaille de lumière en
+## travers de la cible, une arme contondante un éclat rond, une griffe trois sillons.
+static func impact(parent: Node3D, at: Vector3, color: Color, strength: float, family: String = "") -> void:
+	var hot := Color(minf(color.r * 1.4 + 0.4, 2.4), minf(color.g * 1.4 + 0.4, 2.4), minf(color.b * 1.4 + 0.4, 2.4))
+	card(parent, at, "star", [1, 2, 3].pick_random(), 1.1 + strength * 0.45, hot, 0.13, {"from": 0.35, "grow": 1.0, "expand": 0.4})
+	if family in BLADES:
+		card(parent, at, "slash", SLASH_ARCS.pick_random(), 1.5 + strength * 0.4, Color(2.2, 2.1, 1.9), 0.17,
+			{"from": 0.8, "grow": 1.15, "angle": randf_range(-0.9, 0.9) + (PI if randf() < 0.5 else 0.0)})
+	elif family in BLUNT:
+		card(parent, at, "crater", randi() % 3, 1.2 + strength * 0.4, hot, 0.15, {"blend": "add", "from": 0.4, "grow": 1.1, "expand": 0.5})
+	elif family == "claw":
+		card(parent, at, "slash", SLASH_CLAW, 1.3 + strength * 0.3, Color(2.0, 1.7, 1.6), 0.2, {"from": 0.9, "grow": 1.05})
 	burst(parent, at, {"amount": int(8 + strength * 6), "lifetime": 0.35, "speed_min": 3.0, "speed_max": 6.0 + strength * 2.0,
 		"gravity": 12.0, "color": color, "size": 0.05, "damping": 4.0, "texture": "spark", "shrink": true})
 	light(parent, at, color, 1.6 * strength, 3.5, 0.14)
+
+
+## Coup porté au sol (Écrasement du gardien, Bond fendant) : éclair du choc, onde qui
+## court sur le sol, anneau de poussière, mottes de terre projetées, et la marque laissée
+## dans le sol, qui reste un instant.
+static func ground_slam(parent: Node3D, center: Vector3, radius: float) -> void:
+	var dust := Color(0.58, 0.52, 0.44)
+	var earth := Color(0.28, 0.22, 0.16)
+	card(parent, center, "crater", randi() % 3, radius * 1.6, Color(0.13, 0.1, 0.07, 1.0), 2.6,
+		{"ground": true, "from": 0.7, "grow": 1.0, "expand": 0.15, "hold": 0.55})
+	card(parent, center, "shock", 0, radius * 2.4, Color(1.0, 0.92, 0.78, 0.55), 0.38, {"ground": true, "from": 0.2, "grow": 1.0, "expand": 1.0})
+	card(parent, center, "dust_ring", 1, radius * 2.5, Color(dust.r, dust.g, dust.b, 0.9), 1.0, {"ground": true, "from": 0.3, "grow": 1.0, "expand": 0.7})
+	card(parent, center + Vector3.UP * 0.3, "crater", randi() % 3, radius * 0.8, Color(0.9, 0.78, 0.6), 0.1, {"blend": "add", "from": 0.5, "expand": 0.5})
+	burst(parent, center + Vector3.UP * 0.25, {"sheet": "smoke", "amount": int(10 + radius * 3), "lifetime": 1.3, "ring": radius * 0.6,
+		"spread": 75.0, "speed_min": 1.0, "speed_max": 2.6, "gravity": -0.5, "damping": 2.2, "size": 0.28 + radius * 0.06, "grow": 2.2,
+		"ramp": [Color(dust.r, dust.g, dust.b, 0.0), Color(dust.r, dust.g, dust.b, 0.85), Color(dust.r, dust.g, dust.b, 0.0)]})
+	burst(parent, center + Vector3.UP * 0.2, {"sheet": "debris", "amount": int(10 + radius * 4), "lifetime": 0.75, "sphere": radius * 0.3,
+		"spread": 40.0, "speed_min": 3.5, "speed_max": 7.0, "gravity": 18.0, "damping": 0.5, "size": 0.13, "spin": 400.0,
+		"ramp": [Color(earth.r, earth.g, earth.b, 1.0), Color(earth.r, earth.g, earth.b, 1.0), Color(earth.r, earth.g, earth.b, 0.0)]})
 
 
 static func charge(actor: Actor, duration: float) -> void:

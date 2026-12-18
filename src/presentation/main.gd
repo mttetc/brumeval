@@ -13,6 +13,7 @@
 ##   --log-hits              écrit chaque coup dans la console
 ##   --walk-paths            le héros parcourt chaque chemin et liste où il se coince
 ##   --wander=200            avec --walk-paths : autant de marches au hasard dans le lieu
+##   --fx=slam               rejoue un effet devant le héros toutes les --fx-every secondes
 extends Node
 
 var _args := {}
@@ -124,6 +125,12 @@ func _start_dev_game() -> void:
 		walker.set("player_world", world)
 		walker.set("wander_lines", int(_args.get("wander", "0")))
 		add_child(walker)
+	if _args.has("fx"):
+		var preview: Node = load("res://src/presentation/dev/fx_preview.gd").new()
+		preview.set("player_world", world)
+		preview.set("effect", String(_args["fx"]))
+		preview.set("every", float(_args.get("fx-every", "1.5")))
+		add_child(preview)
 
 
 func _capture(path: String, delay: float) -> void:

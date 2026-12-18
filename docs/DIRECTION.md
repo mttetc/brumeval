@@ -218,12 +218,18 @@ construit pas de version Windows depuis un Mac.
 1. **Bugs qui cassent la partie** :
    - le héros se coince dans le décor et dans les reliefs, certains passages sont bloqués ;
    - il traverse les textures des reliefs ;
-   - il entre dans les ruisseaux sans nager et s'y bloque.
+   - il entre dans les ruisseaux sans nager et s'y bloque ;
+   - des PNJ se coincent dans les escaliers ;
+   - une fois dans un ruisseau, on n'en ressort plus ; et on y marche au lieu d'y nager
+     (la nage doit se voir : corps dans l'eau, brasses).
 2. **Commandes** :
    - Maj sert à sprinter ;
    - tout se joue aussi au clavier seul, des touches doublent le clic et le clic droit ;
    - la charge passe sur le clic gauche maintenu (appui court : enchaînement, appui long :
-     coup chargé), ce qui libère le clic droit pour autre chose.
+     coup chargé), ce qui libère le clic droit pour autre chose ;
+   - ciblage automatique : un sort ou un coup part vers l'ennemi visé par défaut (le plus
+     proche) tant qu'on ne vise pas franchement ailleurs ; préférence réglable : le plus
+     proche, le plus loin, le moins de PV. Vaut pour la distance comme pour la mêlée.
 3. **Vrais sons et vrais effets** :
    - plus aucun bruitage synthétisé : des banques gratuites et libres (Kenney en CC0 pour les
      impacts, les pas et le métal ; packs gratuits pour l'épée, le feu, la glace, la foudre) ;
@@ -231,7 +237,11 @@ construit pas de version Windows depuis un Mac.
      fumée, débris, ondes de choc, étincelles électriques ;
    - les coups des monstres au sol sont refaits : onde de choc, poussière, débris, fissure au
      sol, secousse ; les zones d'alerte cessent d'être des aplats orange ;
-   - chaque coup et chaque sort est peaufiné, dans un rendu moderne.
+   - chaque coup et chaque sort est peaufiné, dans un rendu moderne ;
+   - les projectiles réagissent à ce qu'ils touchent (ennemi, mur, arbre, sol) : un sort
+     (feu, glace, eau, arcane) éclate sur place avec sa lumière ; une flèche, un kunaï, un
+     shuriken se plante et reste un instant planté ; chaque cas a son bruitage ;
+   - image moins terne : plus de contraste entre la lumière et l'ombre.
 4. **Interface** : encore trop pauvre, à reprendre en grand (cadres, textures, typographie,
    menus, info-bulles).
 5. **Vie du village et du décor** :
