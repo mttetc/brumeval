@@ -213,35 +213,45 @@ construit pas de version Windows depuis un Mac.
 
 ## 5. Demandes notées (backlog)
 
-**Ordre de travail (retours de partie du 18 décembre 2026)**, du plus important au moins :
+**Ordre de travail (retours de partie du 18 décembre 2026)**, du plus important au moins.
+*(fait)* marque ce qui est livré et vérifié.
 
 1. **Bugs qui cassent la partie** :
-   - le héros se coince dans le décor et dans les reliefs, certains passages sont bloqués ;
-   - il traverse les textures des reliefs ;
-   - il entre dans les ruisseaux sans nager et s'y bloque ;
-   - des PNJ se coincent dans les escaliers ;
+   - le héros se coince dans le décor et dans les reliefs, certains passages sont bloqués
+     *(fait)* ;
+   - il traverse les textures des reliefs *(fait)* ;
+   - il entre dans les ruisseaux sans nager et s'y bloque *(fait)* ;
+   - des PNJ se coincent dans les escaliers *(fait : 132 trajets sondés, aucun arrêt)* ;
    - une fois dans un ruisseau, on n'en ressort plus ; et on y marche au lieu d'y nager
-     (la nage doit se voir : corps dans l'eau, brasses).
+     (la nage doit se voir : corps dans l'eau, brasses) *(fait : gués où l'on marche et se
+     bat, fosses où l'on nage, berges à 30° au plus)* ;
+   - le plan du village : chemins qui ne mènent nulle part, pont qui finit dans une maison
+     *(fait ; le générateur refuse désormais un plan fautif)*.
 2. **Commandes** :
-   - Maj sert à sprinter ;
-   - tout se joue aussi au clavier seul, des touches doublent le clic et le clic droit ;
+   - Maj sert à sprinter *(fait)* ;
+   - tout se joue aussi au clavier seul, des touches doublent le clic et le clic droit
+     *(fait)* ;
    - la charge passe sur le clic gauche maintenu (appui court : enchaînement, appui long :
-     coup chargé), ce qui libère le clic droit pour autre chose ;
+     coup chargé), ce qui libère le clic droit pour autre chose *(fait)* ;
    - ciblage automatique : un sort ou un coup part vers l'ennemi visé par défaut (le plus
      proche) tant qu'on ne vise pas franchement ailleurs ; préférence réglable : le plus
-     proche, le plus loin, le moins de PV. Vaut pour la distance comme pour la mêlée.
+     proche, le plus loin, le moins de PV. Vaut pour la distance comme pour la mêlée
+     *(fait : anneau doré sous la cible, réglage dans Menu › Commandes)*.
 3. **Vrais sons et vrais effets** :
    - plus aucun bruitage synthétisé : des banques gratuites et libres (Kenney en CC0 pour les
-     impacts, les pas et le métal ; packs gratuits pour l'épée, le feu, la glace, la foudre) ;
+     impacts, les pas et le métal ; packs gratuits pour l'épée, le feu, la glace, la foudre)
+     *(fait)* ;
    - effets faits de vraies textures (pack de particules Kenney, CC0) : entailles, flammes,
-     fumée, débris, ondes de choc, étincelles électriques ;
+     fumée, débris, ondes de choc, étincelles électriques *(fait)* ;
    - les coups des monstres au sol sont refaits : onde de choc, poussière, débris, fissure au
-     sol, secousse ; les zones d'alerte cessent d'être des aplats orange ;
+     sol, secousse *(fait)* ; les zones d'alerte cessent d'être des aplats orange ;
    - chaque coup et chaque sort est peaufiné, dans un rendu moderne ;
    - les projectiles réagissent à ce qu'ils touchent (ennemi, mur, arbre, sol) : un sort
      (feu, glace, eau, arcane) éclate sur place avec sa lumière ; une flèche, un kunaï, un
-     shuriken se plante et reste un instant planté ; chaque cas a son bruitage ;
-   - image moins terne : plus de contraste entre la lumière et l'ombre.
+     shuriken se plante et reste un instant planté ; chaque cas a son bruitage *(fait pour
+     les flèches et les sorts ; kunaïs et shurikens prendront le même chemin quand une
+     classe les lancera)* ;
+   - image moins terne : plus de contraste entre la lumière et l'ombre *(fait)*.
 4. **Moteur de pixel art** (demande du 18 décembre) : un vrai moteur de personnage, de
    bruitages, d'effets, et non des pixels posés au hasard par le code ; il s'appuie sur les
    ressources fournies (dossier Téléchargements, pour l'analyse seulement : rien d'Octopath

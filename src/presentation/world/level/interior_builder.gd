@@ -87,6 +87,7 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 		box.size = wall_box[1]
 		shape.shape = box
 		shape.position = wall_box[0]
+		shape.set_meta("material", level.floor_kind if wall_box[0].y < 0.0 else ("stone" if String(plan["wall"]).contains("stone") else "wood"))
 		body.add_child(shape)
 
 	var to := String(plan["exit"]["to"])

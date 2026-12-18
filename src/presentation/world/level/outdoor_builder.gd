@@ -373,6 +373,7 @@ static func _cliff(parent: Node3D, spec: Dictionary) -> void:
 	var rock := Textures.surface("cliff")
 	var top := Textures.surface("grass")
 	var body := StaticBody3D.new()
+	body.set_meta("material", "stone")
 	parent.add_child(body)
 	for i in points.size() - 1:
 		var a := Vector3(points[i][0], 0.0, points[i][1])
@@ -394,6 +395,7 @@ static func _cliff(parent: Node3D, spec: Dictionary) -> void:
 static func _bounds(parent: Node3D, bounds: Array) -> void:
 	var rect := Rect2(bounds[0], bounds[1], bounds[2], bounds[3])
 	var body := StaticBody3D.new()
+	body.set_meta("material", "none")
 	parent.add_child(body)
 	var walls := [
 		[Vector3(rect.get_center().x, 2, rect.position.y - 0.5), Vector3(rect.size.x + 2, 4, 1)],

@@ -255,6 +255,35 @@ SOUNDS = {
          L("kenney_impact", "footstep_snow_002.ogg", gain=-6)],
     ]),
 
+    # --- Projectiles qui touchent le décor : la flèche qui se plante, le sort qui
+    # s'écrase (son de l'élément par-dessus), selon ce qui est touché.
+    "stick_wood": dict(note="flèche plantée dans le bois", level=-15, variants=[
+        [impact("wood_medium", 0, pitch=4, length=0.28), L("kenney_rpg", "knife_slice.ogg", start="onset", pre=0.0, gain=-10, pitch=3, length=0.18)],
+        [impact("wood_medium", 2, pitch=5, length=0.28), L("kenney_rpg", "knife_slice_2.ogg", start="onset", pre=0.0, gain=-10, pitch=3, length=0.18)],
+        [impact("wood_light", 3, pitch=3, length=0.28), L("kenney_rpg", "chop.ogg", gain=-8, pitch=5, length=0.2)],
+    ]),
+    "stick_ground": dict(note="flèche plantée en terre", level=-18, variants=[
+        [impact("soft_medium", i, pitch=5, length=0.22), L("kenney_impact", f"footstep_grass_00{i}.ogg", gain=-6, length=0.2, fade=0.08)]
+        for i in (0, 2, 4)]),
+    "stick_stone": dict(note="flèche qui se fiche entre deux pierres", level=-17, variants=[
+        [impact("metal_light", i, pitch=6, length=0.3, fade=0.12), impact("mining", i, gain=-7, pitch=3, length=0.2)]
+        for i in (0, 2, 3)]),
+    "stick_water": dict(note="flèche qui tombe à l'eau", level=-20, variants=[
+        [spell("lentikula_basic", "Water", 2, start="peak", pre=0.02, length=0.35, pitch=6, fade=0.15, hp=400)],
+        [spell("lentikula_basic", "Water", 1, start="peak", pre=0.02, length=0.35, pitch=7, fade=0.15, hp=400)],
+    ]),
+    "thud_wood": dict(note="sort qui s'écrase sur du bois", level=-19, variants=[
+        [impact("plank_medium", i, pitch=-2, length=0.35, fade=0.15)] for i in (0, 1, 3)]),
+    "thud_stone": dict(note="sort qui s'écrase sur la pierre", level=-19, variants=[
+        [impact("mining", i, pitch=-3, length=0.35, fade=0.15), punch("heavy", i, gain=-8, length=0.25)] for i in (1, 4)]),
+    "thud_ground": dict(note="sort qui s'écrase au sol", level=-19, variants=[
+        [impact("soft_heavy", i, length=0.4, fade=0.2)] for i in (0, 2, 3)]),
+    "arcane": dict(note="éclat d'arcane", level=-16, variants=[
+        [spell("lentikula_healing", "Healing", 9, start="peak", pre=0.04, length=0.7, pitch=-5, fade=0.3),
+         spell("lentikula_basic", "Lightning", 2, start="peak", pre=0.02, length=0.3, gain=-14, fade=0.15, hp=1500)],
+        [spell("lentikula_healing", "Healing", 7, start="peak", pre=0.04, length=0.7, pitch=-4, fade=0.3),
+         spell("lentikula_basic", "Lightning", 4, start="peak", pre=0.02, length=0.3, gain=-14, fade=0.15, hp=1500)],
+    ]),
     "swim": dict(note="brasse : l'eau qu'on écarte", level=-25, variants=[
         [spell("lentikula_basic", "Water", 3, start="peak", pre=0.04, length=0.42, pitch=4, fade=0.2, hp=300)],
         [spell("lentikula_basic", "Water", 5, start="peak", pre=0.04, length=0.42, pitch=5, fade=0.2, hp=300)],

@@ -16,6 +16,7 @@
 ##   --river-exits           avec --walk-paths : sortir de la rivière par chaque rive, tout du long
 ##   --npc-routes            un habitant fait chaque trajet entre deux lieux ; liste où il cale
 ##   --fx=slam               rejoue un effet devant le héros toutes les --fx-every secondes
+##   --fx=shoot:<attaque> --fx-at=x,z   tire cette attaque vers ce point (impacts sur le décor)
 extends Node
 
 var _args := {}
@@ -137,6 +138,9 @@ func _start_dev_game() -> void:
 		preview.set("player_world", world)
 		preview.set("effect", String(_args["fx"]))
 		preview.set("every", float(_args.get("fx-every", "1.5")))
+		if _args.has("fx-at"):
+			var parts := String(_args["fx-at"]).split(",")
+			preview.set("aim_at", Vector2(float(parts[0]), float(parts[1])))
 		add_child(preview)
 
 

@@ -51,6 +51,33 @@ func _exit_tree() -> void:
 
 
 ## Nature du sol sous un point : "water", "stone", "wood" ou "grass".
+## Matière de ce qu'un projectile vient de toucher : wood, stone, metal, soft (buisson,
+## foin), ground, water, ou none (bord invisible du lieu). Lue sur la forme touchée,
+## puis sur son corps ; le sol nu se lit sur la carte des couches, et ses faces raides
+## sont les murs de soutènement des terrasses, en pierre.
+static func material_of(collider: Object, shape_index: int, point: Vector3, normal: Vector3 = Vector3.UP) -> String:
+	var body := collider as CollisionObject3D
+	if body != null:
+		var shape := body.shape_owner_get_owner(body.shape_find_owner(shape_index)) as Node
+		if shape != null and shape.has_meta("material"):
+			return String(shape.get_meta("material"))
+		if body.has_meta("material"):
+			return String(body.get_meta("material"))
+		if body.has_meta("surface"):
+			return String(body.get_meta("surface"))
+	if normal.y < 0.5:
+		return "stone"
+	if active != null:
+		match active.surface_at(point):
+			"water":
+				return "water"
+			"stone":
+				return "stone"
+			"wood":
+				return "wood"
+	return "ground"
+
+
 func surface_at(point: Vector3) -> String:
 	if water_depth(point) > 0.05:
 		return "water"

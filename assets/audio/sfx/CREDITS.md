@@ -100,6 +100,27 @@ transposition, filtrage et superposition de ces prises.
 | `step_wood_v5.ogg` | pas sur le bois | Impact Sounds / footstep_wood_004.ogg |
 | `step_water.ogg` | pas dans l'eau peu profonde | Basic Spell Impacts / Water Spell Impact 1.wav + Impact Sounds / footstep_snow_000.ogg |
 | `step_water_v2.ogg` | pas dans l'eau peu profonde | Basic Spell Impacts / Water Spell Impact 2.wav + Impact Sounds / footstep_snow_002.ogg |
+| `stick_wood.ogg` | flèche plantée dans le bois | Impact Sounds / impact_wood_medium_000.ogg + RPG Audio / knife_slice.ogg |
+| `stick_wood_v2.ogg` | flèche plantée dans le bois | Impact Sounds / impact_wood_medium_002.ogg + RPG Audio / knife_slice_2.ogg |
+| `stick_wood_v3.ogg` | flèche plantée dans le bois | Impact Sounds / impact_wood_light_003.ogg + RPG Audio / chop.ogg |
+| `stick_ground.ogg` | flèche plantée en terre | Impact Sounds / impact_soft_medium_000.ogg + Impact Sounds / footstep_grass_000.ogg |
+| `stick_ground_v2.ogg` | flèche plantée en terre | Impact Sounds / impact_soft_medium_002.ogg + Impact Sounds / footstep_grass_002.ogg |
+| `stick_ground_v3.ogg` | flèche plantée en terre | Impact Sounds / impact_soft_medium_004.ogg + Impact Sounds / footstep_grass_004.ogg |
+| `stick_stone.ogg` | flèche qui se fiche entre deux pierres | Impact Sounds / impact_metal_light_000.ogg + Impact Sounds / impact_mining_000.ogg |
+| `stick_stone_v2.ogg` | flèche qui se fiche entre deux pierres | Impact Sounds / impact_metal_light_002.ogg + Impact Sounds / impact_mining_002.ogg |
+| `stick_stone_v3.ogg` | flèche qui se fiche entre deux pierres | Impact Sounds / impact_metal_light_003.ogg + Impact Sounds / impact_mining_003.ogg |
+| `stick_water.ogg` | flèche qui tombe à l'eau | Basic Spell Impacts / Water Spell Impact 2.wav |
+| `stick_water_v2.ogg` | flèche qui tombe à l'eau | Basic Spell Impacts / Water Spell Impact 1.wav |
+| `thud_wood.ogg` | sort qui s'écrase sur du bois | Impact Sounds / impact_plank_medium_000.ogg |
+| `thud_wood_v2.ogg` | sort qui s'écrase sur du bois | Impact Sounds / impact_plank_medium_001.ogg |
+| `thud_wood_v3.ogg` | sort qui s'écrase sur du bois | Impact Sounds / impact_plank_medium_003.ogg |
+| `thud_stone.ogg` | sort qui s'écrase sur la pierre | Impact Sounds / impact_mining_001.ogg + Impact Sounds / impact_punch_heavy_001.ogg |
+| `thud_stone_v2.ogg` | sort qui s'écrase sur la pierre | Impact Sounds / impact_mining_004.ogg + Impact Sounds / impact_punch_heavy_004.ogg |
+| `thud_ground.ogg` | sort qui s'écrase au sol | Impact Sounds / impact_soft_heavy_000.ogg |
+| `thud_ground_v2.ogg` | sort qui s'écrase au sol | Impact Sounds / impact_soft_heavy_002.ogg |
+| `thud_ground_v3.ogg` | sort qui s'écrase au sol | Impact Sounds / impact_soft_heavy_003.ogg |
+| `arcane.ogg` | éclat d'arcane | Healing Spell Impacts / Healing Spell Impact 9.wav + Basic Spell Impacts / Lightning Spell Impact 2.wav |
+| `arcane_v2.ogg` | éclat d'arcane | Healing Spell Impacts / Healing Spell Impact 7.wav + Basic Spell Impacts / Lightning Spell Impact 4.wav |
 | `swim.ogg` | brasse : l'eau qu'on écarte | Basic Spell Impacts / Water Spell Impact 3.wav |
 | `swim_v2.ogg` | brasse : l'eau qu'on écarte | Basic Spell Impacts / Water Spell Impact 5.wav |
 | `splash.ogg` | on entre dans l'eau profonde | Basic Spell Impacts / Water Spell Impact 1.wav + Impact Sounds / impact_soft_medium_000.ogg |

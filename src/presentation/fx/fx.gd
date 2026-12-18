@@ -351,7 +351,9 @@ static func sheet_texture(sheet: String) -> Texture2D:
 ## (options "ground"). Elle passe de "from" à "grow" fois sa taille, tient "hold" de sa
 ## durée puis s'efface. "spin" la fait tourner (radians par seconde).
 static func card(parent: Node3D, at: Vector3, sheet: String, cell: int, size: float, color: Color, duration: float, options: Dictionary = {}) -> MeshInstance3D:
-	var ground: bool = options.get("ground", false)
+	# "normal" : carte posée à plat sur une surface quelconque (mur, tronc), face à elle.
+	var normal: Vector3 = options.get("normal", Vector3.ZERO)
+	var ground: bool = options.get("ground", false) or normal != Vector3.ZERO
 	var node := MeshInstance3D.new()
 	if ground:
 		var plane := PlaneMesh.new()
@@ -375,9 +377,14 @@ static func card(parent: Node3D, at: Vector3, sheet: String, cell: int, size: fl
 	node.material_override = material
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(node)
-	node.global_position = at + (Vector3.UP * 0.05 if ground else Vector3.ZERO)
-	if ground:
-		node.rotation.y = angle
+	if normal != Vector3.ZERO:
+		node.global_position = at + normal * 0.03
+		var side := normal.cross(Vector3.FORWARD if absf(normal.z) < 0.9 else Vector3.RIGHT).normalized()
+		node.global_basis = Basis(side, normal, side.cross(normal)).rotated(normal, angle)
+	else:
+		node.global_position = at + (Vector3.UP * 0.05 if ground else Vector3.ZERO)
+		if ground:
+			node.rotation.y = angle
 	var start := float(options.get("from", 0.6))
 	var end := float(options.get("grow", 1.0))
 	node.scale = Vector3.ONE * size * start
@@ -587,10 +594,72 @@ static func element_burst(parent: Node3D, at: Vector3, kind: String, scale: floa
 			burst(parent, at, {"amount": int(10 * scale) + 4, "lifetime": 0.7, "speed_min": 0.2, "speed_max": 0.8, "gravity": -1.0,
 				"ramp": [Color(1.4, 1.3, 0.9, 0.8), Color(1.2, 1.0, 0.5, 0.0)], "size": 0.12, "sphere": 0.4 * scale, "grow": 1.4})
 			light(parent, at, Color(1.0, 0.9, 0.6), 2.5, 5.0, 0.5)
+		"arcane":
+			burst(parent, at, {"amount": int(18 * scale) + 6, "lifetime": 0.45, "speed_min": 2.0, "speed_max": 5.0, "gravity": 0.0,
+				"ramp": [Color(1.9, 1.6, 2.4, 1.0), Color(1.1, 0.6, 2.0, 1.0), Color(0.5, 0.2, 1.2, 0.0)],
+				"size": 0.06, "damping": 6.0, "texture": "spark", "shrink": true})
+			card(parent, at, "shock", randi() % 4, 1.5 * puff, Color(1.4, 0.9, 2.2, 0.9), 0.3, {"from": 0.2, "grow": 1.0, "expand": 0.8})
+			star(parent, at, Color(1.8, 1.4, 2.4), 1.2 * puff, 0.16)
+			light(parent, at, Color(0.75, 0.5, 1.0), 3.0, 4.5, 0.3)
 		"wind":
 			burst(parent, at, {"amount": int(24 * scale) + 6, "lifetime": 0.65, "speed_min": 1.0, "speed_max": 2.2, "gravity": -1.0,
 				"ramp": [Color(1.4, 2.0, 1.5, 0.0), Color(1.2, 2.0, 1.3, 0.9), Color(0.8, 1.6, 1.0, 0.0)],
 				"size": 0.06, "ring": 0.5 * scale, "orbit": 1.6, "damping": 0.5})
+
+
+## Ce qui gicle de la surface touchée par un projectile, selon sa matière : copeaux
+## (bois), étincelles et poussière grise (pierre, métal), mottes et poussière (terre),
+## brins et feuilles (buisson, foin), gouttes et rond dans l'eau.
+static func surface_hit(parent: Node3D, at: Vector3, normal: Vector3, material: String, strength: float = 1.0) -> void:
+	var out := (normal + Vector3.UP * 0.4).normalized()
+	match material:
+		"wood":
+			burst(parent, at, {"sheet": "debris", "amount": int(5 * strength) + 2, "lifetime": 0.5, "direction": out, "spread": 50.0,
+				"speed_min": 1.8, "speed_max": 3.6, "gravity": 14.0, "damping": 1.0, "size": 0.07, "spin": 500.0,
+				"ramp": [Color(0.4, 0.27, 0.15, 1.0), Color(0.34, 0.22, 0.12, 1.0), Color(0.34, 0.22, 0.12, 0.0)]})
+		"stone", "metal":
+			burst(parent, at, {"amount": int(8 * strength) + 3, "lifetime": 0.28, "direction": out, "spread": 60.0,
+				"speed_min": 3.0, "speed_max": 6.5, "gravity": 12.0, "damping": 3.0, "size": 0.04, "texture": "spark", "shrink": true,
+				"ramp": [Color(2.2, 2.0, 1.5, 1.0), Color(1.6, 1.0, 0.4, 0.0)]})
+			burst(parent, at, {"sheet": "smoke", "amount": 3, "lifetime": 0.6, "direction": out, "spread": 40.0, "speed_min": 0.4,
+				"speed_max": 1.0, "gravity": -0.3, "size": 0.16 * strength, "grow": 1.8,
+				"ramp": [Color(0.62, 0.6, 0.56, 0.0), Color(0.62, 0.6, 0.56, 0.6), Color(0.62, 0.6, 0.56, 0.0)]})
+		"ground":
+			burst(parent, at, {"sheet": "debris", "amount": int(4 * strength) + 2, "lifetime": 0.45, "direction": out, "spread": 45.0,
+				"speed_min": 1.5, "speed_max": 3.0, "gravity": 14.0, "damping": 1.0, "size": 0.06, "spin": 300.0,
+				"ramp": [Color(0.3, 0.24, 0.17, 1.0), Color(0.3, 0.24, 0.17, 1.0), Color(0.3, 0.24, 0.17, 0.0)]})
+			burst(parent, at, {"sheet": "smoke", "amount": 3, "lifetime": 0.55, "direction": out, "spread": 50.0, "speed_min": 0.3,
+				"speed_max": 0.9, "gravity": -0.2, "size": 0.15 * strength, "grow": 1.8,
+				"ramp": [Color(0.6, 0.53, 0.42, 0.0), Color(0.6, 0.53, 0.42, 0.65), Color(0.6, 0.53, 0.42, 0.0)]})
+		"soft":
+			burst(parent, at, {"amount": int(6 * strength) + 3, "lifetime": 0.7, "direction": out, "spread": 70.0,
+				"speed_min": 1.0, "speed_max": 2.5, "gravity": 3.0, "damping": 2.5, "size": 0.06, "tangential": 2.0,
+				"ramp": [Color(0.5, 0.62, 0.3, 1.0), Color(0.42, 0.52, 0.24, 1.0), Color(0.42, 0.52, 0.24, 0.0)]})
+		"water":
+			burst(parent, at, {"amount": int(10 * strength) + 4, "lifetime": 0.5, "spread": 25.0, "speed_min": 2.0,
+				"speed_max": 3.8, "gravity": 12.0, "damping": 0.5, "size": 0.05, "texture": "shard",
+				"ramp": [Color(1.2, 1.35, 1.45, 0.9), Color(0.85, 1.0, 1.1, 0.0)]})
+			ring(parent, at, 0.5 * strength, Color(0.9, 1.0, 1.05, 0.7), 0.5, 0.06)
+
+
+## Marque laissée par un sort sur ce qu'il touche, qui s'efface : suie (feu), givre
+## (glace), brûlure claire (lumière), trace violette (arcane), roussi (foudre).
+static func mark(parent: Node3D, at: Vector3, normal: Vector3, element: String, size: float = 1.0) -> void:
+	var tint: Color
+	match element:
+		"fire":
+			tint = Color(0.12, 0.08, 0.06, 0.85)
+		"ice":
+			tint = Color(0.82, 0.93, 1.0, 0.75)
+		"light":
+			tint = Color(0.95, 0.85, 0.55, 0.45)
+		"arcane":
+			tint = Color(0.45, 0.3, 0.65, 0.55)
+		"lightning":
+			tint = Color(0.18, 0.16, 0.2, 0.7)
+		_:
+			return
+	card(parent, at, "crater", randi() % 3, size, tint, 3.2, {"normal": normal, "from": 0.6, "grow": 1.0, "expand": 0.12, "hold": 0.6})
 
 
 static func break_burst(parent: Node3D, target: Actor) -> void:

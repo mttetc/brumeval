@@ -39,6 +39,7 @@ static func build(spec: Dictionary, level: Level, parent: Node3D) -> void:
 		_wheel(root, w)
 
 	var body := StaticBody3D.new()
+	body.set_meta("material", "stone" if String(spec["wall"]).contains("stone") else "wood")
 	var shape := CollisionShape3D.new()
 	var extents := BoxShape3D.new()
 	extents.size = Vector3(w + 0.2, h, d + 0.2)

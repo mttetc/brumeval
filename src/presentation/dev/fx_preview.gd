@@ -1,11 +1,14 @@
 ## Banc d'essai des effets : rejoue un effet devant le héros à intervalle fixe, pour
 ## comparer deux versions sur des captures prises au même instant.
 ##   --fx=slam --fx-every=1.5   (slam, hit_<type>, crit, weak, break, <élément>)
+##   --fx=shoot:hunt_shot_1 --fx-at=x,z   tire la vraie attaque du héros vers ce point
+##   (flèche qui se plante, sort qui éclate sur le décor)
 extends Node
 
 var player_world: GameWorld
 var effect: String = "slam"
 var every: float = 1.5
+var aim_at := Vector2.INF
 
 var _clock: float = 1.0
 
@@ -19,6 +22,14 @@ func _process(delta: float) -> void:
 	if player_world.level.terrain != null:
 		at = player_world.level.terrain.on_ground(at)
 	var head := at + Vector3.UP * 0.8
+	if effect.begins_with("shoot:"):
+		var hero := player_world.player
+		var toward := Vector3(aim_at.x, hero.global_position.y, aim_at.y) if aim_at != Vector2.INF else hero.global_position + hero.facing
+		var direction := toward - hero.global_position
+		direction.y = 0.0
+		hero.face(direction.normalized())
+		CombatDirector.instance.fire(hero, App.catalog.get_attack(effect.trim_prefix("shoot:")), 0, direction.normalized())
+		return
 	match effect:
 		"slam":
 			Fx.ground_slam(player_world, at, 3.0)

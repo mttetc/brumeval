@@ -19,6 +19,14 @@ const TREES := {
 	"bush_b": ["bush", 0.72, "bush"],
 }
 const VARIANTS := 3
+## Matière de chaque objet, pour ce que font les projectiles qui le touchent (bois par
+## défaut, arbres compris).
+const MATERIALS := {
+	"rock_a": "stone", "rock_b": "stone", "well": "stone", "hearth": "stone",
+	"anvil": "metal", "lamp": "metal",
+	"bush_a": "soft", "bush_b": "soft", "reeds": "soft", "hay": "soft", "sacks": "soft",
+	"tuft": "soft", "tuft_flowers": "soft", "mushrooms": "soft",
+}
 
 static var _specs: Dictionary = {}
 static var _tree_meshes: Dictionary = {}
@@ -108,6 +116,7 @@ func _build_trees(name: String, items: Array, camera_pitch: float) -> void:
 			var collider := CollisionShape3D.new()
 			collider.shape = cylinder
 			collider.position = Vector3(item[1], (float(item[4]) if item.size() > 4 else 0.0) + 1.0, item[2])
+			collider.set_meta("material", MATERIALS.get(name, "wood"))
 			obstacles.add_child(collider)
 
 
@@ -154,4 +163,5 @@ func _build_group(name: String, items: Array, camera_pitch: float, fade: bool) -
 			var collider := CollisionShape3D.new()
 			collider.shape = cylinder
 			collider.position = Vector3(item[1], (float(item[4]) if item.size() > 4 else 0.0) + 1.0, item[2])
+			collider.set_meta("material", MATERIALS.get(name, "wood"))
 			obstacles.add_child(collider)

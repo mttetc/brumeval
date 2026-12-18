@@ -976,6 +976,222 @@
 				}
 			]
 		},
+		"stick_wood": {
+			"note": "flèche plantée dans le bois",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "stick_wood.ogg",
+					"seconds": 0.25,
+					"layers": [
+						"Impact Sounds / impact_wood_medium_000.ogg",
+						"RPG Audio / knife_slice.ogg"
+					]
+				},
+				{
+					"file": "stick_wood_v2.ogg",
+					"seconds": 0.24,
+					"layers": [
+						"Impact Sounds / impact_wood_medium_002.ogg",
+						"RPG Audio / knife_slice_2.ogg"
+					]
+				},
+				{
+					"file": "stick_wood_v3.ogg",
+					"seconds": 0.21,
+					"layers": [
+						"Impact Sounds / impact_wood_light_003.ogg",
+						"RPG Audio / chop.ogg"
+					]
+				}
+			]
+		},
+		"stick_ground": {
+			"note": "flèche plantée en terre",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "stick_ground.ogg",
+					"seconds": 0.14,
+					"layers": [
+						"Impact Sounds / impact_soft_medium_000.ogg",
+						"Impact Sounds / footstep_grass_000.ogg"
+					]
+				},
+				{
+					"file": "stick_ground_v2.ogg",
+					"seconds": 0.14,
+					"layers": [
+						"Impact Sounds / impact_soft_medium_002.ogg",
+						"Impact Sounds / footstep_grass_002.ogg"
+					]
+				},
+				{
+					"file": "stick_ground_v3.ogg",
+					"seconds": 0.12,
+					"layers": [
+						"Impact Sounds / impact_soft_medium_004.ogg",
+						"Impact Sounds / footstep_grass_004.ogg"
+					]
+				}
+			]
+		},
+		"stick_stone": {
+			"note": "flèche qui se fiche entre deux pierres",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "stick_stone.ogg",
+					"seconds": 0.19,
+					"layers": [
+						"Impact Sounds / impact_metal_light_000.ogg",
+						"Impact Sounds / impact_mining_000.ogg"
+					]
+				},
+				{
+					"file": "stick_stone_v2.ogg",
+					"seconds": 0.18,
+					"layers": [
+						"Impact Sounds / impact_metal_light_002.ogg",
+						"Impact Sounds / impact_mining_002.ogg"
+					]
+				},
+				{
+					"file": "stick_stone_v3.ogg",
+					"seconds": 0.24,
+					"layers": [
+						"Impact Sounds / impact_metal_light_003.ogg",
+						"Impact Sounds / impact_mining_003.ogg"
+					]
+				}
+			]
+		},
+		"stick_water": {
+			"note": "flèche qui tombe à l'eau",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "stick_water.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 2.wav"
+					]
+				},
+				{
+					"file": "stick_water_v2.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"Basic Spell Impacts / Water Spell Impact 1.wav"
+					]
+				}
+			]
+		},
+		"thud_wood": {
+			"note": "sort qui s'écrase sur du bois",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "thud_wood.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"Impact Sounds / impact_plank_medium_000.ogg"
+					]
+				},
+				{
+					"file": "thud_wood_v2.ogg",
+					"seconds": 0.24,
+					"layers": [
+						"Impact Sounds / impact_plank_medium_001.ogg"
+					]
+				},
+				{
+					"file": "thud_wood_v3.ogg",
+					"seconds": 0.23,
+					"layers": [
+						"Impact Sounds / impact_plank_medium_003.ogg"
+					]
+				}
+			]
+		},
+		"thud_stone": {
+			"note": "sort qui s'écrase sur la pierre",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "thud_stone.ogg",
+					"seconds": 0.31,
+					"layers": [
+						"Impact Sounds / impact_mining_001.ogg",
+						"Impact Sounds / impact_punch_heavy_001.ogg"
+					]
+				},
+				{
+					"file": "thud_stone_v2.ogg",
+					"seconds": 0.31,
+					"layers": [
+						"Impact Sounds / impact_mining_004.ogg",
+						"Impact Sounds / impact_punch_heavy_004.ogg"
+					]
+				}
+			]
+		},
+		"thud_ground": {
+			"note": "sort qui s'écrase au sol",
+			"ui": false,
+			"variants": 3,
+			"files": [
+				{
+					"file": "thud_ground.ogg",
+					"seconds": 0.33,
+					"layers": [
+						"Impact Sounds / impact_soft_heavy_000.ogg"
+					]
+				},
+				{
+					"file": "thud_ground_v2.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"Impact Sounds / impact_soft_heavy_002.ogg"
+					]
+				},
+				{
+					"file": "thud_ground_v3.ogg",
+					"seconds": 0.34,
+					"layers": [
+						"Impact Sounds / impact_soft_heavy_003.ogg"
+					]
+				}
+			]
+		},
+		"arcane": {
+			"note": "éclat d'arcane",
+			"ui": false,
+			"variants": 2,
+			"files": [
+				{
+					"file": "arcane.ogg",
+					"seconds": 0.67,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 9.wav",
+						"Basic Spell Impacts / Lightning Spell Impact 2.wav"
+					]
+				},
+				{
+					"file": "arcane_v2.ogg",
+					"seconds": 0.68,
+					"layers": [
+						"Healing Spell Impacts / Healing Spell Impact 7.wav",
+						"Basic Spell Impacts / Lightning Spell Impact 4.wav"
+					]
+				}
+			]
+		},
 		"swim": {
 			"note": "brasse : l'eau qu'on écarte",
 			"ui": false,
