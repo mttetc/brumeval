@@ -240,3 +240,59 @@ construit pas de version Windows depuis un Mac.
   licence Apache 2.0), générée au moment de la construction du jeu.
 - **Vie partout** : PNJ nombreux avec leurs routines, animaux, oiseaux, papillons, poissons.
 - **Musique** dans l'esprit d'Octopath Traveler : orchestre, piano, cordes.
+- **Interface de jeu** : en haut à gauche, le portrait du héros avec ses barres de vie et de
+  ressource, texturées et animées (reflet qui court, perte qui s'efface en traînée).
+- **Classes** : tous les archétypes classiques (guerrier, chevalier, paladin, chevalier noir,
+  voleur, archer, magicien, nécromancien, prêtre, alchimiste…), chacun avec deux évolutions
+  (d'autres plus tard). Les arbres de talents sont épais et pleins de choix, et laissent une
+  liberté totale : un guerrier peut être purement physique, magique, de feu, de glace ou de
+  poison. Les affinités élémentaires et les modificateurs ne sont jamais réservés à une classe.
+
+## 6. Étude des captures d'OT1 et d'OT2 (pixel par pixel)
+
+Sources : trois captures de forêt (Wishvale, chemin de forêt de CotC, Alfyn) et la planche de
+sprites de Crick (OT2). Elles servent de référence seulement ; aucun de leurs assets n'entre
+dans le jeu.
+
+**Sol**
+- L'herbe est un tissage de minuscules croissants (3 à 5 px) : des brins couchés qui se
+  recouvrent comme des écailles. Il n'y a jamais d'aplat.
+- Le décor est environ deux fois plus fin que les sprites (un pixel de sprite fait à peu près
+  deux texels de sol à l'écran).
+- Les chemins sont doux et gris-beige, avec des taches de lumière floues.
+
+**Terrasses**
+- Le dessus est herbu et déborde en lèvre arrondie, frangée.
+- Juste dessous passe une bande d'ombre profonde, puis quelques pierres claires.
+- Les marches font 0,5 à 1 m et s'empilent par trois ou quatre.
+
+**Arbres**
+- Ce sont des volumes. Les sapins sont faits de centaines de petites touffes (4 à 8 px) : un
+  croissant clair sur le dessus, une ombre dessous, une silhouette dentelée, un tronc visible
+  en bas.
+- Les buissons sont des grappes de feuilles dont chacune est éclairée selon son orientation,
+  avec des pointes d'automne (rouille, orange) dans le vert.
+
+**Plantes** : de longs brins isolés, des fougères, de petites fleurs bleues, blanches et mauves,
+le tout en abondance.
+
+**Lumière**
+- Des taches de soleil passent à travers le feuillage, et les ombres sont presque noires.
+- Les avant-plans (troncs, buissons au bord de l'écran) sont sombres et très flous. Le flou de
+  profondeur est fort en haut et en bas de l'image, comme une maquette.
+- Les zones claires ont un halo. Une brume lumineuse et des rayons de soleil traversent
+  l'image.
+- Les hautes lumières sont jaune-vert et chaudes, les ombres bleu-vert.
+
+**Sprites (Crick)**
+- Proportions : environ 32 × 50 px, une tête d'environ un tiers de la hauteur.
+- Contours sombres mais colorés.
+- Couleurs : des milliers de nuances (les sprites sont des montages retouchés, pas une
+  palette fermée). Le métal est presque noir avec des reflets argentés posés au pixel ; les
+  cheveux sont faits d'amas clairs bruités.
+- Animations :
+  - sur le terrain : marche et course dans quatre directions, gestes de dialogue ;
+  - en combat : garde de trois quarts, coups avec la traînée blanche dessinée dans le sprite,
+    arme levée pour les techniques, blessure, à genoux, au sol, victoire, objet ;
+  - la cape qui flotte ;
+  - l'arme au fourreau sur le terrain, dégainée en combat.
