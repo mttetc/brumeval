@@ -12,6 +12,8 @@ var kind: String = "outdoor"
 var music: String = ""
 var spawn_point := Vector3.ZERO
 var camera_bounds := Rect2(-1000, -1000, 2000, 2000)
+## Relief des lieux extérieurs (null en intérieur).
+var terrain: Terrain
 var camera_distance: float = 19.0
 ## Points nommés où les PNJ se rendent (« plaza », « table »…).
 var spots: Dictionary[String, Vector3] = {}

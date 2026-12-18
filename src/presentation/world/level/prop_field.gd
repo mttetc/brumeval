@@ -58,7 +58,7 @@ func _build_group(name: String, items: Array, camera_pitch: float, fade: bool) -
 		multimesh.instance_count = items.size()
 		for i in items.size():
 			var item: Array = items[i]
-			var at := Vector3(item[1], 0.0, item[2])
+			var at := Vector3(item[1], float(item[4]) if item.size() > 4 else 0.0, item[2])
 			multimesh.set_instance_transform(i, Transform3D(tilt if pass_index == 0 else Basis.IDENTITY, at))
 			multimesh.set_instance_custom_data(i, Color(1.0 if item[3] else 0.0, 0.0, 0.0, 0.0))
 		var instance := MultiMeshInstance3D.new()
@@ -75,5 +75,5 @@ func _build_group(name: String, items: Array, camera_pitch: float, fade: bool) -
 		for item: Array in items:
 			var collider := CollisionShape3D.new()
 			collider.shape = cylinder
-			collider.position = Vector3(item[1], 1.0, item[2])
+			collider.position = Vector3(item[1], (float(item[4]) if item.size() > 4 else 0.0) + 1.0, item[2])
 			obstacles.add_child(collider)

@@ -4,6 +4,7 @@
 class_name OutdoorBuilder
 extends RefCounted
 
+## Hauteur de l'eau par défaut, si le plan n'en donne pas.
 const WATER_LEVEL := -0.3
 
 
@@ -17,11 +18,13 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 	level.camera_distance = 19.0
 	var cb: Array = plan["camera_bounds"]
 	level.camera_bounds = Rect2(cb[0], cb[1], cb[2], cb[3])
-	level.spawn_point = Vector3(plan["spawn"][0], 0.0, plan["spawn"][1])
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/%s.json" % level.id))
+	var terrain := Terrain.from_data(data["ground"])
+	level.terrain = terrain
+	level.spawn_point = terrain.on_ground(Vector3(plan["spawn"][0], 0.0, plan["spawn"][1]))
 	for name: String in plan.get("spots", {}):
 		var at: Array = plan["spots"][name]
-		level.spots[name] = Vector3(at[0], 0.0, at[1])
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/%s.json" % level.id))
+		level.spots[name] = terrain.on_ground(Vector3(at[0], 0.0, at[1]))
 
 	var world := level.navigation
 	level.add_child(world)
@@ -30,11 +33,20 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 		_river(world, data)
 	if plan.has("waterfall"):
 		_waterfall(world, plan["waterfall"])
+	if data.get("river") != null:
+		for fall: Dictionary in data["river"].get("falls", []):
+			_waterfall(world, fall)
 	for cliff: Dictionary in plan.get("cliffs", []):
 		_cliff(world, cliff)
+	for ramp: Dictionary in data.get("ramps", []):
+		if ramp.get("kind", "slope") == "stairs":
+			_stairs(world, ramp)
 	_bounds(world, plan["bounds"])
+	var grounds: Dictionary = data.get("buildings", {})
 	for building: Dictionary in plan.get("buildings", []):
-		BuildingBuilder.build(building, level, world)
+		var placed := building.duplicate()
+		placed["y"] = float(grounds.get(building["id"], terrain.height_at(building["pos"][0], building["pos"][1])))
+		BuildingBuilder.build(placed, level, world)
 	var props := PropField.new()
 	world.add_child(props)
 	props.build(data["props"], camera_pitch)
@@ -44,13 +56,13 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 			light.light_color = Color(1.0, 0.72, 0.42)
 			light.omni_range = 7.5
 			light.omni_attenuation = 1.4
-			light.position = Vector3(float(item[1]) + (-0.28 if item[3] else 0.28), 1.75, item[2])
+			light.position = Vector3(float(item[1]) + (-0.28 if item[3] else 0.28), float(item[4]) + 1.75, item[2])
 			world.add_child(light)
 			level.add_lamp(light, 2.4)
 	for entry: Array in plan.get("enemies", []):
 		var enemy := Enemy.new()
 		enemy.setup(App.catalog.get_enemy(entry[0]), camera_pitch)
-		enemy.position = Vector3(entry[1], 0.0, entry[2])
+		enemy.position = terrain.on_ground(Vector3(entry[1], 0.0, entry[2])) + Vector3.UP * 0.2
 		level.add_child(enemy)
 	return level
 
@@ -64,8 +76,11 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	var heights := Marshalls.base64_to_raw(ground["heights"]).to_float32_array()
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
+	var steepness := PackedColorArray()
+	var wet := Marshalls.base64_to_raw(ground["wet"]) if ground.has("wet") else PackedByteArray()
 	vertices.resize(nx * nz)
 	normals.resize(nx * nz)
+	steepness.resize(nx * nz)
 	for z in nz:
 		for x in nx:
 			var i := z * nx + x
@@ -75,6 +90,10 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 			var up := heights[maxi(z - 1, 0) * nx + x]
 			var down := heights[mini(z + 1, nz - 1) * nx + x]
 			normals[i] = Vector3(left - right, 2.0 * spacing, up - down).normalized()
+			# Raideur réelle : la plus forte marche vers un voisin, en mètres par mètre.
+			var h := heights[i]
+			var drop := maxf(maxf(absf(h - left), absf(h - right)), maxf(absf(h - up), absf(h - down)))
+			steepness[i] = Color(clampf(drop / spacing / 4.0, 0.0, 1.0), wet[i] / 255.0 if not wet.is_empty() else 0.0, 0.0)
 	var indices := PackedInt32Array()
 	indices.resize((nx - 1) * (nz - 1) * 6)
 	var k := 0
@@ -91,6 +110,7 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = steepness
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -99,6 +119,13 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	for layer in ["grass", "meadow", "path", "cobble", "sand", "riverbed", "noise"]:
 		material.set_shader_parameter(layer + "_tex", Textures.get_texture(layer))
 	material.set_shader_parameter("forest_tex", Textures.get_texture("forest_floor"))
+	material.set_shader_parameter("cliff_tex", Textures.get_texture("cliff"))
+	material.set_shader_parameter("wall_tex", Textures.get_texture("stone_wall"))
+	var walls_path := "res://assets/maps/%s_walls.png" % plan["id"]
+	if ResourceLoader.exists(walls_path):
+		material.set_shader_parameter("walls", load(walls_path))
+	material.set_shader_parameter("ground_origin", origin)
+	material.set_shader_parameter("ground_size", Vector2((nx - 1) * spacing, (nz - 1) * spacing))
 	var splat: Dictionary = data["splat"]
 	material.set_shader_parameter("splat", load("res://assets/maps/%s_splat.png" % plan["id"]))
 	material.set_shader_parameter("splat_origin", Vector2(splat["origin"][0], splat["origin"][1]))
@@ -108,14 +135,20 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	instance.material_override = material
 	parent.add_child(instance)
 
+	# Collision : les triangles du sol eux-mêmes, exacts au centimètre près.
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3((nx - 1) * spacing, 1.0, (nz - 1) * spacing)
-	shape.shape = box
-	shape.position = Vector3(origin.x + box.size.x * 0.5, -0.5, origin.y + box.size.z * 0.5)
+	shape.shape = mesh.create_trimesh_shape()
 	body.add_child(shape)
 	parent.add_child(body)
+
+
+## Niveau de l'eau au point `i` du tracé de la rivière.
+static func _level(river: Dictionary, i: int) -> float:
+	var levels: Array = river.get("levels", [])
+	if levels.is_empty():
+		return WATER_LEVEL
+	return float(levels[clampi(i, 0, levels.size() - 1)])
 
 
 static func _river(parent: Node3D, data: Dictionary) -> void:
@@ -139,7 +172,8 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 			along += points[i].distance_to(points[i - 1])
 		var left := points[i] + normal * half
 		var right := points[i] - normal * half
-		var row := PackedVector3Array([Vector3(left.x, WATER_LEVEL, left.y), Vector3(right.x, WATER_LEVEL, right.y)])
+		var y := _level(river, i)
+		var row := PackedVector3Array([Vector3(left.x, y, left.y), Vector3(right.x, y, right.y)])
 		if i > 0:
 			var quad := [previous[0], previous[1], row[0], row[1]]
 			var uvs := [Vector2(half, along_prev(along, points, i)), Vector2(-half, along_prev(along, points, i)), Vector2(half, along), Vector2(-half, along)]
@@ -180,7 +214,7 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 		box.size = Vector3(width - 0.2, 3.0, a.distance_to(b) + 0.3)
 		shape.shape = box
 		var mid := (a + b) * 0.5
-		shape.transform = Transform3D(Basis(Vector3.UP, atan2(b.x - a.x, b.y - a.y)), Vector3(mid.x, 1.5, mid.y))
+		shape.transform = Transform3D(Basis(Vector3.UP, atan2(b.x - a.x, b.y - a.y)), Vector3(mid.x, _level(river, i) + 1.0, mid.y))
 		body.add_child(shape)
 
 
@@ -190,7 +224,7 @@ static func along_prev(along: float, points: PackedVector2Array, i: int) -> floa
 
 static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 	var root := Node3D.new()
-	root.position = Vector3(bridge["pos"][0], 0.0, bridge["pos"][1])
+	root.position = Vector3(bridge["pos"][0], float(bridge.get("deck", 0.0)), bridge["pos"][1])
 	root.rotation_degrees.y = float(bridge["angle"])
 	parent.add_child(root)
 	var length := float(bridge["length"])
@@ -201,13 +235,15 @@ static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 	# Le pont va le long de z local (d'une rive à l'autre).
 	BuildingBuilder.box(root, Vector3(width, 0.3, length), Vector3(0, -0.07, 0), deck)
 	if stone:
-		BuildingBuilder.box(root, Vector3(width + 0.1, 1.0, length * 0.55), Vector3(0, -0.6, 0), side)
+		var drop := maxf(float(bridge.get("deck", 0.0)) - float(bridge.get("water", -1.0)) + 0.4, 1.0)
+		BuildingBuilder.box(root, Vector3(width + 0.1, drop, length * 0.55), Vector3(0, -0.1 - drop * 0.5, 0), side)
 	for x in [-width * 0.5, width * 0.5]:
 		if stone:
 			BuildingBuilder.box(root, Vector3(0.35, 0.55, length), Vector3(x, 0.3, 0), side)
 		else:
+			var foot := float(bridge.get("water", -1.0)) - float(bridge.get("deck", 0.0)) - 0.4
 			for z in [-length * 0.5 + 0.2, 0.0, length * 0.5 - 0.2]:
-				BuildingBuilder.beam(root, Vector3(x, -1.2, z), Vector3(x, 0.85, z), side, 0.18)
+				BuildingBuilder.beam(root, Vector3(x, minf(foot, -1.2), z), Vector3(x, 0.85, z), side, 0.18)
 			BuildingBuilder.beam(root, Vector3(x, 0.8, -length * 0.5), Vector3(x, 0.8, length * 0.5), side, 0.14)
 	var body := StaticBody3D.new()
 	root.add_child(body)
@@ -218,11 +254,53 @@ static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 		shape.shape = box
 		shape.position = Vector3(x, 1.0, 0)
 		body.add_child(shape)
+	var deck_shape := CollisionShape3D.new()
+	var deck_box := BoxShape3D.new()
+	deck_box.size = Vector3(width, 0.3, length + 0.6)
+	deck_shape.shape = deck_box
+	deck_shape.position = Vector3(0, -0.07, 0)
+	body.add_child(deck_shape)
 
 
+## Escalier de pierre posé sur une rampe : des marches de 25 cm environ, avec
+## un muret de chaque côté. La collision reste le plan incliné du relief.
+static func _stairs(parent: Node3D, ramp: Dictionary) -> void:
+	var a := Vector3(ramp["from"][0], float(ramp["from_height"]), ramp["from"][1])
+	var b := Vector3(ramp["to"][0], float(ramp["to_height"]), ramp["to"][1])
+	var width := float(ramp.get("width", 2.4))
+	var flat := Vector3(b.x - a.x, 0.0, b.z - a.z)
+	var run := flat.length()
+	var rise := b.y - a.y
+	var steps := maxi(int(round(absf(rise) / 0.25)), 2)
+	var basis := Basis(Vector3.UP, atan2(flat.x, flat.z))
+	var stone := Textures.surface("stone_wall")
+	var tread := Textures.surface("cobble")
+	for i in steps:
+		var t0 := float(i) / steps
+		var t1 := float(i + 1) / steps
+		var top := a.y + rise * t1 if rise > 0.0 else a.y + rise * t0
+		var bottom := minf(a.y, b.y) - 0.4
+		var center := a + flat * ((t0 + t1) * 0.5)
+		var depth := run / steps + 0.02
+		BuildingBuilder.box(parent, Vector3(width, top - bottom, depth), Vector3(center.x, (top + bottom) * 0.5, center.z), tread if i % 2 == 0 else stone, basis)
+	for side in [-1.0, 1.0]:
+		var offset := basis * Vector3(side * (width * 0.5 + 0.18), 0.0, 0.0)
+		var low := Vector3(a.x, a.y, a.z) + offset
+		var high := Vector3(b.x, b.y, b.z) + offset
+		var mid := (low + high) * 0.5
+		var length := low.distance_to(high)
+		var tilt := Basis(Vector3.UP, atan2(flat.x, flat.z)) * Basis(Vector3.RIGHT, -atan2(rise, run))
+		BuildingBuilder.box(parent, Vector3(0.36, 0.5, length + 0.3), mid + Vector3.UP * 0.2, stone, tilt)
+
+
+## Chute d'eau : un rideau de filets qui tombent, et sa brume au pied. Le plan peut en
+## poser une à la main (`at`, `width`, `height`) ; la rivière pose les siennes à chaque
+## marche (`top`, `bottom`, `angle` : le sens du courant).
 static func _waterfall(parent: Node3D, spec: Dictionary) -> void:
 	var width := float(spec["width"])
-	var height := float(spec["height"])
+	var bottom := float(spec.get("bottom", WATER_LEVEL))
+	var height := float(spec["top"]) - bottom if spec.has("top") else float(spec["height"])
+	var flow := Basis(Vector3.UP, deg_to_rad(float(spec.get("angle", 0.0))))
 	var quad := QuadMesh.new()
 	quad.size = Vector2(width, height + 0.4)
 	var fall := MeshInstance3D.new()
@@ -232,10 +310,12 @@ static func _waterfall(parent: Node3D, spec: Dictionary) -> void:
 	material.set_shader_parameter("noise_tex", Textures.get_texture("noise"))
 	material.set_shader_parameter("size_m", quad.size)
 	fall.material_override = material
-	fall.position = Vector3(spec["at"][0], height * 0.5 + WATER_LEVEL - 0.2, float(spec["at"][1]) + 0.25)
+	fall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var foot := Vector3(spec["at"][0], bottom, spec["at"][1]) + flow * Vector3(0, 0, 0.25)
+	fall.transform = Transform3D(flow, foot + Vector3.UP * (height * 0.5 - 0.15))
 	parent.add_child(fall)
-	var mist := Fx.burst(parent, Vector3(spec["at"][0], 0.1, float(spec["at"][1]) + 0.8), {
-		"amount": 40, "lifetime": 1.6, "speed_min": 0.6, "speed_max": 1.6, "gravity": -0.4,
+	var mist := Fx.burst(parent, foot + flow * Vector3(0, 0.35, 0.6), {
+		"amount": int(20 + width * 6), "lifetime": 1.6, "speed_min": 0.6, "speed_max": 1.6, "gravity": -0.4,
 		"color": Color(0.9, 0.95, 1.0, 0.5), "size": 0.35, "ring": width * 0.45, "one_shot": false, "soft": true})
 	mist.name = "Mist"
 

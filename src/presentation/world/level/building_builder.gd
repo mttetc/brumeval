@@ -15,7 +15,7 @@ static func build(spec: Dictionary, level: Level, parent: Node3D) -> void:
 	var w := float(spec["size"][0])
 	var d := float(spec["size"][1])
 	var h := float(spec["height"])
-	root.position = Vector3(spec["pos"][0], 0.0, spec["pos"][1])
+	root.position = Vector3(spec["pos"][0], float(spec.get("y", 0.0)), spec["pos"][1])
 	parent.add_child(root)
 	var wall := Textures.surface(spec["wall"])
 	box(root, Vector3(w, h, d), Vector3(0, h * 0.5, 0), wall)

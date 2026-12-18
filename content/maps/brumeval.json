@@ -3,81 +3,1173 @@
 	"name": "Brumeval",
 	"kind": "outdoor",
 	"music": "village",
-	"bounds": [-40, -98, 80, 130],
-	"camera_bounds": [-30, -84, 60, 108],
-	"spawn": [-2, 10],
+	"bounds": [
+		-40,
+		-98,
+		80,
+		130
+	],
+	"camera_bounds": [
+		-30,
+		-84,
+		60,
+		108
+	],
+	"spawn": [
+		-2,
+		10
+	],
 	"zones": [
-		{ "name": "Brumeval", "rect": [-40, -18, 80, 50], "music": "village" },
-		{ "name": "Bois de la Brume", "rect": [-40, -70, 80, 52], "music": "forest" },
-		{ "name": "Clairière du Gardien", "rect": [-40, -98, 80, 28], "music": "forest" }
+		{
+		 "name": "Brumeval",
+		 "rect": [
+		  -40,
+		  -18,
+		  80,
+		  50
+		 ],
+		 "music": "village"
+		},
+		{
+		 "name": "Bois de la Brume",
+		 "rect": [
+		  -40,
+		  -70,
+		  80,
+		  52
+		 ],
+		 "music": "forest"
+		},
+		{
+		 "name": "Clairière du Gardien",
+		 "rect": [
+		  -40,
+		  -98,
+		  80,
+		  28
+		 ],
+		 "music": "forest"
+		}
 	],
 	"river": {
-		"points": [[-14, -98], [-16, -80], [-10, -64], [2, -50], [10, -36], [14, -20], [14, -6], [12, 6], [13, 18], [18, 34]],
+		"points": [
+		 [
+		  -14,
+		  -98
+		 ],
+		 [
+		  -16,
+		  -80
+		 ],
+		 [
+		  -10,
+		  -64
+		 ],
+		 [
+		  2,
+		  -50
+		 ],
+		 [
+		  10,
+		  -36
+		 ],
+		 [
+		  14,
+		  -20
+		 ],
+		 [
+		  14,
+		  -6
+		 ],
+		 [
+		  12,
+		  6
+		 ],
+		 [
+		  13,
+		  18
+		 ],
+		 [
+		  18,
+		  34
+		 ]
+		],
 		"width": 5.0,
 		"depth": 1.1,
-		"bridges": [
-			{ "near": [14, -4], "width": 3.2, "kind": "stone" },
-			{ "near": [-4, -57], "width": 2.6, "kind": "wood" }
-		]
+		"level": -0.3
 	},
 	"paths": [
-		{ "layer": "path", "width": 1.9, "points": [[-2, 32], [-2, 18], [-2, 2], [-2, -14], [-5, -28], [-8, -42], [-6, -52], [-3, -58], [1, -68], [4, -78]] },
-		{ "layer": "path", "width": 1.3, "points": [[-2, 2], [6, -1], [14, -4], [20.5, -4.5]] },
-		{ "layer": "path", "width": 1.3, "points": [[-2, 2], [-10, -2], [-10, -4.5]] },
-		{ "layer": "path", "width": 1.3, "points": [[-2, 6], [-12, 9], [-17, 7.5]] },
-		{ "layer": "path", "width": 1.3, "points": [[-2, 10], [-10, 16], [-16, 20.5]] },
-		{ "layer": "path", "width": 1.3, "points": [[-2, 10], [4, 15], [6, 16.5]] },
-		{ "layer": "path", "width": 1.1, "points": [[6, 16.5], [10, 12]] }
+		{
+		 "layer": "path",
+		 "width": 1.9,
+		 "points": [
+		  [
+		   -2,
+		   32
+		  ],
+		  [
+		   -2,
+		   18
+		  ],
+		  [
+		   -2,
+		   2
+		  ],
+		  [
+		   -2,
+		   -14
+		  ],
+		  [
+		   -5,
+		   -28
+		  ],
+		  [
+		   -8,
+		   -42
+		  ],
+		  [
+		   -6,
+		   -52
+		  ],
+		  [
+		   -3,
+		   -58
+		  ],
+		  [
+		   1,
+		   -68
+		  ],
+		  [
+		   4,
+		   -78
+		  ]
+		 ]
+		},
+		{
+		 "layer": "path",
+		 "width": 1.3,
+		 "points": [
+		  [
+		   -2,
+		   2
+		  ],
+		  [
+		   6,
+		   -1
+		  ],
+		  [
+		   14,
+		   -4
+		  ],
+		  [
+		   20.5,
+		   -4.5
+		  ]
+		 ],
+		 "bridge": "stone"
+		},
+		{
+		 "layer": "path",
+		 "width": 1.3,
+		 "points": [
+		  [
+		   -2,
+		   -3.6
+		  ],
+		  [
+		   -7,
+		   -3.9
+		  ],
+		  [
+		   -10,
+		   -4.6
+		  ]
+		 ]
+		},
+		{
+		 "layer": "path",
+		 "width": 1.3,
+		 "points": [
+		  [
+		   -2,
+		   6
+		  ],
+		  [
+		   -12,
+		   9
+		  ],
+		  [
+		   -17,
+		   7.5
+		  ]
+		 ]
+		},
+		{
+		 "layer": "path",
+		 "width": 1.3,
+		 "points": [
+		  [
+		   -2,
+		   10
+		  ],
+		  [
+		   -10,
+		   16
+		  ],
+		  [
+		   -16,
+		   20.5
+		  ]
+		 ]
+		},
+		{
+		 "layer": "path",
+		 "width": 1.3,
+		 "points": [
+		  [
+		   -2,
+		   10
+		  ],
+		  [
+		   4,
+		   15
+		  ],
+		  [
+		   6,
+		   16.5
+		  ]
+		 ]
+		},
+		{
+		 "layer": "path",
+		 "width": 1.1,
+		 "points": [
+		  [
+		   6,
+		   16.5
+		  ],
+		  [
+		   10,
+		   12
+		  ]
+		 ]
+		},
+		{
+		 "layer": "path",
+		 "width": 1.2,
+		 "points": [
+		  [
+		   -2,
+		   -3.6
+		  ],
+		  [
+		   2.8,
+		   -5.6
+		  ]
+		 ]
+		}
 	],
 	"areas": [
-		{ "layer": "cobble", "circle": [-2, 2, 7.5] },
-		{ "layer": "cobble", "circle": [4, -4.5, 2.6] },
-		{ "layer": "forest", "rect": [-40, -98, 80, 80], "edge": 6 },
-		{ "layer": "path", "circle": [4, -80, 9] }
+		{
+		 "layer": "cobble",
+		 "circle": [
+		  -2,
+		  5.6,
+		  6.6
+		 ]
+		},
+		{
+		 "layer": "cobble",
+		 "circle": [
+		  -2,
+		  -4.6,
+		  3.2
+		 ]
+		},
+		{
+		 "layer": "cobble",
+		 "circle": [
+		  4,
+		  -4.5,
+		  2.6
+		 ]
+		},
+		{
+		 "layer": "forest",
+		 "rect": [
+		  -40,
+		  -98,
+		  80,
+		  80
+		 ],
+		 "edge": 6
+		},
+		{
+		 "layer": "path",
+		 "circle": [
+		  4,
+		  -80,
+		  9
+		 ]
+		}
 	],
 	"clear": [
-		{ "circle": [4, -80, 11] },
-		{ "circle": [-2, 4, 12] },
-		{ "circle": [20, -6, 7] }
+		{
+		 "circle": [
+		  4,
+		  -80,
+		  11
+		 ]
+		},
+		{
+		 "circle": [
+		  -2,
+		  5,
+		  11
+		 ]
+		},
+		{
+		 "circle": [
+		  20,
+		  -6,
+		  7
+		 ]
+		}
 	],
 	"buildings": [
-		{ "id": "inn", "pos": [-10, -8], "size": [10, 7], "height": 6.2, "wall": "plaster", "frame": "timber", "roof": "roof_red", "base": "stone_wall", "door": { "offset": 0, "to": "inn" }, "chimney": [3, 1], "sign": "Au Héron Gris" },
-		{ "id": "forge", "pos": [4, -9], "size": [7, 6], "height": 3.6, "wall": "stone_wall", "roof": "roof_slate", "door": { "offset": -1.2, "to": null, "spot": "forge_home" }, "chimney": [2, -1], "smoke": true },
-		{ "id": "maison_aubin", "pos": [-17, 4], "size": [7, 6], "height": 3.4, "wall": "plaster_warm", "frame": "timber", "roof": "roof_teal", "base": "stone_dark", "door": { "offset": 0.8, "to": "maison_aubin" } },
-		{ "id": "chapel", "pos": [-16, 18], "size": [7, 9], "height": 5.4, "wall": "stone_wall", "roof": "roof_slate", "door": { "offset": 0, "to": null }, "spire": true },
-		{ "id": "gaspard", "pos": [6, 14], "size": [6, 5], "height": 3.0, "wall": "planks", "roof": "thatch", "door": { "offset": 0, "to": null, "spot": "gaspard_home" } },
-		{ "id": "mill", "pos": [20.5, -8], "size": [8, 7], "height": 4.6, "wall": "plaster", "frame": "timber", "roof": "roof_red", "base": "stone_wall", "door": { "offset": 0, "to": null }, "wheel": "west" }
+		{
+		 "id": "inn",
+		 "pos": [
+		  -10,
+		  -8
+		 ],
+		 "size": [
+		  10,
+		  7
+		 ],
+		 "height": 6.2,
+		 "wall": "plaster",
+		 "frame": "timber",
+		 "roof": "roof_red",
+		 "base": "stone_wall",
+		 "door": {
+		  "offset": 0,
+		  "to": "inn"
+		 },
+		 "chimney": [
+		  3,
+		  1
+		 ],
+		 "sign": "Au Héron Gris"
+		},
+		{
+		 "id": "forge",
+		 "pos": [
+		  4,
+		  -9
+		 ],
+		 "size": [
+		  7,
+		  6
+		 ],
+		 "height": 3.6,
+		 "wall": "stone_wall",
+		 "roof": "roof_slate",
+		 "door": {
+		  "offset": -1.2,
+		  "to": null,
+		  "spot": "forge_home"
+		 },
+		 "chimney": [
+		  2,
+		  -1
+		 ],
+		 "smoke": true
+		},
+		{
+		 "id": "maison_aubin",
+		 "pos": [
+		  -17,
+		  4
+		 ],
+		 "size": [
+		  7,
+		  6
+		 ],
+		 "height": 3.4,
+		 "wall": "plaster_warm",
+		 "frame": "timber",
+		 "roof": "roof_teal",
+		 "base": "stone_dark",
+		 "door": {
+		  "offset": 0.8,
+		  "to": "maison_aubin"
+		 }
+		},
+		{
+		 "id": "chapel",
+		 "pos": [
+		  -16,
+		  18
+		 ],
+		 "size": [
+		  7,
+		  9
+		 ],
+		 "height": 5.4,
+		 "wall": "stone_wall",
+		 "roof": "roof_slate",
+		 "door": {
+		  "offset": 0,
+		  "to": null
+		 },
+		 "spire": true
+		},
+		{
+		 "id": "gaspard",
+		 "pos": [
+		  6,
+		  14
+		 ],
+		 "size": [
+		  6,
+		  5
+		 ],
+		 "height": 3.0,
+		 "wall": "planks",
+		 "roof": "thatch",
+		 "door": {
+		  "offset": 0,
+		  "to": null,
+		  "spot": "gaspard_home"
+		 }
+		},
+		{
+		 "id": "mill",
+		 "pos": [
+		  20.5,
+		  -8
+		 ],
+		 "size": [
+		  8,
+		  7
+		 ],
+		 "height": 4.6,
+		 "wall": "plaster",
+		 "frame": "timber",
+		 "roof": "roof_red",
+		 "base": "stone_wall",
+		 "door": {
+		  "offset": 0,
+		  "to": null
+		 },
+		 "wheel": "west"
+		}
 	],
 	"props": [
-		["well", -2, 1.4], ["stall", 3.5, 5], ["stall", 7.6, 7.2], ["crate", 1.2, 6.8], ["sacks", 9.8, 8.6], ["barrel", 0.5, 4.5],
-		["bench", -8, 10.8], ["lamp", -6.2, -2.4], ["lamp", 3.8, 8.6], ["lamp", -6, 12], ["lamp", 11.2, -2.6], ["lamp", -2.8, -16],
-		["sign", 0.4, -15.5], ["barrel", -14.4, -3.8], ["barrel", -13.6, -3.6], ["crate", -5.6, -4], ["hay", 25.5, -2.6],
-		["sacks", 17.2, -3.4], ["logs", 8.2, -8.6], ["anvil", 6.2, -4.6], ["barrel", 1.4, -5.6], ["fence", -21, 9], ["fence", -24, 9],
-		["fence", -12, 25], ["fence", -9, 25], ["tuft_flowers", -12, 12], ["bush_b", -21, -1], ["bush_a", 9, 19], ["logs", 3, 18.6],
-		["reeds", 9.6, 15], ["reeds", 16.6, 8], ["reeds", 9.2, 22], ["mushrooms", -12, -45], ["mushrooms", 10, -62], ["stump", -14, -34],
-		["sign", -1, -60.5], ["rock_b", 14, -76], ["rock_a", -4, -86], ["rock_b", 12, -88]
+		[
+		 "well",
+		 -2,
+		 5.8
+		],
+		[
+		 "stall",
+		 3.5,
+		 5
+		],
+		[
+		 "stall",
+		 7.6,
+		 7.2
+		],
+		[
+		 "crate",
+		 1.2,
+		 6.8
+		],
+		[
+		 "sacks",
+		 9.8,
+		 8.6
+		],
+		[
+		 "barrel",
+		 0.5,
+		 4.5
+		],
+		[
+		 "bench",
+		 -8,
+		 10.8
+		],
+		[
+		 "lamp",
+		 -6.2,
+		 -3.4
+		],
+		[
+		 "lamp",
+		 3.8,
+		 8.6
+		],
+		[
+		 "lamp",
+		 -6,
+		 12
+		],
+		[
+		 "lamp",
+		 11.2,
+		 -2.6
+		],
+		[
+		 "lamp",
+		 -2.8,
+		 -16
+		],
+		[
+		 "sign",
+		 0.6,
+		 -13.2
+		],
+		[
+		 "barrel",
+		 -14.4,
+		 -3.8
+		],
+		[
+		 "barrel",
+		 -13.6,
+		 -3.6
+		],
+		[
+		 "crate",
+		 -5.6,
+		 -4
+		],
+		[
+		 "hay",
+		 25.5,
+		 -2.6
+		],
+		[
+		 "sacks",
+		 17.2,
+		 -3.4
+		],
+		[
+		 "logs",
+		 8.2,
+		 -8.6
+		],
+		[
+		 "anvil",
+		 6.2,
+		 -4.6
+		],
+		[
+		 "barrel",
+		 1.4,
+		 -5.6
+		],
+		[
+		 "fence",
+		 -21,
+		 9
+		],
+		[
+		 "fence",
+		 -24,
+		 9
+		],
+		[
+		 "fence",
+		 -12,
+		 25
+		],
+		[
+		 "fence",
+		 -9,
+		 25
+		],
+		[
+		 "tuft_flowers",
+		 -12,
+		 12
+		],
+		[
+		 "bush_b",
+		 -21,
+		 -1
+		],
+		[
+		 "bush_a",
+		 9,
+		 19
+		],
+		[
+		 "logs",
+		 3,
+		 18.6
+		],
+		[
+		 "reeds",
+		 9.6,
+		 15
+		],
+		[
+		 "reeds",
+		 16.6,
+		 8
+		],
+		[
+		 "reeds",
+		 9.2,
+		 22
+		],
+		[
+		 "mushrooms",
+		 -12,
+		 -45
+		],
+		[
+		 "mushrooms",
+		 10,
+		 -62
+		],
+		[
+		 "stump",
+		 -14,
+		 -34
+		],
+		[
+		 "sign",
+		 -1,
+		 -60.5
+		],
+		[
+		 "rock_b",
+		 14,
+		 -76
+		],
+		[
+		 "rock_a",
+		 -4,
+		 -86
+		],
+		[
+		 "rock_b",
+		 12,
+		 -88
+		],
+		[
+		 "lamp",
+		 0.4,
+		 -0.2
+		],
+		[
+		 "lamp",
+		 -4.4,
+		 -0.2
+		]
 	],
 	"scatter": [
-		{ "props": ["oak_a", "oak_b", "oak_c"], "rect": [-40, -18, 80, 52], "spacing": 5.0, "keep": 2.8, "seed": 1, "density": 0.55 },
-		{ "props": ["oak_a", "oak_c", "pine_a", "pine_b", "pine_a"], "rect": [-40, -96, 80, 80], "spacing": 3.4, "keep": 2.4, "seed": 2, "density": 0.85 },
-		{ "props": ["bush_a", "bush_b", "rock_a", "stump"], "rect": [-40, -96, 80, 128], "spacing": 6.0, "keep": 1.4, "seed": 3, "density": 0.35 },
-		{ "props": ["tuft", "tuft", "tuft_flowers"], "rect": [-40, -96, 80, 128], "spacing": 2.2, "keep": 0.6, "seed": 4, "density": 0.5, "walkable": true }
+		{
+		 "props": [
+		  "oak_a",
+		  "oak_b",
+		  "oak_c"
+		 ],
+		 "rect": [
+		  -40,
+		  -18,
+		  80,
+		  52
+		 ],
+		 "spacing": 5.0,
+		 "keep": 2.8,
+		 "seed": 1,
+		 "density": 0.55
+		},
+		{
+		 "props": [
+		  "oak_a",
+		  "oak_c",
+		  "pine_a",
+		  "pine_b",
+		  "pine_a"
+		 ],
+		 "rect": [
+		  -40,
+		  -96,
+		  80,
+		  80
+		 ],
+		 "spacing": 3.4,
+		 "keep": 2.4,
+		 "seed": 2,
+		 "density": 0.85
+		},
+		{
+		 "props": [
+		  "bush_a",
+		  "bush_b",
+		  "rock_a",
+		  "stump"
+		 ],
+		 "rect": [
+		  -40,
+		  -96,
+		  80,
+		  128
+		 ],
+		 "spacing": 6.0,
+		 "keep": 1.4,
+		 "seed": 3,
+		 "density": 0.35
+		},
+		{
+		 "props": [
+		  "tuft",
+		  "tuft",
+		  "tuft_flowers"
+		 ],
+		 "rect": [
+		  -40,
+		  -96,
+		  80,
+		  128
+		 ],
+		 "spacing": 2.2,
+		 "keep": 0.6,
+		 "seed": 4,
+		 "density": 0.5,
+		 "walkable": true
+		}
 	],
-	"cliffs": [
-		{ "points": [[-40, -96], [-17.5, -96]], "height": 6 },
-		{ "points": [[-10.5, -96], [40, -96]], "height": 6 },
-		{ "points": [[-38, -96], [-38, -22]], "height": 4 },
-		{ "points": [[38, -96], [38, -22]], "height": 4 }
-	],
-	"waterfall": { "at": [-14, -96], "width": 6, "height": 6 },
 	"spots": {
-		"plaza": [0, 7], "market": [5.4, 8.4], "fountain": [-2, 3.6], "bench": [-8, 11.6], "forge": [5.4, -5.2],
-		"mill": [18.6, -3.2], "bridge": [13.6, -2.4], "dock": [11.6, 12]
+		"plaza": [
+		 1,
+		 9.4
+		],
+		"market": [
+		 5.4,
+		 8.4
+		],
+		"fountain": [
+		 -2,
+		 8.0
+		],
+		"bench": [
+		 -8,
+		 11.6
+		],
+		"forge": [
+		 5.4,
+		 -5.2
+		],
+		"mill": [
+		 18.6,
+		 -3.2
+		],
+		"bridge": [
+		 13.6,
+		 -2.4
+		],
+		"dock": [
+		 11.6,
+		 12
+		]
 	},
 	"enemies": [
-		["slime", -4, -24], ["slime", 3, -30], ["slime", -10, -33], ["slime", 6, -22],
-		["wolf", -14, -46], ["wolf", -2, -46], ["wolf", 8, -56],
-		["wisp", 14, -62], ["wisp", -18, -60], ["slime", -16, -70],
-		["golem", 4, -82]
-	]
+		[
+		 "slime",
+		 -4,
+		 -24
+		],
+		[
+		 "slime",
+		 3,
+		 -30
+		],
+		[
+		 "slime",
+		 -10,
+		 -33
+		],
+		[
+		 "slime",
+		 6,
+		 -22
+		],
+		[
+		 "wolf",
+		 -14,
+		 -42.5
+		],
+		[
+		 "wolf",
+		 -2,
+		 -46
+		],
+		[
+		 "wolf",
+		 8,
+		 -56
+		],
+		[
+		 "wisp",
+		 14,
+		 -62
+		],
+		[
+		 "wisp",
+		 -18,
+		 -60
+		],
+		[
+		 "slime",
+		 -16,
+		 -70
+		],
+		[
+		 "golem",
+		 4,
+		 -82
+		]
+	],
+	"terrain": {
+		"base": 0.0,
+		"plateaus": [
+		 {
+		  "circle": [
+		   -34,
+		   10,
+		   9
+		  ],
+		  "height": 1.4,
+		  "edge": "slope",
+		  "soft": 6
+		 },
+		 {
+		  "circle": [
+		   30,
+		   24,
+		   8
+		  ],
+		  "height": 1.0,
+		  "edge": "slope",
+		  "soft": 5
+		 },
+		 {
+		  "circle": [
+		   -16,
+		   18.5,
+		   7.5
+		  ],
+		  "height": 0.8,
+		  "edge": "slope",
+		  "soft": 3
+		 },
+		 {
+		  "poly": [
+		   [
+		    -40,
+		    -1.8
+		   ],
+		   [
+		    -30,
+		    -2.6
+		   ],
+		   [
+		    -20,
+		    -2.4
+		   ],
+		   [
+		    -14,
+		    -2.0
+		   ],
+		   [
+		    -6,
+		    -2.3
+		   ],
+		   [
+		    0,
+		    -2.6
+		   ],
+		   [
+		    6,
+		    -2.4
+		   ],
+		   [
+		    8.6,
+		    -3.4
+		   ],
+		   [
+		    8.6,
+		    -12
+		   ],
+		   [
+		    7.4,
+		    -18
+		   ],
+		   [
+		    -40,
+		    -18
+		   ]
+		  ],
+		  "height": 1.6,
+		  "edge": "wall"
+		 },
+		 {
+		  "poly": [
+		   [
+		    -40,
+		    -17.2
+		   ],
+		   [
+		    -28,
+		    -18.6
+		   ],
+		   [
+		    -16,
+		    -17.6
+		   ],
+		   [
+		    -7,
+		    -19.2
+		   ],
+		   [
+		    2,
+		    -18.2
+		   ],
+		   [
+		    12,
+		    -19.6
+		   ],
+		   [
+		    24,
+		    -17.6
+		   ],
+		   [
+		    40,
+		    -18.6
+		   ],
+		   [
+		    40,
+		    -98
+		   ],
+		   [
+		    -40,
+		    -98
+		   ]
+		  ],
+		  "height": 3.4,
+		  "edge": "cliff"
+		 },
+		 {
+		  "circle": [
+		   -25,
+		   -36,
+		   5
+		  ],
+		  "height": 5.0,
+		  "edge": "cliff",
+		  "rough": 1.4
+		 },
+		 {
+		  "circle": [
+		   25,
+		   -33,
+		   6
+		  ],
+		  "height": 5.2,
+		  "edge": "cliff",
+		  "rough": 1.4
+		 },
+		 {
+		  "poly": [
+		   [
+		    -40,
+		    -47
+		   ],
+		   [
+		    -26,
+		    -49.2
+		   ],
+		   [
+		    -14,
+		    -46.6
+		   ],
+		   [
+		    -4,
+		    -50.2
+		   ],
+		   [
+		    6,
+		    -48.6
+		   ],
+		   [
+		    18,
+		    -51.2
+		   ],
+		   [
+		    40,
+		    -49
+		   ],
+		   [
+		    40,
+		    -98
+		   ],
+		   [
+		    -40,
+		    -98
+		   ]
+		  ],
+		  "height": 5.4,
+		  "edge": "cliff"
+		 },
+		 {
+		  "circle": [
+		   -27,
+		   -67,
+		   6
+		  ],
+		  "height": 7.2,
+		  "edge": "cliff",
+		  "rough": 1.4
+		 },
+		 {
+		  "circle": [
+		   23,
+		   -73,
+		   5
+		  ],
+		  "height": 7.0,
+		  "edge": "cliff",
+		  "rough": 1.4
+		 },
+		 {
+		  "circle": [
+		   13,
+		   -61,
+		   6
+		  ],
+		  "height": 6.4,
+		  "edge": "slope",
+		  "soft": 5
+		 },
+		 {
+		  "poly": [
+		   [
+		    -40,
+		    -18
+		   ],
+		   [
+		    -36.4,
+		    -21
+		   ],
+		   [
+		    -37.2,
+		    -40
+		   ],
+		   [
+		    -35.8,
+		    -62
+		   ],
+		   [
+		    -37,
+		    -98
+		   ],
+		   [
+		    -40,
+		    -98
+		   ]
+		  ],
+		  "height": 7.6,
+		  "edge": "cliff",
+		  "rough": 1.6
+		 },
+		 {
+		  "poly": [
+		   [
+		    40,
+		    -18
+		   ],
+		   [
+		    36.6,
+		    -22
+		   ],
+		   [
+		    37.4,
+		    -44
+		   ],
+		   [
+		    35.6,
+		    -66
+		   ],
+		   [
+		    37,
+		    -98
+		   ],
+		   [
+		    40,
+		    -98
+		   ]
+		  ],
+		  "height": 7.6,
+		  "edge": "cliff",
+		  "rough": 1.6
+		 },
+		 {
+		  "rect": [
+		   -40,
+		   -98,
+		   80,
+		   3.4
+		  ],
+		  "height": 11.0,
+		  "edge": "cliff",
+		  "rough": 1.6
+		 }
+		],
+		"ramps": [
+		 {
+		  "from": [
+		   -2,
+		   1.2
+		  ],
+		  "to": [
+		   -2,
+		   -3.4
+		  ],
+		  "width": 2.8,
+		  "kind": "stairs"
+		 },
+		 {
+		  "from": [
+		   -2.6,
+		   -14.6
+		  ],
+		  "to": [
+		   -4.3,
+		   -22.6
+		  ],
+		  "width": 3.4,
+		  "kind": "slope"
+		 },
+		 {
+		  "from": [
+		   -7.9,
+		   -43.2
+		  ],
+		  "to": [
+		   -6.3,
+		   -52.6
+		  ],
+		  "width": 3.2,
+		  "kind": "slope"
+		 }
+		]
+	}
 }

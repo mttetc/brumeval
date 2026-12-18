@@ -105,7 +105,10 @@ func _start_dev_game() -> void:
 	var world := _screen as GameWorld
 	if _args.has("at"):
 		var at := String(_args["at"]).split(",")
-		world.player.global_position = Vector3(float(at[0]), 0.0, float(at[1]))
+		var spot := Vector3(float(at[0]), 0.0, float(at[1]))
+		if world.level.terrain != null:
+			spot = world.level.terrain.on_ground(spot)
+		world.player.global_position = spot + Vector3.UP * 0.1
 		world.rig.snap()
 	if _args.has("bot"):
 		var bot: Node = load("res://src/presentation/dev/bot.gd").new()
