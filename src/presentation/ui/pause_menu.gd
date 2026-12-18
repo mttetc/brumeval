@@ -187,7 +187,7 @@ func _hero_sheet() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 60)
 	info.add_child(grid)
-	for pair in [["PV", stats.max_hp], ["PT", stats.max_sp], ["Attaque", stats.attack], ["Magie", stats.magic], ["Défense", stats.defense], ["Résistance", stats.resistance], ["Vitesse", stats.speed]]:
+	for pair in [["PV", stats.max_hp], [job.resource.name, stats.max_sp], ["Attaque", stats.attack], ["Magie", stats.magic], ["Défense", stats.defense], ["Résistance", stats.resistance], ["Vitesse", stats.speed]]:
 		grid.add_child(UiTheme.text(pair[0], 28, UiTheme.MUTED))
 		grid.add_child(UiTheme.text(str(int(pair[1])), 28))
 	grid.add_child(UiTheme.text("Critique", 28, UiTheme.MUTED))

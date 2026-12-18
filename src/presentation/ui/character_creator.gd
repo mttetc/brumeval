@@ -144,7 +144,8 @@ func _refresh() -> void:
 		var best := 0.0
 		for other in _jobs:
 			best = maxf(best, other.base_stats.value_of(row[0]))
-		_stats.add_child(UiTheme.text(row[1], 22, UiTheme.MUTED))
+		var label: String = job.resource.name if row[0] == "max_sp" else row[1]
+		_stats.add_child(UiTheme.text(label, 22, UiTheme.MUTED))
 		var bar := ProgressBar.new()
 		bar.show_percentage = false
 		bar.custom_minimum_size = Vector2(200, 14)

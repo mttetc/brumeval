@@ -15,6 +15,12 @@ var combo: Array[String] = []
 var heavy: String
 var skills: Array[String] = []
 var talent_tree: String
+## Ressource propre à la classe (Fureur, Mana, Concentration, Foi).
+var resource := JobResource.new()
+## Geste de mobilité : roll, blink, leap, guard.
+var mobility: String = "roll"
+## Mécanique signature : charge, resonance, draw, seals.
+var signature: String = ""
 
 
 static func from_dict(data: Dictionary) -> JobDefinition:
@@ -30,4 +36,7 @@ static func from_dict(data: Dictionary) -> JobDefinition:
 	job.heavy = data.get("heavy", "")
 	job.skills.assign(data.get("skills", []))
 	job.talent_tree = data.get("talent_tree", "")
+	job.resource = JobResource.from_dict(data.get("resource", {}))
+	job.mobility = data.get("mobility", "roll")
+	job.signature = data.get("signature", "")
 	return job

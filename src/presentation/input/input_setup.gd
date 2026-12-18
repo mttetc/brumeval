@@ -13,8 +13,9 @@ const BINDINGS := {
 	"skill_1": {"keys": [KEY_1, KEY_U], "buttons": [JOY_BUTTON_LEFT_SHOULDER]},
 	"skill_2": {"keys": [KEY_2, KEY_I], "buttons": [JOY_BUTTON_RIGHT_SHOULDER]},
 	"skill_3": {"keys": [KEY_3, KEY_O], "axis": [JOY_AXIS_TRIGGER_LEFT, 1.0]},
-	"boost": {"keys": [KEY_L, KEY_SHIFT], "axis": [JOY_AXIS_TRIGGER_RIGHT, 1.0]},
-	"dodge": {"keys": [KEY_SPACE], "buttons": [JOY_BUTTON_B]},
+	"skill_4": {"keys": [KEY_4, KEY_P], "buttons": [JOY_BUTTON_LEFT_STICK]},
+	"boost": {"keys": [KEY_R, KEY_L], "axis": [JOY_AXIS_TRIGGER_RIGHT, 1.0]},
+	"dodge": {"keys": [KEY_SHIFT], "buttons": [JOY_BUTTON_B]},
 	"interact": {"keys": [KEY_E, KEY_ENTER], "buttons": [JOY_BUTTON_A]},
 	"menu": {"keys": [KEY_ESCAPE, KEY_TAB], "buttons": [JOY_BUTTON_START]},
 }

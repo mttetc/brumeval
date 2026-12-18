@@ -18,6 +18,8 @@ var boost_pips: int = 0
 var aim := Vector3.BACK
 ## Les monstres plus rapides anticipent moins longtemps.
 var windup_scale: float = 1.0
+## Point visé au sol, pour les sorts lancés au curseur.
+var target_point := Vector3.INF
 
 var _t: float = 0.0
 var _p: Dictionary = {}
@@ -61,6 +63,8 @@ func cancel() -> void:
 	if _telegraph != null:
 		_telegraph.queue_free()
 		_telegraph = null
+	if phase != Phase.IDLE:
+		_land()
 	phase = Phase.IDLE
 
 
@@ -138,10 +142,20 @@ func _physics_process(delta: float) -> void:
 	var active := _active()
 	if _t >= float(active[0]) and _t <= float(active[1]) + delta:
 		_resolve_active()
+	if _p.has("hop"):
+		var rise := clampf(_t / maxf(float(active[0]), 0.01), 0.0, 1.0)
+		actor.sprite.position.y = sin(rise * PI) * float(_p["hop"])
 	if _t >= _duration():
 		phase = Phase.IDLE
 		actor.sprite.speed_scale = 1.0
+		_land()
 		finished.emit(spec)
+
+
+## Le saut d'une attaque (Bond fendant) se termine au sol.
+func _land() -> void:
+	if _p.has("hop") and actor != null and actor.sprite != null:
+		actor.sprite.position.y = 0.0
 
 
 func _resolve_active() -> void:
@@ -160,6 +174,8 @@ func _resolve_active() -> void:
 		if not _fired:
 			_fired = true
 			var center := actor.global_position + aim * float(_p.get("at_distance", 0.0))
+			if _p.get("target", "") == "cursor" and target_point != Vector3.INF:
+				center = target_point
 			director.area_strike(actor, spec, boost_pips, center, float(_p["aoe"]), int(_p.get("hits", 1)))
 		return
 	_melee()

@@ -19,6 +19,10 @@ var sp_cost: int = 0
 var cooldown: float = 0.0
 ## Soin au lieu de dégâts (compétences de clerc).
 var heals: bool = false
+## Toujours critique (tir parfait).
+var always_crit: bool = false
+## Achève un ennemi brisé dont les PV sont sous le seuil d'exécution.
+var executes: bool = false
 ## Indications de mise en scène, sans effet sur les règles.
 var presentation: Dictionary = {}
 
@@ -37,5 +41,20 @@ static func from_dict(data: Dictionary) -> AttackSpec:
 	spec.sp_cost = int(data.get("sp_cost", 0))
 	spec.cooldown = float(data.get("cooldown", 0.0))
 	spec.heals = bool(data.get("heals", false))
+	spec.always_crit = bool(data.get("always_crit", false))
+	spec.executes = bool(data.get("executes", false))
 	spec.presentation = data.get("presentation", {})
 	return spec
+
+
+## Copie renforcée : attaque chargée, tir parfait, flèche aérienne...
+## `overrides` remplace des indications de mise en scène.
+func empowered(power_factor: float, extra_shield_hits: int = 0, overrides: Dictionary = {}) -> AttackSpec:
+	var copy := AttackSpec.new()
+	for property in ["id", "name", "description", "kind", "damage_type", "scaling", "sp_cost", "cooldown", "heals", "always_crit", "executes"]:
+		copy.set(property, get(property))
+	copy.power = power * power_factor
+	copy.shield_hits = shield_hits + extra_shield_hits
+	copy.presentation = presentation.duplicate()
+	copy.presentation.merge(overrides, true)
+	return copy

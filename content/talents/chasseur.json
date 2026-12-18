@@ -8,7 +8,7 @@
 		{ "id": "hunt_wild_2", "name": "Peau tannée", "description": "+4 défense, +4 résistance.", "cell": [1, 1], "requires": ["hunt_wild_1"], "stats": { "defense": 4, "resistance": 4 } },
 		{ "id": "hunt_wild_3", "name": "Instinct", "description": "+8 attaque, +60 PV.", "cell": [1, 2], "cost": 2, "requires": ["hunt_wild_2"], "stats": { "attack": 8, "max_hp": 60 } },
 		{ "id": "hunt_move_1", "name": "Pied sûr", "description": "+4 vitesse.", "cell": [2, 0], "stats": { "speed": 4 } },
-		{ "id": "hunt_move_2", "name": "Carquois", "description": "+20 PT.", "cell": [2, 1], "requires": ["hunt_move_1"], "stats": { "max_sp": 20 } },
+		{ "id": "hunt_move_2", "name": "Carquois", "description": "+20 de Concentration max.", "cell": [2, 1], "requires": ["hunt_move_1"], "stats": { "max_sp": 20 } },
 		{ "id": "hunt_move_3", "name": "Vent arrière", "description": "+8 vitesse.", "cell": [2, 2], "cost": 2, "requires": ["hunt_move_2"], "stats": { "speed": 8 } }
 	]
 }

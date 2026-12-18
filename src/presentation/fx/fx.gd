@@ -24,6 +24,7 @@ static var _font: Font
 static var _additive_quad: QuadMesh
 static var _soft_quad: QuadMesh
 static var _soft_dot: Texture2D
+static var _glyphs: Dictionary[String, Texture2D] = {}
 
 
 static func font() -> Font:
@@ -160,6 +161,83 @@ static func soft_dot() -> Texture2D:
 				image.set_pixel(x, y, Color(1, 1, 1, clampf(1.0 - d, 0.0, 1.0) * (1.0 if d < 0.75 else 0.5)))
 		_soft_dot = ImageTexture.create_from_image(image)
 	return _soft_dot
+
+
+## Petits signes en pixels, blancs, à teinter : sceau (cercle et croix), rune
+## (losange), bouclier de garde (disque cerclé).
+static func glyph(kind: String) -> Texture2D:
+	if _glyphs.has(kind):
+		return _glyphs[kind]
+	var rows: Array = {
+		"seal": [
+			"..xxxxx..",
+			".x..x..x.",
+			"x...x...x",
+			"x...x...x",
+			"xxxxxxxxx",
+			"x...x...x",
+			"x...x...x",
+			".x..x..x.",
+			"..xxxxx..",
+		],
+		"rune": [
+			"....x....",
+			"...xox...",
+			"..xo.ox..",
+			".xo...ox.",
+			"xo..x..ox",
+			".xo...ox.",
+			"..xo.ox..",
+			"...xox...",
+			"....x....",
+		],
+		"ward": [
+			"....xxxxxxx....",
+			"..xxoooooooxx..",
+			".xoo.......oox.",
+			".xo....x....ox.",
+			"xo.....x.....ox",
+			"xo.....x.....ox",
+			"xo...xxxxx...ox",
+			"xo.....x.....ox",
+			"xo.....x.....ox",
+			"xo.....x.....ox",
+			".xo.........ox.",
+			".xoo.......oox.",
+			"..xxoooooooxx..",
+			"....xxxxxxx....",
+		],
+	}[kind]
+	var size := 0
+	for row: String in rows:
+		size = maxi(size, row.length())
+	var image := Image.create(size, rows.size(), false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		var row: String = rows[y]
+		for x in row.length():
+			match row[x]:
+				"x":
+					image.set_pixel(x, y, Color(1, 1, 1, 1))
+				"o":
+					image.set_pixel(x, y, Color(1, 1, 1, 0.45))
+	var texture := ImageTexture.create_from_image(image)
+	_glyphs[kind] = texture
+	return texture
+
+
+## Signe flottant (sceau, rune) : un petit sprite lumineux tourné vers la caméra.
+static func glyph_sprite(kind: String, color: Color, size: float) -> Sprite3D:
+	var sprite := Sprite3D.new()
+	sprite.texture = glyph(kind)
+	sprite.modulate = color
+	sprite.pixel_size = size / float(glyph(kind).get_width())
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.shaded = false
+	sprite.no_depth_test = true
+	sprite.render_priority = 5
+	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return sprite
 
 
 static func _quad(size: float) -> QuadMesh:

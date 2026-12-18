@@ -1,11 +1,20 @@
-## Pilote automatique pour les tests visuels : marche vers l'ennemi le plus
-## proche et enchaîne coups légers, lourds et compétences.
+## Pilote automatique pour les tests : s'approche de l'ennemi le plus proche (ou
+## garde ses distances pour les classes à distance) et joue un plan propre à sa
+## classe, touches maintenues comprises (charge, arc bandé, garde).
 extends Node
+
+const PLANS := {
+	"charge": [["attack", 0.0], ["attack", 0.0], ["attack", 0.0], ["heavy", 1.15], ["skill_1", 0.0], ["skill_3", 0.0], ["skill_2", 0.0], ["dodge", 0.0]],
+	"resonance": [["skill_2", 0.0], ["skill_1", 0.0], ["skill_3", 0.0], ["heavy", 0.0], ["attack", 0.0], ["attack", 0.0], ["dodge", 0.0], ["attack", 0.0]],
+	"draw": [["heavy", 0.78], ["attack", 0.0], ["attack", 0.0], ["skill_3", 0.0], ["skill_2", 0.0], ["dodge", 0.0], ["attack", 0.0], ["skill_1", 0.0]],
+	"seals": [["attack", 0.0], ["attack", 0.0], ["attack", 0.0], ["heavy", 0.0], ["dodge", 0.9], ["attack", 0.0], ["skill_3", 0.0], ["skill_1", 0.0]],
+}
 
 var player_world: GameWorld
 var _t: float = 0.0
+var _holding: String = ""
+var _hold_left: float = 0.0
 var _pressed: Array[String] = []
-var _plan := ["attack", "attack", "attack", "heavy", "skill_1", "attack", "attack", "skill_2", "dodge"]
 var _step: int = 0
 
 
@@ -16,6 +25,12 @@ func _physics_process(delta: float) -> void:
 	if player_world == null or player_world.player == null:
 		return
 	var player := player_world.player
+	if not _holding.is_empty():
+		_hold_left -= delta
+		if _hold_left <= 0.0:
+			Input.action_release(_holding)
+			_holding = ""
+		return
 	var target: Actor = null
 	for enemy in player.hostiles():
 		if enemy.definition.boss:
@@ -28,16 +43,30 @@ func _physics_process(delta: float) -> void:
 		return
 	var to := target.global_position - player.global_position
 	to.y = 0.0
-	if to.length() > 1.8:
-		if to.x < -0.3: Input.action_press("move_left")
-		if to.x > 0.3: Input.action_press("move_right")
-		if to.z < -0.3: Input.action_press("move_up")
-		if to.z > 0.3: Input.action_press("move_down")
-		return
+	var ranged := player.kit.ranged()
+	var wanted := 6.0 if ranged else 1.6
+	var step := Vector3.ZERO
+	if to.length() > wanted + 0.4:
+		step = to
+	elif ranged and to.length() < wanted - 2.0:
+		step = -to
+	if step != Vector3.ZERO:
+		if step.x < -0.3: Input.action_press("move_left")
+		if step.x > 0.3: Input.action_press("move_right")
+		if step.z < -0.3: Input.action_press("move_up")
+		if step.z > 0.3: Input.action_press("move_down")
+		if to.length() > wanted + 1.5:
+			return
+	player.aim_point = target.global_position
 	_t -= delta
 	if _t <= 0.0:
-		var action: String = _plan[_step % _plan.size()]
+		var plan: Array = PLANS.get(player.job.signature, PLANS["charge"])
+		var entry: Array = plan[_step % plan.size()]
 		_step += 1
-		Input.action_press(action)
-		_pressed.append(action)
-		_t = 0.3
+		Input.action_press(entry[0])
+		if float(entry[1]) > 0.0:
+			_holding = entry[0]
+			_hold_left = float(entry[1])
+		else:
+			_pressed.append(entry[0])
+		_t = 0.45

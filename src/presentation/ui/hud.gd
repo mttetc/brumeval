@@ -1,4 +1,4 @@
-## Interface en jeu : héros (PV, PT, Élan), compétences, heure, plaques des
+## Interface en jeu : héros (PV, ressource de classe, Élan), compétences, heure, plaques des
 ## ennemis (PV, bouclier, faiblesses découvertes), barre du boss, messages.
 class_name Hud
 extends CanvasLayer
@@ -67,8 +67,8 @@ func _ready() -> void:
 	elan.position = Vector2(176, 101)
 	card.add_child(elan)
 
-	var keys := ["1", "2", "3"]
-	for i in 3:
+	var keys := ["1", "2", "3", "4"]
+	for i in keys.size():
 		var slot := _panel(Vector2(36 + i * 152, 0), Vector2(140, 64))
 		slot.anchor_top = 1.0
 		slot.anchor_bottom = 1.0
@@ -148,8 +148,11 @@ func bind(hero_player: Player, world_camera: Camera3D) -> void:
 			_hurt.color.a = 0.28
 	)
 	player.action_refused.connect(func(reason: String) -> void:
-		toast("Pas assez de PT" if reason == "sp" else "Compétence en recharge", Color(0.9, 0.6, 0.5))
+		toast(("Pas assez de " + player.job.resource.name) if reason == "sp" else "Compétence en recharge", Color(0.9, 0.6, 0.5))
 	)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color.html(player.job.resource.color)
+	_sp.add_theme_stylebox_override("fill", fill)
 	refresh_skills()
 
 
@@ -160,7 +163,8 @@ func refresh_skills() -> void:
 		slot["slot"].visible = has
 		if has:
 			slot["title"].text = player.skills[i].name
-			slot["cost"].text = "%d PT" % player.skills[i].sp_cost
+			slot["cost"].text = "%d %s" % [player.skills[i].sp_cost, player.job.resource.name]
+			slot["cost"].add_theme_color_override("font_color", Color.html(player.job.resource.color).lightened(0.25))
 
 
 func toast(text: String, color: Color = GOLD) -> void:

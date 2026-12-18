@@ -20,6 +20,7 @@ var knockback := Vector3.ZERO
 var dead: bool = false
 var _flash_left: float = 0.0
 var _flash_color := Color.WHITE
+var _flash_amount: float = 1.0
 
 
 func _init_body(body_radius: float, height: float) -> void:
@@ -51,6 +52,13 @@ func face(vector: Vector3) -> void:
 	sprite.set_direction(PixelSprite.direction_for(facing))
 
 
+## Vrai si `point` se trouve dans le dos de l'acteur.
+func is_behind(point: Vector3) -> bool:
+	var to := point - global_position
+	to.y = 0.0
+	return to.length_squared() > 0.0001 and facing.dot(to.normalized()) < -0.35
+
+
 func hostiles() -> Array[Actor]:
 	var found: Array[Actor] = []
 	for node in get_tree().get_nodes_in_group("team_%d" % (1 - team)):
@@ -60,9 +68,10 @@ func hostiles() -> Array[Actor]:
 	return found
 
 
-func flash(duration: float, color: Color = Color.WHITE) -> void:
+func flash(duration: float, color: Color = Color.WHITE, amount: float = 1.0) -> void:
 	_flash_left = duration
 	_flash_color = color
+	_flash_amount = amount
 
 
 func _physics_process(delta: float) -> void:
@@ -70,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		return
 	invulnerable_left = maxf(invulnerable_left - delta, 0.0)
 	_flash_left = maxf(_flash_left - delta, 0.0)
-	sprite.set_flash(1.0 if _flash_left > 0.0 else 0.0, _flash_color)
+	sprite.set_flash(_flash_amount if _flash_left > 0.0 else 0.0, _flash_color)
 	if hitstop_left > 0.0:
 		hitstop_left -= delta
 		return

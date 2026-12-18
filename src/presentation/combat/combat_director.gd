@@ -7,6 +7,8 @@ signal enemy_defeated(enemy: Actor)
 signal hero_hit(result: HitResult)
 
 static var instance: CombatDirector
+## Journal des coups dans la console (option de développement --log-hits).
+static var log_hits: bool = false
 
 var camera_rig: CameraRig
 
@@ -20,11 +22,34 @@ func _exit_tree() -> void:
 		instance = null
 
 
+## Résout un coup. Le kit du héros, qu'il frappe ou qu'il soit frappé, peut le
+## modifier (mécaniques cachées, garde) ou l'annuler (parade) : renvoie alors null.
 func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Vector3) -> HitResult:
 	var gauge: BoostGauge = App.session.boost if attacker.team == 0 else null
-	var result := App.combat.resolve(attacker.combatant, target.combatant, spec, pips, gauge)
+	var mods := HitModifiers.new()
+	var tags: Array[String] = []
+	var hero_attacker := attacker as Player
+	var hero_target := target as Player
+	if hero_attacker != null and hero_attacker.kit != null:
+		tags = hero_attacker.kit.outgoing(target, spec, mods)
+	if hero_target != null and hero_target.kit != null and attacker != target:
+		if hero_target.kit.incoming(attacker, spec, mods):
+			return null
+		mods.absorb = hero_target.veil
+	var result := App.combat.resolve(attacker.combatant, target.combatant, spec, pips, gauge, mods)
+	if hero_target != null and result.absorbed > 0.0:
+		hero_target.veil = maxf(hero_target.veil - result.absorbed, 0.0)
 	target.receive_hit(result, attacker, spec)
 	_feedback(attacker, target, spec, result, at)
+	if log_hits:
+		print("[coup] %s -> %s : %s %d%s%s%s%s %s" % [attacker.combatant.display_name, target.combatant.display_name, spec.id, int(result.amount),
+			" crit" if result.critical else "", " faiblesse" if result.weakness else "", " BRISE" if result.just_broke else "",
+			" exécution" if result.executed else "", tags])
+	var head := target.global_position + Vector3.UP * (2.15 if target.radius < 0.8 else 4.1)
+	for i in tags.size():
+		Fx.tag(self, head + Vector3.UP * 0.32 * i, tags[i], Fx.WEAK)
+	if hero_attacker != null:
+		hero_attacker.on_landed(target, spec, result)
 	if target.team == 0:
 		hero_hit.emit(result)
 	if result.killed and target.team == 1:
@@ -98,7 +123,7 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 	if result.just_broke:
 		shake += 0.6
 		Fx.break_burst(self, target)
-		_slow_motion(0.3, 0.32)
+		slow_motion(0.3, 0.32)
 		Sfx.play_at("break", at)
 	elif result.weakness:
 		Sfx.play_at("hit_weak", at)
@@ -108,16 +133,25 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 		Sfx.play_at("crit", at)
 	else:
 		Sfx.play_at("hit", at)
+	if result.executed:
+		Fx.tag(self, head + Vector3.UP * 0.5, "EXÉCUTION", Fx.CRIT)
+		Fx.star(self, at, Color(2.6, 1.6, 0.9), 4.0, 0.4)
+		Fx.ring(self, target.global_position, 4.0, Color(2.2, 0.8, 0.4), 0.6, 0.2)
+		Fx.light(self, at, Color(1.0, 0.6, 0.4), 8.0, 9.0, 0.5)
+		Sfx.play_at("break", at)
+		shake += 0.9
+		slow_motion(0.15, 0.55)
 	if result.killed and target.team == 1:
 		Sfx.play_at("enemy_die", at)
 		Fx.impact(self, target.global_position + Vector3.UP * 0.6, Color(1.6, 1.4, 1.1), 2.2)
 		if target.combatant.shield != null and target.radius > 0.8:
-			_slow_motion(0.25, 0.6)
+			slow_motion(0.25, 0.6)
 	if camera_rig != null:
 		camera_rig.shake(shake)
 
 
-func _slow_motion(scale: float, real_seconds: float) -> void:
+## Ralenti bref (brise, parade, exécution), en secondes réelles.
+func slow_motion(scale: float, real_seconds: float) -> void:
 	Engine.time_scale = scale
 	await get_tree().create_timer(real_seconds, true, false, true).timeout
 	Engine.time_scale = 1.0

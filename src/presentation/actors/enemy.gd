@@ -94,6 +94,20 @@ func _act(delta: float) -> Vector3:
 	return Vector3.ZERO
 
 
+## Vrai pendant l'anticipation d'une attaque (le moment de la contrer).
+func winding_up() -> bool:
+	return runner.phase == AttackRunner.Phase.WINDUP
+
+
+## Interrompt l'attaque en cours et immobilise le monstre.
+func stun(seconds: float) -> void:
+	if dead:
+		return
+	runner.cancel()
+	_stagger = maxf(_stagger, seconds * (0.5 if definition.boss else 1.0))
+	sprite.play("hurt", true)
+
+
 func _choose_attack(distance: float) -> AttackSpec:
 	if attacks.size() == 1:
 		return attacks[0]

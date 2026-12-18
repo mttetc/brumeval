@@ -26,8 +26,12 @@ func _init() -> void:
 	var props := PropField.new()
 	navigation.add_child(props)
 	var items := []
-	for i in 10:
-		items.append(["rock_a" if i % 2 else "oak_a", cos(i * 0.7 + 0.4) * 12.0, sin(i * 0.7 + 0.4) * 10.0 - 4.0, i % 3 == 0])
+	# Une couronne d'arbres et de rochers au fond seulement : rien entre la caméra et le combat.
+	for i in 14:
+		var angle := i * 0.45
+		if sin(angle) > 0.1:
+			continue
+		items.append(["rock_a" if i % 2 else "oak_a", cos(angle) * 13.0, sin(angle) * 11.0 - 6.0, i % 3 == 0])
 	props.build(items, CameraRig.PITCH)
 	var spawns := [["slime", Vector3(-3, 0, -2)], ["slime", Vector3(3, 0, -3)], ["wolf", Vector3(-6, 0, -7)], ["wisp", Vector3(5, 0, -8)], ["golem", Vector3(0, 0, -16)]]
 	for entry in spawns:

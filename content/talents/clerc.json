@@ -2,7 +2,7 @@
 	"id": "clerc",
 	"nodes": [
 		{ "id": "clerc_faith_1", "name": "Ferveur", "description": "+5 magie.", "cell": [0, 0], "stats": { "magic": 5 } },
-		{ "id": "clerc_faith_2", "name": "Psaume", "description": "+20 PT, +4 magie.", "cell": [0, 1], "requires": ["clerc_faith_1"], "stats": { "max_sp": 20, "magic": 4 } },
+		{ "id": "clerc_faith_2", "name": "Psaume", "description": "+20 de Foi max, +4 magie.", "cell": [0, 1], "requires": ["clerc_faith_1"], "stats": { "max_sp": 20, "magic": 4 } },
 		{ "id": "clerc_judgement", "name": "Jugement", "description": "Débloque Jugement : une colonne de lumière.", "cell": [0, 2], "cost": 2, "requires": ["clerc_faith_2"], "unlocks_skill": "clerc_judgement" },
 		{ "id": "clerc_oath_1", "name": "Serment", "description": "+70 PV.", "cell": [1, 0], "stats": { "max_hp": 70 } },
 		{ "id": "clerc_oath_2", "name": "Bouclier béni", "description": "+5 défense, +5 résistance.", "cell": [1, 1], "requires": ["clerc_oath_1"], "stats": { "defense": 5, "resistance": 5 } },

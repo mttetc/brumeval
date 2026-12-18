@@ -47,3 +47,8 @@ func pay(cost: int) -> void:
 
 func restore_sp(amount: float) -> void:
 	sp = minf(sp + amount, stats.max_sp)
+
+
+## Ajoute ou retire des points de ressource, entre zéro et le maximum.
+func change_sp(amount: float) -> void:
+	sp = clampf(sp + amount, 0.0, stats.max_sp)

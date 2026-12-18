@@ -8,7 +8,9 @@
 ##   --rain=0.8              force la pluie (0 à 1)
 ##   --screen=creator        ouvre directement un écran (title, creator, pause)
 ##   --capture=chemin.png    capture d'écran après --capture-delay secondes, puis quitte
+##   --capture-count=8       prend plusieurs captures (chemin_0.png...) toutes les --capture-every secondes
 ##   --bot                   le héros attaque tout seul l'ennemi le plus proche
+##   --log-hits              écrit chaque coup dans la console
 extends Node
 
 var _args := {}
@@ -110,6 +112,7 @@ func _start_dev_game() -> void:
 			spot = world.level.terrain.on_ground(spot)
 		world.player.global_position = spot + Vector3.UP * 0.1
 		world.rig.snap()
+	CombatDirector.log_hits = _args.has("log-hits")
 	if _args.has("bot"):
 		var bot: Node = load("res://src/presentation/dev/bot.gd").new()
 		bot.set("player_world", world)
@@ -118,6 +121,11 @@ func _start_dev_game() -> void:
 
 func _capture(path: String, delay: float) -> void:
 	await get_tree().create_timer(delay, true, false, true).timeout
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(path)
+	var count := int(_args.get("capture-count", "1"))
+	for i in count:
+		await RenderingServer.frame_post_draw
+		var target := path if count == 1 else path.get_basename() + "_%d.png" % i
+		get_viewport().get_texture().get_image().save_png(target)
+		if i < count - 1:
+			await get_tree().create_timer(float(_args.get("capture-every", "0.5")), true, false, true).timeout
 	get_tree().quit()

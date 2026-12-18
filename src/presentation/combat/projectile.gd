@@ -13,6 +13,8 @@ const LOOKS := {
 	"arrow": {"color": Color(1.2, 1.1, 0.95), "size": 0.05, "light": 0.0, "trail": 0.035, "long": 0.7},
 	"arrow_big": {"color": Color(2.2, 2.0, 1.4), "size": 0.08, "light": 1.5, "trail": 0.07, "long": 1.0},
 	"arrow_ice": {"color": Color(1.0, 1.9, 2.6), "size": 0.06, "light": 1.0, "trail": 0.05, "long": 0.8},
+	"arrow_fire": {"color": Color(2.6, 1.2, 0.4), "size": 0.06, "light": 1.8, "trail": 0.08, "long": 0.8},
+	"holy_hammer": {"color": Color(2.4, 2.1, 1.2), "size": 0.3, "light": 2.2, "trail": 0.12},
 }
 
 var shooter: Actor

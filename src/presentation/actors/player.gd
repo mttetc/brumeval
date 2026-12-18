@@ -1,5 +1,7 @@
-## Le héros contrôlé au clavier ou à la manette : déplacement en 8 directions,
-## enchaînement léger, attaque lourde, compétences, esquive et Élan.
+## Le héros, au clavier et à la souris ou à la manette : déplacement en 8
+## directions, visée, enchaînement léger, attaque lourde, compétences, mobilité
+## et Élan. Ce qui distingue les classes (geste lourd, mobilité, ressource,
+## mécaniques cachées) vit dans leur kit (ClassKit).
 class_name Player
 extends Actor
 
@@ -8,42 +10,56 @@ signal action_refused(reason: String)
 signal defeated
 
 const SPEED := 4.6
-const DODGE_SPEED := 13.5
-const DODGE_TIME := 0.24
-const DODGE_COOLDOWN := 0.35
 const COMBO_GRACE := 0.35
 const BUFFER_TIME := 0.28
-const SP_REGEN := 1.5
-const ACTIONS: Array[String] = ["attack", "heavy", "skill_1", "skill_2", "skill_3", "dodge"]
+const SKILL_SLOTS := 4
+const BUFFERED: Array[String] = ["attack", "skill_1", "skill_2", "skill_3", "skill_4"]
+## Aide à la visée à la manette : angle et portée où l'on se cale sur un ennemi.
+const PAD_ASSIST := Vector2(70.0, 5.5)
 
 var hero: Hero
+var job: JobDefinition
+var kit: ClassKit
 var combo: Array[AttackSpec] = []
 var heavy: AttackSpec
 var skills: Array[AttackSpec] = []
 var cooldowns: Dictionary[String, float] = {}
 var armed: int = 0
 var input_enabled: bool = true
+## Point visé au sol : sous la souris, ou devant le héros à la manette.
+var aim_point := Vector3.ZERO
+## Vrai tant que la souris est le dernier outil de visée utilisé.
+var mouse_aim: bool = false
+## Voile de lumière (clerc) : absorbe les coups avant les PV.
+var veil: float = 0.0
+## Secondes depuis la dernière dépense de ressource, et depuis le dernier échange de coups.
+var since_spend: float = 99.0
+var since_combat: float = 99.0
+var moving: bool = false
 
 var _combo_step: int = 0
 var _combo_timer: float = 0.0
 var _buffered: String = ""
 var _buffer_left: float = 0.0
-var _dodge_left: float = 0.0
-var _dodge_cooldown: float = 0.0
-var _dodge_dir := Vector3.BACK
-var _afterimage_timer: float = 0.0
 var _stun_left: float = 0.0
+var _dash: Dictionary = {}
+var _afterimage_timer: float = 0.0
+var _move := Vector3.ZERO
 
 
 func setup(player_hero: Hero, palette: Texture2D, camera_pitch: float) -> void:
 	hero = player_hero
+	job = App.catalog.get_job(hero.job_id)
 	team = 0
 	add_to_group("team_0")
 	add_to_group("player")
 	_init_body(0.32, 1.3)
 	combatant = App.heroes.to_combatant(hero)
+	combatant.sp = combatant.stats.max_sp * job.resource.start
 	var appearance := hero.appearance
 	attach_sprite("heroes/%s_%s_%d" % [hero.job_id, appearance.body, appearance.hair_style], palette, camera_pitch)
+	kit = ClassKit.create(job.signature)
+	kit.attach(self)
 	reload_moveset()
 
 
@@ -54,7 +70,7 @@ func reload_moveset() -> void:
 		combo.append(App.catalog.get_attack(id))
 	heavy = App.catalog.get_attack(moveset["heavy"])
 	skills.clear()
-	for id: String in moveset["skills"].slice(0, 3):
+	for id: String in moveset["skills"].slice(0, SKILL_SLOTS):
 		skills.append(App.catalog.get_attack(id))
 	var stats := App.heroes.stats_of(hero)
 	var hp_ratio := combatant.hp / maxf(combatant.stats.max_hp, 1.0)
@@ -63,59 +79,107 @@ func reload_moveset() -> void:
 	combatant.sp = minf(combatant.sp, stats.max_sp)
 
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		mouse_aim = true
+	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4):
+		mouse_aim = false
+
+
+func _exit_tree() -> void:
+	if kit != null:
+		kit.detach()
+
+
+# --- Boucle -------------------------------------------------------------------
+
 func _act(delta: float) -> Vector3:
-	_dodge_cooldown = maxf(_dodge_cooldown - delta, 0.0)
 	_combo_timer = maxf(_combo_timer - delta, 0.0)
 	for id in cooldowns.keys():
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
-	combatant.restore_sp(SP_REGEN * delta)
+	since_spend += delta
+	since_combat += delta
 	if _combo_timer == 0.0 and not runner.busy():
 		_combo_step = 0
 
-	var move := Vector3.ZERO
+	_move = Vector3.ZERO
 	if input_enabled:
 		var stick := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-		move = Vector3(stick.x, 0.0, stick.y)
-		for action in ACTIONS:
+		_move = Vector3(stick.x, 0.0, stick.y)
+		_update_aim()
+		for action in BUFFERED:
 			if Input.is_action_just_pressed(action):
 				_buffered = action
 				_buffer_left = BUFFER_TIME
+		kit.heavy_input(Input.is_action_just_pressed("heavy"), Input.is_action_pressed("heavy"), Input.is_action_just_released("heavy"))
+		kit.mobility_input(Input.is_action_just_pressed("dodge"), Input.is_action_pressed("dodge"), Input.is_action_just_released("dodge"))
 		if Input.is_action_just_pressed("boost"):
 			_arm_boost()
+	else:
+		kit.release_all()
+	moving = _move.length() > 0.15
+	_tick_resource(delta)
+	kit.tick(delta)
 	_buffer_left -= delta
 	if _buffer_left <= 0.0:
 		_buffered = ""
 
-	if _dodge_left > 0.0:
-		_dodge_left -= delta
-		_afterimage_timer -= delta
-		if _afterimage_timer <= 0.0:
-			_afterimage_timer = 0.045
-			Afterimage.spawn(self)
-		return _dodge_dir * DODGE_SPEED * (0.4 + 0.6 * _dodge_left / DODGE_TIME)
+	if not _dash.is_empty():
+		var velocity_now := _dash_step(delta)
+		if _dash.get("actions", false) and not _buffered.is_empty() and not runner.busy():
+			_try(_buffered)
+		return velocity_now
 	if _stun_left > 0.0:
 		_stun_left -= delta
 		return Vector3.ZERO
+	if kit.holding():
+		face(aim_direction())
+		return _move.normalized() * SPEED * kit.move_factor() * minf(_move.length(), 1.0) if moving else Vector3.ZERO
 
 	if runner.busy():
-		var can_chain := runner.recovering() or (_buffered == "dodge" and runner.phase != AttackRunner.Phase.WINDUP)
-		if not _buffered.is_empty() and can_chain:
-			_try(_buffered, move)
+		if not _buffered.is_empty() and runner.recovering():
+			_try(_buffered)
 		return runner.motion()
-	if not _buffered.is_empty() and _try(_buffered, move):
+	if not _buffered.is_empty() and _try(_buffered):
 		return runner.motion()
 
-	if move.length() > 0.15:
-		face(move)
+	if moving:
+		face(_move)
 		sprite.play("walk")
-		sprite.speed_scale = clampf(move.length(), 0.5, 1.0)
-		return move.normalized() * SPEED * minf(move.length(), 1.0)
+		sprite.speed_scale = clampf(_move.length(), 0.5, 1.0)
+		return _move.normalized() * SPEED * minf(_move.length(), 1.0)
 	sprite.play("idle")
 	sprite.speed_scale = 1.0
 	return Vector3.ZERO
 
 
-func _try(action: String, move: Vector3) -> bool:
+func _tick_resource(delta: float) -> void:
+	var rate := job.resource.rate(moving, since_spend, since_combat)
+	if rate != 0.0:
+		combatant.change_sp(rate * delta)
+	if veil > 0.0:
+		veil = maxf(veil - combatant.stats.max_hp * 0.01 * delta, 0.0)
+
+
+## Gain de ressource sur un événement (coup porté, coup reçu, tir parfait...).
+func gain(event: String, factor: float = 1.0) -> void:
+	var amount := job.resource.gain(event) * factor
+	if amount != 0.0:
+		combatant.change_sp(amount)
+
+
+func hp_ratio() -> float:
+	return combatant.hp / maxf(combatant.stats.max_hp, 1.0)
+
+
+## Vrai si le héros peut entamer un geste (ni roulade, ni étourdi, ni en pleine frappe).
+func can_act() -> bool:
+	return input_enabled and _dash.is_empty() and _stun_left <= 0.0 and (not runner.busy() or runner.recovering())
+
+
+# --- Actions ------------------------------------------------------------------
+
+func _try(action: String) -> bool:
 	_buffered = ""
 	match action:
 		"attack":
@@ -123,16 +187,14 @@ func _try(action: String, move: Vector3) -> bool:
 				return false
 			var spec := combo[_combo_step % combo.size()]
 			_combo_step = (_combo_step + 1) % combo.size()
-			runner.cancel()
-			runner.start(spec, 0, _aim(move))
+			perform("attack", spec, 0)
 			_combo_timer = float(spec.presentation.get("duration", 0.35)) + COMBO_GRACE
 			return true
 		"heavy":
-			runner.cancel()
-			runner.start(heavy, _spend_boost(), _aim(move))
+			perform("heavy", heavy, spend_boost())
 			_combo_step = 0
 			return true
-		"skill_1", "skill_2", "skill_3":
+		"skill_1", "skill_2", "skill_3", "skill_4":
 			var index := int(action.right(1)) - 1
 			if index >= skills.size():
 				return false
@@ -144,40 +206,69 @@ func _try(action: String, move: Vector3) -> bool:
 				action_refused.emit("sp")
 				return false
 			combatant.pay(skill.sp_cost)
+			since_spend = 0.0
 			cooldowns[skill.id] = skill.cooldown
-			runner.cancel()
-			runner.start(skill, _spend_boost(), _aim(move))
+			perform(action, skill, spend_boost())
 			_combo_step = 0
-			return true
-		"dodge":
-			if _dodge_cooldown > 0.0:
-				return false
-			runner.cancel()
-			_dodge_dir = move.normalized() if move.length() > 0.15 else facing
-			face(_dodge_dir)
-			_dodge_left = DODGE_TIME
-			_dodge_cooldown = DODGE_TIME + DODGE_COOLDOWN
-			invulnerable_left = DODGE_TIME + 0.06
-			sprite.play("dash", true)
-			Fx.dust(get_parent() as Node3D, global_position, 8)
-			Sfx.play_at("dodge", global_position)
 			return true
 	return false
 
 
-## Visée : la direction tenue, attirée vers l'ennemi le plus proche devant soi.
-func _aim(move: Vector3) -> Vector3:
-	var wanted := move.normalized() if move.length() > 0.15 else facing
+## Lance une attaque : le kit peut la transformer (tir aérien, Cataclysme...).
+func perform(action: String, spec: AttackSpec, pips: int) -> void:
+	spec = kit.transform(action, spec)
+	runner.cancel()
+	var direction := _attack_aim()
+	runner.target_point = _cursor_target(spec, direction)
+	runner.start(spec, pips, direction)
+	kit.started(action, spec)
+
+
+## Met une action en attente, comme si sa touche venait d'être pressée.
+func queue_action(action: String) -> void:
+	_buffered = action
+	_buffer_left = BUFFER_TIME
+
+
+# --- Visée --------------------------------------------------------------------
+
+func _update_aim() -> void:
+	if mouse_aim:
+		var camera := get_viewport().get_camera_3d()
+		if camera != null:
+			var mouse := get_viewport().get_mouse_position()
+			var origin := camera.project_ray_origin(mouse)
+			var normal := camera.project_ray_normal(mouse)
+			if normal.y < -0.001:
+				aim_point = origin + normal * ((global_position.y - origin.y) / normal.y)
+				return
+	var wanted := _move.normalized() if _move.length() > 0.15 else facing
+	aim_point = global_position + wanted * 4.0
+
+
+## Direction de la visée, à plat.
+func aim_direction() -> Vector3:
+	var to := aim_point - global_position
+	to.y = 0.0
+	return to.normalized() if to.length() > 0.2 else facing
+
+
+## Direction d'une attaque : la visée, attirée vers un ennemi proche de l'axe.
+func _attack_aim() -> Vector3:
+	var wanted := aim_direction()
+	var assist := kit.assist() if mouse_aim else PAD_ASSIST
+	if not mouse_aim and kit.ranged():
+		assist = Vector2(45.0, 14.0)
 	var best: Actor = null
 	var best_score := INF
 	for enemy in hostiles():
 		var to := enemy.global_position - global_position
 		to.y = 0.0
 		var distance := to.length()
-		if distance > 5.5 or distance < 0.01:
+		if distance > assist.y or distance < 0.01:
 			continue
 		var angle := rad_to_deg(wanted.angle_to(to))
-		if angle > 70.0:
+		if angle > assist.x:
 			continue
 		var score := distance + angle * 0.04
 		if score < best_score:
@@ -190,6 +281,77 @@ func _aim(move: Vector3) -> Vector3:
 	return wanted
 
 
+## Point d'impact d'un sort lancé au curseur, dans la limite de sa portée.
+func _cursor_target(spec: AttackSpec, direction: Vector3) -> Vector3:
+	var p := spec.presentation
+	if p.get("target", "") != "cursor":
+		return Vector3.INF
+	var reach := float(p.get("max_distance", 8.0))
+	if mouse_aim:
+		var to := aim_point - global_position
+		to.y = 0.0
+		return global_position + to.limit_length(reach)
+	var best: Actor = null
+	for enemy in hostiles():
+		var distance := enemy.global_position.distance_to(global_position)
+		if distance <= reach and (best == null or distance < best.global_position.distance_to(global_position)):
+			best = enemy
+	if best != null:
+		return best.global_position
+	return global_position + direction * minf(reach, 5.0)
+
+
+# --- Mobilité -----------------------------------------------------------------
+
+## Déplacement imposé : roulade, clignement, saut arrière.
+## Options : invulnerable, hop (hauteur du bond), ghost (sprite caché),
+## actions (on peut attaquer pendant), keep_facing, trail (couleur des images
+## rémanentes), anim, constant (vitesse constante).
+func dash(direction: Vector3, speed: float, duration: float, options: Dictionary = {}) -> void:
+	runner.cancel()
+	direction.y = 0.0
+	_dash = options.duplicate()
+	_dash["dir"] = direction.normalized()
+	_dash["speed"] = speed
+	_dash["left"] = duration
+	_dash["total"] = duration
+	invulnerable_left = maxf(invulnerable_left, float(options.get("invulnerable", 0.0)))
+	if not options.get("keep_facing", false):
+		face(direction)
+	if options.get("ghost", false):
+		sprite.visible = false
+	if options.has("anim"):
+		sprite.play(String(options["anim"]), true)
+
+
+func dashing() -> bool:
+	return not _dash.is_empty()
+
+
+func _dash_step(delta: float) -> Vector3:
+	_dash["left"] = float(_dash["left"]) - delta
+	var total := float(_dash["total"])
+	var left := maxf(float(_dash["left"]), 0.0)
+	var progress := 1.0 - left / total
+	if _dash.has("trail"):
+		_afterimage_timer -= delta
+		if _afterimage_timer <= 0.0:
+			_afterimage_timer = 0.045
+			Afterimage.spawn(self, _dash["trail"])
+	if _dash.has("hop"):
+		sprite.position.y = sin(progress * PI) * float(_dash["hop"])
+	var curve := 1.0 if _dash.get("constant", false) else 0.4 + 0.6 * left / total
+	var velocity_now: Vector3 = _dash["dir"] * float(_dash["speed"]) * curve
+	if left <= 0.0:
+		_dash = {}
+		sprite.visible = true
+		sprite.position.y = 0.0
+		kit.dash_ended()
+	return velocity_now
+
+
+# --- Élan ---------------------------------------------------------------------
+
 func _arm_boost() -> void:
 	var available := mini(App.session.boost.pips(), BoostGauge.MAX_SPEND)
 	armed = 0 if armed >= available else armed + 1
@@ -200,18 +362,32 @@ func _arm_boost() -> void:
 		Sfx.play_at("boost", global_position)
 
 
-func _spend_boost() -> int:
+func spend_boost() -> int:
 	var spent := App.session.boost.spend(armed)
 	armed = 0
 	boost_armed.emit(0)
 	return spent
 
 
+# --- Coups --------------------------------------------------------------------
+
+## Appelé par le directeur de combat quand un coup du héros a porté.
+func on_landed(target: Actor, spec: AttackSpec, result: HitResult) -> void:
+	if not result.healed:
+		since_combat = 0.0
+	kit.landed(target, spec, result)
+
+
 func receive_hit(result: HitResult, from: Actor, spec: AttackSpec) -> void:
 	super(result, from, spec)
 	if result.healed or dead:
 		return
+	since_combat = 0.0
+	kit.hurt(result)
 	invulnerable_left = 0.7
+	if kit.poised():
+		return
+	kit.release_all()
 	runner.cancel()
 	_stun_left = 0.22
 	sprite.play("hurt", true)
@@ -219,4 +395,5 @@ func receive_hit(result: HitResult, from: Actor, spec: AttackSpec) -> void:
 
 func _die() -> void:
 	dead = true
+	kit.release_all()
 	defeated.emit()
