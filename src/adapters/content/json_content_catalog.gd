@@ -4,7 +4,7 @@ extends ContentCatalog
 var _jobs: Dictionary[String, JobDefinition] = {}
 var _job_order: Array[String] = []
 var _attacks: Dictionary[String, AttackSpec] = {}
-var _trees: Dictionary[String, TalentTree] = {}
+var _grid: SphereGrid
 var _enemies: Dictionary[String, EnemyDefinition] = {}
 var _weapons: Dictionary[String, WeaponDefinition] = {}
 var _weapon_order: Array[String] = []
@@ -48,11 +48,7 @@ func _init(root: String = "res://content") -> void:
 		_weapon_order.append(weapon.id)
 	for data: Dictionary in _read(root.path_join("npcs.json")):
 		_npcs[data["id"]] = data
-	var talents_dir := root.path_join("talents")
-	for file_name in DirAccess.get_files_at(talents_dir):
-		if file_name.ends_with(".json"):
-			var tree := TalentTree.from_dict(_read(talents_dir.path_join(file_name)))
-			_trees[tree.id] = tree
+	_grid = SphereGrid.from_dict(_read(root.path_join("grid.json")))
 	_appearance = _read(root.path_join("appearance.json"))
 	_palettes = _read(root.path_join("palettes.json"))
 
@@ -72,8 +68,8 @@ func get_attack(id: String) -> AttackSpec:
 	return _attacks.get(id)
 
 
-func get_talent_tree(id: String) -> TalentTree:
-	return _trees.get(id)
+func get_sphere_grid() -> SphereGrid:
+	return _grid
 
 
 func get_enemy(id: String) -> EnemyDefinition:
@@ -136,8 +132,8 @@ func validate() -> Array[String]:
 		for attack_id in job.combo + [job.heavy] + job.skills:
 			if not _attacks.has(attack_id):
 				problems.append("%s : attaque inconnue %s" % [job.id, attack_id])
-		if not _trees.has(job.talent_tree):
-			problems.append("%s : arbre inconnu %s" % [job.id, job.talent_tree])
+		if _grid.start_of(job.id).is_empty():
+			problems.append("%s : aucun départ dans le sphérier" % job.id)
 		var weapon: WeaponDefinition = _weapons.get(job.starting_weapon)
 		if weapon == null:
 			problems.append("%s : arme de départ inconnue %s" % [job.id, job.starting_weapon])
@@ -152,13 +148,15 @@ func validate() -> Array[String]:
 				var role := String(_attacks[attack_id].presentation.get("anim", "")) if _attacks.has(attack_id) else ""
 				if not role.is_empty() and not family.has_role(role):
 					problems.append("%s : la famille %s n'a pas de geste pour le rôle %s (%s)" % [job.id, family_id, role, attack_id])
-	for tree: TalentTree in _trees.values():
-		for talent: TalentTree.Talent in tree.nodes.values():
-			for required in talent.requires:
-				if not tree.nodes.has(required):
-					problems.append("%s : prérequis inconnu %s" % [talent.id, required])
-			if not talent.unlocks_skill.is_empty() and not _attacks.has(talent.unlocks_skill):
-				problems.append("%s : compétence inconnue %s" % [talent.id, talent.unlocks_skill])
+	for node: SphereGrid.GridNode in _grid.nodes.values():
+		for other in node.links:
+			if not _grid.nodes.has(other) or node.id not in _grid.nodes[other].links:
+				problems.append("%s : lien rompu vers %s" % [node.id, other])
+		if not node.skill.is_empty() and not _attacks.has(node.skill):
+			problems.append("%s : compétence inconnue %s" % [node.id, node.skill])
+	for job_id: String in _grid.starts:
+		if not _jobs.has(job_id):
+			problems.append("sphérier : départ pour une classe inconnue %s" % job_id)
 	for family: WeaponFamily in _families.values():
 		for role: String in family.moves:
 			if not _moves.has(family.move_id(role)):

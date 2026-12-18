@@ -13,7 +13,7 @@ presentation (scènes Godot) ──► application (cas d'usage) ──► domai
 ## Règles
 
 1. **Le domaine est pur.** Des `RefCounted` sans scène, sans entrée clavier, sans fichier.
-   Il décide des dégâts, du bouclier, de l'Élan, des niveaux, des talents, de l'heure et des
+   Il décide des dégâts, du bouclier, de l'Élan, des niveaux, du sphérier, de l'heure et des
    routines. L'aléatoire lui est passé en paramètre, donc tout est testable.
 2. **L'application orchestre.** Les cas d'usage (`HeroService`, `CombatService`, `SaveService`)
    utilisent le domaine et ne parlent au monde extérieur que par des ports
@@ -22,7 +22,7 @@ presentation (scènes Godot) ──► application (cas d'usage) ──► domai
    `JsonFileSaveRepository` écrit dans `user://saves`. Changer de format ne touche qu'eux.
 4. **La présentation pilote.** Les scènes gèrent ce qui est propre au temps réel : physique,
    déplacement, animation, effets, caméra, interface. Quand une règle est en jeu (un coup
-   touche, un talent est choisi), elles appellent un cas d'usage via `App`.
+   touche, une sphère est acquise), elles appellent un cas d'usage via `App`.
 5. **`App` est la seule racine de composition.** C'est le seul endroit qui instancie les
    adaptateurs.
 

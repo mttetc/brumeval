@@ -18,7 +18,7 @@ Statut : démo jouable 0.1.0. Un village, une forêt, deux intérieurs, quatre c
   passent la soirée à l'auberge.
 - **Jour, nuit et météo** : une minute de jeu par seconde, lampadaires et fenêtres allumés le
   soir, pluie certains après-midi, feuilles en forêt, lucioles la nuit.
-- **Arbres de talents** par classe, montée de niveau, sauvegarde.
+- **Sphérier** commun à toutes les classes (472 sphères, clés de voûte, chemin le plus court), montée de niveau, sauvegarde.
 - **Musique** originale, **bruitages** montés à partir de vraies prises de son libres.
 
 ## Commandes
@@ -86,12 +86,12 @@ Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 | Dossier | Rôle |
 |---|---|
-| `src/domain` | Règles du jeu, pures : stats, combat, bouclier, talents, heure, routines |
+| `src/domain` | Règles du jeu, pures : stats, combat, bouclier, sphérier, heure, routines |
 | `src/application` | Cas d'usage et ports (interfaces) |
 | `src/adapters` | Implémentations des ports : contenu JSON, sauvegardes |
 | `src/presentation` | Scènes Godot : acteurs, monde, effets, interface, son |
 | `src/main` | Racine de composition (autoload `App`) |
-| `content` | Données du jeu en JSON : jobs, attaques, talents, ennemis, PNJ |
+| `content` | Données du jeu en JSON : jobs, attaques, sphérier, ennemis, PNJ |
 | `assets` | Sprites, textures, musique, polices (générés par `tools/`) |
 | `tools` | Générateurs de sprites et de musique, scripts de test et d'export |
 | `tests` | Tests unitaires GUT, dont un test qui fait respecter l'architecture |

@@ -8,8 +8,8 @@ var job_id: String
 var appearance: Appearance
 var level: int = 1
 var experience: int = 0
-var talent_points: int = 0
-var unlocked_talents: Array[String] = []
+var grid_points: int = 0
+var grid_nodes: Array[String] = []
 var weapon_id: String = ""
 var found_weapons: Array[String] = []
 var hotbar: Array[String] = []
@@ -22,8 +22,8 @@ static func from_dict(data: Dictionary) -> Hero:
 	hero.appearance = Appearance.from_dict(data.get("appearance", {}))
 	hero.level = int(data.get("level", 1))
 	hero.experience = int(data.get("experience", 0))
-	hero.talent_points = int(data.get("talent_points", 0))
-	hero.unlocked_talents.assign(data.get("unlocked_talents", []))
+	hero.grid_points = int(data.get("grid_points", -1))
+	hero.grid_nodes.assign(data.get("grid_nodes", []))
 	hero.weapon_id = data.get("weapon_id", "")
 	hero.found_weapons.assign(data.get("found_weapons", []))
 	hero.hotbar.assign(data.get("hotbar", []))
@@ -37,8 +37,8 @@ func to_dict() -> Dictionary:
 		"appearance": appearance.to_dict(),
 		"level": level,
 		"experience": experience,
-		"talent_points": talent_points,
-		"unlocked_talents": unlocked_talents.duplicate(),
+		"grid_points": grid_points,
+		"grid_nodes": grid_nodes.duplicate(),
 		"weapon_id": weapon_id,
 		"found_weapons": found_weapons.duplicate(),
 		"hotbar": hotbar.duplicate(),

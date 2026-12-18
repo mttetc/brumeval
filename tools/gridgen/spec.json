@@ -6,143 +6,712 @@
 		"lane_start": 11.0,
 		"lane_end": 31.0,
 		"lane_step": 2.0,
-		"lane_spread": 13.0,
-		"lane_wave": 2.5,
-		"bridge_lanes": [3, 8],
-		"cross_lanes": [5],
-		"cluster_lane": 4,
-		"cluster_size": 3,
-		"cluster_angle": 9.0,
+		"lane_spread": 11.5,
+		"lane_wave": 1.0,
+		"ring_lanes": [
+			2,
+			8
+		],
+		"skill_lane": 1,
 		"keystone_gap": 3.4,
-		"skill_lane": 1
+		"wheels": [
+			{
+				"between": [
+					0,
+					1
+				],
+				"lane": 4,
+				"size": 6,
+				"radius": 1.6
+			},
+			{
+				"between": [
+					1,
+					2
+				],
+				"lane": 7,
+				"size": 6,
+				"radius": 1.8
+			}
+		]
 	},
 	"sectors": [
 		{
-			"id": "lame", "name": "Voie de la Lame", "angle": 180, "start": "lame",
+			"id": "lame",
+			"name": "Voie de la Lame",
+			"angle": 180,
+			"start": "lame",
 			"minors": [
-				{ "stats": { "attack": 3 }, "weight": 3 }, { "stats": { "max_hp": 30 }, "weight": 2 },
-				{ "stats": { "crit": 0.01 }, "weight": 2 }, { "mods": { "family_sword_1h": 0.03 }, "weight": 1 },
-				{ "mods": { "crit_power": 0.04 }, "weight": 1 }
+				{
+					"stats": {
+						"attack": 3
+					},
+					"weight": 3
+				},
+				{
+					"stats": {
+						"max_hp": 30
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"crit": 0.01
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"family_sword_1h": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"crit_power": 0.04
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Maître d'armes", "stats": { "attack": 6 }, "mods": { "family_sword_1h": 0.12 } },
-				{ "name": "Danse des lames", "stats": { "crit": 0.04 }, "mods": { "crit_power": 0.15 } },
-				{ "name": "Sang chaud", "stats": { "max_hp": 60 }, "mods": { "resource_gain": 0.15 } },
-				{ "name": "Fendeur de garde", "stats": { "attack": 4 }, "mods": { "broken_damage": 0.25 } }
+				{
+					"name": "Maître d'armes",
+					"stats": {
+						"attack": 6
+					},
+					"mods": {
+						"family_sword_1h": 0.12
+					}
+				},
+				{
+					"name": "Danse des lames",
+					"stats": {
+						"crit": 0.04
+					},
+					"mods": {
+						"crit_power": 0.15
+					}
+				},
+				{
+					"name": "Sang chaud",
+					"stats": {
+						"max_hp": 60
+					},
+					"mods": {
+						"resource_gain": 0.15
+					}
+				},
+				{
+					"name": "Fendeur de garde",
+					"stats": {
+						"attack": 4
+					},
+					"mods": {
+						"broken_damage": 0.25
+					}
+				}
 			],
-			"keystone": { "name": "Lame de verre", "text": "Les critiques frappent bien plus fort, mais le corps est fragile.", "mods": { "crit_power": 0.6, "max_hp_pct": -0.25 } },
-			"skills": ["lame_whirl"]
+			"keystone": {
+				"name": "Lame de verre",
+				"text": "Les critiques frappent bien plus fort, mais le corps est fragile.",
+				"mods": {
+					"crit_power": 0.6,
+					"max_hp_pct": -0.25
+				}
+			},
+			"skills": [
+				"lame_whirl"
+			],
+			"color": "#e0563f"
 		},
 		{
-			"id": "voleur", "name": "Voie de l'Ombre", "angle": 225, "start": null,
+			"id": "voleur",
+			"name": "Voie de l'Ombre",
+			"angle": 225,
+			"start": null,
 			"minors": [
-				{ "stats": { "speed": 2 }, "weight": 3 }, { "stats": { "crit": 0.01 }, "weight": 2 },
-				{ "stats": { "attack": 3 }, "weight": 2 }, { "mods": { "family_dagger": 0.03 }, "weight": 1 },
-				{ "mods": { "lifesteal": 0.005 }, "weight": 1 }
+				{
+					"stats": {
+						"speed": 2
+					},
+					"weight": 3
+				},
+				{
+					"stats": {
+						"crit": 0.01
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"attack": 3
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"family_dagger": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"lifesteal": 0.005
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Ombre furtive", "stats": { "speed": 6 }, "mods": { "speed_pct": 0.05 } },
-				{ "name": "Coup bas", "stats": { "crit": 0.03 }, "mods": { "broken_damage": 0.2 } },
-				{ "name": "Sang pour sang", "stats": { "attack": 4 }, "mods": { "lifesteal": 0.02 } },
-				{ "name": "Lames empoisonnées", "mods": { "family_dagger": 0.15, "element_dark": 0.1 } }
+				{
+					"name": "Ombre furtive",
+					"stats": {
+						"speed": 6
+					},
+					"mods": {
+						"speed_pct": 0.05
+					}
+				},
+				{
+					"name": "Coup bas",
+					"stats": {
+						"crit": 0.03
+					},
+					"mods": {
+						"broken_damage": 0.2
+					}
+				},
+				{
+					"name": "Sang pour sang",
+					"stats": {
+						"attack": 4
+					},
+					"mods": {
+						"lifesteal": 0.02
+					}
+				},
+				{
+					"name": "Lames empoisonnées",
+					"mods": {
+						"family_dagger": 0.15,
+						"element_dark": 0.1
+					}
+				}
 			],
-			"keystone": { "name": "Vampire", "text": "Chaque coup boit la vie de l'ennemi, mais le corps s'étiole.", "mods": { "lifesteal": 0.06, "max_hp_pct": -0.15 } },
-			"skills": []
+			"keystone": {
+				"name": "Vampire",
+				"text": "Chaque coup boit la vie de l'ennemi, mais le corps s'étiole.",
+				"mods": {
+					"lifesteal": 0.06,
+					"max_hp_pct": -0.15
+				}
+			},
+			"skills": [],
+			"color": "#8f72e0"
 		},
 		{
-			"id": "chasseur", "name": "Voie du Chasseur", "angle": 270, "start": "chasseur",
+			"id": "chasseur",
+			"name": "Voie du Chasseur",
+			"angle": 270,
+			"start": "chasseur",
 			"minors": [
-				{ "stats": { "attack": 3 }, "weight": 2 }, { "stats": { "speed": 2 }, "weight": 2 },
-				{ "stats": { "crit": 0.01 }, "weight": 2 }, { "mods": { "family_bow": 0.03 }, "weight": 2 },
-				{ "mods": { "element_wind": 0.03 }, "weight": 1 }
+				{
+					"stats": {
+						"attack": 3
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"speed": 2
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"crit": 0.01
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"family_bow": 0.03
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"element_wind": 0.03
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Œil de faucon", "stats": { "crit": 0.05 } },
-				{ "name": "Tir précis", "stats": { "attack": 5 }, "mods": { "family_bow": 0.12 } },
-				{ "name": "Vent arrière", "stats": { "speed": 4 }, "mods": { "element_wind": 0.15 } },
-				{ "name": "Patience du prédateur", "mods": { "boost_gain": 0.2, "crit_power": 0.08 } }
+				{
+					"name": "Œil de faucon",
+					"stats": {
+						"crit": 0.05
+					}
+				},
+				{
+					"name": "Tir précis",
+					"stats": {
+						"attack": 5
+					},
+					"mods": {
+						"family_bow": 0.12
+					}
+				},
+				{
+					"name": "Vent arrière",
+					"stats": {
+						"speed": 4
+					},
+					"mods": {
+						"element_wind": 0.15
+					}
+				},
+				{
+					"name": "Patience du prédateur",
+					"mods": {
+						"boost_gain": 0.2,
+						"crit_power": 0.08
+					}
+				}
 			],
-			"keystone": { "name": "Élan perpétuel", "text": "L'Élan se remplit sans cesse, au prix de la précision.", "mods": { "boost_gain": 0.6 }, "stats": { "crit": -0.05 } },
-			"skills": ["hunt_volley"]
+			"keystone": {
+				"name": "Élan perpétuel",
+				"text": "L'Élan se remplit sans cesse, au prix de la précision.",
+				"mods": {
+					"boost_gain": 0.6
+				},
+				"stats": {
+					"crit": -0.05
+				}
+			},
+			"skills": [
+				"hunt_volley"
+			],
+			"color": "#62bf5c"
 		},
 		{
-			"id": "necro", "name": "Voie du Trépas", "angle": 315, "start": null,
+			"id": "necro",
+			"name": "Voie du Trépas",
+			"angle": 315,
+			"start": null,
 			"minors": [
-				{ "stats": { "magic": 3 }, "weight": 3 }, { "mods": { "element_dark": 0.03 }, "weight": 2 },
-				{ "stats": { "resistance": 3 }, "weight": 1 }, { "mods": { "lifesteal": 0.005 }, "weight": 1 },
-				{ "stats": { "max_hp": 30 }, "weight": 1 }
+				{
+					"stats": {
+						"magic": 3
+					},
+					"weight": 3
+				},
+				{
+					"mods": {
+						"element_dark": 0.03
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"resistance": 3
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"lifesteal": 0.005
+					},
+					"weight": 1
+				},
+				{
+					"stats": {
+						"max_hp": 30
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Pacte sombre", "stats": { "magic": 6 }, "mods": { "element_dark": 0.2 } },
-				{ "name": "Moisson", "mods": { "lifesteal": 0.03, "magic_pct": 0.05 } },
-				{ "name": "Chair morte", "stats": { "max_hp": 80, "resistance": 6 } },
-				{ "name": "Murmures", "mods": { "resource_gain": 0.15, "cooldown": 0.05 } }
+				{
+					"name": "Pacte sombre",
+					"stats": {
+						"magic": 6
+					},
+					"mods": {
+						"element_dark": 0.2
+					}
+				},
+				{
+					"name": "Moisson",
+					"mods": {
+						"lifesteal": 0.03,
+						"magic_pct": 0.05
+					}
+				},
+				{
+					"name": "Chair morte",
+					"stats": {
+						"max_hp": 80,
+						"resistance": 6
+					}
+				},
+				{
+					"name": "Murmures",
+					"mods": {
+						"resource_gain": 0.15,
+						"cooldown": 0.05
+					}
+				}
 			],
-			"keystone": { "name": "Sang bouillant", "text": "Plus la mort approche, plus les coups portent ; la garde, elle, se relâche.", "mods": { "low_hp_damage": 0.45, "defense_pct": -0.25 } },
-			"skills": []
+			"keystone": {
+				"name": "Sang bouillant",
+				"text": "Plus la mort approche, plus les coups portent ; la garde, elle, se relâche.",
+				"mods": {
+					"low_hp_damage": 0.45,
+					"defense_pct": -0.25
+				}
+			},
+			"skills": [],
+			"color": "#c04c8c"
 		},
 		{
-			"id": "arcaniste", "name": "Voie des Arcanes", "angle": 0, "start": "arcaniste",
+			"id": "arcaniste",
+			"name": "Voie des Arcanes",
+			"angle": 0,
+			"start": "arcaniste",
 			"minors": [
-				{ "stats": { "magic": 3 }, "weight": 3 }, { "stats": { "max_sp": 6 }, "weight": 2 },
-				{ "mods": { "element_fire": 0.03 }, "weight": 1 }, { "mods": { "element_ice": 0.03 }, "weight": 1 },
-				{ "mods": { "element_lightning": 0.03 }, "weight": 1 }, { "mods": { "cooldown": 0.02 }, "weight": 1 }
+				{
+					"stats": {
+						"magic": 3
+					},
+					"weight": 3
+				},
+				{
+					"stats": {
+						"max_sp": 6
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"element_fire": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"element_ice": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"element_lightning": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"cooldown": 0.02
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Conflagration", "stats": { "magic": 5 }, "mods": { "element_fire": 0.15 } },
-				{ "name": "Hiver éternel", "stats": { "resistance": 5 }, "mods": { "element_ice": 0.15 } },
-				{ "name": "Tempête", "stats": { "crit": 0.02 }, "mods": { "element_lightning": 0.15 } },
-				{ "name": "Flux arcanique", "mods": { "max_sp_pct": 0.1, "cooldown": 0.06 } }
+				{
+					"name": "Conflagration",
+					"stats": {
+						"magic": 5
+					},
+					"mods": {
+						"element_fire": 0.15
+					}
+				},
+				{
+					"name": "Hiver éternel",
+					"stats": {
+						"resistance": 5
+					},
+					"mods": {
+						"element_ice": 0.15
+					}
+				},
+				{
+					"name": "Tempête",
+					"stats": {
+						"crit": 0.02
+					},
+					"mods": {
+						"element_lightning": 0.15
+					}
+				},
+				{
+					"name": "Flux arcanique",
+					"mods": {
+						"max_sp_pct": 0.1,
+						"cooldown": 0.06
+					}
+				}
 			],
-			"keystone": { "name": "Résonance infinie", "text": "Les sorts reviennent bien plus vite, mais la réserve s'amenuise.", "mods": { "cooldown": 0.25, "max_sp_pct": -0.3 } },
-			"skills": ["arc_wind"]
+			"keystone": {
+				"name": "Résonance infinie",
+				"text": "Les sorts reviennent bien plus vite, mais la réserve s'amenuise.",
+				"mods": {
+					"cooldown": 0.25,
+					"max_sp_pct": -0.3
+				}
+			},
+			"skills": [
+				"arc_wind"
+			],
+			"color": "#4c8ee6"
 		},
 		{
-			"id": "moine", "name": "Voie du Poing", "angle": 45, "start": null,
+			"id": "moine",
+			"name": "Voie du Poing",
+			"angle": 45,
+			"start": null,
 			"minors": [
-				{ "stats": { "max_hp": 30 }, "weight": 2 }, { "stats": { "attack": 3 }, "weight": 2 },
-				{ "stats": { "defense": 3 }, "weight": 2 }, { "mods": { "family_fist": 0.03 }, "weight": 1 },
-				{ "stats": { "speed": 2 }, "weight": 1 }
+				{
+					"stats": {
+						"max_hp": 30
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"attack": 3
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"defense": 3
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"family_fist": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"stats": {
+						"speed": 2
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Poings de pierre", "stats": { "attack": 5 }, "mods": { "family_fist": 0.15 } },
-				{ "name": "Souffle intérieur", "stats": { "max_hp": 60 }, "mods": { "resource_gain": 0.12 } },
-				{ "name": "Corps d'airain", "stats": { "defense": 8, "resistance": 4 } },
-				{ "name": "Pas du tigre", "stats": { "speed": 5 }, "mods": { "damage_pct": 0.05 } }
+				{
+					"name": "Poings de pierre",
+					"stats": {
+						"attack": 5
+					},
+					"mods": {
+						"family_fist": 0.15
+					}
+				},
+				{
+					"name": "Souffle intérieur",
+					"stats": {
+						"max_hp": 60
+					},
+					"mods": {
+						"resource_gain": 0.12
+					}
+				},
+				{
+					"name": "Corps d'airain",
+					"stats": {
+						"defense": 8,
+						"resistance": 4
+					}
+				},
+				{
+					"name": "Pas du tigre",
+					"stats": {
+						"speed": 5
+					},
+					"mods": {
+						"damage_pct": 0.05
+					}
+				}
 			],
-			"keystone": { "name": "Bastion", "text": "Les coups glissent sur vous, mais vous avancez lentement.", "mods": { "damage_taken": -0.2, "speed_pct": -0.15 } },
-			"skills": []
+			"keystone": {
+				"name": "Bastion",
+				"text": "Les coups glissent sur vous, mais vous avancez lentement.",
+				"mods": {
+					"damage_taken": -0.2,
+					"speed_pct": -0.15
+				}
+			},
+			"skills": [],
+			"color": "#e8a040"
 		},
 		{
-			"id": "clerc", "name": "Voie de l'Aube", "angle": 90, "start": "clerc",
+			"id": "clerc",
+			"name": "Voie de l'Aube",
+			"angle": 90,
+			"start": "clerc",
 			"minors": [
-				{ "stats": { "magic": 3 }, "weight": 2 }, { "stats": { "resistance": 3 }, "weight": 2 },
-				{ "stats": { "max_hp": 30 }, "weight": 2 }, { "mods": { "element_light": 0.03 }, "weight": 1 },
-				{ "mods": { "heal_power": 0.04 }, "weight": 1 }
+				{
+					"stats": {
+						"magic": 3
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"resistance": 3
+					},
+					"weight": 2
+				},
+				{
+					"stats": {
+						"max_hp": 30
+					},
+					"weight": 2
+				},
+				{
+					"mods": {
+						"element_light": 0.03
+					},
+					"weight": 1
+				},
+				{
+					"mods": {
+						"heal_power": 0.04
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Aube éclatante", "stats": { "magic": 5 }, "mods": { "element_light": 0.18 } },
-				{ "name": "Main secourable", "stats": { "max_sp": 15 }, "mods": { "heal_power": 0.2 } },
-				{ "name": "Foi inébranlable", "stats": { "resistance": 8, "max_hp": 50 } },
-				{ "name": "Marteau du juste", "mods": { "family_mace": 0.12, "broken_damage": 0.15 } }
+				{
+					"name": "Aube éclatante",
+					"stats": {
+						"magic": 5
+					},
+					"mods": {
+						"element_light": 0.18
+					}
+				},
+				{
+					"name": "Main secourable",
+					"stats": {
+						"max_sp": 15
+					},
+					"mods": {
+						"heal_power": 0.2
+					}
+				},
+				{
+					"name": "Foi inébranlable",
+					"stats": {
+						"resistance": 8,
+						"max_hp": 50
+					}
+				},
+				{
+					"name": "Marteau du juste",
+					"mods": {
+						"family_mace": 0.12,
+						"broken_damage": 0.15
+					}
+				}
 			],
-			"keystone": { "name": "Exécuteur", "text": "Un ennemi brisé est un ennemi mort ; les autres coups perdent un peu de force.", "mods": { "broken_damage": 0.6, "damage_pct": -0.1 } },
-			"skills": ["clerc_judgement"]
+			"keystone": {
+				"name": "Exécuteur",
+				"text": "Un ennemi brisé est un ennemi mort ; les autres coups perdent un peu de force.",
+				"mods": {
+					"broken_damage": 0.6,
+					"damage_pct": -0.1
+				}
+			},
+			"skills": [
+				"clerc_judgement"
+			],
+			"color": "#f2d872"
 		},
 		{
-			"id": "chevalier", "name": "Voie du Rempart", "angle": 135, "start": null,
+			"id": "chevalier",
+			"name": "Voie du Rempart",
+			"angle": 135,
+			"start": null,
 			"minors": [
-				{ "stats": { "defense": 3 }, "weight": 3 }, { "stats": { "max_hp": 30 }, "weight": 3 },
-				{ "stats": { "resistance": 3 }, "weight": 1 }, { "stats": { "attack": 3 }, "weight": 1 }
+				{
+					"stats": {
+						"defense": 3
+					},
+					"weight": 3
+				},
+				{
+					"stats": {
+						"max_hp": 30
+					},
+					"weight": 3
+				},
+				{
+					"stats": {
+						"resistance": 3
+					},
+					"weight": 1
+				},
+				{
+					"stats": {
+						"attack": 3
+					},
+					"weight": 1
+				}
 			],
 			"notables": [
-				{ "name": "Rempart", "stats": { "max_hp": 70 }, "mods": { "defense_pct": 0.1 } },
-				{ "name": "Brise-garde", "stats": { "defense": 4 }, "mods": { "broken_damage": 0.2 } },
-				{ "name": "Serment", "stats": { "resistance": 4 }, "mods": { "max_hp_pct": 0.08 } },
-				{ "name": "Charge", "stats": { "speed": 3 }, "mods": { "damage_pct": 0.08 } }
+				{
+					"name": "Rempart",
+					"stats": {
+						"max_hp": 70
+					},
+					"mods": {
+						"defense_pct": 0.1
+					}
+				},
+				{
+					"name": "Brise-garde",
+					"stats": {
+						"defense": 4
+					},
+					"mods": {
+						"broken_damage": 0.2
+					}
+				},
+				{
+					"name": "Serment",
+					"stats": {
+						"resistance": 4
+					},
+					"mods": {
+						"max_hp_pct": 0.08
+					}
+				},
+				{
+					"name": "Charge",
+					"stats": {
+						"speed": 3
+					},
+					"mods": {
+						"damage_pct": 0.08
+					}
+				}
 			],
-			"keystone": { "name": "Briseur de remparts", "text": "Chaque frappe entame un coup de plus le bouclier ennemi, mais frappe moins fort.", "mods": { "shield_hits": 1, "damage_pct": -0.15 } },
-			"skills": []
+			"keystone": {
+				"name": "Briseur de remparts",
+				"text": "Chaque frappe entame un coup de plus le bouclier ennemi, mais frappe moins fort.",
+				"mods": {
+					"shield_hits": 1,
+					"damage_pct": -0.15
+				}
+			},
+			"skills": [],
+			"color": "#a6b6cc"
 		}
 	]
 }

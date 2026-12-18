@@ -73,6 +73,7 @@ func _continue() -> void:
 	App.session = GameSession.new()
 	var result := App.saves.load_into(0, App.session)
 	if result.is_ok():
+		App.heroes.prepare(App.session.hero)
 		_start_world(App.session.place)
 
 
@@ -93,6 +94,11 @@ func _start_dev_game() -> void:
 	App.session.hero = App.heroes.create("Aldric", String(_args.get("job", "lame")), look).value
 	if _args.has("weapon"):
 		App.session.hero.weapon_id = String(_args["weapon"])
+	if _args.has("level"):
+		App.heroes.grant_experience(App.session.hero, App.heroes.experience_for(int(_args["level"])))
+	if _args.has("grid"):
+		for node_id in String(_args["grid"]).split(","):
+			App.heroes.allocate(App.session.hero, node_id)
 	_start_world(String(_args.get("map", "brumeval")))
 	var world := _screen as GameWorld
 	if _args.has("at"):

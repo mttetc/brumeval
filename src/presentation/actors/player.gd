@@ -28,6 +28,7 @@ var job: JobDefinition
 var family: WeaponFamily
 var drawn: bool = false
 var kit: ClassKit
+var passives := Passives.new()
 var combo: Array[AttackSpec] = []
 var heavy: AttackSpec
 var skills: Array[AttackSpec] = []
@@ -91,6 +92,7 @@ func reload_moveset() -> void:
 	skills.clear()
 	for id in App.heroes.hotbar_of(hero, hotbar.size()):
 		skills.append(App.catalog.get_attack(id) if not id.is_empty() else null)
+	passives = App.heroes.passives_of(hero)
 	var stats := App.heroes.stats_of(hero)
 	var hp_ratio := combatant.hp / maxf(combatant.stats.max_hp, 1.0)
 	combatant.stats = stats
@@ -400,6 +402,8 @@ func _tick_resource(delta: float) -> void:
 
 func gain(event: String, factor: float = 1.0) -> void:
 	var amount := job.resource.gain(event) * factor
+	if amount > 0.0:
+		amount *= passives.resource_factor()
 	if amount != 0.0:
 		combatant.change_sp(amount)
 
@@ -439,7 +443,7 @@ func _try(action: String) -> bool:
 				return false
 			combatant.pay(skill.sp_cost)
 			since_spend = 0.0
-			cooldowns[skill.id] = skill.cooldown
+			cooldowns[skill.id] = skill.cooldown * passives.cooldown_factor()
 			perform(action, skill, spend_boost())
 			_combo_step = 0
 			return true

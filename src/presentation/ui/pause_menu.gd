@@ -2,12 +2,12 @@ class_name PauseMenu
 extends CanvasLayer
 
 signal resumed
-signal talents_changed
+signal grid_changed
 signal save_requested
 signal quit_to_title
 
 var pages: Array[Dictionary] = [
-	{"label": "Talents", "glyph": "talents", "page": TalentPage},
+	{"label": "Sphérier", "glyph": "talents", "page": SphereGridPage},
 	{"label": "Statut", "glyph": "status", "page": StatusPage},
 	{"label": "Équipement", "glyph": "sword", "page": EquipmentPage},
 	{"label": "Commandes", "glyph": "controls", "page": ControlsPage},
@@ -124,6 +124,7 @@ func _show(index: int) -> void:
 	for i in _pages.size():
 		_tabs[i].current = i == index
 		_pages[i].visible = i == index
+	_side.visible = not _pages[index].wide()
 	_pages[index].open(hero)
 	_bar.set_help(_pages[index].help())
 	if _tabs[index].has_focus():
@@ -133,12 +134,15 @@ func _show(index: int) -> void:
 
 
 func _on_page_changed() -> void:
-	talents_changed.emit()
+	grid_changed.emit()
 	_build_side()
 
 
 func _on_focus(control: Control) -> void:
 	if not visible or control == null or not is_ancestor_of(control):
+		return
+	if control is SphereGridView:
+		_pointer.visible = false
 		return
 	_pointer.point_at(control)
 

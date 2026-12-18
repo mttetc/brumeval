@@ -2,26 +2,25 @@ class_name Leveling
 extends RefCounted
 
 const MAX_LEVEL := 50
-const TALENT_POINTS_PER_LEVEL := 1
 
 
 static func experience_to_next(level: int) -> int:
 	return int(round(30.0 * pow(float(level), 1.6)))
 
 
-static func grant(hero: Hero, amount: int) -> int:
+static func grant(hero: Hero, amount: int, points_per_level: int) -> int:
 	var gained := 0
 	hero.experience += amount
 	while hero.level < MAX_LEVEL and hero.experience >= experience_to_next(hero.level):
 		hero.experience -= experience_to_next(hero.level)
 		hero.level += 1
-		hero.talent_points += TALENT_POINTS_PER_LEVEL
+		hero.grid_points += points_per_level
 		gained += 1
 	return gained
 
 
-static func stats_for(hero: Hero, job: JobDefinition, tree: TalentTree) -> Stats:
+static func stats_for(hero: Hero, job: JobDefinition, grid: SphereGrid) -> Stats:
 	var stats := job.base_stats.plus(job.growth.times(hero.level - 1))
-	if tree != null:
-		stats = stats.plus(tree.bonus_for(hero))
-	return stats
+	if grid == null:
+		return stats
+	return grid.passives_for(hero).scale_stats(stats.plus(grid.bonus_for(hero)))

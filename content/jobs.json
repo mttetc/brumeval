@@ -11,7 +11,6 @@
 		"combo": ["lame_slash_1", "lame_slash_2", "lame_slash_3"],
 		"heavy": "lame_cleave",
 		"skills": ["lame_cross", "lame_flame", "lame_leap"],
-		"talent_tree": "lame",
 		"resource": {
 			"id": "fury",
 			"name": "Fureur",
@@ -37,7 +36,6 @@
 		"combo": ["arc_bolt_1", "arc_bolt_2"],
 		"heavy": "arc_nova",
 		"skills": ["arc_fire", "arc_ice", "arc_storm"],
-		"talent_tree": "arcaniste",
 		"resource": {
 			"id": "mana",
 			"name": "Mana",
@@ -62,7 +60,6 @@
 		"combo": ["hunt_shot_1", "hunt_shot_2"],
 		"heavy": "hunt_pierce",
 		"skills": ["hunt_rain", "hunt_frost", "hunt_blast"],
-		"talent_tree": "chasseur",
 		"resource": {
 			"id": "focus",
 			"name": "Concentration",
@@ -87,7 +84,6 @@
 		"combo": ["clerc_mace_1", "clerc_mace_2", "clerc_mace_3"],
 		"heavy": "clerc_smite",
 		"skills": ["clerc_heal", "clerc_holy", "clerc_hammer"],
-		"talent_tree": "clerc",
 		"resource": {
 			"id": "faith",
 			"name": "Foi",

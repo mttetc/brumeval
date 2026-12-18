@@ -33,12 +33,16 @@ func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Ve
 	var tags: Array[String] = []
 	var hero_attacker := attacker as Player
 	var hero_target := target as Player
-	if hero_attacker != null and hero_attacker.kit != null:
-		tags = hero_attacker.kit.outgoing(target, spec, mods)
+	if hero_attacker != null:
+		var family_id := hero_attacker.family.id if hero_attacker.family != null else ""
+		hero_attacker.passives.outgoing(spec.damage_type, family_id, spec.heals, hero_attacker.hp_ratio(), mods)
+		if hero_attacker.kit != null:
+			tags = hero_attacker.kit.outgoing(target, spec, mods)
 	if hero_target != null and hero_target.kit != null and attacker != target:
 		if hero_target.kit.incoming(attacker, spec, mods):
 			return null
 		mods.absorb = hero_target.veil
+		hero_target.passives.incoming(mods)
 	var result := App.combat.resolve(attacker.combatant, target.combatant, spec, pips, gauge, mods)
 	if hero_target != null and result.absorbed > 0.0:
 		hero_target.veil = maxf(hero_target.veil - result.absorbed, 0.0)
@@ -52,6 +56,8 @@ func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Ve
 	for i in tags.size():
 		Fx.tag(self, head + Vector3.UP * 0.32 * i, tags[i], Fx.WEAK)
 	if hero_attacker != null:
+		if not result.healed and attacker != target and hero_attacker.passives.lifesteal() > 0.0:
+			hero_attacker.combatant.heal(result.amount * hero_attacker.passives.lifesteal())
 		hero_attacker.on_landed(target, spec, result)
 	if target.team == 0:
 		hero_hit.emit(result)

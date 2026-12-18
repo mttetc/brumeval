@@ -32,5 +32,5 @@ func resolve(
 	defender.take_damage(result.amount - result.absorbed)
 	result.killed = not defender.is_alive()
 	if gauge != null:
-		gauge.gain(BOOST_PER_HIT + (BOOST_PER_WEAKNESS if result.weakness else 0.0))
+		gauge.gain((BOOST_PER_HIT + (BOOST_PER_WEAKNESS if result.weakness else 0.0)) * (1.0 + mods.boost_gain))
 	return result

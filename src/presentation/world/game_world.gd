@@ -49,7 +49,7 @@ func _ready() -> void:
 	add_child(hud)
 	add_child(dialogue)
 	add_child(menu)
-	menu.talents_changed.connect(func() -> void:
+	menu.grid_changed.connect(func() -> void:
 		player.reload_moveset()
 		hud.refresh_skills()
 	)
@@ -213,7 +213,7 @@ func _on_enemy_defeated(enemy: Actor) -> void:
 	if gained > 0:
 		player.reload_moveset()
 		player.combatant.hp = player.combatant.stats.max_hp
-		hud.toast("Niveau %d !  +%d point de talent" % [App.session.hero.level, gained])
+		hud.toast("Niveau %d !  +%d points de sphérier" % [App.session.hero.level, gained * App.catalog.get_sphere_grid().points_per_level])
 		Fx.element(director, player.global_position, "light", 1.4)
 		Sfx.play_ui("level_up")
 

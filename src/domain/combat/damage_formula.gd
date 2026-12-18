@@ -38,10 +38,10 @@ static func compute(
 	if result.weakness:
 		raw *= WEAKNESS_BONUS
 	if result.target_was_broken:
-		raw *= BROKEN_BONUS
+		raw *= BROKEN_BONUS + mods.broken_bonus
 	result.critical = attack.always_crit or mods.force_crit or crit_roll < attacker.stats.crit + mods.crit_bonus
 	if result.critical:
-		raw *= CRIT_BONUS
+		raw *= CRIT_BONUS + mods.crit_power
 	raw *= mods.mitigation
 	result.amount = maxf(roundf(raw), 1.0)
 	if attack.executes and result.target_was_broken and defender.hp <= defender.stats.max_hp * EXECUTE_THRESHOLD:

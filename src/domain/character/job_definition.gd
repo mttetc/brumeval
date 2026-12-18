@@ -12,7 +12,6 @@ var growth: Stats
 var combo: Array[String] = []
 var heavy: String
 var skills: Array[String] = []
-var talent_tree: String
 var resource := JobResource.new()
 var mobility: String = "roll"
 var signature: String = ""
@@ -35,7 +34,6 @@ static func from_dict(data: Dictionary) -> JobDefinition:
 	job.combo.assign(data.get("combo", []))
 	job.heavy = data.get("heavy", "")
 	job.skills.assign(data.get("skills", []))
-	job.talent_tree = data.get("talent_tree", "")
 	job.resource = JobResource.from_dict(data.get("resource", {}))
 	job.mobility = data.get("mobility", "roll")
 	job.signature = data.get("signature", "")

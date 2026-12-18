@@ -22,19 +22,25 @@ func create(hero_name: String, job_id: String, appearance: Appearance) -> Result
 
 
 func stats_of(hero: Hero) -> Stats:
-	var job := _catalog.get_job(hero.job_id)
-	return Leveling.stats_for(hero, job, _catalog.get_talent_tree(job.talent_tree))
+	return Leveling.stats_for(hero, _catalog.get_job(hero.job_id), _catalog.get_sphere_grid())
+
+
+func passives_of(hero: Hero) -> Passives:
+	return _catalog.get_sphere_grid().passives_for(hero)
 
 
 func moveset_of(hero: Hero) -> Dictionary:
 	var job := _catalog.get_job(hero.job_id)
 	var skills: Array[String] = job.skills.duplicate()
-	var tree := _catalog.get_talent_tree(job.talent_tree)
-	if tree != null:
-		for skill in tree.skills_for(hero):
-			if skill not in skills:
-				skills.append(skill)
+	for skill in _catalog.get_sphere_grid().skills_for(hero):
+		if skill not in skills:
+			skills.append(skill)
 	return {"combo": job.combo, "heavy": job.heavy, "skills": skills}
+
+
+func prepare(hero: Hero) -> void:
+	if hero.grid_points < 0:
+		hero.grid_points = (hero.level - 1) * _catalog.get_sphere_grid().points_per_level
 
 
 func to_combatant(hero: Hero) -> Combatant:
@@ -43,16 +49,22 @@ func to_combatant(hero: Hero) -> Combatant:
 	return combatant
 
 
-func unlock_talent(hero: Hero, talent_id: String) -> Result:
-	var tree := _catalog.get_talent_tree(_catalog.get_job(hero.job_id).talent_tree)
-	if tree == null:
-		return Result.fail("talent_unknown")
-	var error := tree.check_unlock(hero, talent_id)
+func allocate(hero: Hero, node_id: String) -> Result:
+	var grid := _catalog.get_sphere_grid()
+	var error := grid.check_path(hero, node_id)
 	if not error.is_empty():
 		return Result.fail(error)
-	hero.talent_points -= tree.nodes[talent_id].cost
-	hero.unlocked_talents.append(talent_id)
-	return Result.ok(tree.nodes[talent_id])
+	var path := grid.path_to(hero, node_id)
+	hero.grid_points -= path.size()
+	hero.grid_nodes.append_array(path)
+	return Result.ok(path)
+
+
+func reset_grid(hero: Hero) -> int:
+	var refunded := hero.grid_nodes.size()
+	hero.grid_points += refunded
+	hero.grid_nodes.clear()
+	return refunded
 
 
 func family_of(hero: Hero) -> WeaponFamily:
@@ -135,5 +147,12 @@ func assign_skill(hero: Hero, slot: int, skill_id: String, size: int) -> Result:
 	return Result.ok(bar)
 
 
+func experience_for(level: int) -> int:
+	var total := 0
+	for step in range(1, mini(level, Leveling.MAX_LEVEL)):
+		total += Leveling.experience_to_next(step)
+	return total
+
+
 func grant_experience(hero: Hero, amount: int) -> int:
-	return Leveling.grant(hero, amount)
+	return Leveling.grant(hero, amount, _catalog.get_sphere_grid().points_per_level)

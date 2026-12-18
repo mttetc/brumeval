@@ -29,6 +29,10 @@ func build() -> void:
 	pass
 
 
+func wide() -> bool:
+	return false
+
+
 func help() -> String:
 	return ""
 

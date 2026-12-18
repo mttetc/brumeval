@@ -320,9 +320,10 @@ cachées ; barre de compétences à icônes ; carte du héros avec portrait et j
   ressource, texturées et animées (reflet qui court, perte qui s'efface en traînée).
 - **Classes** : tous les archétypes classiques (guerrier, chevalier, paladin, chevalier noir,
   voleur, archer, magicien, nécromancien, prêtre, alchimiste…), chacun avec deux évolutions
-  (d'autres plus tard). Les arbres de talents sont épais et pleins de choix, et laissent une
-  liberté totale : un guerrier peut être purement physique, magique, de feu, de glace ou de
-  poison. Les affinités élémentaires et les modificateurs ne sont jamais réservés à une classe.
+  (d'autres plus tard). La progression passe par un **sphérier** commun à toutes les classes
+  (voir plus bas), épais et plein de choix, qui laisse une liberté totale : un guerrier peut
+  être purement physique, magique, de feu, de glace ou de poison. Les affinités élémentaires
+  et les modificateurs ne sont jamais réservés à une classe.
 
 ## 6. Étude des captures d'OT1 et d'OT2 (pixel par pixel)
 
@@ -529,8 +530,32 @@ La barre de compétences en bas de l'écran montre ces sept gestes avec leurs ic
 | Voleur | Énergie qui revient vite, points de combo | Assassin, Pillard | *Dans le dos* : ×2,5 et critique assuré ; vol à la tire sur un coup dans le dos ; poisons qui se cumulent |
 | Alchimiste | Réactifs, fioles lancées | Apothicaire, Artificier | Mélanges : deux fioles au même endroit réagissent |
 
-Les talents restent libres : un guerrier peut devenir guerrier de feu, de glace ou de poison.
+Le sphérier reste libre : un guerrier peut devenir guerrier de feu, de glace ou de poison.
 Les affinités élémentaires ne sont réservées à aucune classe.
+
+### Sphérier (demande du 18 décembre 2026)
+
+Les arbres de talents par classe sont remplacés par un sphérier unique, dans l'esprit de celui
+de Final Fantasy X, avec la densité de choix de l'arbre passif de Path of Exile.
+
+- Une seule toile pour toutes les classes. Chaque classe part de son origine, au bord d'un
+  anneau central qui relie les huit voies. Quatre voies ont une origine aujourd'hui (Lame,
+  Chasseur, Arcanes, Aube) ; quatre attendent leurs classes (Ombre, Trépas, Poing, Rempart),
+  mais on peut déjà y aller à pied.
+- Chaque voie a trois allées. Deux anneaux relient les voies voisines. Deux roues entourent une
+  sphère majeure, deux sphères majeures terminent les allées extérieures, et une clé de voûte
+  termine l'allée centrale.
+- Sphère : un petit bonus (stat, élément, famille d'arme). Sphère majeure : un bonus fort et
+  nommé. Clé de voûte : une règle qui change la manière de jouer, avec un prix
+  (Lame de verre, Vampire, Élan perpétuel, Sang bouillant, Résonance infinie, Bastion,
+  Exécuteur, Briseur de remparts). Compétence : débloque un sort de la voie, utilisable par la
+  classe dont c'est la voie.
+- 3 points par niveau. Viser une sphère prend tout le chemin le plus court depuis ce qu'on
+  possède, comme dans Path of Exile ; chaque sphère du chemin coûte un point.
+- Réinitialisation gratuite pour l'instant (démo).
+- La toile se génère : `tools/gridgen/spec.json` (voies, bonus, sphères majeures, clés),
+  `uv run tools/gridgen/build.py` écrit `content/grid.json`. Les libellés et couleurs des
+  effets sont dans `content/grid_mods.json`.
 
 ### Familles d'armes (demande du 18 décembre 2026)
 
