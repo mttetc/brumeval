@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["numpy", "pillow"]
+# dependencies = ["numpy", "pillow", "scipy"]
 # ///
 """Prépare une carte extérieure à partir de son plan (content/maps/<id>.json).
 
@@ -300,6 +300,10 @@ def build(map_id: str):
     # Profondeur sous l'eau voisine, de -0,5 (sec) à 1,5 m, sur un octet par point.
     below = np.clip((wet - heights + 0.5) / 2.0, 0, 1)
     falls = river_falls(levels, river_line, river["width"]) if river else []
+    # Occlusion de cavité : le pied des parois et des murs reste dans la pénombre.
+    from scipy import ndimage
+    higher = ndimage.maximum_filter(heights, size=7, mode="nearest")
+    cavity = np.clip((ndimage.gaussian_filter(higher, 1.0) - heights - 0.2) / 1.6, 0, 1)
     gy, gx_ = np.gradient(heights, SPACING)
     steep = np.hypot(gx_, gy)
     Image.fromarray((np.clip(walls, 0, 1) * 255).astype(np.uint8), "L").save(OUT / f"{map_id}_walls.png")
@@ -384,7 +388,8 @@ def build(map_id: str):
     data = {
         "ground": {"origin": [x0, z0], "spacing": SPACING, "size": [nx, nz],
                    "heights": base64.b64encode(heights.astype("<f4").tobytes()).decode(),
-                   "wet": base64.b64encode((below * 255).round().astype(np.uint8).tobytes()).decode()},
+                   "wet": base64.b64encode((below * 255).round().astype(np.uint8).tobytes()).decode(),
+                   "cavity": base64.b64encode((cavity * 255).round().astype(np.uint8).tobytes()).decode()},
         "splat": {"origin": [x0, z0], "size": [w, d], "per_meter": SPLAT_PER_M},
         "river": {"center": river_line.round(2).tolist(), "width": river["width"], "depth": river["depth"],
                   "levels": levels.round(2).tolist(), "falls": falls} if river else None,

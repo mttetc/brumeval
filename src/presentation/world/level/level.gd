@@ -24,7 +24,7 @@ var exits: Dictionary[String, Vector3] = {}
 var zones: Array = []
 var navigation := NavigationRegion3D.new()
 var lamps: Array[OmniLight3D] = []
-var window_material: StandardMaterial3D
+var window_material: ShaderMaterial
 var _lamp_energy: Dictionary[OmniLight3D, float] = {}
 
 
@@ -38,7 +38,7 @@ func apply_night(night: float) -> void:
 	if window_material != null:
 		# Dehors, les fenêtres s'allument la nuit ; dedans, elles laissent entrer le jour.
 		var lit := night if kind == "outdoor" else 1.0 - night
-		window_material.emission_energy_multiplier = lerpf(0.0, 0.9, lit)
+		window_material.set_shader_parameter("glow_energy", lerpf(0.0, 0.9, lit))
 	for lamp in lamps:
 		var energy := _lamp_energy[lamp] * (night if kind == "outdoor" else 1.0)
 		if lamp is Flicker:

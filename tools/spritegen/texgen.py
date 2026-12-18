@@ -355,16 +355,8 @@ def noise_texture():
 
 
 def main():
-    grass("grass", "#5f8d3e", 1, False)
-    grass("meadow", "#6b9442", 2, True)
-    forest_floor()
-    dirt("path", "#9c7b52", 3, 22)
-    dirt("sand", "#c4ae80", 4, 12)
-    dirt("riverbed", "#5d5a4a", 5, 30)
-    cobble()
-    blocks("stone_wall", "#8f877a", "#4e4840", 4, 8, 0.6)
+    # Sols, pavés, roche et murs de pierre : voir groundgen.py (64 pixels par mètre).
     blocks("stone_dark", "#6b6660", "#3c3834", 8, 9, 0.8)
-    cliff()
     plaster("plaster", "#e2d6bc", 12)
     plaster("plaster_warm", "#d9b98f", 13)
     wood("timber", "#4f3624", False, 64, 14, False)

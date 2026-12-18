@@ -78,6 +78,7 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	var normals := PackedVector3Array()
 	var steepness := PackedColorArray()
 	var wet := Marshalls.base64_to_raw(ground["wet"]) if ground.has("wet") else PackedByteArray()
+	var cavity := Marshalls.base64_to_raw(ground["cavity"]) if ground.has("cavity") else PackedByteArray()
 	vertices.resize(nx * nz)
 	normals.resize(nx * nz)
 	steepness.resize(nx * nz)
@@ -93,7 +94,8 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 			# Raideur réelle : la plus forte marche vers un voisin, en mètres par mètre.
 			var h := heights[i]
 			var drop := maxf(maxf(absf(h - left), absf(h - right)), maxf(absf(h - up), absf(h - down)))
-			steepness[i] = Color(clampf(drop / spacing / 4.0, 0.0, 1.0), wet[i] / 255.0 if not wet.is_empty() else 0.0, 0.0)
+			steepness[i] = Color(clampf(drop / spacing / 4.0, 0.0, 1.0), wet[i] / 255.0 if not wet.is_empty() else 0.0,
+				cavity[i] / 255.0 if not cavity.is_empty() else 0.0)
 	var indices := PackedInt32Array()
 	indices.resize((nx - 1) * (nz - 1) * 6)
 	var k := 0
@@ -116,11 +118,12 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://src/presentation/world/level/ground.gdshader")
-	for layer in ["grass", "meadow", "path", "cobble", "sand", "riverbed", "noise"]:
-		material.set_shader_parameter(layer + "_tex", Textures.get_texture(layer))
-	material.set_shader_parameter("forest_tex", Textures.get_texture("forest_floor"))
-	material.set_shader_parameter("cliff_tex", Textures.get_texture("cliff"))
-	material.set_shader_parameter("wall_tex", Textures.get_texture("stone_wall"))
+	var layers := {"grass": "grass", "meadow": "meadow", "path": "path", "cobble": "cobble", "sand": "sand",
+		"riverbed": "riverbed", "forest": "forest_floor", "cliff": "cliff", "wall": "stone_wall"}
+	for key: String in layers:
+		material.set_shader_parameter(key + "_tex", Textures.get_texture(layers[key]))
+		material.set_shader_parameter(key + "_n", Textures.get_texture(layers[key] + "_n"))
+	material.set_shader_parameter("noise_tex", Textures.get_texture("noise"))
 	var walls_path := "res://assets/maps/%s_walls.png" % plan["id"]
 	if ResourceLoader.exists(walls_path):
 		material.set_shader_parameter("walls", load(walls_path))
