@@ -1,0 +1,29 @@
+{
+	"level_scale": 0.05,
+	"elements": [
+		{ "id": "fire", "name": "Feu", "suffix": "de feu", "mods": { "element_fire": [0.08, 0.15] } },
+		{ "id": "ice", "name": "Glace", "suffix": "de givre", "mods": { "element_ice": [0.08, 0.15] } },
+		{ "id": "lightning", "name": "Foudre", "suffix": "de foudre", "mods": { "element_lightning": [0.08, 0.15] } },
+		{ "id": "wind", "name": "Vent", "suffix": "des vents", "mods": { "element_wind": [0.08, 0.15] } },
+		{ "id": "light", "name": "Lumière", "suffix": "d'aurore", "mods": { "element_light": [0.08, 0.15] } },
+		{ "id": "dark", "name": "Ombre", "suffix": "des ombres", "mods": { "element_dark": [0.08, 0.15] } }
+	],
+	"affixes": [
+		{ "id": "might", "suffix": "du Taureau", "stats": { "attack": [2, 5] }, "weight": 10 },
+		{ "id": "wisdom", "suffix": "du Sage", "stats": { "magic": [2, 5] }, "weight": 10 },
+		{ "id": "vigor", "suffix": "de l'Ours", "stats": { "max_hp": [20, 45] }, "weight": 10 },
+		{ "id": "focus", "suffix": "de l'Esprit", "stats": { "max_sp": [5, 12] }, "weight": 6 },
+		{ "id": "guard", "suffix": "du Rempart", "stats": { "defense": [2, 5] }, "weight": 7 },
+		{ "id": "ward", "suffix": "du Moine", "stats": { "resistance": [2, 5] }, "weight": 7 },
+		{ "id": "haste", "suffix": "du Lièvre", "stats": { "speed": [2, 4] }, "weight": 6 },
+		{ "id": "keen", "suffix": "du Faucon", "stats": { "crit": [0.02, 0.04] }, "weight": 7 },
+		{ "id": "cruel", "suffix": "du Bourreau", "mods": { "crit_power": [0.1, 0.2] }, "weight": 5 },
+		{ "id": "breaker", "suffix": "du Brise-garde", "mods": { "broken_damage": [0.1, 0.2] }, "weight": 5 },
+		{ "id": "leech", "suffix": "du Vampire", "mods": { "lifesteal": [0.01, 0.025] }, "weight": 3 },
+		{ "id": "swift", "suffix": "du Sablier", "mods": { "cooldown": [0.04, 0.08] }, "weight": 4 },
+		{ "id": "zeal", "suffix": "du Zélote", "mods": { "resource_gain": [0.08, 0.15] }, "weight": 4 },
+		{ "id": "momentum", "suffix": "de l'Élan", "mods": { "boost_gain": [0.1, 0.2] }, "weight": 4 },
+		{ "id": "fury", "suffix": "de la Furie", "mods": { "damage_pct": [0.05, 0.1] }, "weight": 4 },
+		{ "id": "mercy", "suffix": "de la Grâce", "mods": { "heal_power": [0.08, 0.15] }, "weight": 3, "families": ["mace", "staff"] }
+	]
+}

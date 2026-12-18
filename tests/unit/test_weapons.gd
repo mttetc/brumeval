@@ -15,12 +15,12 @@ func test_each_job_starts_with_a_weapon_it_can_wield() -> void:
 
 
 func test_equipped_weapon_replaces_the_starting_one_and_is_saved() -> void:
+	var heroes := HeroService.new(catalog)
+	var hero: Hero = heroes.create("Aldric", "lame", Appearance.new()).value
 	var job := catalog.get_job("lame")
-	var hero := Hero.new()
-	hero.job_id = "lame"
-	hero.appearance = Appearance.new()
 	assert_eq(hero.weapon_for(job), "epee_courte")
-	hero.weapon_id = "sabre"
+	var sabre := heroes.make_item(hero, "sabre", "rare", "", 1)
+	assert_true(heroes.pick_up(hero, sabre).value, "une arme plus rare se prend en main")
 	assert_eq(Hero.from_dict(hero.to_dict()).weapon_for(job), "sabre")
 
 
@@ -68,18 +68,93 @@ func _layout(path: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/%s.json" % path))
 
 
-func test_enemies_drop_weapons_the_class_lacks_then_stop() -> void:
-	var heroes := HeroService.new(catalog)
+func _seeded(seed_value: int) -> RandomNumberGenerator:
+	var random := RandomNumberGenerator.new()
+	random.seed = seed_value
+	return random
+
+
+func test_rarer_items_roll_more_affixes_and_power() -> void:
+	var table := catalog.get_loot_table()
+	var base := catalog.get_weapon("epee_longue")
+	var common := table.make("a", base, table.tier("common"), 1, _seeded(1))
+	var epic := table.make("b", base, table.tier("epic"), 1, _seeded(1), "fire")
+	assert_eq(common.mods.size(), 0)
+	assert_eq(common.stats["attack"], 6.0)
+	assert_gt(epic.stats["attack"], common.stats["attack"])
+	assert_eq(epic.element, "fire")
+	assert_eq(epic.name, "Épée longue de feu")
+	assert_true(epic.mods.has("element_fire"))
+	var rolled := epic.effects().size()
+	assert_gte(rolled, 1 + 1 + 1, "implicite, enchantement et au moins un affixe distinct")
+	var later := table.make("c", base, table.tier("common"), 11, _seeded(1))
+	assert_gt(later.stats["attack"], common.stats["attack"], "le niveau de l'objet le renforce")
+
+
+func test_luck_shifts_the_rarity_odds() -> void:
+	var table := catalog.get_loot_table()
+	assert_eq(table.pick_tier(1.0, 0.0).id, "common")
+	assert_eq(table.pick_tier(1.0, 0.999999).id, "mythic")
+	var plain := 0
+	var lucky := 0
+	for i in 200:
+		var roll := float(i) / 200.0
+		plain += table.pick_tier(1.0, roll).rank
+		lucky += table.pick_tier(4.0, roll).rank
+	assert_gt(lucky, plain)
+
+
+func test_pickup_only_equips_a_better_wieldable_item() -> void:
+	var heroes := HeroService.new(catalog, _seeded(7))
 	var hero: Hero = heroes.create("Aldric", "clerc", Appearance.new()).value
-	assert_eq(heroes.weapon_drop(hero, 0.9, 0.0, 0.2), "", "le tirage rate")
-	var first := heroes.weapon_drop(hero, 0.1, 0.0, 0.2)
-	assert_true(first in ["etoile_du_matin", "masse_benie"], first)
-	assert_true(heroes.pick_up_weapon(hero, first).value, "une masse se manie aussitôt")
-	assert_eq(hero.weapon_for(catalog.get_job("clerc")), first)
-	var second := heroes.weapon_drop(hero, 0.1, 0.0, 0.2)
-	assert_ne(second, first)
-	heroes.pick_up_weapon(hero, second)
-	assert_eq(heroes.weapon_drop(hero, 0.1, 0.5, 0.2), "", "plus rien à trouver")
-	assert_true(heroes.equip_weapon(hero, "masse_fer").is_ok(), "on revient à l'arme de départ")
-	assert_eq(heroes.equip_weapon(hero, "sabre").error, "weapon_not_owned")
-	assert_eq(heroes.weapons_of(Hero.from_dict(hero.to_dict())).size(), 3)
+	var starter := hero.equipped
+	var junk := heroes.make_item(hero, "masse_benie", "common", "", 1)
+	assert_false(heroes.pick_up(hero, junk).value, "même rareté, même niveau : on garde l'arme en main")
+	var epic := heroes.make_item(hero, "etoile_du_matin", "epic", "dark", 3)
+	assert_true(heroes.pick_up(hero, epic).value)
+	var foreign := heroes.make_item(hero, "sabre", "legendary", "", 9)
+	assert_false(heroes.pick_up(hero, foreign).value, "un clerc ne manie pas le sabre")
+	assert_eq(heroes.equip(hero, foreign.uid).error, "weapon_wrong_family")
+	assert_true(heroes.equip(hero, starter).is_ok())
+	assert_eq(hero.items.size(), 4)
+	var restored := Hero.from_dict(hero.to_dict())
+	assert_eq(restored.to_dict(), hero.to_dict())
+
+
+func test_enemy_drops_follow_the_class_and_the_level() -> void:
+	var heroes := HeroService.new(catalog, _seeded(3))
+	var hero: Hero = heroes.create("Aldric", "chasseur", Appearance.new()).value
+	hero.level = 6
+	var wolf := catalog.get_enemy("wolf")
+	var drops := 0
+	for i in 300:
+		var item := heroes.roll_loot(hero, wolf)
+		if item == null:
+			continue
+		drops += 1
+		assert_eq(catalog.get_weapon(item.base).family, "bow")
+		assert_eq(item.level, 6)
+	assert_between(drops, 10, 60)
+
+
+func test_item_bonuses_reach_stats_and_passives() -> void:
+	var heroes := HeroService.new(catalog, _seeded(5))
+	var hero: Hero = heroes.create("Aldric", "lame", Appearance.new()).value
+	var before := heroes.stats_of(hero).attack
+	var blade := heroes.make_item(hero, "epee_longue", "rare", "fire", 1)
+	heroes.pick_up(hero, blade)
+	assert_eq(heroes.stats_of(hero).attack, before - 4.0 + blade.stats["attack"])
+	assert_almost_eq(heroes.passives_of(hero).value("element_fire"), blade.mods["element_fire"], 0.0001)
+
+
+func test_old_saves_turn_found_weapons_into_items() -> void:
+	var heroes := HeroService.new(catalog)
+	var data: Dictionary = heroes.create("Aldric", "clerc", Appearance.new()).value.to_dict()
+	data.erase("items")
+	data.erase("equipped")
+	data["weapon_id"] = "etoile_du_matin"
+	data["found_weapons"] = ["etoile_du_matin", "masse_benie"]
+	var hero := Hero.from_dict(data)
+	heroes.prepare(hero)
+	assert_eq(hero.items.size(), 2)
+	assert_eq(hero.weapon_for(catalog.get_job("clerc")), "etoile_du_matin")

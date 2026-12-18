@@ -2,7 +2,8 @@
 	"aliases": {
 		"swing": "swing_sword",
 		"swing_heavy": "swing_sword_heavy",
-		"hit": "hit_sword"
+		"hit": "hit_sword",
+		"loot_rare": "rune"
 	},
 	"sounds": {
 		"swing_sword": {

@@ -3,6 +3,7 @@
 		"id": "epee_courte",
 		"name": "Épée courte",
 		"family": "sword_1h",
+		"implicit": { "attack": 4 },
 		"model": { "kind": "sword", "blade": 14.5, "width": 0.9, "guard": "bar", "pommel": "ball" },
 		"colors": { "blade": "#c8d3e0", "gold": "#b98b3e", "leather": "#6b4630" }
 	},
@@ -10,6 +11,7 @@
 		"id": "sabre",
 		"name": "Sabre",
 		"family": "sword_1h",
+		"implicit": { "attack": 5, "crit": 0.02 },
 		"model": { "kind": "sword", "blade": 16.0, "width": 1.0, "curve": 0.13, "guard": "disc", "pommel": "ring" },
 		"colors": { "blade": "#dfe4ea", "gold": "#d4a343", "leather": "#3f2f3a" }
 	},
@@ -17,6 +19,7 @@
 		"id": "epee_longue",
 		"name": "Épée longue",
 		"family": "sword_1h",
+		"implicit": { "attack": 6 },
 		"model": { "kind": "sword", "blade": 18.0, "width": 1.05, "guard": "cross", "pommel": "ball", "grip": 4.4 },
 		"colors": { "blade": "#bcc8d6", "gold": "#9aa4b4", "leather": "#4b3527" }
 	},
@@ -24,6 +27,7 @@
 		"id": "masse_fer",
 		"name": "Masse de fer",
 		"family": "mace",
+		"implicit": { "attack": 5 },
 		"model": { "kind": "mace", "shaft": 12.5, "head": "flanged", "head_size": 3.0 },
 		"colors": { "metal": "#9aa5b4", "gold": "#c9a040", "wood": "#7a5432", "leather": "#5c3b26" }
 	},
@@ -31,6 +35,7 @@
 		"id": "etoile_du_matin",
 		"name": "Étoile du matin",
 		"family": "mace",
+		"implicit": { "attack": 6 },
 		"model": { "kind": "mace", "shaft": 13.0, "head": "spiked", "head_size": 2.7 },
 		"colors": { "metal": "#7d8794", "gold": "#8a6a3a", "wood": "#4f3a2a", "leather": "#3a2a22" }
 	},
@@ -38,6 +43,7 @@
 		"id": "masse_benie",
 		"name": "Masse bénie",
 		"family": "mace",
+		"implicit": { "attack": 3, "magic": 4 },
 		"model": { "kind": "mace", "shaft": 12.5, "head": "round", "head_size": 3.1 },
 		"colors": { "metal": "#e6dcc0", "gold": "#e2b54a", "wood": "#efe8d8", "leather": "#2f7d8c" }
 	},
@@ -45,6 +51,7 @@
 		"id": "baton_chene",
 		"name": "Bâton de chêne",
 		"family": "staff",
+		"implicit": { "magic": 5 },
 		"model": { "kind": "staff", "length": 28.0, "head": "gem" },
 		"colors": { "wood": "#8b6239", "gold": "#d4a343", "gem": "#7fe0ff", "metal": "#98a4b5" }
 	},
@@ -52,6 +59,7 @@
 		"id": "crosse_ermite",
 		"name": "Crosse d'ermite",
 		"family": "staff",
+		"implicit": { "magic": 5, "max_sp": 6 },
 		"model": { "kind": "staff", "length": 27.0, "head": "crook" },
 		"colors": { "wood": "#6d5a3e", "gold": "#a98b4a", "metal": "#7d8794" }
 	},
@@ -59,6 +67,7 @@
 		"id": "arc_court",
 		"name": "Arc court",
 		"family": "bow",
+		"implicit": { "attack": 4 },
 		"model": { "kind": "bow", "length": 9.5 },
 		"colors": { "wood": "#8b6239", "leather": "#6b4630", "gold": "#b98b3e", "white": "#e8e2d4", "metal": "#98a4b5" }
 	},
@@ -66,6 +75,7 @@
 		"id": "arc_recourbe",
 		"name": "Arc recourbé",
 		"family": "bow",
+		"implicit": { "attack": 6 },
 		"model": { "kind": "bow", "length": 10.5, "recurve": 0.6 },
 		"colors": { "wood": "#3f2f3a", "leather": "#8a3a2c", "gold": "#d4a343", "white": "#efe9dc", "metal": "#98a4b5" }
 	}

@@ -31,6 +31,9 @@ func outgoing(damage_type: String, family: String, heals: bool, hp_ratio: float,
 		mods.power *= 1.0 + value("heal_power")
 		return
 	var bonus := value("damage_pct") + value("element_" + damage_type) + value("family_" + family)
+	for extra in mods.extra_types:
+		if extra != damage_type:
+			bonus += value("element_" + extra)
 	if hp_ratio < LOW_HP:
 		bonus += value("low_hp_damage")
 	mods.power *= maxf(1.0 + bonus, 0.1)

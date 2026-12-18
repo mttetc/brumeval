@@ -2,7 +2,7 @@ class_name PauseMenu
 extends CanvasLayer
 
 signal resumed
-signal grid_changed
+signal hero_changed
 signal save_requested
 signal quit_to_title
 
@@ -90,14 +90,14 @@ func _ready() -> void:
 	visible = false
 
 
-func open(current: Hero) -> void:
+func open(current: Hero, page: int = 0) -> void:
 	hero = current
 	visible = true
 	get_tree().paused = true
 	Sfx.play_ui("open")
 	_build_side()
 	_bar.set_prompts([["Enter", "Valider"], ["Escape", "Retour"]])
-	_show(0)
+	_show(clampi(page, 0, _pages.size() - 1))
 
 
 func close() -> void:
@@ -134,7 +134,7 @@ func _show(index: int) -> void:
 
 
 func _on_page_changed() -> void:
-	grid_changed.emit()
+	hero_changed.emit()
 	_build_side()
 
 

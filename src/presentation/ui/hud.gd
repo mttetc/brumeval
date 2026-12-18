@@ -4,6 +4,7 @@ extends CanvasLayer
 const BOSS_WIDTH := 900.0
 const PLATE_WIDTH := 124.0
 const CLOCK_WIDTH := 340.0
+const FEED_TOP := 104.0
 
 var player: Player
 var camera: Camera3D
@@ -22,6 +23,7 @@ var _toast_text: Label
 var _prompt: Control
 var _prompt_text: Label
 var _hurt: ColorRect
+var _feed := LootFeed.new()
 
 
 func _ready() -> void:
@@ -42,6 +44,12 @@ func _ready() -> void:
 	root.add_child(_skill_bar)
 	root.add_child(_make_clock())
 	root.add_child(_make_boss())
+	_feed.anchor_left = 1.0
+	_feed.anchor_right = 1.0
+	_feed.offset_left = -LootFeed.ENTRY.x
+	_feed.offset_right = 0.0
+	_feed.offset_top = FEED_TOP
+	root.add_child(_feed)
 
 	_toast = _centered_band(Vector2(820, 52), 150.0)
 	_toast_text = _toast.get_meta("label")
@@ -154,6 +162,10 @@ func toast(text: String, color: Color = UiTheme.TEXT) -> void:
 	_toast.modulate.a = 1.0
 	tween.tween_interval(1.6)
 	tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
+
+
+func loot(item: Item, tier: LootTable.Tier, equipped: bool) -> void:
+	_feed.push(item, tier, equipped)
 
 
 func banner(text: String) -> void:

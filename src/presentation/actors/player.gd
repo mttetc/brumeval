@@ -284,19 +284,26 @@ func _threat_near() -> bool:
 	return false
 
 
-func equip_weapon(weapon_id: String) -> bool:
-	if not App.heroes.equip_weapon(hero, weapon_id).is_ok():
+func equip(uid: String) -> bool:
+	if not App.heroes.equip(hero, uid).is_ok():
 		return false
 	_show_weapon()
+	reload_moveset()
 	return true
 
 
-func pick_up_weapon(weapon_id: String) -> bool:
-	var result := App.heroes.pick_up_weapon(hero, weapon_id)
+func pick_up(item: Item) -> bool:
+	var result := App.heroes.pick_up(hero, item)
 	if result.is_ok() and bool(result.value):
 		_show_weapon()
+		reload_moveset()
 		return true
 	return false
+
+
+func refresh_equipment() -> void:
+	_show_weapon()
+	reload_moveset()
 
 
 func _show_weapon() -> void:

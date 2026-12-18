@@ -10,3 +10,4 @@ var absorb: float = 0.0
 var crit_power: float = 0.0
 var broken_bonus: float = 0.0
 var boost_gain: float = 0.0
+var extra_types: Array[String] = []

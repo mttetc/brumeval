@@ -35,6 +35,9 @@ func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Ve
 	var hero_target := target as Player
 	if hero_attacker != null:
 		var family_id := hero_attacker.family.id if hero_attacker.family != null else ""
+		var held := hero_attacker.hero.equipped_item()
+		if held != null and not held.element.is_empty() and spec.kind != AttackSpec.Kind.SKILL:
+			mods.extra_types.append(held.element)
 		hero_attacker.passives.outgoing(spec.damage_type, family_id, spec.heals, hero_attacker.hp_ratio(), mods)
 		if hero_attacker.kit != null:
 			tags = hero_attacker.kit.outgoing(target, spec, mods)
@@ -47,6 +50,8 @@ func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Ve
 	if hero_target != null and result.absorbed > 0.0:
 		hero_target.veil = maxf(hero_target.veil - result.absorbed, 0.0)
 	target.receive_hit(result, attacker, spec)
+	if not mods.extra_types.is_empty() and not result.healed:
+		Fx.element_burst(self, at, mods.extra_types[0], 0.45)
 	_feedback(attacker, target, spec, result, at)
 	if log_hits:
 		print("[coup] %s -> %s : %s %d%s%s%s%s %s" % [attacker.combatant.display_name, target.combatant.display_name, spec.id, int(result.amount),

@@ -49,8 +49,8 @@ func _ready() -> void:
 	add_child(hud)
 	add_child(dialogue)
 	add_child(menu)
-	menu.grid_changed.connect(func() -> void:
-		player.reload_moveset()
+	menu.hero_changed.connect(func() -> void:
+		player.refresh_equipment()
 		hud.refresh_skills()
 	)
 	menu.save_requested.connect(func() -> void:
@@ -166,8 +166,8 @@ func _boss_engaged() -> bool:
 	return false
 
 
-func open_menu() -> void:
-	menu.open(App.session.hero)
+func open_menu(page: int = 0) -> void:
+	menu.open(App.session.hero, page)
 
 
 func _update_talk() -> void:
@@ -200,15 +200,11 @@ static var loot_bonus: float = 1.0
 
 func _on_enemy_defeated(enemy: Actor) -> void:
 	var definition := (enemy as Enemy).definition
-	var weapon_id := App.heroes.weapon_drop(App.session.hero, randf(), randf(), definition.weapon_drop * loot_bonus)
-	if not weapon_id.is_empty():
+	var item := App.heroes.roll_loot(App.session.hero, definition, loot_bonus)
+	if item != null:
 		var away := enemy.global_position - player.global_position
 		away.y = 0.0
-		var land := enemy.global_position + (away.normalized() if away.length() > 0.1 else Vector3.FORWARD) * 0.9
-		if level.terrain != null:
-			land = level.terrain.on_ground(land)
-		var drop := WeaponDrop.spawn(level, enemy.global_position + Vector3.UP * 0.6, land, weapon_id, CameraRig.PITCH)
-		drop.picked.connect(_on_weapon_picked)
+		drop_item(item, enemy.global_position, away)
 	var gained := App.heroes.grant_experience(App.session.hero, definition.experience)
 	if gained > 0:
 		player.reload_moveset()
@@ -218,12 +214,22 @@ func _on_enemy_defeated(enemy: Actor) -> void:
 		Sfx.play_ui("level_up")
 
 
-func _on_weapon_picked(weapon_id: String) -> void:
-	var weapon := App.catalog.get_weapon(weapon_id)
-	var held := App.session.hero.weapon_id == weapon_id
+func drop_item(item: Item, origin: Vector3, away: Vector3) -> LootDrop:
+	var land := origin + (away.normalized() if away.length() > 0.1 else Vector3.FORWARD) * 0.9
+	if level.terrain != null:
+		land = level.terrain.on_ground(land)
+	var drop := LootDrop.spawn(level, origin + Vector3.UP * 0.6, land, item, CameraRig.PITCH)
+	drop.picked.connect(_on_item_picked)
+	return drop
+
+
+func _on_item_picked(item: Item, equipped: bool) -> void:
+	var tier := App.heroes.tier_of(item)
 	if CombatDirector.log_hits:
-		print("[butin] %s %s" % [weapon_id, "en main" if held else "ramassée"])
-	hud.toast("%s %s" % [weapon.name, "en main" if held else "ramassée"], Color(0.95, 0.85, 0.6))
+		print("[butin] %s (%s, niv %d) %s" % [item.name, tier.id, item.level, "en main" if equipped else "ramassée"])
+	hud.loot(item, tier, equipped)
+	if equipped:
+		hud.refresh_skills()
 
 
 func _on_player_defeated() -> void:

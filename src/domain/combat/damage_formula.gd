@@ -33,7 +33,13 @@ static func compute(
 
 	var guard := defender.stats.resistance if DamageType.is_element(attack.damage_type) else defender.stats.defense
 	raw *= DEFENSE_CURVE / (DEFENSE_CURVE + guard)
-	result.weakness = defender.shield != null and defender.shield.is_weak_to(attack.damage_type)
+	result.struck_type = attack.damage_type
+	if defender.shield != null and not defender.shield.is_weak_to(attack.damage_type):
+		for extra in mods.extra_types:
+			if defender.shield.is_weak_to(extra):
+				result.struck_type = extra
+				break
+	result.weakness = defender.shield != null and defender.shield.is_weak_to(result.struck_type)
 	result.target_was_broken = defender.is_broken()
 	if result.weakness:
 		raw *= WEAKNESS_BONUS

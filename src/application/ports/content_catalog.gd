@@ -7,6 +7,7 @@ extends RefCounted
 @abstract func get_job(id: String) -> JobDefinition
 @abstract func get_attack(id: String) -> AttackSpec
 @abstract func get_sphere_grid() -> SphereGrid
+@abstract func get_loot_table() -> LootTable
 @abstract func get_enemy(id: String) -> EnemyDefinition
 @abstract func list_weapons() -> Array[WeaponDefinition]
 @abstract func get_weapon(id: String) -> WeaponDefinition

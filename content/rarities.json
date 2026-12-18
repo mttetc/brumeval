@@ -1,0 +1,11 @@
+{
+	"level_scale": 0.08,
+	"tiers": [
+		{ "id": "common", "name": "Commun", "color": "#d8d6cf", "weight": 62, "affixes": 0, "power": 1.0, "element_chance": 0.0, "beam": 0.0 },
+		{ "id": "uncommon", "name": "Peu commun", "color": "#72d66a", "weight": 25, "affixes": 1, "power": 1.12, "element_chance": 0.12, "beam": 0.0 },
+		{ "id": "rare", "name": "Rare", "color": "#4fa0ff", "weight": 9.5, "affixes": 2, "power": 1.26, "element_chance": 0.3, "beam": 0.55 },
+		{ "id": "epic", "name": "Épique", "color": "#b25cff", "weight": 3.0, "affixes": 3, "power": 1.45, "element_chance": 0.65, "beam": 0.85 },
+		{ "id": "legendary", "name": "Légendaire", "color": "#ffa030", "weight": 0.5, "affixes": 4, "power": 1.7, "element_chance": 1.0, "beam": 1.1 },
+		{ "id": "mythic", "name": "Mythique", "color": "#ff3a36", "weight": 0.12, "affixes": 5, "power": 2.0, "element_chance": 1.0, "beam": 1.35 }
+	]
+}

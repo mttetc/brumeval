@@ -18,6 +18,7 @@ Statut : démo jouable 0.1.0. Un village, une forêt, deux intérieurs, quatre c
   passent la soirée à l'auberge.
 - **Jour, nuit et météo** : une minute de jeu par seconde, lampadaires et fenêtres allumés le
   soir, pluie certains après-midi, feuilles en forêt, lucioles la nuit.
+- **Butin** à six raretés (jusqu'au rouge Mythique), affixes, armes enchantées, faisceau de couleur au sol, sac et comparaison.
 - **Sphérier** commun à toutes les classes (472 sphères, clés de voûte, chemin le plus court), montée de niveau, sauvegarde.
 - **Musique** originale, **bruitages** montés à partir de vraies prises de son libres.
 

@@ -11,6 +11,7 @@ var attacks: Array[String] = []
 var experience: int = 10
 var weapon_drop: float = 0.1
 var boss: bool = false
+var loot_luck: float = 1.0
 var presentation: Dictionary = {}
 
 
@@ -26,6 +27,7 @@ static func from_dict(data: Dictionary) -> EnemyDefinition:
 	enemy.experience = int(data.get("experience", 10))
 	enemy.weapon_drop = float(data.get("weapon_drop", 0.1))
 	enemy.boss = bool(data.get("boss", false))
+	enemy.loot_luck = float(data.get("loot_luck", 1.0))
 	enemy.presentation = data.get("presentation", {})
 	return enemy
 

@@ -21,6 +21,17 @@ static func grant(hero: Hero, amount: int, points_per_level: int) -> int:
 
 static func stats_for(hero: Hero, job: JobDefinition, grid: SphereGrid) -> Stats:
 	var stats := job.base_stats.plus(job.growth.times(hero.level - 1))
-	if grid == null:
-		return stats
-	return grid.passives_for(hero).scale_stats(stats.plus(grid.bonus_for(hero)))
+	if grid != null:
+		stats = stats.plus(grid.bonus_for(hero))
+	var held := hero.equipped_item()
+	if held != null:
+		stats = stats.plus(held.stat_bonus())
+	return passives_for(hero, grid).scale_stats(stats)
+
+
+static func passives_for(hero: Hero, grid: SphereGrid) -> Passives:
+	var passives := grid.passives_for(hero) if grid != null else Passives.new()
+	var held := hero.equipped_item()
+	if held != null:
+		passives.add(held.mods)
+	return passives

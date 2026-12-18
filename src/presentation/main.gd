@@ -23,7 +23,7 @@ func _ready() -> void:
 		"pause":
 			_start_dev_game()
 			await get_tree().create_timer(2.0).timeout
-			(_screen as GameWorld).open_menu()
+			(_screen as GameWorld).open_menu(int(_args.get("page", "0")))
 		_:
 			if _args.has("play") or _args.has("map") or _args.has("at"):
 				_start_dev_game()
@@ -92,10 +92,12 @@ func _start_dev_game() -> void:
 	look.skin_tone = 1
 	look.outfit_color = -1
 	App.session.hero = App.heroes.create("Aldric", String(_args.get("job", "lame")), look).value
-	if _args.has("weapon"):
-		App.session.hero.weapon_id = String(_args["weapon"])
 	if _args.has("level"):
 		App.heroes.grant_experience(App.session.hero, App.heroes.experience_for(int(_args["level"])))
+	if _args.has("weapon"):
+		var held := _dev_item(String(_args["weapon"]))
+		App.heroes.pick_up(App.session.hero, held)
+		App.heroes.equip(App.session.hero, held.uid)
 	if _args.has("grid"):
 		for node_id in String(_args["grid"]).split(","):
 			App.heroes.allocate(App.session.hero, node_id)
@@ -109,6 +111,11 @@ func _start_dev_game() -> void:
 		world.player.global_position = spot + Vector3.UP * 0.1
 		world.rig.snap()
 	CombatDirector.log_hits = _args.has("log-hits")
+	if _args.has("drop"):
+		var specs := String(_args["drop"]).split(",")
+		for i in specs.size():
+			var angle := TAU * float(i) / float(specs.size()) + 0.6
+			world.drop_item(_dev_item(specs[i]), world.player.global_position + Vector3(cos(angle), 0.0, sin(angle)) * float(_args.get("drop-radius", "2.2")), Vector3(cos(angle), 0.0, sin(angle)))
 	if _args.has("loot"):
 		GameWorld.loot_bonus = 100.0
 	if _args.has("bot"):
@@ -146,3 +153,10 @@ func _capture(path: String, delay: float) -> void:
 		if i < count - 1:
 			await get_tree().create_timer(float(_args.get("capture-every", "0.5")), true, false, true).timeout
 	get_tree().quit()
+
+
+func _dev_item(spec: String) -> Item:
+	var parts := spec.split(":")
+	var rarity := parts[1] if parts.size() > 1 else "common"
+	var element := parts[2] if parts.size() > 2 else ""
+	return App.heroes.make_item(App.session.hero, parts[0], rarity, element, App.session.hero.level)

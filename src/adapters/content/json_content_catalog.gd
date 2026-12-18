@@ -5,6 +5,7 @@ var _jobs: Dictionary[String, JobDefinition] = {}
 var _job_order: Array[String] = []
 var _attacks: Dictionary[String, AttackSpec] = {}
 var _grid: SphereGrid
+var _loot: LootTable
 var _enemies: Dictionary[String, EnemyDefinition] = {}
 var _weapons: Dictionary[String, WeaponDefinition] = {}
 var _weapon_order: Array[String] = []
@@ -49,6 +50,7 @@ func _init(root: String = "res://content") -> void:
 	for data: Dictionary in _read(root.path_join("npcs.json")):
 		_npcs[data["id"]] = data
 	_grid = SphereGrid.from_dict(_read(root.path_join("grid.json")))
+	_loot = LootTable.from_dict(_read(root.path_join("rarities.json")), _read(root.path_join("affixes.json")))
 	_appearance = _read(root.path_join("appearance.json"))
 	_palettes = _read(root.path_join("palettes.json"))
 
@@ -70,6 +72,10 @@ func get_attack(id: String) -> AttackSpec:
 
 func get_sphere_grid() -> SphereGrid:
 	return _grid
+
+
+func get_loot_table() -> LootTable:
+	return _loot
 
 
 func get_enemy(id: String) -> EnemyDefinition:
@@ -166,6 +172,16 @@ func validate() -> Array[String]:
 			problems.append("%s : famille d'arme inconnue %s" % [weapon.id, weapon.family])
 		if get_palette("weapons", weapon.id).is_empty():
 			problems.append("%s : palette d'arme absente (tools/spritegen/build.py weapons)" % weapon.id)
+		for key: String in weapon.implicit:
+			if key not in Stats.KEYS:
+				problems.append("%s : stat implicite inconnue %s" % [weapon.id, key])
+	for affix: Dictionary in _loot.affixes:
+		for key: String in affix.get("stats", {}):
+			if key not in Stats.KEYS:
+				problems.append("affixe %s : stat inconnue %s" % [affix["id"], key])
+	for entry: Dictionary in _loot.elements:
+		if not DamageType.is_element(entry["id"]):
+			problems.append("enchantement %s : élément inconnu" % entry["id"])
 	for attack: AttackSpec in _attacks.values():
 		var projectile := String(attack.presentation.get("projectile", ""))
 		if not projectile.is_empty() and not _projectiles.has(projectile):

@@ -2,10 +2,14 @@ class_name HeroService
 extends RefCounted
 
 var _catalog: ContentCatalog
+var _random: RandomNumberGenerator
 
 
-func _init(catalog: ContentCatalog) -> void:
+func _init(catalog: ContentCatalog, random: RandomNumberGenerator = null) -> void:
 	_catalog = catalog
+	_random = random if random != null else RandomNumberGenerator.new()
+	if random == null:
+		_random.randomize()
 
 
 func create(hero_name: String, job_id: String, appearance: Appearance) -> Result:
@@ -18,6 +22,7 @@ func create(hero_name: String, job_id: String, appearance: Appearance) -> Result
 	hero.name = hero_name.strip_edges()
 	hero.job_id = job_id
 	hero.appearance = appearance
+	_give_starter(hero)
 	return Result.ok(hero)
 
 
@@ -26,7 +31,7 @@ func stats_of(hero: Hero) -> Stats:
 
 
 func passives_of(hero: Hero) -> Passives:
-	return _catalog.get_sphere_grid().passives_for(hero)
+	return Leveling.passives_for(hero, _catalog.get_sphere_grid())
 
 
 func moveset_of(hero: Hero) -> Dictionary:
@@ -41,6 +46,23 @@ func moveset_of(hero: Hero) -> Dictionary:
 func prepare(hero: Hero) -> void:
 	if hero.grid_points < 0:
 		hero.grid_points = (hero.level - 1) * _catalog.get_sphere_grid().points_per_level
+	var legacy_held := hero.legacy_weapons[0] if not hero.legacy_weapons.is_empty() else ""
+	for weapon_id in hero.legacy_weapons:
+		var weapon := _catalog.get_weapon(weapon_id)
+		if weapon != null:
+			var item := make_item(hero, weapon_id, "common", "", 1)
+			hero.items.append(item)
+			if weapon_id == legacy_held and _catalog.get_job(hero.job_id).can_wield(weapon):
+				hero.equipped = item.uid
+	hero.legacy_weapons.clear()
+	if hero.items.is_empty():
+		_give_starter(hero)
+
+
+func _give_starter(hero: Hero) -> void:
+	var item := make_item(hero, _catalog.get_job(hero.job_id).starting_weapon, "common", "", 1)
+	hero.items.append(item)
+	hero.equipped = item.uid
 
 
 func to_combatant(hero: Hero) -> Combatant:
@@ -72,47 +94,50 @@ func family_of(hero: Hero) -> WeaponFamily:
 	return _catalog.get_weapon_family(weapon.family) if weapon != null else null
 
 
-func weapons_of(hero: Hero) -> Array[String]:
-	var owned: Array[String] = [_catalog.get_job(hero.job_id).starting_weapon]
-	for id in hero.found_weapons:
-		if id not in owned:
-			owned.append(id)
-	return owned
+func make_item(hero: Hero, weapon_id: String, rarity: String, element: String, level: int) -> Item:
+	var table := _catalog.get_loot_table()
+	return table.make(hero.next_uid(), _catalog.get_weapon(weapon_id), table.tier(rarity), level, _random, element)
 
 
-func weapon_drop(hero: Hero, roll: float, pick: float, chance: float) -> String:
-	if roll >= chance:
-		return ""
+func roll_loot(hero: Hero, enemy: EnemyDefinition, bonus: float = 1.0) -> Item:
+	if _random.randf() >= enemy.weapon_drop * bonus:
+		return null
 	var job := _catalog.get_job(hero.job_id)
-	var owned := weapons_of(hero)
 	var candidates: Array[String] = []
 	for weapon in _catalog.list_weapons():
-		if job.can_wield(weapon) and weapon.id not in owned:
+		if job.can_wield(weapon):
 			candidates.append(weapon.id)
 	if candidates.is_empty():
-		return ""
-	return candidates[mini(int(pick * candidates.size()), candidates.size() - 1)]
+		return null
+	var table := _catalog.get_loot_table()
+	var chosen := table.pick_tier(enemy.loot_luck, _random.randf())
+	var weapon_id := candidates[_random.randi_range(0, candidates.size() - 1)]
+	return table.make(hero.next_uid(), _catalog.get_weapon(weapon_id), chosen, maxi(enemy.level, hero.level), _random)
 
 
-func pick_up_weapon(hero: Hero, weapon_id: String) -> Result:
-	var weapon := _catalog.get_weapon(weapon_id)
-	if weapon == null:
+func pick_up(hero: Hero, item: Item) -> Result:
+	if _catalog.get_weapon(item.base) == null:
 		return Result.fail("weapon_unknown")
-	if weapon_id not in weapons_of(hero):
-		hero.found_weapons.append(weapon_id)
-	if not _catalog.get_job(hero.job_id).can_wield(weapon):
-		return Result.ok(false)
-	hero.weapon_id = weapon_id
-	return Result.ok(true)
+	hero.items.append(item)
+	var wieldable := _catalog.get_job(hero.job_id).can_wield(_catalog.get_weapon(item.base))
+	if wieldable and _catalog.get_loot_table().better(item, hero.equipped_item()):
+		hero.equipped = item.uid
+		return Result.ok(true)
+	return Result.ok(false)
 
 
-func equip_weapon(hero: Hero, weapon_id: String) -> Result:
-	if weapon_id not in weapons_of(hero):
-		return Result.fail("weapon_not_owned")
-	if not _catalog.get_job(hero.job_id).can_wield(_catalog.get_weapon(weapon_id)):
+func equip(hero: Hero, uid: String) -> Result:
+	var item := hero.item(uid)
+	if item == null:
+		return Result.fail("item_not_owned")
+	if not _catalog.get_job(hero.job_id).can_wield(_catalog.get_weapon(item.base)):
 		return Result.fail("weapon_wrong_family")
-	hero.weapon_id = weapon_id
-	return Result.ok(weapon_id)
+	hero.equipped = uid
+	return Result.ok(uid)
+
+
+func tier_of(item: Item) -> LootTable.Tier:
+	return _catalog.get_loot_table().tier(item.rarity)
 
 
 func hotbar_of(hero: Hero, size: int) -> Array[String]:

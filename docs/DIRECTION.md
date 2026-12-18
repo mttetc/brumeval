@@ -533,6 +533,27 @@ La barre de compétences en bas de l'écran montre ces sept gestes avec leurs ic
 Le sphérier reste libre : un guerrier peut devenir guerrier de feu, de glace ou de poison.
 Les affinités élémentaires ne sont réservées à aucune classe.
 
+### Butin et raretés (demande du 18 décembre 2026)
+
+- Six raretés, chacune avec sa couleur : Commun (gris), Peu commun (vert), Rare (bleu),
+  Épique (violet), Légendaire (orange), Mythique (rouge, au-dessus de Légendaire).
+- Chaque arme est un objet unique : une base (épée longue, sabre…) avec ses stats implicites,
+  renforcées par la rareté et le niveau de l'objet, plus des affixes tirés au sort (un par
+  rareté au-dessus de Commun) et parfois un enchantement élémentaire. Une arme enchantée porte
+  le nom de son élément (« Épée longue de feu ») ; ses attaques d'arme touchent aussi les
+  faiblesses à cet élément et profitent de ses bonus.
+- Au sol : l'arme elle-même, avec son nom au-dessus. Dès Rare, un faisceau fin de la couleur
+  de la rareté monte vers le ciel, avec un halo au sol et des éclats qui filent vers le haut ;
+  plus la rareté est haute, plus il est intense. Une arme enchantée brûle, gèle ou crépite au sol.
+- En marchant dessus on la ramasse. Elle passe en main seulement si elle est plus rare (ou de
+  même rareté et de plus haut niveau) et que la classe la manie. Une notification à droite montre
+  l'icône de l'arme (son vrai sprite), son nom coloré, sa rareté et ce qui s'est passé.
+- Le sac (menu Équipement) liste tout, trié par rareté, avec une fiche qui compare chaque objet
+  à l'arme en main.
+- Données : `content/rarities.json` (raretés, poids, puissance, faisceau),
+  `content/affixes.json` (affixes et enchantements), `implicit` dans `content/weapons.json`.
+  Les monstres ont une chance de butin et une chance (`loot_luck`) qui pousse vers les raretés hautes.
+
 ### Sphérier (demande du 18 décembre 2026)
 
 Les arbres de talents par classe sont remplacés par un sphérier unique, dans l'esprit de celui

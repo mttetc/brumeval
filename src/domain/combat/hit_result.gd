@@ -11,3 +11,4 @@ var killed: bool = false
 var boost_pips: int = 0
 var absorbed: float = 0.0
 var executed: bool = false
+var struck_type: String = ""

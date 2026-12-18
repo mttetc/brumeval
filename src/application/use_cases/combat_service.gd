@@ -27,7 +27,7 @@ func resolve(
 		return result
 	if defender.shield != null:
 		var hits := attack.shield_hits + BoostGauge.extra_shield_hits(boost_pips) + mods.extra_shield_hits
-		result.just_broke = defender.shield.strike(attack.damage_type, hits)
+		result.just_broke = defender.shield.strike(result.struck_type, hits)
 	result.absorbed = minf(result.amount, maxf(mods.absorb, 0.0))
 	defender.take_damage(result.amount - result.absorbed)
 	result.killed = not defender.is_alive()

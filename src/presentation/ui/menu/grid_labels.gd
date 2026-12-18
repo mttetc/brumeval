@@ -25,6 +25,12 @@ static func line(key: String, value: float) -> String:
 	return "%s %s" % [entry["name"], text]
 
 
+static func amount(key: String, value: float) -> String:
+	var entry := spec(key)
+	var number := String.num(absf(value) * float(entry.get("scale", 1.0)), 1).trim_suffix(".0").replace(".", ",")
+	return number + (" %" if String(entry["format"]).contains("%%") else "")
+
+
 static func color(key: String) -> Color:
 	return Color.html(String(spec(key).get("color", "#ffffff")))
 
