@@ -1,18 +1,19 @@
 {
 	"frame": [
-		56,
-		72
+		84,
+		108
 	],
 	"origin": [
-		28,
-		66
+		42.0,
+		99.0
 	],
+	"pixels_per_meter": 48.0,
 	"directions": 8,
 	"anims": {
 		"idle": {
 			"row": 0,
 			"frames": 4,
-			"fps": 5,
+			"fps": 6,
 			"loop": true
 		},
 		"move": {

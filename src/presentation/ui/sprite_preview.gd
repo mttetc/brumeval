@@ -7,6 +7,8 @@ var anim: String = "idle"
 var direction: int = 0
 var turn_every: float = 0.0
 var crop := Rect2()
+
+var _crop_pixels := Rect2()
 var _layout: Dictionary
 var _weapon_layout: Dictionary = {}
 var _time: float = 0.0
@@ -31,8 +33,10 @@ func show_sprite(sheet_path: String, palette: Texture2D, weapon_path: String = "
 	(material as ShaderMaterial).set_shader_parameter("sheet", sheet)
 	(material as ShaderMaterial).set_shader_parameter("palette", palette)
 	var frame := Vector2(_layout["frame"][0], _layout["frame"][1])
+	var density := float(_layout.get("pixels_per_meter", PixelSprite.PIXELS_PER_METER)) / PixelSprite.PIXELS_PER_METER
+	_crop_pixels = Rect2((crop.position * density).round(), (crop.size * density).round())
 	texture = PlaceholderTexture2D.new()
-	(texture as PlaceholderTexture2D).size = crop.size if crop.has_area() else frame
+	(texture as PlaceholderTexture2D).size = _crop_pixels.size if _crop_pixels.has_area() else frame
 	_apply()
 
 
@@ -55,13 +59,13 @@ func _apply() -> void:
 	var size := Vector2(_layout["frame"][0], _layout["frame"][1])
 	var row := int(info["row"]) + direction
 	var rect := Rect2(Vector2(frame_index * size.x, row * size.y), size)
-	if crop.has_area():
-		rect = Rect2(rect.position + crop.position, crop.size)
+	if _crop_pixels.has_area():
+		rect = Rect2(rect.position + _crop_pixels.position, _crop_pixels.size)
 	(material as ShaderMaterial).set_shader_parameter("frame_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
 	var held: Dictionary = _weapon_layout.get("anims", {}).get(anim, {})
 	(material as ShaderMaterial).set_shader_parameter("has_weapon", not held.is_empty())
 	if not held.is_empty():
 		var weapon_rect := Rect2(Vector2(mini(frame_index, int(held["frames"]) - 1) * size.x, (int(held["row"]) + direction) * size.y), size)
-		if crop.has_area():
-			weapon_rect = Rect2(weapon_rect.position + crop.position, crop.size)
+		if _crop_pixels.has_area():
+			weapon_rect = Rect2(weapon_rect.position + _crop_pixels.position, _crop_pixels.size)
 		(material as ShaderMaterial).set_shader_parameter("weapon_rect", Vector4(weapon_rect.position.x, weapon_rect.position.y, weapon_rect.size.x, weapon_rect.size.y))

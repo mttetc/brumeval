@@ -6,6 +6,10 @@ TONES = 6
 SHADOW_HUE = 285.0
 LIGHT_HUE = 85.0
 
+LINE_DEPTH = 0.26
+LINE_FLOOR = 0.1
+LINE_CEIL = 0.22
+
 TONE_RULES = [
     (-0.36, 1.00, -30.0),
     (-0.20, 1.06, -18.0),
@@ -87,7 +91,7 @@ def ramp(base_hex: str, contrast: float = 1.0) -> list[str]:
         tl = min(0.97, max(0.10, L + dl * contrast))
         tc = C * cf
         if dl < -0.3:
-            tl = max(0.12, min(tl, L * 0.42))
+            tl = min(max(L * LINE_DEPTH, LINE_FLOOR), LINE_CEIL)
         while tc > 0.0 and not _in_gamut(tl, tc, th):
             tc -= 0.004
         tones.append(rgb_to_hex(oklch_to_rgb(tl, max(tc, 0.0), th)))

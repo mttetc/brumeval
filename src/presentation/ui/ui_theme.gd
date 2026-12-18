@@ -7,21 +7,41 @@ const INK := Color(0.055, 0.05, 0.085, 0.92)
 const TEXT := Color(0.95, 0.93, 0.88)
 const MUTED := Color(0.62, 0.6, 0.66)
 
+const FONTS := {
+	"title": {"path": "res://assets/fonts/Cinzel.ttf", "space": 0},
+	"body": {"path": "res://assets/fonts/AlegreyaSans-Medium.ttf", "space": 4},
+	"bold": {"path": "res://assets/fonts/AlegreyaSans-Bold.ttf", "space": 4},
+}
+
+const FRAMES := "res://assets/ui/frames.json"
+
 static var _theme: Theme
+static var _frames: Dictionary = {}
+static var _fonts: Dictionary = {}
+
+
+static func font(role: String = "body") -> Font:
+	if not _fonts.has(role):
+		var spec: Dictionary = FONTS[role]
+		var variation := FontVariation.new()
+		variation.base_font = load(spec["path"])
+		variation.spacing_space = int(spec["space"])
+		_fonts[role] = variation
+	return _fonts[role]
 
 
 static func title_font() -> Font:
-	return load("res://assets/fonts/Cinzel.ttf")
+	return font("title")
 
 
 static func get_theme() -> Theme:
 	if _theme != null:
 		return _theme
 	var theme := Theme.new()
-	theme.default_font = Fx.font()
+	theme.default_font = font("body")
 	theme.default_font_size = 28
-	theme.set_stylebox("panel", "Panel", frame(INK))
-	theme.set_stylebox("panel", "PanelContainer", frame(INK))
+	theme.set_stylebox("panel", "Panel", ornate("panel", 10.0))
+	theme.set_stylebox("panel", "PanelContainer", ornate("panel", 10.0))
 	theme.set_color("font_color", "Label", TEXT)
 	theme.set_color("font_outline_color", "Label", Color(0.03, 0.02, 0.05))
 	theme.set_constant("outline_size", "Label", 4)
@@ -44,10 +64,24 @@ static func get_theme() -> Theme:
 	theme.set_stylebox("focus", "LineEdit", button(Color(0.04, 0.035, 0.06, 0.95), GOLD, 3))
 	theme.set_color("font_color", "LineEdit", TEXT)
 	theme.set_color("caret_color", "LineEdit", GOLD)
-	theme.set_stylebox("panel", "TooltipPanel", frame(Color(0.05, 0.045, 0.08, 0.97)))
+	theme.set_stylebox("panel", "TooltipPanel", ornate("plate", 6.0))
 	theme.set_color("font_color", "TooltipLabel", TEXT)
 	_theme = theme
 	return theme
+
+
+static func ornate(kind: String, padding: float = 0.0) -> StyleBoxTexture:
+	if _frames.is_empty():
+		_frames = JSON.parse_string(FileAccess.get_file_as_string(FRAMES))
+	var margin := float(_frames[kind]["margin"])
+	var style := StyleBoxTexture.new()
+	style.texture = load("res://assets/ui/%s.png" % kind)
+	style.texture_margin_left = margin
+	style.texture_margin_right = margin
+	style.texture_margin_top = margin
+	style.texture_margin_bottom = margin
+	style.set_content_margin_all(margin + padding)
+	return style
 
 
 static func frame(background: Color) -> StyleBoxFlat:

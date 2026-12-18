@@ -3,10 +3,9 @@ extends CanvasLayer
 
 const GOLD := Color(0.95, 0.8, 0.45)
 const INK := Color(0.07, 0.06, 0.1, 0.82)
-const TYPE_ICONS := {
-	"sword": "Épée", "spear": "Lance", "dagger": "Dague", "axe": "Hache", "bow": "Arc", "staff": "Bâton",
-	"fire": "Feu", "ice": "Glace", "wind": "Vent", "lightning": "Foudre", "light": "Lumière", "dark": "Ténèbres",
-}
+const TYPE_ICONS := "res://assets/ui/types/%s.png"
+const ICON_SIZE := 28.0
+const BOSS_WIDTH := 820.0
 
 var player: Player
 var camera: Camera3D
@@ -17,7 +16,7 @@ var _clock: Label
 var _boss: Control
 var _boss_bar: Gauge
 var _boss_name: Label
-var _boss_shield: Label
+var _boss_shield: HBoxContainer
 var _plates: Dictionary[int, Control] = {}
 var _toast: Label
 var _prompt: Label
@@ -48,25 +47,29 @@ func _ready() -> void:
 	_clock.offset_top = 30
 	root.add_child(_clock)
 
-	_boss = _panel(Vector2.ZERO, Vector2(820, 64))
+	_boss = _panel(Vector2.ZERO, Vector2(BOSS_WIDTH, 84))
 	_boss.anchor_left = 0.5
 	_boss.anchor_right = 0.5
-	_boss.offset_left = -410
-	_boss.offset_right = 410
-	_boss.offset_top = 28
-	_boss.offset_bottom = 92
+	_boss.offset_left = -BOSS_WIDTH * 0.5
+	_boss.offset_right = BOSS_WIDTH * 0.5
+	_boss.offset_top = 24
+	_boss.offset_bottom = 108
 	_boss.visible = false
 	root.add_child(_boss)
 	_boss_name = _label("", 24, GOLD)
-	_boss_name.position = Vector2(16, 4)
+	_boss_name.position = Vector2(20, 10)
 	_boss.add_child(_boss_name)
-	_boss_shield = _label("", 22, Color(0.75, 0.88, 1.0))
-	_boss_shield.position = Vector2(600, 4)
+	_boss_shield = HBoxContainer.new()
+	_boss_shield.add_theme_constant_override("separation", 2)
+	_boss_shield.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boss_shield.alignment = BoxContainer.ALIGNMENT_END
+	_boss_shield.size = Vector2(360, ICON_SIZE)
+	_boss_shield.position = Vector2(BOSS_WIDTH - 20 - 360, 12)
 	_boss.add_child(_boss_shield)
 	_boss_bar = Gauge.new(Color(0.84, 0.28, 0.24), 18.0)
 	_boss_bar.set_look(0.6, 0.14, 10)
-	_boss_bar.position = Vector2(16, 36)
-	_boss_bar.size = Vector2(788, 18)
+	_boss_bar.position = Vector2(20, 50)
+	_boss_bar.size = Vector2(BOSS_WIDTH - 40, 18)
 	_boss.add_child(_boss_bar)
 
 	_toast = _label("", 34, GOLD)
@@ -120,7 +123,7 @@ func toast(text: String, color: Color = GOLD) -> void:
 
 func banner(text: String) -> void:
 	var label := _label(text, 52, Color(0.98, 0.9, 0.7))
-	label.add_theme_font_override("font", load("res://assets/fonts/Cinzel.ttf"))
+	label.add_theme_font_override("font", UiTheme.font("title"))
 	label.add_theme_constant_override("outline_size", 10)
 	label.anchor_left = 0.5
 	label.anchor_right = 0.5
@@ -155,6 +158,9 @@ func _update_plates() -> void:
 		var enemy := node as Enemy
 		if enemy.definition.boss and enemy.engaged and not enemy.dead:
 			boss = enemy
+			if _plates.has(enemy.get_instance_id()):
+				_plates[enemy.get_instance_id()].queue_free()
+				_plates.erase(enemy.get_instance_id())
 			continue
 		var id := enemy.get_instance_id()
 		if not _plates.has(id):
@@ -177,7 +183,7 @@ func _update_plates() -> void:
 	if boss != null:
 		_boss_name.text = boss.definition.name
 		_boss_bar.set_ratio(boss.combatant.hp / maxf(boss.combatant.stats.max_hp, 1.0))
-		_boss_shield.text = _shield_text(boss.combatant.shield)
+		_fill_shield(_boss_shield, boss.combatant.shield)
 
 
 func _make_plate() -> Control:
@@ -189,25 +195,53 @@ func _make_plate() -> Control:
 	bar.size = Vector2(140, 10)
 	bar.name = "Bar"
 	plate.add_child(bar)
-	var shield := _label("", 18, Color(0.8, 0.9, 1.0))
-	shield.name = "Shield"
-	shield.position = Vector2(0, -2)
-	plate.add_child(shield)
+	var row := HBoxContainer.new()
+	row.name = "Shield"
+	row.position = Vector2(0, -8)
+	row.add_theme_constant_override("separation", 2)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(row)
 	return plate
 
 
 func _fill_plate(plate: Control, enemy: Enemy) -> void:
 	(plate.get_node("Bar") as Gauge).set_ratio(enemy.combatant.hp / maxf(enemy.combatant.stats.max_hp, 1.0))
-	(plate.get_node("Shield") as Label).text = _shield_text(enemy.combatant.shield)
+	_fill_shield(plate.get_node("Shield") as HBoxContainer, enemy.combatant.shield)
 
 
-func _shield_text(shield: BreakShield) -> String:
-	if shield.is_broken():
-		return "BRISÉ"
-	var parts: Array[String] = []
-	for weakness in shield.weaknesses:
-		parts.append(TYPE_ICONS[weakness] if weakness in shield.revealed else "?")
-	return "Bouclier %d   %s" % [shield.points, " ".join(parts)]
+func _fill_shield(row: HBoxContainer, shield: BreakShield) -> void:
+	var wanted: Array[String] = ["shield"]
+	if not shield.is_broken():
+		for weakness in shield.weaknesses:
+			wanted.append(weakness if weakness in shield.revealed else "unknown")
+	var key := "%s|%d|%s" % [",".join(wanted), shield.points, shield.is_broken()]
+	if row.get_meta("key", "") == key:
+		return
+	row.set_meta("key", key)
+	for child in row.get_children():
+		child.queue_free()
+	for id in wanted:
+		var icon := TextureRect.new()
+		icon.texture = _type_icon(id)
+		icon.custom_minimum_size = Vector2.ONE * ICON_SIZE
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(icon)
+		if id == "shield":
+			var points := _label("✕" if shield.is_broken() else str(shield.points), 20, Color(0.1, 0.12, 0.2))
+			points.add_theme_color_override("font_outline_color", Color(0.9, 0.94, 1.0))
+			points.add_theme_constant_override("outline_size", 3)
+			points.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			points.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			points.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			points.offset_top = -3
+			icon.add_child(points)
+
+
+func _type_icon(id: String) -> Texture2D:
+	var path := TYPE_ICONS % id
+	return load(path) if ResourceLoader.exists(path) else load(TYPE_ICONS % "unknown")
 
 
 func _panel(at: Vector2, size: Vector2) -> Panel:
@@ -215,14 +249,7 @@ func _panel(at: Vector2, size: Vector2) -> Panel:
 	panel.position = at
 	panel.size = size
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style := StyleBoxFlat.new()
-	style.bg_color = INK
-	style.border_color = Color(GOLD, 0.7)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
-	style.shadow_color = Color(0, 0, 0, 0.35)
-	style.shadow_size = 4
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", UiTheme.ornate("plate"))
 	return panel
 
 

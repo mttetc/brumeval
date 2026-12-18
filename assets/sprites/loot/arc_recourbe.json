@@ -1,12 +1,13 @@
 {
 	"frame": [
-		64,
-		72
+		96,
+		108
 	],
 	"origin": [
-		32.0,
-		66.0
+		48.0,
+		99.0
 	],
+	"pixels_per_meter": 48.0,
 	"directions": 8,
 	"anims": {
 		"ground": {

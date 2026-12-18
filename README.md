@@ -100,7 +100,8 @@ Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 - Moteur : [Godot Engine](https://godotengine.org) (MIT).
 - Tests : [GUT](https://github.com/bitwes/Gut) (MIT), dans `addons/gut`.
-- Polices : [Cinzel](https://github.com/NDISCOVER/Cinzel) et
+- Polices : [Cinzel](https://github.com/NDISCOVER/Cinzel),
+  [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) et
   [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), sous licence SIL Open Font License
   (textes dans `assets/fonts`).
 - Sprites, textures, cartes et musiques : générés par les scripts de `tools/`.

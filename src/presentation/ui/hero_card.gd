@@ -25,16 +25,7 @@ var _shown := {}
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var plate := StyleBoxFlat.new()
-	plate.bg_color = Color(0.05, 0.045, 0.08, 0.78)
-	plate.border_color = Color(UiTheme.GOLD_DIM, 0.8)
-	plate.set_border_width_all(2)
-	plate.set_corner_radius_all(3)
-	plate.shadow_color = Color(0, 0, 0, 0.35)
-	plate.shadow_size = 6
-	plate.set_content_margin_all(12)
-	plate.content_margin_right = 16
-	add_theme_stylebox_override("panel", plate)
+	add_theme_stylebox_override("panel", UiTheme.ornate("panel"))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)

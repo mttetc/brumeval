@@ -19,8 +19,27 @@ SHADE_RULES = {
     "white": (0.60, 0.28, -0.20),
 }
 
+SURFACE = {
+    "hair": {"count": 22, "wobble": 2.4, "crease": 0.45, "from": 99.0, "fade": 1.0},
+    "main": {"count": 13, "wobble": 1.6, "crease": 0.55, "from": 16.0, "fade": 8.0},
+    "white": {"count": 13, "wobble": 1.6, "crease": 0.55, "from": 16.0, "fade": 8.0},
+    "cape": {"count": 11, "wobble": 1.8, "crease": 0.5, "from": 99.0, "fade": 1.0},
+    "second": {"count": 10, "wobble": 1.3, "crease": 0.6, "from": 12.0, "fade": 6.0},
+}
+CAST_SHADOW = {"hair": ("skin", 1)}
+LINE_SKIP = {"none", "eye"}
+LINE_EPSILON = 0.35
+
+EYE_SMALL = ((0,), (3,))
+EYE_LARGE = ((0, 0), (5, 3), (2, 2))
+
 LIGHT_VIEW = np.array([-0.55, 0.70, 0.55], dtype=np.float32)
 LIGHT_VIEW /= np.linalg.norm(LIGHT_VIEW)
+
+
+UNITS_PER_METER = 32.0
+DENSITY = 1.5
+CHARACTER_FRAME = (64, 72, 32.0, 66.0)
 
 
 @dataclass
@@ -30,6 +49,19 @@ class Camera:
     feet_x: float = 32.0
     feet_y: float = 66.0
     elevation: float = 22.0
+    density: float = 1.0
+
+    @classmethod
+    def scaled(cls, width, height, feet_x, feet_y, density: float = DENSITY, **kw):
+        return cls(int(round(width * density)), int(round(height * density)), feet_x * density, feet_y * density, density=density, **kw)
+
+    @classmethod
+    def character(cls):
+        return cls.scaled(*CHARACTER_FRAME)
+
+    @property
+    def pixels_per_meter(self) -> float:
+        return UNITS_PER_METER * self.density
 
     def basis(self):
         e = np.radians(self.elevation)
@@ -81,8 +113,8 @@ def render(scene: Scene, facing_deg: float, camera: Camera, eyes=(), shade_overr
     model_to_world = rot_y(facing_deg)
     world_to_model = model_to_world.T
 
-    xs = np.arange(W, dtype=np.float32) + 0.5 - camera.feet_x
-    ys = camera.feet_y - (np.arange(H, dtype=np.float32) + 0.5)
+    xs = (np.arange(W, dtype=np.float32) + 0.5 - camera.feet_x) / camera.density
+    ys = (camera.feet_y - (np.arange(H, dtype=np.float32) + 0.5)) / camera.density
     sx, sy = np.meshgrid(xs, ys)
     origins_world = sx.reshape(-1, 1) * right + sy.reshape(-1, 1) * up + to_cam * 80.0
     origins = origins_world @ world_to_model.T
@@ -104,8 +136,9 @@ def render(scene: Scene, facing_deg: float, camera: Camera, eyes=(), shade_overr
         probe = scene.distance(p + n_model * 1.6)
         lam = lam - np.clip(1.2 - probe, 0.0, 1.2) * 0.55
 
-        tones = np.ones(len(idx), np.int32)
         names = {v: k for k, v in MATERIALS.items()}
+        creased = _surface(p, mat, names)
+        tones = np.ones(len(idx), np.int32)
         rules = dict(SHADE_RULES)
         if shade_overrides:
             rules.update(shade_overrides)
@@ -124,12 +157,15 @@ def render(scene: Scene, facing_deg: float, camera: Camera, eyes=(), shade_overr
                 half /= np.linalg.norm(half)
                 tt = np.where((n_world[sel] @ half) > SHEEN[int(mid)], 4, tt)
             tones[sel] = tt
+        tones = np.where(creased & (tones < 5), np.maximum(tones - 1, 1), tones)
         material[idx] = mat
         tone[idx] = tones
         depth[idx] = t[idx]
 
     frame = Frame(material.reshape(H, W), tone.reshape(H, W), hit.reshape(H, W), depth.reshape(H, W))
+    _cast_shadows(frame)
     _internal_lines(frame)
+    _material_lines(frame)
     _cleanup(frame)
     _stamp_eyes(frame, eyes, model_to_world, camera)
     _outline(frame)
@@ -151,6 +187,46 @@ def _internal_lines(frame: Frame, threshold: float = 3.2):
     line = behind & frame.alpha
     frame.tone[line] = np.minimum(frame.tone[line], 1)
     frame.tone[line & (frame.tone <= 1)] = 0
+
+
+def _surface(p, mat, names):
+    theta = np.arctan2(p[:, 0], p[:, 2])
+    out = np.zeros(len(p), bool)
+    for mid in np.unique(mat):
+        rule = SURFACE.get(names[int(mid)])
+        if rule is None:
+            continue
+        sel = mat == mid
+        y = p[sel, 1]
+        wave = np.sin(theta[sel] * rule["count"] + rule["wobble"] * np.sin(y * 0.45 + theta[sel] * 3.0))
+        reach = np.clip((rule["from"] - y) / rule["fade"], 0.0, 1.0)
+        out[sel] = wave > 1.0 - (1.0 - rule["crease"]) * reach * 2.0
+    return out
+
+
+def _cast_shadows(frame: Frame):
+    for caster, (receiver, depth) in CAST_SHADOW.items():
+        above = frame.material == MATERIALS[caster]
+        shade = np.zeros_like(above)
+        for step in range(1, depth + 1):
+            shifted = np.zeros_like(above)
+            shifted[step:] = above[:-step]
+            shade |= shifted
+        hit = shade & (frame.material == MATERIALS[receiver])
+        frame.tone[hit] = np.clip(frame.tone[hit] - 1, 1, 2)
+
+
+def _material_lines(frame: Frame):
+    skip = {MATERIALS[name] for name in LINE_SKIP}
+    mat, depth = frame.material, frame.depth
+    line = np.zeros_like(frame.alpha)
+    for k, (nm, nd) in enumerate(zip(_neighbors(mat, 0), _neighbors(depth, 1e9))):
+        other = (nm != mat) & ~np.isin(nm, list(skip)) & ~np.isin(mat, list(skip))
+        nearer = nd < depth - LINE_EPSILON
+        tie = (np.abs(nd - depth) <= LINE_EPSILON) & (k in (0, 2))
+        line |= other & (nearer | tie)
+    line &= frame.alpha
+    frame.tone[line] = np.where(frame.tone[line] >= 4, 1, 0)
 
 
 def _cleanup(frame: Frame):
@@ -196,16 +272,21 @@ def _stamp_eyes(frame: Frame, eyes, model_to_world, camera: Camera):
         facing = float(nw @ to_cam)
         if facing < 0.18:
             continue
-        x = int(np.floor(camera.feet_x + pw @ right))
-        y = int(np.floor(camera.feet_y - pw @ up))
-        if not (0 <= x < camera.width and 1 <= y < camera.height - 1):
+        x = int(np.floor(camera.feet_x + (pw @ right) * camera.density))
+        y = int(np.floor(camera.feet_y - (pw @ up) * camera.density))
+        shape = EYE_LARGE if camera.density >= 1.4 else EYE_SMALL
+        rows, cols = len(shape), len(shape[0])
+        if not (1 <= x < camera.width - cols and 1 <= y < camera.height - rows):
             continue
         if frame.material[y, x] != MATERIALS["skin"]:
             continue
-        frame.material[y - 1, x] = eye_id
-        frame.tone[y - 1, x] = 0
-        frame.material[y, x] = eye_id
-        frame.tone[y, x] = 3 if facing > 0.5 else 2
+        mirror = float(pw @ right) > 0.0
+        for r, row in enumerate(shape):
+            for c, tone in enumerate(row):
+                cx = x + (cols - 1 - c if mirror else c) - (cols - 1)
+                cy = y + r - 1
+                frame.material[cy, cx] = eye_id
+                frame.tone[cy, cx] = tone if facing > 0.5 else min(tone, 2)
 
 
 def colorize(frame: Frame, palette: dict[int, np.ndarray]) -> np.ndarray:

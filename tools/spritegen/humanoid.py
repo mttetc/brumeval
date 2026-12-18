@@ -135,7 +135,7 @@ def hair(rig: Rig, style: int) -> list:
     s = rig.s
     hx, hy, hz = rig.build["head"]
     cut_normal = rig.head_rot @ unit(v(0, -0.52, 0.86))
-    cut_offset = float(cut_normal @ rig.head) + 3.6 * s
+    cut_offset = float(cut_normal @ rig.head) + 3.0 * s
     prims = [
         ellipsoid(rig.at_head(v(0, 1.0, -0.6)), (hx + 0.6, hy + 0.5, hz + 0.7), "hair", rot=rig.head_rot,
                   group="hair", blend=1.0, clips=[(cut_normal, cut_offset)]),
@@ -143,11 +143,18 @@ def hair(rig: Rig, style: int) -> list:
     fringe = {0: (-2, -1, 0, 1, 2), 1: (0, 1, 2), 2: (-2, -1, 0, 1, 2), 3: (-2, 0, 2)}[style]
     for k in fringe:
         prims.append(ellipsoid(
-            rig.at_head(v(k * 2.3, 3.5 - abs(k) * 0.5, 6.0 - abs(k) * 0.7)), (1.8, 2.6, 1.3), "hair",
+            rig.at_head(v(k * 2.3, 4.4 - abs(k) * 0.5, 5.8 - abs(k) * 0.7)), (1.8, 2.4, 1.3), "hair",
             rot=rig.head_rot @ rot_x(-18) @ _rot_z(-k * 11), group="hair", blend=1.0))
     for sd in (1.0, -1.0):
         prims.append(ellipsoid(rig.at_head(v(sd * 6.3, -1.2, 2.2)), (1.5, 3.4, 1.8), "hair",
                                rot=rig.head_rot @ _rot_z(sd * 8), group="hair", blend=1.0))
+
+    for k, (angle, height, length, tilt) in enumerate(TUFTS[style]):
+        a = np.radians(angle)
+        base = v(np.sin(a) * (hx + 0.2), height, np.cos(a) * (hz + 0.2))
+        prims.append(ellipsoid(rig.at_head(base), (1.1, length, 1.0), "hair",
+                               rot=rig.head_rot @ rot_y(angle) @ rot_x(tilt) @ _rot_z(8 if k % 2 else -8),
+                               group="hair", blend=0.7))
 
     sway = rig.pose.sway
     if style == 0:
@@ -177,6 +184,15 @@ def hair(rig: Rig, style: int) -> list:
     return prims
 
 
+TUFTS = {
+    0: ((70, -1.6, 2.4, 26), (110, -1.0, 2.2, 34), (150, -0.4, 2.4, 30), (210, -0.4, 2.4, 30), (250, -1.0, 2.2, 34),
+        (290, -1.6, 2.4, 26)),
+    1: ((75, -2.0, 2.6, 22), (285, -2.0, 2.6, 22), (130, -0.2, 2.2, 32), (230, -0.2, 2.2, 32)),
+    2: ((80, -2.2, 2.6, 20), (280, -2.2, 2.6, 20), (120, 0.2, 2.0, 30), (240, 0.2, 2.0, 30)),
+    3: ((85, -2.8, 2.8, 16), (275, -2.8, 2.8, 16)),
+}
+
+
 def _rot_z(deg):
     a = np.radians(deg)
     c, s_ = np.cos(a), np.sin(a)
@@ -188,8 +204,9 @@ def outfit_lame(rig: Rig) -> tuple[dict, list]:
     mats = dict(torso="main", hips="second", upper_arm="main", forearm="skin", hand="leather", thigh="second", shin="leather", foot="leather")
     prims = [
         cone(rig.up(v(0, 3.5, 0)), rig.up(v(0, -4.2, 0)), 4.4 * s, 5.5 * s, "main", squash=(1.0, 0.8), group="tunic", round=0.3),
-        cone(rig.up(v(0, 1.0, 0)), rig.up(v(0, 2.8, 0)), 4.3 * s, 4.25 * s, "leather", squash=(1.0, 0.78), group="belt"),
-        box(rig.up(v(0, 1.9, 3.4)), (1.0 * s, 0.9 * s, 0.4 * s), "gold", rot=rig.upper, round=0.2, group="buckle"),
+        cone(rig.up(v(0, 1.0, 0)), rig.up(v(0, 2.8, 0)), 5.15 * s, 5.0 * s, "leather", squash=(1.0, 0.8), group="belt"),
+        box(rig.up(v(0, 1.9, 4.1)), (1.1 * s, 1.0 * s, 0.5 * s), "gold", rot=rig.upper, round=0.2, group="buckle"),
+        cone(rig.up(v(0, -3.4, 0)), rig.up(v(0, -4.4, 0)), 5.45 * s, 5.6 * s, "cape", squash=(1.0, 0.8), group="hem"),
         ellipsoid(rig.shoulder["r"] + rig.upper @ v(-0.4, 0.9, 0) * s, (2.7 * s, 2.0 * s, 2.8 * s), "metal", rot=rig.upper, group="pauldron"),
         ellipsoid(rig.up(v(0, 12.6, -0.2)), (3.9 * s, 1.5 * s, 3.3 * s), "cape", rot=rig.upper, group="scarf", blend=0.6),
         capsule(rig.up(v(1.6, 12.4, -2.6)), rig.up(v(2.8, 6.0, -4.4)) + rig.pose.sway * 1.2, 1.2 * s, "cape", rb=0.9 * s, group="scarf", blend=0.6),
@@ -207,6 +224,7 @@ def outfit_arcaniste(rig: Rig) -> tuple[dict, list]:
     hem = v(float(hem_shift[0]) * 0.5, 2.6 * s, float(hem_shift[2]) * 0.5) + rig.pose.sway * 0.4
     prims = [
         cone(rig.up(v(0, 8.0, 0)), hem, 4.6 * s, 6.6 * s, "main", squash=(1.0, 0.82), group="robe", round=0.3),
+        cone(hem + v(0, 1.3 * s, 0), hem - v(0, 0.2 * s, 0), 6.85 * s, 7.25 * s, "gold", squash=(1.0, 0.84), group="hem"),
         cone(rig.up(v(0, 9.0, 0)), rig.up(v(0, 13.2, 0)), 5.9 * s, 3.4 * s, "second", squash=(1.0, 0.8), group="mantle", round=0.3),
         cone(rig.up(v(0, 0.6, 0)), rig.up(v(0, 2.2, 0)), 4.35 * s, 4.3 * s, "gold", squash=(1.0, 0.8), group="sash"),
         box(rig.up(v(0, 6.0, 3.6)), (0.9 * s, 5.5 * s, 0.4 * s), "gold", rot=rig.upper, round=0.3, group="trim"),
@@ -222,7 +240,8 @@ def outfit_chasseur(rig: Rig) -> tuple[dict, list]:
     sway = rig.pose.sway
     prims = [
         cone(rig.up(v(0, 3.0, 0)), rig.up(v(0, -5.5, 0)), 4.3 * s, 5.2 * s, "main", squash=(1.0, 0.8), group="tunic", round=0.3),
-        cone(rig.up(v(0, 1.0, 0)), rig.up(v(0, 2.6, 0)), 4.25 * s, 4.2 * s, "leather", squash=(1.0, 0.78), group="belt"),
+        cone(rig.up(v(0, 1.0, 0)), rig.up(v(0, 2.6, 0)), 5.0 * s, 4.85 * s, "leather", squash=(1.0, 0.8), group="belt"),
+        box(rig.up(v(1.6, 1.8, 3.9)), (0.9 * s, 0.8 * s, 0.4 * s), "metal", rot=rig.upper, round=0.2, group="buckle"),
         ellipsoid(rig.up(v(0, 13.0, -1.4)), (5.4 * s, 2.6 * s, 4.4 * s), "cape", rot=rig.upper, group="hood", blend=0.8),
         cone(rig.up(v(0, 12.6, -2.6)), rig.up(v(0, -1.0, -4.8)) + sway * 1.4, 4.8 * s, 6.2 * s, "cape", squash=(1.0, 0.2), group="cape", round=0.3),
         capsule(rig.up(v(-2.0, 13.0, -3.6)), rig.up(v(2.4, 4.0, -3.9)), 1.5 * s, "leather", group="quiver"),
@@ -240,8 +259,10 @@ def outfit_clerc(rig: Rig) -> tuple[dict, list]:
     mats = dict(torso="white", hips="white", upper_arm="white", forearm="white", hand="skin", thigh="white", shin="white", foot="leather")
     hem_shift = (rig.ankle["l"] + rig.ankle["r"]) / 2
     hem = v(float(hem_shift[0]) * 0.5, 3.0 * s, float(hem_shift[2]) * 0.5) + rig.pose.sway * 0.4
+    hem_band_top = hem + v(0, 1.6 * s, 0)
     prims = [
         cone(rig.up(v(0, 8.0, 0)), hem, 4.5 * s, 6.3 * s, "white", squash=(1.0, 0.82), group="robe", round=0.3),
+        cone(hem_band_top, hem - v(0, 0.2 * s, 0), 6.55 * s, 6.95 * s, "main", squash=(1.0, 0.84), group="hem"),
         cone(rig.up(v(0, 9.6, 0)), rig.up(v(0, 13.0, 0)), 6.0 * s, 3.6 * s, "main", squash=(1.0, 0.82), group="mantle", round=0.3),
         cone(rig.up(v(0, 0.8, 0)), rig.up(v(0, 2.2, 0)), 4.4 * s, 4.35 * s, "gold", squash=(1.0, 0.8), group="sash"),
     ]

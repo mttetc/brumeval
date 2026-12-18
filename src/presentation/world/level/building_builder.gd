@@ -219,7 +219,7 @@ static func _sign(root: Node3D, text: String, door_x: float, d: float) -> void:
 	box(root, Vector3(1.6, 0.55, 0.08), Vector3(x, 2.6, z), Textures.surface("planks"))
 	var label := Label3D.new()
 	label.text = text
-	label.font = load("res://assets/fonts/Cinzel.ttf")
+	label.font = UiTheme.font("title")
 	label.font_size = 44
 	label.pixel_size = 0.0045
 	label.modulate = Color(0.98, 0.86, 0.55)

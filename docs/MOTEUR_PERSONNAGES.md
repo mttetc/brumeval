@@ -77,6 +77,24 @@ Le shader du sprite lit le corps et l'arme à la même image, et garde pixel par
 couche la plus proche. Une masse armée dans le dos passe ainsi derrière la tête, puis devant
 le corps quand elle frappe.
 
+## Le dessin
+
+Les marionnettes se mesurent en unités de modèle : 32 unités par mètre. La caméra de rendu
+les dessine à une densité de 1,5 pixel par unité, soit 48 pixels par mètre : un héros fait
+environ 70 pixels de haut, comme un personnage de terrain d'OT2. Chaque planche indique sa
+densité (`pixels_per_meter`), et le jeu en déduit la taille du sprite dans le monde.
+
+Ce qui donne le grain du dessin, dans `render.py` :
+- **le contour** est le ton le plus sombre de la matière voisine, presque noir et teinté
+  (`color.py`, `LINE_DEPTH`) ;
+- **les traits intérieurs** séparent deux matières (cheveux et visage, écharpe et robe) et
+  deux plans (un bras devant le torse) ;
+- **les mèches et les plis** (`SURFACE`) assombrissent d'un ton des bandes ondulées qui
+  suivent la forme : fines et serrées pour les cheveux, plus larges et seulement sous la
+  taille pour les robes ;
+- **l'ombre portée** (`CAST_SHADOW`) : la frange assombrit le front d'un pixel ;
+- **les yeux** font deux pixels sur trois, avec un reflet.
+
 ## En jeu
 
 - `Player.anim_for(rôle)` donne l'animation à jouer :

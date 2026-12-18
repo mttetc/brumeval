@@ -1,0 +1,8 @@
+[
+	{ "id": "steam", "name": "VAPEUR", "first": "ice", "then": "fire", "effect": { "kind": "power", "value": 1.6 } },
+	{ "id": "wildfire", "name": "EMBRASEMENT", "first": "fire", "then": "wind", "effect": { "kind": "spread", "attack": "react_wildfire", "radius": 2.5, "jumps": 99 } },
+	{ "id": "conduction", "name": "CONDUCTION", "first": "ice", "then": "lightning", "effect": { "kind": "spread", "attack": "react_conduction", "radius": 4.0, "jumps": 2 } },
+	{ "id": "blizzard", "name": "BLIZZARD", "first": "wind", "then": "ice", "effect": { "kind": "status", "status": "freeze" } },
+	{ "id": "electrocution", "name": "ÉLECTROCUTION", "first": "water", "then": "lightning", "effect": { "kind": "status", "status": "paralysis" } },
+	{ "id": "mudslide", "name": "COULÉE", "first": "water", "then": "earth", "effect": { "kind": "status", "status": "sunder" } }
+]

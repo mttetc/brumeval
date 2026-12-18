@@ -24,17 +24,10 @@ func _ready() -> void:
 	_panel.offset_right = 620
 	_panel.offset_top = -250
 	_panel.offset_bottom = -40
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.05, 0.09, 0.9)
-	style.border_color = Color(0.95, 0.8, 0.45, 0.85)
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(4)
-	style.shadow_color = Color(0, 0, 0, 0.45)
-	style.shadow_size = 8
-	_panel.add_theme_stylebox_override("panel", style)
+	_panel.add_theme_stylebox_override("panel", UiTheme.ornate("panel"))
 	add_child(_panel)
 	_name = Label.new()
-	_name.add_theme_font_override("font", load("res://assets/fonts/Cinzel.ttf"))
+	_name.add_theme_font_override("font", UiTheme.font("title"))
 	_name.add_theme_font_size_override("font_size", 34)
 	_name.add_theme_color_override("font_color", Color(0.98, 0.84, 0.5))
 	_name.position = Vector2(36, 16)

@@ -49,8 +49,9 @@ def full_ramps(colors: dict) -> dict:
 
 def render_sheet(task):
     family, name, frames_for, tracks, camera = task
-    cam = camera or Camera()
-    layout = {"frame": [cam.width, cam.height], "origin": [cam.feet_x, cam.feet_y], "directions": DIRECTIONS, "anims": {}}
+    cam = camera or Camera.character()
+    layout = {"frame": [cam.width, cam.height], "origin": [cam.feet_x, cam.feet_y], "pixels_per_meter": cam.pixels_per_meter,
+              "directions": DIRECTIONS, "anims": {}}
     width = max(track[1] for track in tracks) * cam.width
     rows = []
     for track_name, count, fps, loop, key in tracks:

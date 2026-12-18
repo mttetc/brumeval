@@ -40,7 +40,7 @@ static var _sheets: Dictionary[String, Texture2D] = {}
 
 static func font() -> Font:
 	if _font == null:
-		_font = load("res://assets/fonts/PixelifySans.ttf")
+		_font = UiTheme.font("bold")
 	return _font
 
 

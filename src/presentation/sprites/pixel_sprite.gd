@@ -4,7 +4,7 @@ extends Node3D
 signal animation_finished(anim: String)
 signal frame_changed(anim: String, frame: int)
 
-const PIXEL_SIZE := 1.0 / 32.0
+const PIXELS_PER_METER := 32.0
 const SHADER := preload("res://src/presentation/sprites/pixel_sprite.gdshader")
 
 var layout: Dictionary
@@ -30,9 +30,10 @@ func setup(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D, camer
 
 	var frame_size := Vector2(layout["frame"][0], layout["frame"][1])
 	var origin := Vector2(layout["origin"][0], layout["origin"][1])
+	var pixel := 1.0 / float(layout.get("pixels_per_meter", PIXELS_PER_METER))
 	var quad := QuadMesh.new()
-	quad.size = frame_size * PIXEL_SIZE
-	quad.center_offset = Vector3((frame_size.x * 0.5 - origin.x) * PIXEL_SIZE, (origin.y - frame_size.y * 0.5) * PIXEL_SIZE, 0.0)
+	quad.size = frame_size * pixel
+	quad.center_offset = Vector3((frame_size.x * 0.5 - origin.x) * pixel, (origin.y - frame_size.y * 0.5) * pixel, 0.0)
 
 	_visual = MeshInstance3D.new()
 	_visual.mesh = quad

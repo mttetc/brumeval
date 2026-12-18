@@ -1,0 +1,13 @@
+[
+	{ "id": "pyromancy", "name": "Pyromancie", "elements": ["fire"] },
+	{ "id": "cryomancy", "name": "Cryomancie", "elements": ["ice"] },
+	{ "id": "electromancy", "name": "Électromancie", "elements": ["lightning"] },
+	{ "id": "aeromancy", "name": "Aéromancie", "elements": ["wind"] },
+	{ "id": "geomancy", "name": "Géomancie", "elements": ["earth"] },
+	{ "id": "hydromancy", "name": "Hydromancie", "elements": ["water"] },
+	{ "id": "holy", "name": "Magie sacrée", "elements": ["light", "heal"] },
+	{ "id": "shadow", "name": "Magie des ombres", "elements": ["dark"] },
+	{ "id": "arcana", "name": "Arcanes", "elements": ["arcane"] },
+	{ "id": "druidism", "name": "Druidisme", "elements": ["nature"] },
+	{ "id": "ninjutsu", "name": "Ninjutsu", "borrows": ["pyromancy", "cryomancy", "electromancy", "aeromancy", "geomancy", "hydromancy"] }
+]

@@ -197,15 +197,70 @@ def cliff():
     save("cliff", img)
 
 
+PLASTER_SIZE = 128
+
+
 def plaster(name: str, base: str, seed: int):
-    pal = tones(base, 0.7)
-    field = periodic_noise(SIZE, 6, seed) * 0.7 + periodic_noise(SIZE, 24, seed + 1, 1) * 0.3
-    img = quantize(field, pal, [0.32, 0.6, 0.78], 2)
+    size = PLASTER_SIZE
+    pal = tones(base, 0.75)
+    stone = tones("#8c8378", 1.0)
     rng = np.random.default_rng(seed)
+    field = periodic_noise(size, 5, seed) * 0.6 + periodic_noise(size, 20, seed + 1, 2) * 0.3 + rng.random((size, size)) * 0.1
+    img = quantize(field, pal, [0.34, 0.58, 0.76], 2)
+    streak = periodic_noise(size, 12, seed + 2, 1)
+    for x in range(size):
+        if streak[0, x] > 0.68:
+            length = int(rng.integers(10, 40))
+            y0 = int(rng.integers(0, size))
+            for k in range(length):
+                y = (y0 + k) % size
+                if rng.random() < 0.8:
+                    img[y, x] = img[y, x] * 0.93
     for _ in range(3):
-        x, y = rng.integers(0, SIZE, 2)
-        for i in range(rng.integers(3, 7)):
-            stamp(img, x + i // 2, y + i, pal[1])
+        cx, cy = int(rng.integers(0, size)), int(rng.integers(0, size))
+        rx, ry = rng.uniform(7, 13), rng.uniform(5, 9)
+        for dy in range(-int(ry) - 2, int(ry) + 3):
+            for dx in range(-int(rx) - 2, int(rx) + 3):
+                d = (dx / rx) ** 2 + (dy / ry) ** 2 + rng.uniform(-0.15, 0.15)
+                x, y = (cx + dx) % size, (cy + dy) % size
+                if d < 1.0:
+                    course = (cy + dy) // 5
+                    joint = ((cx + dx + (course % 2) * 4) % 9 == 0) or ((cy + dy) % 5 == 0)
+                    lit = (cy + dy) % 5 == 1
+                    img[y, x] = stone[1] if joint else stone[4 if lit else int(rng.integers(2, 4))]
+                elif d < 1.35:
+                    img[y, x] = pal[1] if dy > 0 else pal[5]
+    for _ in range(5):
+        x, y = int(rng.integers(0, size)), int(rng.integers(0, size))
+        for _ in range(int(rng.integers(8, 20))):
+            img[y % size, x % size] = pal[1]
+            y += 1
+            x += int(rng.integers(-1, 2))
+    save(name, img)
+
+
+BEAM_SIZE = 128
+
+
+def beam(name: str, base: str, seed: int):
+    size = BEAM_SIZE
+    pal = tones(base, 1.15)
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    warp = periodic_noise(size, 3, seed) * 10.0 + periodic_noise(size, 10, seed + 1, 2) * 3.0
+    rings = np.sin((xx + warp) / size * np.pi * 2 * 7)
+    streak = periodic_noise(size, 24, seed + 2, 1)
+    field = 2.6 + rings * 0.55 + (streak - 0.5) * 1.2
+    for _ in range(3):
+        kx, ky = rng.uniform(0, size, 2)
+        dx = (xx - kx + size / 2) % size - size / 2
+        dy = (yy - ky + size / 2) % size - size / 2
+        d = np.hypot(dx * 1.6, dy * 0.7)
+        field -= np.clip(1.0 - d / 7.0, 0.0, 1.0) * 1.6
+        field += np.where((d > 7.0) & (d < 9.0), 0.5, 0.0)
+    crack = periodic_noise(size, 16, seed + 3, 1)
+    field = np.where((np.abs(np.sin((xx + warp * 1.3) / size * np.pi * 2 * 3)) < 0.04) & (crack > 0.55), 0.6, field)
+    img = pal[np.clip(np.round(field + (rng.random((size, size)) - 0.5) * 0.5), 0, 5).astype(int)]
     save(name, img)
 
 
@@ -267,19 +322,42 @@ def roof_tiles(name: str, base: str, seed: int):
     save(name, img)
 
 
+THATCH_SIZE = 128
+THATCH_ROW = 16
+
+
 def thatch():
-    pal = tones("#b59a5a", 1.1)
-    rng = np.random.default_rng(31)
-    img = quantize(periodic_noise(SIZE, 8, 31), pal, [0.4, 0.65], 2)
-    for _ in range(260):
-        x, y = rng.integers(0, SIZE, 2)
-        length = rng.integers(4, 9)
-        c = pal[rng.integers(1, 5)]
-        for i in range(length):
-            stamp(img, x, y + i, c)
-    for r in range(0, SIZE, 16):
-        img[r:r + 2] = pal[1]
-    save("thatch", img)
+    size = THATCH_SIZE
+    straw = tones("#b59a5a", 1.15)
+    grey = tones("#a8977a", 1.1)
+    weather = periodic_noise(size, 8, 32)
+    rows = size // THATCH_ROW
+    pad = THATCH_ROW
+    canvas = np.zeros((size + 2 * pad + 8, size, 3), np.float32)
+    for r in range(rows, -2, -1):
+        rng = np.random.default_rng(31 * 97 + r % rows)
+        top = pad + r * THATCH_ROW
+        x = -int(rng.integers(0, 8))
+        while x < size:
+            width = int(rng.integers(4, 8))
+            base_tone = rng.uniform(2.2, 3.4)
+            for bx in range(width):
+                col = (x + bx) % size
+                edge = abs((bx + 0.5) / width * 2 - 1)
+                bottom = top + THATCH_ROW + 2 + int(rng.integers(0, 3))
+                aged = weather[(r % rows) * THATCH_ROW, col] + rng.uniform(-0.08, 0.08) > 0.64
+                pal = grey if aged else straw
+                strand = rng.uniform(-0.6, 0.6)
+                for y in range(top, bottom):
+                    t = (y - top) / (bottom - top)
+                    tone = base_tone + strand - edge * 1.1 - t * 1.2 + (0.9 if t < 0.18 else 0.0)
+                    if y >= bottom - 1:
+                        tone = 1.0
+                    canvas[y, col] = pal[int(np.clip(round(tone), 1, 5))]
+                for y in (bottom, bottom + 1):
+                    canvas[y, col] = straw[0] if rng.random() < 0.55 else canvas[y, col] * 0.7
+            x += width
+    save("thatch", canvas[pad:pad + size])
 
 
 def door():
@@ -344,7 +422,7 @@ def main():
     blocks("stone_dark", "#6b6660", "#3c3834", 8, 9, 0.8)
     plaster("plaster", "#e2d6bc", 12)
     plaster("plaster_warm", "#d9b98f", 13)
-    wood("timber", "#4f3624", False, 64, 14, False)
+    beam("timber", "#4f3624", 14)
     wood("planks", "#8a6644", True, 8, 15, True)
     wood("floor", "#7a5838", True, 8, 16, False)
     wood("bark", "#5c4430", False, 6, 17, False)

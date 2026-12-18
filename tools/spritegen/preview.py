@@ -17,7 +17,7 @@ from render import MATERIALS, Camera, colorize, render
 from sdf import Scene
 
 SCALE = 4
-cam = Camera()
+cam = Camera.character()
 
 
 def clip_named(job, name):

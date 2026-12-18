@@ -105,38 +105,53 @@ def grass(name: str, base: str, tip: str, seed: int, tufts: int, flowers: int):
     pal = tones(base)
     light = tones(tip)
     rng = np.random.default_rng(seed)
-    soft = noise(4, seed) * 0.6 + noise(16, seed + 1, 2) * 0.4
-    img = pal[to_index(1.9 + (soft - 0.5) * 1.2, seed + 2, 0.3)]
-    height = soft * 0.1
+    broad = noise(3, seed, 3)
+    density = noise(5, seed + 5, 2)
+    img = pal[to_index(1.0 + (broad - 0.5) * 1.6, seed + 2, 0.6)]
+    height = broad * 0.05
 
+    for _ in range(tufts * 4):
+        x, y = int(rng.integers(0, SIZE)), int(rng.integers(0, SIZE))
+        length = int(rng.integers(2, 5))
+        lean = int(rng.integers(-1, 2))
+        lit = broad[y, x] + rng.random() * 0.4 > 0.75
+        for k in range(length):
+            put(img, height, x + (lean if k == length - 1 else 0), y - k, pal[2 if k == length - 1 and lit else 1])
     blades = []
+    shadows = []
     for _ in range(tufts):
         cx, cy = int(rng.integers(0, SIZE)), int(rng.integers(0, SIZE))
-        size = rng.uniform(0.7, 1.3)
-        count = int(rng.integers(4, 8))
-        bright = rng.random()
+        if rng.random() > (density[cy, cx] ** 1.4) * 1.7:
+            continue
+        size = rng.uniform(1.3, 2.3)
+        count = int(rng.integers(12, 20))
+        bright = rng.random() * 0.6 + broad[cy, cx] * 0.6
+        shadows.append((cx, cy, size))
         for b in range(count):
             spread = (b - (count - 1) / 2) / max(count - 1, 1)
-            blades.append((cy, cx + int(round(spread * 4 * size)), int(round(rng.uniform(4, 8) * size)),
-                           spread * 3.0 + rng.normal(0, 0.4), bright))
+            blades.append((cy + int(rng.integers(-2, 3)), cx + int(round(spread * 6 * size)),
+                           int(round(rng.uniform(5, 9) * size * (1.0 - abs(spread) * 0.5))),
+                           spread * 4.0 + rng.normal(0, 0.5), bright))
+    for cx, cy, size in shadows:
+        reach = int(round(5.5 * size))
+        for dx in range(-reach + 1, reach + 2):
+            for dy in (1, 2, 3, 4, 5):
+                if abs(dx) + dy * 1.6 < reach + 1.5 and rng.random() < 0.85:
+                    put(img, height, cx + dx + 1, cy + dy, pal[0])
     blades.sort(key=lambda b: b[0])
     for y, x, length, lean, bright in blades:
-        put(img, height, x, y + 1, pal[0] if bright < 0.3 else pal[1])
-        put(img, height, x + 1, y + 1, pal[1])
         for k in range(length):
             t = k / max(length - 1, 1)
             px = x + int(round(lean * t * t))
             py = y - k
-            if k == 0:
+            if t < 0.2:
                 c = pal[1]
-            elif t < 0.4:
+            elif t < 0.55:
                 c = pal[2]
             elif t < 0.85:
-                c = pal[3]
+                c = pal[3] if bright > 0.35 else pal[2]
             else:
-                c = (light[4] if bright > 0.85 else pal[4])
-            if bright < 0.25 and t > 0.4:
-                c = pal[2] if t < 0.85 else pal[3]
+                c = light[4] if bright > 0.8 else (pal[4] if bright > 0.4 else pal[3])
             put(img, height, px, py, c, 0.3 + 0.7 * (k + 1) / length)
 
     palettes = [tones(c) for c in ("#f4efe2", "#f0cc52", "#e796b4", "#9fb6ea")]
@@ -402,8 +417,8 @@ def stone_wall():
 
 
 def main():
-    grass("grass", "#5d8540", "#b8c95a", 1, 2100, 0)
-    grass("meadow", "#6a9047", "#c9d468", 2, 1900, 70)
+    grass("grass", "#5d8540", "#b8c95a", 1, 620, 0)
+    grass("meadow", "#6a9047", "#c9d468", 2, 560, 70)
     forest_floor()
     dirt("path", "#9a7a52", "#8f8578", 3, 260, 700, 14)
     dirt("sand", "#c9b27f", "#a89a84", 4, 60, 3200, 0)

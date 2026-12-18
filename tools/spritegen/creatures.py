@@ -222,7 +222,7 @@ CREATURES = {
 
 def camera_for(name: str) -> Camera:
     w, h, fx, fy = CREATURES[name]["camera"]
-    return Camera(width=w, height=h, feet_x=fx, feet_y=fy)
+    return Camera.scaled(w, h, fx, fy)
 
 
 class CreatureFrames:
