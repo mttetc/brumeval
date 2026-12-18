@@ -518,18 +518,39 @@ La famille change le jeu, pas seulement les chiffres. Elle fixe :
 - les sons : souffle du geste, impact, son propre au métal ou au bois ;
 - le type de dégâts (tranchant, perforant, contondant), ce qui compte pour les faiblesses.
 
-| Famille | Dégâts | Geste | De prédilection | Aussi possible |
-|---|---|---|---|---|
-| Épée | tranchant | enchaînement équilibré, charge à trois crans | Lame errante, Chevalier, Chevalier noir | Voleur, Paladin |
-| Espadon (à deux mains) | tranchant | lent, large, brise les boucliers | Chevalier noir | Lame errante |
-| Dague | perforant | très rapide, coups dans le dos | Voleur, Assassin, Pillard | Lame errante, Chasseur, Arcaniste |
-| Poings, griffes | contondant | rafales, enchaînements longs | Moine (à venir) | Pillard, Voleur |
-| Lance | perforant | longue portée, estocades | Chevalier | Paladin, Lame errante |
-| Hache | tranchant | lourde, saignements | Pillard | Lame errante, Chevalier noir |
-| Masse, marteau | contondant | sonne, brise les gardes | Clerc, Paladin | Lame errante, Prêtre |
-| Bâton | contondant, magie | frappes courtes ; canalise les sorts | Arcaniste, Sorcier, Nécromancien, Prêtre | Clerc |
-| Arc | perforant | tir bandé, flèches spéciales | Chasseur, Rôdeur, Tireur d'élite | Voleur |
-| Fioles, bombes | élément | lancer en cloche | Alchimiste | Pillard |
+**Les mains.** Une arme se tient à une main ou à deux mains. À une main, la main gauche reste
+libre pour un bouclier (garde, parade, coup de bouclier), une seconde arme (deux dagues, deux
+épées : enchaînements plus vifs, pas de garde) ou un objet de lanceur (grimoire, orbe, totem).
+À deux mains : plus de portée, plus de dégâts, et la charge brise mieux les boucliers.
 
-Aujourd'hui : épée (Lame), bâton (Arcaniste), arc (Chasseur), masse (Clerc). Les sons sont déjà
+| Famille | Mains | Dégâts | Geste | De prédilection | Aussi possible |
+|---|---|---|---|---|---|
+| Épée | 1 | tranchant | enchaînement équilibré, charge à trois crans | Lame errante, Chevalier | Voleur, Paladin, Chevalier noir |
+| Épée à deux mains (espadon) | 2 | tranchant | lent, large, brise les boucliers | Chevalier noir, Lame errante | Chevalier |
+| Rapière | 1 | perforant | estocades rapides, ripostes | Duelliste (évolution à venir) | Lame errante, Voleur |
+| Dague | 1 | perforant | très rapide, coups dans le dos, se porte par deux | Voleur, Assassin, Pillard | Lame errante, Chasseur, Arcaniste |
+| Hache | 1 | tranchant | lourde, saignements | Pillard | Lame errante, Chevalier noir |
+| Hache à deux mains | 2 | tranchant | balayages, coups qui enchaînent sur l'élan | Pillard, Chevalier noir | Lame errante |
+| Masse | 1 | contondant | sonne, brise les gardes | Clerc, Paladin | Lame errante, Prêtre |
+| Marteau de guerre | 2 | contondant | onde de choc au sol, renverse | Paladin | Clerc, Chevalier |
+| Fléau | 1 | contondant | ignore une partie de la garde, frappes en arc | Chevalier noir, Clerc | Paladin, Pillard |
+| Lance | 2 | perforant | longue portée, estocades, charge en courant | Chevalier | Paladin, Lame errante |
+| Hallebarde | 2 | tranchant et perforant | fauche en arc, tient les ennemis à distance | Chevalier | Chevalier noir |
+| Faux | 2 | tranchant, ombre | larges fauchages, vole la vie | Nécromancien | Chevalier noir |
+| Poings, griffes | 2 | contondant | rafales, enchaînements longs | Moine (à venir) | Pillard, Voleur |
+| Fouet | 1 | tranchant | portée moyenne, attire, désarme | Dompteur (à venir) | Voleur, Rôdeur |
+| Bâton | 2 | contondant, magie | frappes courtes ; canalise les sorts | Arcaniste, Sorcier, Prêtre | Clerc, Nécromancien |
+| Baguette, sceptre | 1 | magie | sorts plus rapides, main gauche libre | Sorcier, Nécromancien, Prêtre | Arcaniste, Clerc |
+| Arc | 2 | perforant | tir bandé, flèches spéciales | Chasseur, Rôdeur, Tireur d'élite | Voleur |
+| Arbalète | 2 | perforant | carreaux lourds, recharge, perce les armures | Tireur d'élite | Chasseur, Artificier |
+| Fioles, bombes | 1 | élément | lancer en cloche | Alchimiste, Artificier | Pillard |
+
+| Main gauche | Effet | Qui |
+|---|---|---|
+| Bouclier | garde et parade, coup de bouclier, réduit les dégâts de face | Chevalier, Paladin, Clerc, Lame errante |
+| Seconde arme | enchaînements plus vifs, pas de garde | Voleur, Assassin, Pillard, Lame errante |
+| Grimoire, orbe, totem | renforce une école de magie, ressource en plus | Arcaniste, Sorcier, Nécromancien, Prêtre |
+| Carquois spécial | flèches élémentaires, munitions rares | Chasseur, Rôdeur, Tireur d'élite |
+
+Aujourd'hui : épée (Lame), bâton (Arcaniste), arc (Chasseur), masse (Clerc), sans main gauche. Les sons sont déjà
 rangés par famille (souffle et impact propres à chaque arme).
