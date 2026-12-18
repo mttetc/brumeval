@@ -78,6 +78,13 @@ func set_weapon_glow(element: String) -> void:
 	_material.set_shader_parameter("glow_density", float(look["density"]))
 
 
+func set_aura(color: Color, core: Color, energy: float, reach: float) -> void:
+	_material.set_shader_parameter("aura_color", color)
+	_material.set_shader_parameter("aura_core", core)
+	_material.set_shader_parameter("aura_energy", energy)
+	_material.set_shader_parameter("aura_reach", reach)
+
+
 func weapon_box() -> AABB:
 	var held: Dictionary = _weapon_layout.get("anims", {}).get(anim, {})
 	if held.is_empty():

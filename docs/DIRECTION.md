@@ -451,7 +451,11 @@ La barre de compétences en bas de l'écran montre ces sept gestes avec leurs ic
     vitesse pendant la charge ;
   - cran 1 : ×1, un point de bouclier ;
   - cran 2 : ×1,7, deux points et une onde ;
-  - cran 3 : ×2,6, trois points, une onde large et un ralenti.
+  - cran 3 : ×2,6, trois points, une onde large et un ralenti ;
+  - à l'écran, pas d'anneau au sol : une aura en pixels enveloppe la silhouette, des flammes
+    montent de la tête, l'énergie converge vers la lame ; elle passe du doré pâle à l'orange
+    puis au rouge, et chaque cran fait jaillir des étincelles de la lame. Le Chasseur tend son
+    arc avec la même aura, qui vire au doré sur la fenêtre parfaite.
 - **Mobilité** : roulade invulnérable.
 - **Compétences** (coût en Fureur) : Taille croisée (20), Lame ardente (35), Bond fendant
   (30), et Tourbillon (45) par talent.

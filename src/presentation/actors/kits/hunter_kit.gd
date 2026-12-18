@@ -18,8 +18,7 @@ const LATE_COLOR := Color(1.8, 0.5, 0.4)
 var drawing: bool = false
 var draw: float = 0.0
 var airborne: bool = false
-var _gauge: MeshInstance3D
-var _gauge_material: ShaderMaterial
+var _shown: bool = false
 var _signalled: bool = false
 
 
@@ -44,7 +43,7 @@ func move_factor() -> float:
 
 
 func detach() -> void:
-	_drop_gauge()
+	ChargeAura.end(player)
 
 
 func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
@@ -60,6 +59,7 @@ func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
 		drawing = true
 		draw = 0.0
 		_signalled = false
+		_shown = false
 		player.sprite.hold(player.anim_for("shoot"), 1)
 	elif released and drawing:
 		_loose()
@@ -68,7 +68,7 @@ func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
 func release_all() -> void:
 	if drawing:
 		drawing = false
-		_drop_gauge()
+		ChargeAura.end(player)
 		player.sprite.position.x = 0.0
 
 
@@ -78,21 +78,20 @@ func tick(delta: float) -> void:
 		return
 	draw += delta
 	player.sprite.hold(player.anim_for("shoot"), 1)
-	if _gauge == null:
+	if not _shown:
 		if draw < QUICK_TIME:
 			return
-		_make_gauge()
+		_shown = true
 		Sfx.play_at("draw", player.global_position, -3.0)
 	var progress := clampf(draw / DRAW_TIME, 0.0, 1.0)
 	var perfect := draw >= DRAW_TIME and draw <= DRAW_TIME + PERFECT_WINDOW
 	var late := draw > DRAW_TIME + PERFECT_WINDOW
-	_gauge.global_position = player.global_position + Vector3.UP * 0.06
-	_gauge.scale = Vector3.ONE * lerpf(1.5, 0.55, progress)
 	var color := PERFECT_COLOR if perfect else (LATE_COLOR if late else GAUGE_COLOR)
-	_gauge_material.set_shader_parameter("color", color.clamp())
-	_gauge_material.set_shader_parameter("intensity", maxf(color.r, color.b) * (1.6 if perfect else 1.0))
+	var aura := ChargeAura.on(player)
+	aura.show_level(color, 1.0 if perfect else (0.45 if late else progress * 0.7))
 	if perfect and not _signalled:
 		_signalled = true
+		aura.pulse()
 		var bow := player.global_position + Vector3.UP * 0.8 + player.aim_direction() * 0.35
 		Fx.star(world(), bow, PERFECT_COLOR, 1.1, 0.2)
 		Fx.light(world(), bow, Color(1.0, 0.85, 0.5), 2.5, 3.0, 0.2)
@@ -103,7 +102,7 @@ func tick(delta: float) -> void:
 
 func _loose() -> void:
 	drawing = false
-	_drop_gauge()
+	ChargeAura.end(player)
 	player.sprite.position.x = 0.0
 	player.sprite.set_emission(0.0)
 	var spec: AttackSpec
@@ -118,29 +117,6 @@ func _loose() -> void:
 	else:
 		spec = player.heavy.empowered(0.8, 0, {"projectile": "arrow_big"})
 	player.perform("heavy", spec, player.spend_boost())
-
-
-func _make_gauge() -> void:
-	_drop_gauge()
-	_gauge = MeshInstance3D.new()
-	var mesh := PlaneMesh.new()
-	mesh.size = Vector2.ONE * 2.0
-	_gauge.mesh = mesh
-	_gauge_material = ShaderMaterial.new()
-	_gauge_material.shader = Fx.RING_SHADER
-	_gauge_material.set_shader_parameter("color", GAUGE_COLOR.clamp())
-	_gauge_material.set_shader_parameter("intensity", 1.4)
-	_gauge_material.set_shader_parameter("thickness", 0.16)
-	_gauge.material_override = _gauge_material
-	_gauge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	world().add_child(_gauge)
-	_gauge.global_position = player.global_position + Vector3.UP * 0.06
-
-
-func _drop_gauge() -> void:
-	if is_instance_valid(_gauge):
-		_gauge.queue_free()
-	_gauge = null
 
 
 func mobility_input(pressed: bool, _held: bool, _released: bool) -> void:

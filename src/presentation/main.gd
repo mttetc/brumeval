@@ -118,6 +118,10 @@ func _start_dev_game() -> void:
 			world.drop_item(_dev_item(specs[i]), world.player.global_position + Vector3(cos(angle), 0.0, sin(angle)) * float(_args.get("drop-radius", "2.2")), Vector3(cos(angle), 0.0, sin(angle)))
 	if _args.has("loot"):
 		GameWorld.loot_bonus = 100.0
+	if _args.has("charge"):
+		var parts := String(_args["charge"]).split(":")
+		var aura := ChargeAura.on(world.player)
+		aura.show_level(Color.html(parts[0]) * float(parts[2]) if parts.size() > 2 else Color.html(parts[0]), float(parts[1]) if parts.size() > 1 else 1.0)
 	if _args.has("bot"):
 		var bot: Node = load("res://src/presentation/dev/bot.gd").new()
 		bot.set("player_world", world)

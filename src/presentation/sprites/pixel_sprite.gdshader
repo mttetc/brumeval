@@ -21,6 +21,11 @@ uniform float glow_energy = 0.0;
 uniform int glow_rise = 0;
 uniform float glow_flicker = 6.0;
 uniform float glow_density = 0.4;
+uniform vec4 aura_color : source_color = vec4(1.0);
+uniform vec4 aura_core : source_color = vec4(1.0);
+uniform float aura_energy = 0.0;
+uniform float aura_reach = 8.0;
+uniform float aura_speed = 12.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -32,6 +37,57 @@ bool weapon_pixel(ivec2 local) {
 		return false;
 	}
 	return texelFetch(weapon_sheet, ivec2(weapon_rect.xy) + local, 0).a > 0.5;
+}
+
+bool body_pixel(ivec2 local) {
+	ivec2 size = ivec2(frame_rect.zw);
+	if (local.x < 0 || local.y < 0 || local.x >= size.x || local.y >= size.y) {
+		return false;
+	}
+	return texelFetch(sheet, ivec2(frame_rect.xy) + local, 0).a > 0.5;
+}
+
+float value_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x);
+	float b = mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x);
+	return mix(a, b, f.y);
+}
+
+vec4 aura(ivec2 cell) {
+	float tick = floor(TIME * aura_speed);
+	float column = value_noise(vec2(float(cell.x) * 0.42, tick * 0.3));
+	float height = aura_reach * (0.25 + 0.75 * column);
+	int reach = int(aura_reach * 1.6);
+	float heat = 0.0;
+	bool near = false;
+	for (int dx = -2; dx <= 2; dx++) {
+		for (int d = 0; d <= 24; d++) {
+			if (d > reach) {
+				break;
+			}
+			if (body_pixel(cell + ivec2(dx, d))) {
+				near = true;
+				heat = max(heat, 1.0 - (float(d) + float(abs(dx)) * 3.0) / (height + 1.5));
+				break;
+			}
+		}
+	}
+	heat -= 0.22 * hash(vec2(cell) * 1.3 + tick);
+	if (heat <= 0.0) {
+		float ember = hash(vec2(float(cell.x), float(cell.y) + tick));
+		if (!near || ember < 0.985) {
+			return vec4(0.0);
+		}
+		heat = 0.3;
+	}
+	if (heat < 0.22 && hash(vec2(cell) + tick * 0.71) < 0.5) {
+		return vec4(0.0);
+	}
+	vec3 tone = heat > 0.8 ? aura_core.rgb : (heat > 0.5 ? aura_color.rgb : aura_color.rgb * (heat > 0.25 ? 0.78 : 0.6));
+	return vec4(tone, 1.0);
 }
 
 void vertex() {
@@ -54,6 +110,7 @@ void fragment() {
 	int index = int(round(texel.r * 255.0));
 	vec3 color = texelFetch(palette, ivec2(index % 16, index / 16), 0).rgb;
 	vec3 glow = vec3(0.0);
+	bool on_weapon = false;
 	if (has_weapon) {
 		ivec2 local = clamp(ivec2(floor(UV * weapon_rect.zw)), ivec2(0), ivec2(weapon_rect.zw) - 1);
 		vec4 held = texelFetch(weapon_sheet, ivec2(weapon_rect.xy) + local, 0);
@@ -61,6 +118,7 @@ void fragment() {
 			int windex = int(round(held.r * 255.0));
 			color = texelFetch(weapon_palette, ivec2(windex % 16, windex / 16), 0).rgb;
 			texel = held;
+			on_weapon = true;
 			if (glow_energy > 0.0) {
 				float shimmer = hash(vec2(local) + floor(TIME * glow_flicker));
 				color = mix(color, weapon_glow.rgb, 0.18);
@@ -83,6 +141,19 @@ void fragment() {
 				color = mix(weapon_glow.rgb, weapon_core.rgb, best * best * hash(vec2(local) + tick * 0.37));
 				glow = color * glow_energy;
 			}
+		}
+	}
+	if (aura_energy > 0.0) {
+		if (texel.a < 0.5) {
+			vec4 lick = aura(clamp(ivec2(floor(UV * frame_rect.zw)), ivec2(0), size - 1));
+			if (lick.a > 0.0) {
+				texel = vec4(1.0, 0.0, 0.0, 1.0);
+				color = lick.rgb;
+				glow = lick.rgb * aura_energy * 0.55;
+			}
+		} else {
+			float pulse = 0.6 + 0.4 * sin(TIME * 14.0);
+			glow += (on_weapon ? aura_core.rgb * 0.5 : aura_color.rgb * 0.04) * aura_energy * pulse;
 		}
 	}
 

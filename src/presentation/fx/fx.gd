@@ -20,6 +20,7 @@ const STAR_SHADER := preload("res://src/presentation/fx/star.gdshader")
 const CARD_ADD := preload("res://src/presentation/fx/fx_card_add.gdshader")
 const CARD_MIX := preload("res://src/presentation/fx/fx_card_mix.gdshader")
 
+const WINDUP_COLOR := Color(1.6, 1.4, 1.0)
 const SHEETS := {
 	"smoke": [4, 2, "mix"], "dust_ring": [2, 1, "mix"], "debris": [3, 1, "mix"], "crater": [3, 1, "mix"],
 	"shock": [2, 2, "add"], "flame": [3, 2, "add"], "tongue": [4, 1, "add"], "bolt": [4, 1, "add"],
@@ -139,6 +140,9 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 		var spin := float(options.get("spin", 20.0))
 		process.angular_velocity_min = -spin
 		process.angular_velocity_max = spin
+	if options.has("radial"):
+		process.radial_velocity_min = float(options["radial"])
+		process.radial_velocity_max = float(options["radial"])
 	if options.has("orbit"):
 		process.orbit_velocity_min = options["orbit"]
 		process.orbit_velocity_max = options["orbit"]
@@ -162,7 +166,11 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 		curve_texture.curve = curve
 		process.scale_curve = curve_texture
 	particles.process_material = process
-	if sheet.is_empty():
+	if options.has("trail"):
+		particles.trail_enabled = true
+		particles.trail_lifetime = float(options["trail"])
+		particles.draw_pass_1 = _ribbon(float(options.get("size", 0.07)))
+	elif sheet.is_empty():
 		particles.draw_pass_1 = _quad(float(options.get("size", 0.07)), String(options.get("texture", "glow")))
 	else:
 		particles.draw_pass_1 = _sheet_quad(float(options.get("size", 0.07)), sheet, String(options.get("blend", SHEETS[sheet][2])))
@@ -294,6 +302,28 @@ static func _quad(size: float, kind: String = "glow") -> QuadMesh:
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	quad.material = material
 	return quad
+
+
+static func _ribbon(size: float) -> RibbonTrailMesh:
+	var ribbon := RibbonTrailMesh.new()
+	ribbon.shape = RibbonTrailMesh.SHAPE_CROSS
+	ribbon.size = size
+	ribbon.sections = 6
+	ribbon.section_segments = 1
+	var taper := Curve.new()
+	taper.add_point(Vector2(0.0, 0.0))
+	taper.add_point(Vector2(1.0, 1.0))
+	ribbon.curve = taper
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.vertex_color_use_as_albedo = true
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.disable_fog = true
+	material.use_particle_trails = true
+	ribbon.material = material
+	return ribbon
 
 
 static func _sheet_quad(size: float, sheet: String, blend: String) -> QuadMesh:
@@ -497,12 +527,7 @@ static func ground_slam(parent: Node3D, center: Vector3, radius: float) -> void:
 
 
 static func charge(actor: Actor, duration: float) -> void:
-	var color := Color(1.6, 1.4, 1.0)
-	burst(actor, actor.global_position + Vector3.UP * 0.7, {"amount": 18, "lifetime": duration, "explosiveness": 0.3,
-		"speed_min": -2.4, "speed_max": -1.6, "gravity": 0.0, "sphere": 1.1, "color": color, "size": 0.05, "damping": 0.0})
-	var tween := actor.create_tween()
-	tween.tween_method(func(v: float) -> void: actor.sprite.set_emission(v), 0.0, 0.5, duration)
-	tween.tween_method(func(v: float) -> void: actor.sprite.set_emission(v), 0.5, 0.0, 0.15)
+	ChargeAura.flash(actor, WINDUP_COLOR, duration)
 
 
 static func dust(parent: Node3D, at: Vector3, amount: int = 6) -> void:

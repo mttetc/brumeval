@@ -8,6 +8,7 @@ const LEVELS := [
 	[2.6, 2, {"reach": 3.0, "arc": 170, "shake": 1.2, "hitstop": 0.22, "knockback": 9.0, "trail": "#ff7a3a"}],
 ]
 const LEVEL_COLORS := [Color(1.7, 1.5, 1.1), Color(2.2, 1.2, 0.45), Color(2.6, 0.6, 0.3)]
+const RELEASE_DUST := Color(0.62, 0.56, 0.47, 0.85)
 const RAGE_THRESHOLD := 0.3
 const RAGE_CRIT := 0.15
 const COUNTER_STUN := 0.6
@@ -17,7 +18,6 @@ var charge_time: float = 0.0
 var level: int = 0
 var _countered: Dictionary[int, bool] = {}
 var _rage_timer: float = 0.0
-var _pull_timer: float = 0.0
 
 
 func holding() -> bool:
@@ -48,6 +48,7 @@ func release_all() -> void:
 	if charging:
 		charging = false
 		player.sprite.set_emission(0.0)
+		ChargeAura.end(player)
 
 
 func tick(delta: float) -> void:
@@ -59,13 +60,6 @@ func tick(delta: float) -> void:
 			level = reached
 			_level_fx()
 		player.sprite.hold(player.anim_for("heavy"), 0)
-		var pulse := 0.5 + 0.5 * sin(charge_time * (10.0 + level * 6.0))
-		player.sprite.set_emission(0.15 + 0.2 * level + 0.15 * pulse)
-		_pull_timer -= delta
-		if _pull_timer <= 0.0:
-			_pull_timer = 0.12
-			Fx.burst(world(), player.global_position + Vector3.UP * 0.7, {"amount": 4 + level * 2, "lifetime": 0.3, "speed_min": -3.0, "speed_max": -2.2,
-				"gravity": 0.0, "sphere": 0.9, "color": LEVEL_COLORS[level - 1], "size": 0.05, "damping": 0.0})
 	if player.hp_ratio() < RAGE_THRESHOLD and not player.dead:
 		_rage_timer -= delta
 		if _rage_timer <= 0.0:
@@ -76,21 +70,23 @@ func tick(delta: float) -> void:
 
 func _level_fx() -> void:
 	var color: Color = LEVEL_COLORS[level - 1]
-	Fx.ring(world(), player.global_position, 0.6 + level * 0.35, color, 0.3, 0.18)
-	Fx.star(world(), player.global_position + Vector3.UP * 0.9, color, 0.8 + level * 0.3, 0.18)
-	Fx.light(world(), player.global_position + Vector3.UP, color, 1.5 + level, 3.0, 0.25)
+	var aura := ChargeAura.on(player)
+	aura.show_level(color, float(level) / LEVELS.size())
+	if level > 1:
+		aura.pulse()
 	Sfx.play_at("charge_%d" % level, player.global_position, -2.0)
-	player.flash(0.06, color.clamp(), 0.6)
+	player.flash(0.05, color.clamp(), 0.3)
 
 
 func _release() -> void:
 	charging = false
 	player.sprite.set_emission(0.0)
+	ChargeAura.end(player)
 	var step: Array = LEVELS[level - 1]
 	var spec := player.heavy.empowered(step[0], step[1], step[2])
 	spec.executes = level == LEVELS.size()
 	if level >= 2:
-		Fx.ring(world(), player.global_position, 1.2 + level, LEVEL_COLORS[level - 1], 0.4, 0.14)
+		Fx.card(world(), player.global_position, "dust_ring", 1, 0.9 + level * 0.45, RELEASE_DUST, 0.7, {"ground": true, "from": 0.3, "grow": 1.0, "expand": 0.7})
 		Fx.dust(world(), player.global_position, 6 + level * 4)
 	player.perform("heavy", spec, player.spend_boost())
 
