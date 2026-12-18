@@ -24,6 +24,7 @@ var _prompt: Control
 var _prompt_text: Label
 var _hurt: ColorRect
 var _feed := LootFeed.new()
+var dock := MenuDock.new()
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_feed.offset_right = 0.0
 	_feed.offset_top = FEED_TOP
 	root.add_child(_feed)
+	root.add_child(dock)
 
 	_toast = _centered_band(Vector2(820, 52), 150.0)
 	_toast_text = _toast.get_meta("label")

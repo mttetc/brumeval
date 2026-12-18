@@ -11,7 +11,17 @@
 		{ "label": "Armer l'Élan", "actions": ["boost"] },
 		{ "label": "Courir (maintenir)", "actions": ["sprint"] },
 		{ "label": "Parler, entrer", "actions": ["interact"] },
-		{ "label": "Menu", "actions": ["menu"] }
+		{ "label": "Menu", "actions": ["menu"] },
+		{ "label": "Sac", "actions": ["open_bag"] },
+		{ "label": "Sphérier", "actions": ["open_grid"] },
+		{ "label": "Statut", "actions": ["open_status"] }
+	],
+	"dock": [
+		{ "page": "equipment", "label": "Sac", "glyph": "chest", "action": "open_bag" },
+		{ "page": "grid", "label": "Sphérier", "glyph": "talents", "action": "open_grid" },
+		{ "page": "status", "label": "Statut", "glyph": "status", "action": "open_status" },
+		{ "page": "controls", "label": "Commandes", "glyph": "controls", "action": "" },
+		{ "page": "system", "label": "Système", "glyph": "system", "action": "menu" }
 	],
 	"actions": {
 		"move_up": { "keys": ["W", "Up"], "pad": ["LeftStickUp", "DpadUp"] },
@@ -33,6 +43,9 @@
 		"dodge": { "keys": ["K"], "mouse": ["Right"], "pad": ["B"] },
 		"sprint": { "keys": ["Shift"], "pad": ["LS"] },
 		"interact": { "keys": ["E", "Enter"], "pad": ["A"] },
-		"menu": { "keys": ["Escape", "Tab"], "pad": ["Start"] }
+		"menu": { "keys": ["Escape", "Tab"], "pad": ["Start"] },
+		"open_bag": { "keys": ["B"] },
+		"open_grid": { "keys": ["G"], "pad": ["Back"] },
+		"open_status": { "keys": ["C"] }
 	}
 }

@@ -3,7 +3,8 @@ import numpy as np
 from color import ramp_array
 from render import MATERIALS
 
-CONTRAST = {"skin": 0.8, "white": 0.85, "metal": 1.25, "blade": 1.3, "gold": 1.1, "gem": 1.2, "hair": 1.05}
+CONTRAST = {"skin": 0.9, "white": 1.05, "metal": 1.3, "blade": 1.3, "gold": 1.15, "gem": 1.2, "hair": 1.35, "main": 1.25,
+            "second": 1.2, "cape": 1.2, "leather": 1.2, "dark": 1.15}
 
 DEFAULT = {
     "skin": "#eab38b", "hair": "#6e4130", "eye": "#3d63a8", "main": "#3e5f98", "second": "#5c4536",
@@ -13,10 +14,10 @@ DEFAULT = {
 
 
 JOB_COLORS = {
-    "lame": {"main": "#3e5f98", "second": "#5c4536", "cape": "#a83a36"},
-    "arcaniste": {"main": "#5b3f86", "second": "#2f3558", "dark": "#2b2638", "gem": "#7fe0ff"},
-    "chasseur": {"main": "#4f7a3c", "second": "#6a5138", "cape": "#7d4a2c"},
-    "clerc": {"main": "#2f7d8c", "white": "#ece6d6"},
+    "lame": {"main": "#34527f", "second": "#564034", "cape": "#902f2c"},
+    "arcaniste": {"main": "#4b366f", "second": "#2b3150", "dark": "#2b2638", "gem": "#7fe0ff"},
+    "chasseur": {"main": "#41643a", "second": "#5e4732", "cape": "#857552"},
+    "clerc": {"main": "#2a6976", "white": "#e4ddcb"},
 }
 
 

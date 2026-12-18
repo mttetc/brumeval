@@ -7,11 +7,11 @@ signal save_requested
 signal quit_to_title
 
 var pages: Array[Dictionary] = [
-	{"label": "Sphérier", "glyph": "talents", "page": SphereGridPage},
-	{"label": "Statut", "glyph": "status", "page": StatusPage},
-	{"label": "Équipement", "glyph": "sword", "page": EquipmentPage},
-	{"label": "Commandes", "glyph": "controls", "page": ControlsPage},
-	{"label": "Système", "glyph": "system", "page": SystemPage},
+	{"id": "grid", "label": "Sphérier", "glyph": "talents", "page": SphereGridPage},
+	{"id": "status", "label": "Statut", "glyph": "status", "page": StatusPage},
+	{"id": "equipment", "label": "Équipement", "glyph": "sword", "page": EquipmentPage},
+	{"id": "controls", "label": "Commandes", "glyph": "controls", "page": ControlsPage},
+	{"id": "system", "label": "Système", "glyph": "system", "page": SystemPage},
 ]
 const TAB_TOP := 132.0
 const TAB_LEFT := 44.0
@@ -100,6 +100,13 @@ func open(current: Hero, page: int = 0) -> void:
 	_show(clampi(page, 0, _pages.size() - 1))
 
 
+func index_of(id: String) -> int:
+	for i in pages.size():
+		if String(pages[i]["id"]) == id:
+			return i
+	return 0
+
+
 func close() -> void:
 	visible = false
 	_pointer.visible = false
@@ -109,6 +116,17 @@ func close() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
+		return
+	for entry: Dictionary in InputSetup.dock():
+		var action := String(entry["action"])
+		if action.is_empty() or action == "menu" or not event.is_action_pressed(action):
+			continue
+		get_viewport().set_input_as_handled()
+		var index := index_of(String(entry["page"]))
+		if index == _current:
+			close()
+		else:
+			_show(index)
 		return
 	if event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

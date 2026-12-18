@@ -45,6 +45,14 @@ class Prim:
     group: str = ""
     clips: list = field(default_factory=list)
 
+    def local(self, p: np.ndarray) -> np.ndarray:
+        params = self.params
+        if self.kind in ("ellipsoid", "box"):
+            return (p - params["c"]) @ params["rot"]
+        if self.kind in ("capsule", "cone"):
+            return (p - params["a"]) @ frame_from_axis(params["b"] - params["a"])
+        return p - params["c"]
+
     def distance(self, p: np.ndarray) -> np.ndarray:
         d = _DISPATCH[self.kind](p, **self.params)
         for normal, offset in self.clips:
@@ -180,3 +188,18 @@ class Scene:
 
     def distance(self, p: np.ndarray) -> np.ndarray:
         return self.evaluate(p)[0]
+
+    def local(self, p: np.ndarray):
+        prims = [prim for group in self.groups for prim in group]
+        best = np.full(len(p), 1e9, dtype=np.float32)
+        owner = np.zeros(len(p), dtype=np.int32)
+        for i, prim in enumerate(prims):
+            d = prim.distance(p)
+            closer = d < best
+            best = np.where(closer, d, best)
+            owner = np.where(closer, i, owner)
+        coords = np.zeros_like(p)
+        for i in np.unique(owner):
+            sel = owner == i
+            coords[sel] = prims[int(i)].local(p[sel])
+        return coords, owner

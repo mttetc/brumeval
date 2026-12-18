@@ -37,6 +37,10 @@ static func hotbar() -> Array[String]:
 	return slots
 
 
+static func dock() -> Array:
+	return data().get("dock", [])
+
+
 static func help() -> Array:
 	return data().get("help", [])
 

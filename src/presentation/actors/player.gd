@@ -194,8 +194,9 @@ func _act(delta: float) -> Vector3:
 
 
 func _attack_input(delta: float) -> void:
-	var pressed := Input.is_action_just_pressed("attack")
-	var held := Input.is_action_pressed("attack")
+	var on_ui := mouse_aim and get_viewport().gui_get_hovered_control() != null
+	var pressed := Input.is_action_just_pressed("attack") and not on_ui
+	var held := Input.is_action_pressed("attack") and not on_ui
 	var released := Input.is_action_just_released("attack")
 	if kit.charge_on_press():
 		kit.heavy_input(pressed, held, released)

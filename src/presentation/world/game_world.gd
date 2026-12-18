@@ -60,6 +60,9 @@ func _ready() -> void:
 	)
 	menu.quit_to_title.connect(func() -> void: quit_to_title.emit())
 	hud.bind(player, rig.camera)
+	hud.dock.page_requested.connect(func(page: String) -> void:
+		if not dialogue.open and not _traveling:
+			open_menu(menu.index_of(page)))
 	dialogue.closed.connect(_end_talk)
 	director.enemy_defeated.connect(_on_enemy_defeated)
 	player.defeated.connect(_on_player_defeated)
@@ -165,8 +168,13 @@ func _process(delta: float) -> void:
 			_zone = name
 		Music.play("boss" if _boss_engaged() else String(zone.get("music", level.music)))
 	_update_talk()
-	if Input.is_action_just_pressed("menu") and not dialogue.open and not _traveling:
-		open_menu()
+	if not dialogue.open and not _traveling:
+		if Input.is_action_just_pressed("menu"):
+			open_menu()
+		for entry: Dictionary in InputSetup.dock():
+			var action := String(entry["action"])
+			if not action.is_empty() and action != "menu" and Input.is_action_just_pressed(action):
+				open_menu(menu.index_of(String(entry["page"])))
 
 
 func _boss_engaged() -> bool:

@@ -83,7 +83,8 @@ regénérer d'image.
 
 ## Organisation
 
-Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Architecture hexagonale, détaillée dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Le kit
+d'interface, ses données et le générateur d'icônes sont décrits dans [docs/INTERFACE.md](docs/INTERFACE.md).
 
 | Dossier | Rôle |
 |---|---|

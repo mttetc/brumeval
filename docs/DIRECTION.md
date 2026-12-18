@@ -281,7 +281,9 @@ construit pas de version Windows depuis un Mac.
    - familles d'armes par classe (voir la section 7).
 
 Déjà fait le 18 décembre : chaque classe a sa ressource, sa mécanique signature et ses mécaniques
-cachées ; barre de compétences à icônes ; carte du héros avec portrait et jauges animées.
+cachées ; barre de compétences à icônes ; carte du héros avec portrait et jauges animées ;
+dock de menus en bas à droite (Sac B, Sphérier G, Statut C, Commandes, Système Échap), liste
+dans `content/controls.json` ; un clic sur le dock n'attaque pas.
 
 - **Combat** :
   - attaque vers la souris ;

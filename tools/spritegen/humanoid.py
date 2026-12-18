@@ -119,37 +119,39 @@ def body(rig: Rig, mats: dict) -> list:
     return prims
 
 
-def eyes(rig: Rig) -> list:
-    result = []
+def _on_head(rig: Rig, x: float, y: float):
     hx, hy, hz = rig.build["head"]
-    for sd in (1.0, -1.0):
-        x, y = 2.7 * sd, -0.4
-        z = hz * np.sqrt(max(1.0 - (x / hx) ** 2 - (y / hy) ** 2, 0.0))
-        local = v(x, y, z)
-        normal = unit(v(x / hx**2, y / hy**2, z / hz**2))
-        result.append((rig.at_head(local), rig.head_rot @ normal))
+    z = hz * np.sqrt(max(1.0 - (x / hx) ** 2 - (y / hy) ** 2, 0.0))
+    normal = unit(v(x / hx**2, y / hy**2, z / hz**2))
+    return rig.at_head(v(x, y, z)), rig.head_rot @ normal
+
+
+def eyes(rig: Rig) -> list:
+    result = [(*_on_head(rig, 2.7 * sd, -0.4), "eye") for sd in (1.0, -1.0)]
+    result.append((*_on_head(rig, 0.0, -3.9), "mouth"))
     return result
 
 
-def hair(rig: Rig, style: int) -> list:
+def hair(rig: Rig, style: int, covered: bool = False) -> list:
     s = rig.s
     hx, hy, hz = rig.build["head"]
     cut_normal = rig.head_rot @ unit(v(0, -0.52, 0.86))
-    cut_offset = float(cut_normal @ rig.head) + 3.0 * s
+    cut_offset = float(cut_normal @ rig.head) + 2.7 * s
     prims = [
         ellipsoid(rig.at_head(v(0, 1.0, -0.6)), (hx + 0.6, hy + 0.5, hz + 0.7), "hair", rot=rig.head_rot,
                   group="hair", blend=1.0, clips=[(cut_normal, cut_offset)]),
     ]
     fringe = {0: (-2, -1, 0, 1, 2), 1: (0, 1, 2), 2: (-2, -1, 0, 1, 2), 3: (-2, 0, 2)}[style]
     for k in fringe:
-        prims.append(ellipsoid(
-            rig.at_head(v(k * 2.3, 4.4 - abs(k) * 0.5, 5.8 - abs(k) * 0.7)), (1.8, 2.4, 1.3), "hair",
-            rot=rig.head_rot @ rot_x(-18) @ _rot_z(-k * 11), group="hair", blend=1.0))
+        drop = 1.9 - abs(k) * 0.35 + (0.5 if k % 2 else 0.0)
+        root = rig.at_head(v(k * 2.2, 6.0 - abs(k) * 0.4, 4.4 - abs(k) * 0.6))
+        tip = rig.at_head(v(k * 2.6 + np.sign(k) * 0.4, drop, 6.3 - abs(k) * 0.9))
+        prims.append(cone(root, tip, 2.0, 0.3, "hair", round=0.2, group="hair", blend=0.7))
     for sd in (1.0, -1.0):
         prims.append(ellipsoid(rig.at_head(v(sd * 6.3, -1.2, 2.2)), (1.5, 3.4, 1.8), "hair",
                                rot=rig.head_rot @ _rot_z(sd * 8), group="hair", blend=1.0))
 
-    for k, (angle, height, length, tilt) in enumerate(TUFTS[style]):
+    for k, (angle, height, length, tilt) in enumerate(() if covered else TUFTS[style]):
         a = np.radians(angle)
         base = v(np.sin(a) * (hx + 0.2), height, np.cos(a) * (hz + 0.2))
         prims.append(ellipsoid(rig.at_head(base), (1.1, length, 1.0), "hair",
@@ -157,12 +159,12 @@ def hair(rig: Rig, style: int) -> list:
                                group="hair", blend=0.7))
 
     sway = rig.pose.sway
-    if style == 0:
+    if style == 0 and not covered:
         for x, y, z, rx, rz in ((-5.0, 3.0, -4.0, -70, 40), (0.0, 4.5, -5.6, -75, 0), (5.0, 3.0, -4.0, -70, -40), (-2.6, 0.0, -6.6, -100, 15), (2.6, 0.0, -6.6, -100, -15)):
             prims.append(ellipsoid(rig.at_head(v(x, y, z)), (1.9, 3.4, 1.7), "hair",
                                    rot=rig.head_rot @ rot_x(rx) @ _rot_z(rz), group="hair", blend=0.9))
     elif style == 1:
-        prims.append(ellipsoid(rig.at_head(v(-2.6, 2.0, 5.6)), (4.4, 2.6, 1.7), "hair",
+        prims.append(ellipsoid(rig.at_head(v(-2.4, 3.8, 5.0)), (4.0, 2.1, 1.6), "hair",
                                rot=rig.head_rot @ _rot_z(-22) @ rot_x(-12), group="hair", blend=1.1))
         prims.append(ellipsoid(rig.at_head(v(0, -3.6, -3.8)), (6.4, 4.6, 3.8), "hair", rot=rig.head_rot, group="hair", blend=1.2))
     elif style == 2:
@@ -199,6 +201,53 @@ def _rot_z(deg):
     return np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]], dtype=np.float32)
 
 
+def headband(rig: Rig, material: str) -> list:
+    s = rig.s
+    hx, hy, hz = rig.build["head"]
+    sway = rig.pose.sway
+    knot = rig.at_head(v(1.2, 4.2, -hz - 0.6))
+    return [
+        ellipsoid(rig.at_head(v(0, 4.4, -0.2)), (hx + 0.95, 0.85, hz + 0.95), material, rot=rig.head_rot @ rot_x(-8), group="band"),
+        sphere(knot, 1.1 * s, material, group="band_tail", blend=0.5),
+        capsule(knot, knot + v(1.4, -5.2, -1.6) * s + sway * 1.4, 0.75 * s, material, rb=0.45 * s, group="band_tail", blend=0.5),
+        capsule(knot, knot + v(3.0, -3.6, -2.2) * s + sway * 1.0, 0.7 * s, material, rb=0.4 * s, group="band_tail", blend=0.5),
+    ]
+
+
+def circlet(rig: Rig, material: str, gem: str) -> list:
+    hx, hy, hz = rig.build["head"]
+    return [
+        ellipsoid(rig.at_head(v(0, 4.0, -0.1)), (hx + 0.85, 0.55, hz + 0.85), material, rot=rig.head_rot @ rot_x(-10), group="circlet"),
+        sphere(rig.at_head(v(0, 4.3, hz + 0.9)), 0.9 * rig.s, gem, group="circlet_gem"),
+    ]
+
+
+def wizard_hat(rig: Rig, material: str, band: str) -> list:
+    hx, hy, hz = rig.build["head"]
+    base = rig.at_head(v(0, 4.6, -0.4))
+    crown_top = rig.at_head(v(0, 13.0, -2.8))
+    tip = rig.at_head(v(1.6, 16.6, -6.4))
+    return [
+        ellipsoid(base, (hx + 4.2, 0.75, hz + 4.0), material, rot=rig.head_rot @ rot_x(-6), group="hat", blend=0.4),
+        cone(base, crown_top, hx + 1.2, 2.2, material, round=0.3, group="hat", blend=0.8),
+        cone(crown_top, tip, 2.2, 0.3, material, round=0.2, group="hat", blend=0.8),
+        cone(rig.at_head(v(0, 5.2, -0.5)), rig.at_head(v(0, 6.9, -0.8)), hx + 1.35, hx + 0.95, band, group="hat_band"),
+    ]
+
+
+def hood_up(rig: Rig, material: str) -> list:
+    s = rig.s
+    hx, hy, hz = rig.build["head"]
+    opening = rig.head_rot @ unit(v(0, -0.2, 1.0))
+    offset = float(opening @ rig.head) + 3.6 * s
+    return [
+        ellipsoid(rig.at_head(v(0, 1.4, -0.9)), (hx + 1.7, hy + 1.6, hz + 1.9), material, rot=rig.head_rot,
+                  group="hood_up", blend=0.6, clips=[(opening, offset)]),
+        cone(rig.at_head(v(0, 3.2, -6.4)), rig.at_head(v(0, -2.4, -11.2)) + rig.pose.sway * 0.6, 3.4, 0.35, material,
+             round=0.2, group="hood_up", blend=0.8),
+    ]
+
+
 def outfit_lame(rig: Rig) -> tuple[dict, list]:
     s = rig.s
     mats = dict(torso="main", hips="second", upper_arm="main", forearm="skin", hand="leather", thigh="second", shin="leather", foot="leather")
@@ -210,7 +259,9 @@ def outfit_lame(rig: Rig) -> tuple[dict, list]:
         ellipsoid(rig.shoulder["r"] + rig.upper @ v(-0.4, 0.9, 0) * s, (2.7 * s, 2.0 * s, 2.8 * s), "metal", rot=rig.upper, group="pauldron"),
         ellipsoid(rig.up(v(0, 12.6, -0.2)), (3.9 * s, 1.5 * s, 3.3 * s), "cape", rot=rig.upper, group="scarf", blend=0.6),
         capsule(rig.up(v(1.6, 12.4, -2.6)), rig.up(v(2.8, 6.0, -4.4)) + rig.pose.sway * 1.2, 1.2 * s, "cape", rb=0.9 * s, group="scarf", blend=0.6),
-    ]
+        capsule(rig.up(v(-3.4, 11.0, 3.3)), rig.up(v(3.6, 2.4, 4.0)), 0.75 * s, "leather", group="baldric"),
+        capsule(rig.up(v(-3.4, 11.0, -3.1)), rig.up(v(3.6, 2.4, -3.8)), 0.75 * s, "leather", group="baldric"),
+    ] + headband(rig, "cape")
     for k in SIDES:
         bracer = rig.elbow[k] + (rig.hand[k] - rig.elbow[k]) * 0.62
         prims.append(capsule(bracer, rig.hand[k] - (rig.hand[k] - rig.elbow[k]) * 0.12, 1.55 * s, "leather", group=f"arm_{k}", blend=0.4))
@@ -228,7 +279,7 @@ def outfit_arcaniste(rig: Rig) -> tuple[dict, list]:
         cone(rig.up(v(0, 9.0, 0)), rig.up(v(0, 13.2, 0)), 5.9 * s, 3.4 * s, "second", squash=(1.0, 0.8), group="mantle", round=0.3),
         cone(rig.up(v(0, 0.6, 0)), rig.up(v(0, 2.2, 0)), 4.35 * s, 4.3 * s, "gold", squash=(1.0, 0.8), group="sash"),
         box(rig.up(v(0, 6.0, 3.6)), (0.9 * s, 5.5 * s, 0.4 * s), "gold", rot=rig.upper, round=0.3, group="trim"),
-    ]
+    ] + wizard_hat(rig, "main", "gold")
     for k in SIDES:
         prims.append(cone(rig.elbow[k], rig.hand[k] - (rig.hand[k] - rig.elbow[k]) * 0.15, 1.6 * s, 2.5 * s, "main", group=f"arm_{k}", blend=0.4))
     return mats, prims
@@ -244,10 +295,12 @@ def outfit_chasseur(rig: Rig) -> tuple[dict, list]:
         box(rig.up(v(1.6, 1.8, 3.9)), (0.9 * s, 0.8 * s, 0.4 * s), "metal", rot=rig.upper, round=0.2, group="buckle"),
         ellipsoid(rig.up(v(0, 13.0, -1.4)), (5.4 * s, 2.6 * s, 4.4 * s), "cape", rot=rig.upper, group="hood", blend=0.8),
         cone(rig.up(v(0, 12.6, -2.6)), rig.up(v(0, -1.0, -4.8)) + sway * 1.4, 4.8 * s, 6.2 * s, "cape", squash=(1.0, 0.2), group="cape", round=0.3),
-        capsule(rig.up(v(-2.0, 13.0, -3.6)), rig.up(v(2.4, 4.0, -3.9)), 1.5 * s, "leather", group="quiver"),
+        capsule(rig.up(v(-2.0, 13.4, -5.2)), rig.up(v(2.4, 4.4, -6.4)), 1.5 * s, "leather", group="quiver"),
     ]
     for t in (-0.6, 0.0, 0.6):
-        prims.append(ellipsoid(rig.up(v(-2.4 + t, 14.6, -3.6)), (0.6 * s, 1.4 * s, 0.6 * s), "white", rot=rig.upper, group="fletch"))
+        prims.append(ellipsoid(rig.up(v(-2.4 + t, 15.0, -5.1)), (0.6 * s, 1.4 * s, 0.6 * s), "white", rot=rig.upper, group="fletch"))
+    prims += hood_up(rig, "cape")
+    mats["covered"] = True
     for k in SIDES:
         bracer = rig.elbow[k] + (rig.hand[k] - rig.elbow[k]) * 0.55
         prims.append(capsule(bracer, rig.hand[k] - (rig.hand[k] - rig.elbow[k]) * 0.1, 1.5 * s, "leather", group=f"arm_{k}", blend=0.4))
@@ -265,7 +318,9 @@ def outfit_clerc(rig: Rig) -> tuple[dict, list]:
         cone(hem_band_top, hem - v(0, 0.2 * s, 0), 6.55 * s, 6.95 * s, "main", squash=(1.0, 0.84), group="hem"),
         cone(rig.up(v(0, 9.6, 0)), rig.up(v(0, 13.0, 0)), 6.0 * s, 3.6 * s, "main", squash=(1.0, 0.82), group="mantle", round=0.3),
         cone(rig.up(v(0, 0.8, 0)), rig.up(v(0, 2.2, 0)), 4.4 * s, 4.35 * s, "gold", squash=(1.0, 0.8), group="sash"),
-    ]
+        ellipsoid(rig.up(v(0, 12.4, -2.4)), (5.6 * s, 2.8 * s, 3.4 * s), "main", rot=rig.upper @ rot_x(18), group="cowl", blend=0.8),
+        ellipsoid(rig.up(v(0, 10.6, 4.35)), (1.4 * s, 1.4 * s, 0.45 * s), "gold", rot=rig.upper, group="emblem"),
+    ] + circlet(rig, "gold", "gem")
     for sd in (1.0, -1.0):
         prims.append(capsule(rig.up(v(sd * 2.0, 12.0, 2.9)), rig.up(v(sd * 2.3, -8.0, 5.0)), 0.95 * s, "main", group="stole"))
         prims.append(capsule(rig.up(v(sd * 2.3, -8.0, 5.0)), rig.up(v(sd * 2.4, -9.6, 5.2)), 1.1 * s, "gold", group="stole"))
@@ -297,5 +352,5 @@ def build(job: str, build_id: str, hair_style: int, pose: Pose, item: dict | Non
 def build_custom(outfit, build_id: str, hair_style: int, pose: Pose, kind: str = "none"):
     rig = Rig(BUILDS[build_id], pose)
     mats, prims = outfit(rig)
-    prims = body(rig, mats) + prims + (hair(rig, hair_style) if hair_style >= 0 else [])
+    prims = body(rig, mats) + prims + (hair(rig, hair_style, bool(mats.get("covered", False))) if hair_style >= 0 else [])
     return prims, eyes(rig)
