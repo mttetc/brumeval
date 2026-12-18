@@ -1,4 +1,3 @@
-## Cas d'usage : sauvegarder et reprendre une partie.
 class_name SaveService
 extends RefCounted
 

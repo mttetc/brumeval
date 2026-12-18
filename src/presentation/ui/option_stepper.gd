@@ -1,5 +1,3 @@
-## Ligne de choix « ◀ valeur ▶ » : gauche et droite changent la valeur, au
-## clavier, à la manette ou à la souris.
 class_name OptionStepper
 extends HBoxContainer
 

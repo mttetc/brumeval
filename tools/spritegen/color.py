@@ -1,12 +1,3 @@
-"""Couleurs : conversions OKLab et rampes de tons à dérive de teinte.
-
-Une rampe a 6 tons, du contour au reflet :
-  0 contour, 1 ombre profonde, 2 ombre, 3 base, 4 lumière, 5 reflet.
-Les ombres glissent vers le violet et gagnent en saturation, les lumières glissent
-vers le jaune et perdent en saturation : c'est la règle des pixel artists de l'ère
-SNES, reprise dans le HD-2D.
-"""
-
 import math
 
 import numpy as np
@@ -15,8 +6,6 @@ TONES = 6
 SHADOW_HUE = 285.0
 LIGHT_HUE = 85.0
 
-# (décalage de clarté, facteur de chroma, degrés de dérive de teinte)
-# Une dérive négative va vers la teinte d'ombre, positive vers la teinte de lumière.
 TONE_RULES = [
     (-0.36, 1.00, -30.0),
     (-0.20, 1.06, -18.0),
@@ -83,19 +72,16 @@ def _in_gamut(L, C, h) -> bool:
 
 
 def _drift(hue: float, target: float, degrees: float) -> float:
-    """Rapproche `hue` de `target` d'au plus `degrees`, par le plus court chemin."""
     delta = (target - hue + 540.0) % 360.0 - 180.0
     step = max(-abs(degrees), min(abs(degrees), delta))
     return (hue + step) % 360.0
 
 
 def ramp(base_hex: str, contrast: float = 1.0) -> list[str]:
-    """Six tons à partir d'une couleur de base. `contrast` étire les écarts de clarté."""
     L, C, h = rgb_to_oklch(hex_to_rgb(base_hex))
     tones = []
     for dl, cf, dh in TONE_RULES:
         target = SHADOW_HUE if dh < 0 else LIGHT_HUE
-        # Les couleurs presque grises dérivent moins : un gris ne devient pas violet.
         hue_weight = min(1.0, C / 0.06)
         th = _drift(h, target, abs(dh) * hue_weight) if dh else h
         tl = min(0.97, max(0.10, L + dl * contrast))

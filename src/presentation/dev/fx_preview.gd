@@ -1,9 +1,3 @@
-## Banc d'essai des effets : rejoue un effet devant le héros à intervalle fixe, pour
-## comparer deux versions sur des captures prises au même instant.
-##   --fx=slam --fx-every=1.5   (slam, hit_<type>, crit, weak, break, <élément>)
-##   --fx=shoot:hunt_shot_1 --fx-at=x,z   tire la vraie attaque du héros vers ce point
-##   (flèche qui se plante, sort qui éclate sur le décor)
-##   --fx=telegraph:golem_slam   zone d'alerte de cette attaque, sous le héros
 extends Node
 
 var player_world: GameWorld

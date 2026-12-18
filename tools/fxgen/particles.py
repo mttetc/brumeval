@@ -2,14 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["pillow"]
 # ///
-"""Planches de particules du jeu, tirées du Particle Pack de Kenney (CC0).
-
-Le pack n'est pas dans le dépôt : ce script lit son dossier, choisit les images utiles,
-les réduit et les range en planches (une image par case), que Fx tire au hasard case par
-case. Il écrit assets/fx/particles/<planche>.png, la licence et CREDITS.md.
-
-  uv run tools/fxgen/particles.py --source <dossier kenney_particle_pack>
-"""
 
 import argparse
 import shutil
@@ -21,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "fx" / "particles"
 PACK = ("Particle Pack", "Kenney (kenney.nl)", "https://kenney.nl/assets/particle-pack")
 
-# planche : (taille d'une case en pixels, colonnes, images du pack, à quoi elle sert)
 SHEETS = {
     "smoke": (128, 4, [f"smoke_0{i}" for i in range(1, 9)], "fumée, poussière, brume"),
     "dust_ring": (256, 2, ["smoke_09", "smoke_10"], "anneau de poussière soulevé par un choc au sol"),
@@ -42,8 +33,6 @@ def sheet(source: Path, cell: int, columns: int, names: list[str]) -> Image.Imag
     out = Image.new("RGBA", (cell * columns, cell * rows), (0, 0, 0, 0))
     for i, name in enumerate(names):
         image = Image.open(source / f"{name}.png").convert("RGBA")
-        # Le pack est blanc sur transparent : on garde la forme dans l'alpha et une
-        # couleur blanche, que le jeu teinte.
         alpha = image.getchannel("A")
         luma = image.convert("L")
         shape = Image.composite(luma, Image.new("L", image.size, 0), alpha)

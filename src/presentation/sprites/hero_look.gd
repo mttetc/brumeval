@@ -1,4 +1,3 @@
-## Palette d'un héros : celle de son job, recolorée selon le créateur.
 class_name HeroLook
 extends RefCounted
 
@@ -28,7 +27,6 @@ static func job_anim(job_id: String, family: WeaponFamily, role: String) -> Stri
 	return family.anim(role)
 
 
-## Planche de l'arme tenue par ce héros (même carrure que son corps).
 static func weapon_sheet(hero: Hero) -> String:
 	return weapon_sheet_for(hero.weapon_for(App.catalog.get_job(hero.job_id)), hero.appearance.body)
 

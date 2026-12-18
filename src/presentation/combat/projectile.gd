@@ -1,5 +1,3 @@
-## Projectile : boule de feu, flèche, éclat de glace... Vole tout droit et
-## touche le premier adversaire (ou les traverse tous s'il est perçant).
 class_name Projectile
 extends Node3D
 
@@ -24,16 +22,12 @@ var _velocity := Vector3.ZERO
 var _falling: bool = false
 var _fall_left: float = 2.0
 
-## Hauteur de vol au-dessus des pentes qu'il suit, et pente qui ne l'arrête pas.
 const CLEARANCE := 0.8
 const CLIMB_NORMAL := 0.55
 const FALL_GRAVITY := 22.0
-## Temps qu'une flèche reste plantée dans le décor, et combien en restent au plus.
 const PLANTED_TIME := 6.0
 const MAX_PLANTED := 24
-## Vibration du fût à l'impact, en degrés.
 const QUIVER := [5.0, -3.5, 2.2, -1.2, 0.5, 0.0]
-## Flèches plantées encore visibles (non typé : certaines sont libérées avec leur porteur).
 static var _planted: Array = []
 
 
@@ -116,7 +110,6 @@ func _build(look: Dictionary) -> void:
 		smoke.local_coords = false
 
 
-## Orbe face caméra (orb.gdshader). Partagé avec d'autres effets (pointes de flèche, halos).
 static func orb(look: Dictionary, size: float) -> MeshInstance3D:
 	var quad := MeshInstance3D.new()
 	var mesh := QuadMesh.new()
@@ -135,8 +128,6 @@ static func orb(look: Dictionary, size: float) -> MeshInstance3D:
 	return quad
 
 
-## Flèche en volume, éclairée par la scène : fût de bois, pointe d'acier, empennage
-## rouge. Le nœud regarde vers -Z (look_at), la pointe est donc devant.
 func _arrow(length: float) -> void:
 	var wood := _lit(Color(0.55, 0.38, 0.22), 0.8)
 	var steel := _lit(Color(0.78, 0.82, 0.88), 0.35, 0.6)
@@ -172,7 +163,6 @@ func _arrow(length: float) -> void:
 		(child as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-## Éclat de glace : double pyramide à quatre faces, translucide, avec un reflet vif.
 func _crystal(size: float, rim: Color) -> void:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.72, 0.9, 1.0, 0.85)
@@ -200,7 +190,6 @@ func _crystal(size: float, rim: Color) -> void:
 		add_child(piece)
 
 
-## Objet en pixel art qui tournoie face caméra (marteau sacré).
 func _spinner(path: String, size: float) -> MeshInstance3D:
 	var quad := MeshInstance3D.new()
 	var mesh := QuadMesh.new()
@@ -241,7 +230,6 @@ func _physics_process(delta: float) -> void:
 	var from := global_position
 	var to := from + _velocity * delta
 	var hit := _cast(from, to)
-	# Les pentes qu'on gravit à pied ne l'arrêtent pas : il les suit à la même hauteur.
 	if not hit.is_empty() and not _falling and hit["normal"].y > CLIMB_NORMAL:
 		to.y = hit["position"].y + CLEARANCE
 		hit = _cast(Vector3(from.x, to.y, from.z), to)
@@ -262,8 +250,6 @@ func _physics_process(delta: float) -> void:
 			_fizzle()
 
 
-## Premier obstacle du décor entre deux points (les combattants et les habitants ne
-## comptent pas : ils sont traités à part, ou traversés).
 func _cast(from: Vector3, to: Vector3) -> Dictionary:
 	var space := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
@@ -277,7 +263,6 @@ func _cast(from: Vector3, to: Vector3) -> Dictionary:
 	return {}
 
 
-## Touche le premier adversaire à portée de sa position ; vrai si le projectile s'arrête.
 func _strike_enemies() -> bool:
 	for target in shooter.hostiles():
 		if _struck.has(target) or target.invulnerable_left > 0.0:
@@ -296,7 +281,6 @@ func _strike_enemies() -> bool:
 	return false
 
 
-## Le projectile heurte le décor : la flèche s'y plante, le sort y éclate.
 func _hit_world(hit: Dictionary) -> void:
 	var point: Vector3 = hit["position"]
 	var normal: Vector3 = hit["normal"]
@@ -331,7 +315,6 @@ func _hit_world(hit: Dictionary) -> void:
 	queue_free()
 
 
-## Élément de l'éclat d'un sort : celui de l'attaque, sinon celui du projectile.
 func _spell_element() -> String:
 	var element := String(spec.presentation.get("element_fx", ""))
 	if not element.is_empty():
@@ -339,14 +322,12 @@ func _spell_element() -> String:
 	return _element
 
 
-## Élément d'une flèche enchantée (pointe de glace, de feu, de lumière), ou "".
 func _tip_element() -> String:
 	if not _look.has("tip"):
 		return ""
 	return String(spec.presentation.get("element_fx", "light"))
 
 
-## Dégâts de zone à l'impact (boule de feu, flèche de feu), où qu'il ait lieu.
 func _explode(center: Vector3) -> void:
 	var director := CombatDirector.instance
 	if splash <= 0.0 or director == null or not is_instance_valid(shooter):
@@ -360,7 +341,6 @@ func _explode(center: Vector3) -> void:
 	Fx.element(director, center, String(spec.presentation.get("element_fx", "fire")), 1.2)
 
 
-## Sort à bout de portée : il s'éteint en un petit éclat de son élément.
 func _fizzle() -> void:
 	var director := CombatDirector.instance
 	if director != null and not _sticks:
@@ -368,8 +348,6 @@ func _fizzle() -> void:
 	queue_free()
 
 
-## Plante le corps de la flèche (sans lueur ni traînée) dans ce qu'elle a touché : la
-## pointe s'enfonce, le fût vibre un instant, puis elle reste avant de disparaître.
 func _plant_in(holder: Node3D, point: Vector3, time: float, material: String = "flesh") -> void:
 	if holder == null or not is_instance_valid(holder):
 		holder = CombatDirector.instance
@@ -379,7 +357,6 @@ func _plant_in(holder: Node3D, point: Vector3, time: float, material: String = "
 	var length := float(_look.get("length", 0.8))
 	var depth := float(App.catalog.get_surface(material).get("stick_depth", 0.2))
 	if holder is Actor:
-		# Dans un combattant, la pointe va jusqu'au plan de son image, en son milieu.
 		var to_center := holder.global_position - point
 		depth = clampf(Vector2(to_center.x, to_center.z).dot(Vector2(forward.x, forward.z)), 0.0, 0.6) + 0.06
 	stuck.global_basis = global_basis.orthonormalized().rotated(global_basis.x.normalized(), randf_range(-0.08, 0.08)) \
@@ -402,7 +379,6 @@ func _plant_in(holder: Node3D, point: Vector3, time: float, material: String = "
 	tween.tween_callback(stuck.queue_free)
 
 
-## Une flèche qui frappe du métal ricoche et retombe.
 func _glance(point: Vector3, normal: Vector3) -> void:
 	var bounce := Node3D.new()
 	CombatDirector.instance.add_child(bounce)

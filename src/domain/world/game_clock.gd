@@ -1,4 +1,3 @@
-## Heure du monde. Une journée de jeu dure `real_seconds_per_day` secondes.
 class_name GameClock
 extends RefCounted
 

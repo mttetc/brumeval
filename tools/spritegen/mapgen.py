@@ -2,15 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow", "scipy"]
 # ///
-"""Prépare une carte extérieure à partir de son plan (content/maps/<id>.json).
-
-Sorties, dans assets/maps/ :
-  <id>_splat.png  couches du sol, 4 pixels par mètre : R chemin, G pavés, B sous-bois, A berge
-  <id>.json       relief (rivière creusée), tracé lissé de la rivière, ponts, objets placés
-  <id>_preview.png  vue de dessus pour vérifier la disposition
-
-Usage : uv run tools/spritegen/mapgen.py [id ...]
-"""
 
 import base64
 import json
@@ -32,7 +23,6 @@ FOOTPRINT = {name: spec["footprint"] for name, spec in PROPS.items()}
 
 
 def catmull_rom(points, step=0.5):
-    """Courbe lisse passant par les points, échantillonnée tous les `step` mètres."""
     p = np.asarray(points, np.float32)
     if len(p) < 3:
         out = [p[0]]
@@ -54,7 +44,6 @@ def catmull_rom(points, step=0.5):
 
 
 def polyline_distance(px, pz, line):
-    """Distance de chaque point (px, pz) à la polyligne."""
     best = np.full(px.shape, 1e9, np.float32)
     for a, b in zip(line[:-1], line[1:]):
         d = b - a
@@ -66,7 +55,6 @@ def polyline_distance(px, pz, line):
 
 
 def polyline_nearest(px, pz, line):
-    """Distance de chaque point à la polyligne, et indice du segment le plus proche."""
     best = np.full(px.shape, 1e9, np.float32)
     index = np.zeros(px.shape, np.int32)
     for k, (a, b) in enumerate(zip(line[:-1], line[1:])):
@@ -81,7 +69,6 @@ def polyline_nearest(px, pz, line):
 
 
 def river_falls(levels, line, width):
-    """Les chutes d'eau : là où le niveau de la rivière descend d'un coup."""
     falls = []
     n = len(levels)
     j = 0
@@ -115,7 +102,6 @@ def value_noise(shape, cell, seed):
 
 
 def polygon_sdf(px, pz, poly):
-    """Distance signée au polygone : négative dedans, positive dehors."""
     p = np.asarray(poly, np.float32)
     best = np.full(px.shape, 1e9, np.float32)
     inside = np.zeros(px.shape, bool)
@@ -139,16 +125,12 @@ def shape_sdf(px, pz, shape):
     return polygon_sdf(px, pz, shape["poly"])
 
 
-# Pente la plus forte d'une berge (tangente) : 30°, qu'on monte en marchant.
 BANK_SLOPE = 0.55
-# Profondeur d'un gué, où l'on marche et se bat ; celle d'une fosse, où l'on nage.
 FORD_DEPTH = 0.45
 POOL_DEPTH = 1.25
 
 
 def river_depths(river, line, levels):
-    """Profondeur de la rivière le long de son cours : un gué presque partout, des fosses
-    où l'on nage là où le plan en pose (`pools`) et au pied de chaque chute."""
     along = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
     depths = np.full(len(line), float(river.get("ford", FORD_DEPTH)), np.float32)
     pools = [dict(p) for p in river.get("pools", [])]
@@ -170,17 +152,6 @@ def smoothstep(edge0, edge1, x):
 
 
 def terrain(plan, hx, hz, river_line):
-    """Relief en terrasses, à la manière de l'éditeur par blocs d'Acquire.
-
-    Chaque plateau est une forme (polygone, rectangle, cercle) posée à une hauteur. Son bord
-    est une falaise quasi verticale (« cliff » ou « wall » pour un mur de pierre) ou une pente
-    douce (« slope »). Les rampes et escaliers relient deux niveaux. Renvoie les hauteurs et
-    le masque des murs de pierre (pour la texture des parois).
-
-    La rivière suit les terrasses qu'elle traverse : son niveau ne fait que descendre vers
-    l'aval, et chaque marche devient une chute d'eau. Renvoie aussi ce niveau, échantillon
-    par échantillon, et une carte de profondeur sous l'eau (pour mouiller les berges).
-    """
     spec = plan.get("terrain", {})
     shape = hx.shape
     heights = np.full(shape, float(spec.get("base", 0.0)), np.float32)
@@ -199,7 +170,6 @@ def terrain(plan, hx, hz, river_line):
             t = smoothstep(0.25, -0.25, sdf + wobble * float(plateau.get("rough", 1.0)))
         heights = heights * (1 - t) + float(plateau["height"]) * t
 
-    # Rampes et escaliers : un plan incliné entre deux points, bords nets.
     for ramp in spec.get("ramps", []):
         a = np.asarray(ramp["from"], np.float32)
         b = np.asarray(ramp["to"], np.float32)
@@ -219,7 +189,6 @@ def terrain(plan, hx, hz, river_line):
         target = ha + (hb - ha) * np.clip(along, 0, 1)
         heights = heights * (1 - inside) + target * inside
 
-    # Pentes de maison : chaque bâtiment est posé sur un terre-plein à plat.
     for building in plan.get("buildings", []):
         bx, bz = building["pos"]
         hw, hd = building["size"][0] / 2 + 0.6, building["size"][1] / 2 + 0.6
@@ -230,7 +199,6 @@ def terrain(plan, hx, hz, river_line):
         t = smoothstep(0.6, 0.0, box)
         heights = heights * (1 - t) + level * t
 
-    # La rivière creuse son lit dans ce qui l'entoure, terrasse par terrasse.
     river = plan.get("river")
     levels = None
     wet = np.zeros(shape, np.float32)
@@ -245,34 +213,23 @@ def terrain(plan, hx, hz, river_line):
         depths = river_depths(river, river_line, levels)
         depth = depths[index]
         edge = half + 0.4
-        # Les berges tiennent l'eau : là où le niveau d'amont passe au-dessus d'une terrasse
-        # plus basse (au bord d'une chute), le sol remonte en lèvre de roche.
         lip = (dist > half - 0.6) & (dist < half + 2.2)
         heights = np.where(lip, np.maximum(heights, local + 0.15 - np.clip(dist - edge, 0, None) * 1.6), heights)
-        # Berge en pente douce (30° au plus) depuis le bord de l'eau : on peut toujours sortir
-        # de l'eau en marchant, et le relief qui borde la rivière s'y abaisse.
-        # (Continue avec le lit : au bord, berge et lit sont tous deux au niveau de l'eau.)
         heights = np.minimum(heights, local + np.clip(dist - edge, 0, None) * BANK_SLOPE)
-        # Le lit : plat au milieu, en pente presque régulière jusqu'au bord (30° au plus
-        # dans une fosse).
         across = np.clip((edge - dist) / (edge - half * 0.15), 0, 1)
         profile = 0.65 * across + 0.35 * across * across * (3 - 2 * across)
         heights = np.where(dist < edge, np.minimum(heights, local - depth * profile), heights)
-        # Le lit change de segment aux coudes de la rivière : un léger flou, dans l'eau et
-        # sur ses bords seulement, efface le pli.
         from scipy import ndimage
         soft = ndimage.gaussian_filter(heights, 0.8)
         near = smoothstep(edge + 1.5, edge + 0.5, dist)
         heights = heights * (1 - near) + soft * near
         wet = np.where(dist < half + 3.0, local, -1000.0).astype(np.float32)
 
-    # Un léger modelé pour que rien ne soit parfaitement plat.
     heights += (value_noise(shape, 7, 13) - 0.5) * 0.12
     return heights, walls, levels, wet
 
 
 def auto_bridges(plan, paths, river_line):
-    """Un pont là où chaque chemin croise la rivière, dans l'axe du chemin."""
     river = plan.get("river")
     if river is None:
         return []
@@ -300,7 +257,6 @@ def build(map_id: str):
     plan = json.loads((CONTENT / f"{map_id}.json").read_text())
     x0, z0, w, d = plan["bounds"]
 
-    # --- Couches du sol -----------------------------------------------------
     sw, sh = int(w * SPLAT_PER_M), int(d * SPLAT_PER_M)
     sx = x0 + (np.arange(sw) + 0.5) / SPLAT_PER_M
     sz = z0 + (np.arange(sh) + 0.5) / SPLAT_PER_M
@@ -333,14 +289,11 @@ def build(map_id: str):
     OUT.mkdir(parents=True, exist_ok=True)
     Image.fromarray((splat * 255).round().astype(np.uint8), "RGBA").save(OUT / f"{map_id}_splat.png")
 
-    # --- Relief : terrasses, rampes, terre-pleins, lit de la rivière ------------
     nx, nz = int(w / SPACING) + 1, int(d / SPACING) + 1
     hx, hz = np.meshgrid(x0 + np.arange(nx) * SPACING, z0 + np.arange(nz) * SPACING)
     heights, walls, levels, wet = terrain(plan, hx, hz, river_line)
-    # Profondeur sous l'eau voisine, de -0,5 (sec) à 1,5 m, sur un octet par point.
     below = np.clip((wet - heights + 0.5) / 2.0, 0, 1)
     falls = river_falls(levels, river_line, river["width"]) if river else []
-    # Occlusion de cavité : le pied des parois et des murs reste dans la pénombre.
     from scipy import ndimage
     higher = ndimage.maximum_filter(heights, size=7, mode="nearest")
     cavity = np.clip((ndimage.gaussian_filter(higher, 1.0) - heights - 0.2) / 1.6, 0, 1)
@@ -363,7 +316,6 @@ def build(map_id: str):
         r = int(math.ceil(radius / SPACING))
         return float(steep[max(iz - r, 0):iz + r + 1, max(ix - r, 0):ix + r + 1].max())
 
-    # --- Ponts : là où les chemins traversent la rivière -----------------------
     bridges = auto_bridges(plan, paths, river_line)
     for bridge in bridges:
         bx, bz = bridge["pos"]
@@ -373,7 +325,6 @@ def build(map_id: str):
         bridge["water"] = round(float(levels[bridge["index"]]), 2)
         bridge["deck"] = round(max(ends + [bridge["water"] + 0.35]), 2)
 
-    # --- Objets : ceux du plan, puis ceux semés ---------------------------------
     placed = [[name, float(x), float(z), False, round(height_at(x, z), 2)] for name, x, z in plan.get("props", [])]
     blockers = [(x, z, FOOTPRINT.get(name, 0.3)) for name, x, z, *_ in placed]
     footprints = [(b["pos"][0], b["pos"][1], b["size"][0] / 2, b["size"][1] / 2) for b in plan.get("buildings", [])]
@@ -455,23 +406,16 @@ def build(map_id: str):
 
 
 def door_front(building):
-    """Le point devant la porte d'un bâtiment (les portes donnent au sud, vers la caméra)."""
     door = building.get("door", {})
     return (building["pos"][0] + float(door.get("offset", 0.0)), building["pos"][1] + building["size"][1] / 2 + 1.4)
 
 
 def check_layout(plan, paths, bridges, river_line, height_at):
-    """Ce qu'un plan de village ne doit jamais faire : un chemin qui traverse une maison,
-    qui finit dans le vide, qui franchit un mur sans escalier ; un pont qui débouche sur
-    un bâtiment. Renvoie la liste des problèmes."""
     problems = []
     x0, z0, w, d = plan["bounds"]
     buildings = plan.get("buildings", [])
     ramps = plan.get("terrain", {}).get("ramps", [])
     river = plan.get("river")
-    # Un chemin peut finir devant une porte, à un lieu nommé, au pied ou en haut d'un
-    # escalier ou d'une rampe (qui le prolonge), sur une place, à un autre chemin ou au
-    # bord de la carte.
     anchors = [door_front(b) for b in buildings] + [tuple(v) for v in plan.get("spots", {}).values()]
     anchors += [tuple(r[end]) for r in ramps for end in ("from", "to")]
     areas = [a["circle"] for a in plan.get("areas", []) if "circle" in a and a["layer"] in ("cobble", "path")]

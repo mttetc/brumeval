@@ -1,6 +1,3 @@
-## Une partie en cours : lumière, caméra, combat, héros, habitants, interface.
-## Les lieux (village, forêt, intérieurs) se chargent et se déchargent au
-## passage des portes ; le héros et l'heure du monde, eux, continuent.
 class_name GameWorld
 extends Node3D
 
@@ -19,8 +16,6 @@ var menu := PauseMenu.new()
 var weather := Weather.new()
 var canopy := Canopy.new()
 var ambience := Ambience.new()
-## L'oreille suit le héros, orientée comme la caméra : un oiseau à gauche de
-## l'écran chante à gauche.
 var ears := AudioListener3D.new()
 var player: Player
 var level: Level
@@ -196,12 +191,10 @@ func _end_talk() -> void:
 	if is_instance_valid(_talking_to):
 		_talking_to.talking = false
 	_talking_to = null
-	# Laisse passer l'appui qui a fermé la boîte avant de rendre la main.
 	await get_tree().process_frame
 	player.input_enabled = true
 
 
-## Multiplie la chance de butin (outil de test : --loot la met à 100 %).
 static var loot_bonus: float = 1.0
 
 

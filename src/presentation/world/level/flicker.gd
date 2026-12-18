@@ -1,4 +1,3 @@
-## Lumière de feu : son intensité tremble doucement.
 class_name Flicker
 extends OmniLight3D
 

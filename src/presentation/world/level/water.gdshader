@@ -1,6 +1,3 @@
-// Eau moderne au grain pixel : réfraction et profondeur réelles (écran et
-// tampon de profondeur), mais courants, écume et reflets posés sur la grille
-// de 32 pixels par mètre et en paliers, comme le reste du décor.
 shader_type spatial;
 render_mode blend_mix, depth_draw_always, cull_back, diffuse_burley, specular_schlick_ggx;
 
@@ -25,7 +22,6 @@ float scene_depth(vec2 uv, mat4 inv_projection) {
 }
 
 void fragment() {
-	// UV.x : travers du lit, en mètres ; UV.y : distance le long du courant.
 	vec2 cell = floor(UV * 32.0) / 32.0;
 	float t = TIME * flow_speed;
 	float a = texture(noise_tex, cell * vec2(0.9, 0.22) + vec2(0.0, -t * 0.22)).r;
@@ -44,19 +40,15 @@ void fragment() {
 	vec3 body = mix(shallow_color, deep_color, deepness);
 	vec3 color = mix(body, under * shallow_color * 1.6, (1.0 - deepness) * 0.45);
 
-	// Courants : traînées claires étirées dans le sens de l'eau.
 	float streak = step(0.6, n) * (1.0 - step(0.635, n));
 	color = mix(color, mix(shallow_color, sky_color, 0.5), streak * 0.7);
-	// Reflet du ciel plus marqué au loin.
 	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	color = mix(color, sky_color, clamp(fresnel * 0.5 + 0.04, 0.0, 0.35));
 
-	// Écume en trame le long des berges et des rochers.
 	float shore = 1.0 - clamp(water_depth / (0.12 + n * 0.16), 0.0, 1.0);
 	float foam = step(0.45, shore) * step(0.25, hash(floor(UV * 32.0) + floor(TIME * 4.0)));
 	color = mix(color, foam_color, foam * 0.9);
 
-	// Scintillements : des pixels isolés qui s'allument au soleil.
 	vec2 sparkle_cell = floor(UV * 16.0 + vec2(0.0, -t * 2.0));
 	float glint = step(0.992, hash(sparkle_cell + floor(TIME * 2.5))) * step(0.5, n);
 	color += sky_color * glint * 1.4;

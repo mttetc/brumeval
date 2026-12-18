@@ -1,6 +1,3 @@
-## Ombre des frondaisons (ou des nuages, à découvert) : une nappe trouée posée
-## au-dessus du héros, qui ne fait que porter ombre. Sa densité suit la zone
-## (`canopy` dans le plan : 0 à découvert, 0,5 en sous-bois) et s'y fond doucement.
 class_name Canopy
 extends MeshInstance3D
 

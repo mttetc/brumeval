@@ -1,4 +1,3 @@
-## Image rémanente de l'esquive : une copie teintée du sprite qui s'efface.
 class_name Afterimage
 extends MeshInstance3D
 

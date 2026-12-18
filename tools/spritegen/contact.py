@@ -2,10 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Colorise une planche indexée avec content/palettes.json, pour la regarder.
-
-  contact.py sortie.png creatures/golem creatures [direction] [échelle]
-"""
 
 import json
 import sys

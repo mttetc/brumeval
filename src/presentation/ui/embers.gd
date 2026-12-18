@@ -1,4 +1,3 @@
-## Braises et cendres qui montent devant les menus.
 class_name Embers
 extends CPUParticles2D
 

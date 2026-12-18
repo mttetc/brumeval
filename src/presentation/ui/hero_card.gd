@@ -1,11 +1,7 @@
-## Carte du héros, en haut à gauche : portrait tiré de son sprite (il suit
-## l'apparence du créateur), niveau, nom et classe, jauge de vie avec le voile du
-## clerc, jauge de la ressource de classe.
 class_name HeroCard
 extends PanelContainer
 
 const WIDTH := 340.0
-## Tête et épaules dans la case de 64 × 72 du sprite, vue de trois quarts.
 const PORTRAIT_CROP := Rect2(18, 15, 26, 26)
 const PORTRAIT_DIRECTION := 1
 const LOW_HP := 0.3
@@ -102,7 +98,6 @@ func bind(hero_player: Player) -> void:
 	_portrait.direction = PORTRAIT_DIRECTION
 	_backdrop.modulate = color.lerp(Color(0.5, 0.5, 0.55), 0.35)
 	_sp.set_fill(color)
-	# Chaque ressource coule à sa façon : la Fureur bouillonne, la Foi luit à peine.
 	var looks := {"fury": [2.2, 0.3], "mana": [1.2, 0.22], "focus": [0.7, 0.12], "faith": [0.4, 0.1]}
 	var look: Array = looks.get(player.job.resource.id, [1.0, 0.18])
 	_sp.set_look(look[0], look[1], 4)
@@ -127,7 +122,6 @@ func _process(_delta: float) -> void:
 	_hp.set_fill(HP_LOW_COLOR if low else HP_COLOR)
 	_hp.set_pulse(1.0 if low else 0.0)
 	_sp.set_ratio(c.sp / maxf(c.stats.max_sp, 1.0))
-	# Les textes ne changent que lorsque les nombres changent.
 	_set_text(_name, "name", player.hero.name)
 	_set_text(_level, "level", str(player.hero.level))
 	var veil := "  +%d" % ceili(player.veil) if player.veil >= 1.0 else ""
@@ -141,7 +135,6 @@ func _set_text(label: Label, key: String, text: String) -> void:
 		label.text = text
 
 
-## Portrait : fond teinté par la classe, sprite agrandi ×3, cadre doré, losange de niveau.
 func _portrait_box() -> Control:
 	var box := Control.new()
 	box.custom_minimum_size = Vector2(96, 96)
@@ -187,7 +180,6 @@ func _label(size: int, color: Color) -> Label:
 	return label
 
 
-## Losange doré avec le niveau, posé sur le coin du portrait.
 class LevelBadge extends Control:
 	var label := Label.new()
 

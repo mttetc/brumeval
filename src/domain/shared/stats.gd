@@ -1,4 +1,3 @@
-## Bloc de statistiques. Valeur immuable : les opérations renvoient un nouvel objet.
 class_name Stats
 extends RefCounted
 
@@ -13,7 +12,6 @@ var magic: float
 var defense: float
 var resistance: float
 var speed: float
-## Chance de coup critique, entre 0 et 1.
 var crit: float
 
 

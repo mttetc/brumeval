@@ -1,6 +1,3 @@
-// Objets du décor dessinés en pixel art (arbres, rochers, meubles), en grand
-// nombre via MultiMesh. Les feuillages ondulent ; ce qui se trouve devant le
-// héros s'efface en trame pour ne jamais le cacher.
 shader_type spatial;
 render_mode cull_disabled, specular_disabled, diffuse_lambert_wrap;
 

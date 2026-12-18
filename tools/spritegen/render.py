@@ -1,11 +1,3 @@
-"""Rendu d'une scène SDF en pixel art indexé.
-
-Chaque pixel reçoit un matériau (ligne de la palette) et un ton (colonne de la
-palette). Les étapes suivent la façon dont un pixel artist pose ses pixels :
-ombrage en aplats, occlusion au contact, traits internes entre formes qui se
-chevauchent, contour coloré (plus clair côté lumière), nettoyage des pixels isolés.
-"""
-
 from dataclasses import dataclass
 
 import numpy as np
@@ -18,10 +10,8 @@ MATERIALS = {
     "blade": 14, "accent": 15,
 }
 SHINY = {MATERIALS[m] for m in ("metal", "gold", "gem", "blade")}
-# Reflet en bande sur les cheveux (l'« anneau de lumière » des sprites japonais).
 SHEEN = {MATERIALS["hair"]: 0.80}
 
-# Seuils d'éclairage (lambert) pour passer aux tons 4, 3 et 2. En dessous : ton 1.
 SHADE_RULES = {
     "default": (0.66, 0.34, -0.12),
     "skin": (0.62, 0.22, -1.1),
@@ -29,7 +19,6 @@ SHADE_RULES = {
     "white": (0.60, 0.28, -0.20),
 }
 
-# Lumière principale, dans le repère de la caméra : en haut à gauche, vers l'avant.
 LIGHT_VIEW = np.array([-0.55, 0.70, 0.55], dtype=np.float32)
 LIGHT_VIEW /= np.linalg.norm(LIGHT_VIEW)
 
@@ -52,10 +41,10 @@ class Camera:
 
 @dataclass
 class Frame:
-    material: np.ndarray  # (H, W) int
-    tone: np.ndarray  # (H, W) int
-    alpha: np.ndarray  # (H, W) bool
-    depth: np.ndarray  # (H, W) float
+    material: np.ndarray
+    tone: np.ndarray
+    alpha: np.ndarray
+    depth: np.ndarray
 
 
 def _march(scene: Scene, origins, direction, t_max, steps=80):
@@ -87,8 +76,6 @@ def _normals(scene: Scene, p):
 
 
 def render(scene: Scene, facing_deg: float, camera: Camera, eyes=(), shade_overrides=None) -> Frame:
-    """`facing_deg` : 0 = de face, 90 = tourné vers la droite de l'écran.
-    `eyes` : liste de (position, normale) dans le repère du modèle."""
     W, H = camera.width, camera.height
     right, up, to_cam = camera.basis()
     model_to_world = rot_y(facing_deg)
@@ -114,7 +101,6 @@ def render(scene: Scene, facing_deg: float, camera: Camera, eyes=(), shade_overr
         n_world = n_model @ model_to_world.T
         light_world = LIGHT_VIEW[0] * right + LIGHT_VIEW[1] * up + LIGHT_VIEW[2] * to_cam
         lam = n_world @ light_world
-        # Occlusion au contact : un point coincé contre une autre forme s'assombrit.
         probe = scene.distance(p + n_model * 1.6)
         lam = lam - np.clip(1.2 - probe, 0.0, 1.2) * 0.55
 
@@ -159,8 +145,6 @@ def _neighbors(a, fill):
 
 
 def _internal_lines(frame: Frame, threshold: float = 3.2):
-    """Un pixel situé nettement derrière son voisin devient un trait sombre :
-    c'est ce qui détache un bras du torse ou une mèche du visage."""
     behind = np.zeros_like(frame.alpha)
     for nd, nm in zip(_neighbors(frame.depth, 1e9), _neighbors(frame.material, 0)):
         behind |= (frame.depth - nd > threshold) & (nm > 0)
@@ -170,8 +154,6 @@ def _internal_lines(frame: Frame, threshold: float = 3.2):
 
 
 def _cleanup(frame: Frame):
-    """Un pixel dont le ton diffère de tous ses voisins de même matériau
-    prend le ton majoritaire autour de lui : pas de pixel orphelin."""
     tone, mat = frame.tone, frame.material
     nts = _neighbors(tone, -1)
     nms = _neighbors(mat, -1)
@@ -187,14 +169,11 @@ def _cleanup(frame: Frame):
 
 
 def _outline(frame: Frame):
-    """Contour extérieur d'un pixel, coloré par le matériau voisin.
-    Côté lumière (haut et gauche), le contour prend le ton 1, plus doux."""
     a = frame.alpha
     mat, depth = frame.material, frame.depth
     out_mat = np.zeros_like(mat)
     out_depth = np.full_like(depth, 1e9)
     lit = np.zeros_like(a)
-    # Le voisin rempli situé en dessous ou à droite signifie que ce contour est côté lumière.
     for (nm, nd), is_lit in zip(zip(_neighbors(mat, 0), _neighbors(depth, 1e9)), (False, True, False, True)):
         take = (nm > 0) & (nd < out_depth) & ~a
         out_mat = np.where(take, nm, out_mat)
@@ -221,7 +200,6 @@ def _stamp_eyes(frame: Frame, eyes, model_to_world, camera: Camera):
         y = int(np.floor(camera.feet_y - pw @ up))
         if not (0 <= x < camera.width and 1 <= y < camera.height - 1):
             continue
-        # L'œil n'apparaît que si la peau est visible à cet endroit (pas de mèche devant).
         if frame.material[y, x] != MATERIALS["skin"]:
             continue
         frame.material[y - 1, x] = eye_id
@@ -231,7 +209,6 @@ def _stamp_eyes(frame: Frame, eyes, model_to_world, camera: Camera):
 
 
 def colorize(frame: Frame, palette: dict[int, np.ndarray]) -> np.ndarray:
-    """Image RGBA (H, W, 4) en octets, à partir d'une palette {matériau: rampe (6, 3)}."""
     H, W = frame.material.shape
     rgba = np.zeros((H, W, 4), np.uint8)
     for mid, ramp in palette.items():
@@ -242,16 +219,11 @@ def colorize(frame: Frame, palette: dict[int, np.ndarray]) -> np.ndarray:
     return rgba
 
 
-# Profondeur codée dans le vert : distance le long du rayon de la caméra, en pixels,
-# autour de DEPTH_ZERO, DEPTH_SCALE codes par pixel (de -42 à +42 pixels). Le jeu
-# superpose ainsi les couches (corps, arme) pixel par pixel : la plus proche l'emporte.
 DEPTH_ZERO = 80.0
 DEPTH_SCALE = 3.0
 
 
 def encode_indexed(frame: Frame) -> np.ndarray:
-    """Image RGBA (H, W, 4) : rouge = matériau * 16 + ton, vert = profondeur (1 = le plus
-    proche, 255 = le plus loin), alpha = couverture."""
     H, W = frame.material.shape
     rgba = np.zeros((H, W, 4), np.uint8)
     rgba[..., 0] = (frame.material * 16 + frame.tone).astype(np.uint8)

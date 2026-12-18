@@ -1,10 +1,6 @@
-## Lumière et ambiance : soleil et lune qui suivent l'heure, brouillard
-## volumétrique, lueur, occlusion, étalonnage. `night_factor` sert aux fenêtres
-## et aux torches.
 class_name Atmosphere
 extends Node3D
 
-# heure : [élévation du soleil, couleur, énergie, couleur ambiante, énergie ambiante, couleur du brouillard]
 const KEYS := [
 	[0.0, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
 	[4.5, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
@@ -21,7 +17,6 @@ var sun := DirectionalLight3D.new()
 var environment := Environment.new()
 var night_factor: float = 0.0
 var interior: bool = false
-## Ciel couvert (pluie) : moins de soleil, plus de brume, couleurs plus froides.
 var overcast: float = 0.0
 
 var _world := WorldEnvironment.new()
@@ -37,13 +32,10 @@ func _ready() -> void:
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
 	environment.tonemap_exposure = 1.12
-	# Courbe AgX plus tendue : noirs plus profonds, lumières plus franches (mieux que le
-	# contraste d'étalonnage, qui écrase les couleurs).
 	environment.tonemap_agx_contrast = 1.55
 	environment.glow_enabled = true
 	environment.glow_intensity = 0.9
 	environment.glow_strength = 1.0
-	# Lueur réservée aux vraies sources (lampes, sorts) : pas de halo sur le sol au soleil.
 	environment.glow_bloom = 0.02
 	environment.glow_hdr_threshold = 1.1
 	environment.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
@@ -99,14 +91,12 @@ func update(hour: float) -> void:
 	night_factor = clampf(1.0 - inverse_lerp(0.7, 1.1, lerpf(a[3], b[3], t)), 0.0, 1.0)
 	if hour >= 20.0 or hour < 5.0:
 		night_factor = 1.0
-	# Soleil venant du fond à gauche : les ombres tombent vers le bas de l'écran, à droite.
 	sun.rotation_degrees = Vector3(-elevation, -35.0, 0.0)
 	if overcast > 0.0:
 		sun.light_energy *= lerpf(1.0, 0.3, overcast)
 		environment.ambient_light_color = environment.ambient_light_color.lerp(Color(0.5, 0.56, 0.66), overcast * 0.6)
 		environment.fog_light_color = environment.fog_light_color.lerp(Color(0.52, 0.56, 0.62), overcast)
 		_sky.sky_top_color = _sky.sky_top_color.lerp(Color(0.4, 0.44, 0.5), overcast)
-	# De jour, l'air reste clair : la brume monte le soir, la nuit et sous la pluie.
 	environment.volumetric_fog_density = (0.004 + 0.018 * night_factor + 0.02 * overcast) if not interior else 0.0
 	environment.fog_density = 0.0025 + 0.0045 * maxf(night_factor, overcast)
 	environment.adjustment_saturation = lerpf(1.1, 0.85, overcast)

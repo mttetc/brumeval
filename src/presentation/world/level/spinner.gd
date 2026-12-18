@@ -1,4 +1,3 @@
-## Fait tourner son nœud sur lui-même (roue du moulin, girouette).
 class_name Spinner
 extends Node3D
 

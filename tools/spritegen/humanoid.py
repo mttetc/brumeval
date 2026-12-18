@@ -1,10 +1,3 @@
-"""Pantin humanoïde : squelette, poses, tenues, coiffures et armes.
-
-Unités : un pixel du sprite. Origine aux pieds, le personnage regarde vers +z.
-Le côté gauche du personnage est en +x. Proportions d'un chibi « HD-2D » :
-environ trois têtes, tête large, jambes courtes, mains simples.
-"""
-
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -44,11 +37,8 @@ class Pose:
     feet: dict = field(default_factory=lambda: {"l": v(2.6, 2.4, 0.3), "r": v(-2.6, 2.4, 0.3)})
     weapon_dir: np.ndarray = field(default_factory=lambda: v(-0.35, -0.55, 0.76))
     bow_draw: float = 0.0
-    # Prise sur une arme longue : distance de la main au pied (None = prise habituelle).
     grip: float | None = None
-    # Arme rangée (au côté, à la ceinture, dans le dos) : hors combat, et à la nage.
     sheathed: bool = False
-    # Traîne des cheveux et des capes, dans le repère du modèle.
     sway: np.ndarray = field(default_factory=lambda: v(0.0, 0.0, 0.0))
 
 
@@ -66,7 +56,6 @@ def ik(root, target, l1, l2, pole):
 
 
 class Rig:
-    """Positions des articulations pour une pose, dans le repère du modèle."""
 
     def __init__(self, build: dict, pose: Pose):
         self.build = build
@@ -100,14 +89,11 @@ class Rig:
         self.weapon_dir = unit(self.upper @ pose.weapon_dir)
 
     def up(self, local) -> np.ndarray:
-        """Point du haut du corps (relatif au bassin) vers le repère du modèle."""
         return self.pelvis + self.upper @ (np.asarray(local, np.float32) * self.s)
 
     def at_head(self, local) -> np.ndarray:
         return self.head + self.head_rot @ (np.asarray(local, np.float32) * self.s)
 
-
-# --- Corps -----------------------------------------------------------------
 
 def body(rig: Rig, mats: dict) -> list:
     b, s = rig.build, rig.s
@@ -145,8 +131,6 @@ def eyes(rig: Rig) -> list:
     return result
 
 
-# --- Cheveux ---------------------------------------------------------------
-
 def hair(rig: Rig, style: int) -> list:
     s = rig.s
     hx, hy, hz = rig.build["head"]
@@ -156,27 +140,25 @@ def hair(rig: Rig, style: int) -> list:
         ellipsoid(rig.at_head(v(0, 1.0, -0.6)), (hx + 0.6, hy + 0.5, hz + 0.7), "hair", rot=rig.head_rot,
                   group="hair", blend=1.0, clips=[(cut_normal, cut_offset)]),
     ]
-    # Frange : des mèches le long de la racine des cheveux.
     fringe = {0: (-2, -1, 0, 1, 2), 1: (0, 1, 2), 2: (-2, -1, 0, 1, 2), 3: (-2, 0, 2)}[style]
     for k in fringe:
         prims.append(ellipsoid(
             rig.at_head(v(k * 2.3, 3.5 - abs(k) * 0.5, 6.0 - abs(k) * 0.7)), (1.8, 2.6, 1.3), "hair",
             rot=rig.head_rot @ rot_x(-18) @ _rot_z(-k * 11), group="hair", blend=1.0))
-    # Mèches tombant sur les tempes.
     for sd in (1.0, -1.0):
         prims.append(ellipsoid(rig.at_head(v(sd * 6.3, -1.2, 2.2)), (1.5, 3.4, 1.8), "hair",
                                rot=rig.head_rot @ _rot_z(sd * 8), group="hair", blend=1.0))
 
     sway = rig.pose.sway
-    if style == 0:  # Courts, en épis
+    if style == 0:
         for x, y, z, rx, rz in ((-5.0, 3.0, -4.0, -70, 40), (0.0, 4.5, -5.6, -75, 0), (5.0, 3.0, -4.0, -70, -40), (-2.6, 0.0, -6.6, -100, 15), (2.6, 0.0, -6.6, -100, -15)):
             prims.append(ellipsoid(rig.at_head(v(x, y, z)), (1.9, 3.4, 1.7), "hair",
                                    rot=rig.head_rot @ rot_x(rx) @ _rot_z(rz), group="hair", blend=0.9))
-    elif style == 1:  # Mèche balayée, nuque couverte
+    elif style == 1:
         prims.append(ellipsoid(rig.at_head(v(-2.6, 2.0, 5.6)), (4.4, 2.6, 1.7), "hair",
                                rot=rig.head_rot @ _rot_z(-22) @ rot_x(-12), group="hair", blend=1.1))
         prims.append(ellipsoid(rig.at_head(v(0, -3.6, -3.8)), (6.4, 4.6, 3.8), "hair", rot=rig.head_rot, group="hair", blend=1.2))
-    elif style == 2:  # Queue de cheval
+    elif style == 2:
         tie = rig.at_head(v(0, 2.2, -7.2))
         prims.append(sphere(tie, 1.2 * s, "gold", group="tie"))
         p1 = tie + rig.head_rot @ v(0, -1.0, -1.6) * s + sway * 0.3
@@ -185,7 +167,7 @@ def hair(rig: Rig, style: int) -> list:
         prims.append(capsule(tie, p1, 2.0 * s, "hair", rb=2.2 * s, group="tail", blend=0.8))
         prims.append(capsule(p1, p2, 2.2 * s, "hair", rb=1.7 * s, group="tail", blend=0.8))
         prims.append(capsule(p2, p3, 1.7 * s, "hair", rb=0.7 * s, group="tail", blend=0.8))
-    elif style == 3:  # Longs
+    elif style == 3:
         top = rig.at_head(v(0, 1.5, -3.6))
         bottom = rig.at_head(v(0, -15.0, -4.8)) + sway * 1.2
         prims.append(cone(top, bottom, 6.6 * s, 5.4 * s, "hair", squash=(1.0, 0.42), group="hair", blend=1.2, round=0.4))
@@ -200,13 +182,6 @@ def _rot_z(deg):
     c, s_ = np.cos(a), np.sin(a)
     return np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]], dtype=np.float32)
 
-
-# --- Armes -----------------------------------------------------------------
-# Les modèles d'armes sont dans weapons.py, décrits par content/weapons.json : le corps et
-# l'arme sont rendus sur deux planches séparées que le jeu superpose (voir build.py).
-
-
-# --- Tenues ----------------------------------------------------------------
 
 def outfit_lame(rig: Rig) -> tuple[dict, list]:
     s = rig.s
@@ -282,7 +257,6 @@ OUTFITS = {"lame": outfit_lame, "arcaniste": outfit_arcaniste, "chasseur": outfi
 
 
 def build_body(job: str, build_id: str, hair_style: int, pose: Pose):
-    """Le corps seul (tenue, cheveux), sans l'arme : couche du dessous."""
     return build_custom(OUTFITS[job], build_id, hair_style, pose)
 
 

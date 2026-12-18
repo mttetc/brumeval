@@ -1,10 +1,8 @@
-// Sprite indexé dessiné en 2D : planche (matériau * 16 + ton) et palette.
 shader_type canvas_item;
 
 uniform sampler2D sheet : filter_nearest, repeat_disable;
 uniform sampler2D palette : filter_nearest, repeat_disable;
 uniform vec4 frame_rect = vec4(0.0, 0.0, 64.0, 72.0);
-// Arme équipée : sa planche et sa palette, superposées par profondeur (comme en jeu).
 uniform sampler2D weapon_sheet : filter_nearest, repeat_disable;
 uniform sampler2D weapon_palette : filter_nearest, repeat_disable;
 uniform vec4 weapon_rect = vec4(0.0, 0.0, 64.0, 72.0);

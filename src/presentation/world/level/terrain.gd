@@ -1,5 +1,3 @@
-## Relief d'un lieu extérieur, échantillonné sur une grille régulière : sert à
-## poser objets, maisons, monstres et points de rendez-vous à la bonne hauteur.
 class_name Terrain
 extends RefCounted
 

@@ -1,5 +1,3 @@
-## Bouclier d'un ennemi. Le frapper sur une faiblesse l'use ; à zéro, l'ennemi
-## est brisé : il ne peut plus agir et subit des dégâts doublés pendant un temps.
 class_name BreakShield
 extends RefCounted
 
@@ -27,7 +25,6 @@ func is_weak_to(damage_type: String) -> bool:
 	return damage_type in weaknesses
 
 
-## Applique un coup. Renvoie true si ce coup vient de briser le bouclier.
 func strike(damage_type: String, hits: int) -> bool:
 	if is_broken() or not is_weak_to(damage_type):
 		return false
@@ -40,7 +37,6 @@ func strike(damage_type: String, hits: int) -> bool:
 	return false
 
 
-## Fait avancer le temps. Renvoie true quand le bouclier se reforme.
 func tick(delta: float) -> bool:
 	if not is_broken():
 		return false

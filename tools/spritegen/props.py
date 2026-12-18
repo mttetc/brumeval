@@ -2,11 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Arbres et objets du décor, rendus par le même moteur que les personnages.
-
-Une seule vue (de face), déjà en couleurs : le décor ne change pas de palette.
-Le jeu peut retourner une image pour varier. Sortie : assets/sprites/props/.
-"""
 
 import json
 import math
@@ -31,7 +26,6 @@ def v(*xyz):
 
 
 def clump(center, radius, count, seed, material="main", group="clump"):
-    """Touffe de feuillage : une boule centrale et des boules plus petites en surface."""
     rng = np.random.default_rng(seed)
     prims = [sphere(center, radius * 0.72, material, group=group, blend=radius * 0.25)]
     for _ in range(count):
@@ -300,7 +294,6 @@ def hearth():
 
 GREY = {"second": "#8c877c", "main": "#6c8f3f"}
 PROPS = {
-    # nom : (formes, (largeur, hauteur, pied x, pied y), couleurs, balancement)
     "oak_a": (lambda: oak(1), (128, 160, 64, 152), {"main": "#5d8a3a", "wood": "#6b4a32"}, 1.0),
     "oak_b": (lambda: oak(2, 0.85), (112, 140, 56, 132), {"main": "#6a933c", "wood": "#6b4a32"}, 1.0),
     "oak_c": (lambda: oak(3, 1.15), (144, 184, 72, 176), {"main": "#4f7f3c", "wood": "#5e4230"}, 1.0),
@@ -335,7 +328,6 @@ PROPS = {
 }
 
 
-# Rayon d'encombrement au sol, en mètres (0 : on marche à travers).
 FOOTPRINT = {
     "oak_a": 0.45, "oak_b": 0.4, "oak_c": 0.5, "pine_a": 0.4, "pine_b": 0.35, "bush_a": 0.6, "bush_b": 0.6,
     "rock_a": 0.55, "rock_b": 0.9, "stump": 0.4, "barrel": 0.35, "crate": 0.4, "lamp": 0.15, "sign": 0.2,
@@ -345,7 +337,6 @@ FOOTPRINT = {
 
 
 def foliage(frame, seed: int):
-    """Grain de feuillage : petits traits sombres et éclats clairs, comme posés à la main."""
     rng = np.random.default_rng(seed)
     leaf = np.isin(frame.material, list(LEAVES)) & (frame.tone >= 2)
     noise = rng.random(frame.tone.shape)

@@ -2,20 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Génère les planches de sprites indexées et les palettes du jeu.
-
-  uv run tools/spritegen/build.py            tout
-  uv run tools/spritegen/build.py heroes     une seule famille (heroes, weapons, npcs, creatures)
-  uv run tools/spritegen/build.py --quick    une coiffure et un corps par job, pour itérer
-
-Sorties :
-  assets/sprites/<famille>/<nom>.png   planche indexée (rouge = matériau * 16 + ton, vert =
-                                       profondeur, pour superposer le corps et l'arme)
-  assets/sprites/weapons/<arme>_<carrure>.png   l'arme seule, mêmes gestes que le corps
-  assets/sprites/loot/<arme>.png        l'arme posée au sol (butin), une pose par direction
-  assets/sprites/<famille>/<nom>.json  disposition : taille d'image, origine, animations
-  content/palettes.json                rampes de couleurs par personnage et options du créateur
-"""
 
 import json
 import os

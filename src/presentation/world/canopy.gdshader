@@ -1,7 +1,3 @@
-// Feuillage invisible au-dessus de la scène : il n'est jamais dessiné, il ne fait
-// que porter ombre. Le soleil passe par ses trous et tachette le sol, les héros
-// et les toits ; la brume volumétrique en tire des rayons. Le motif est fixé au
-// monde (il ne suit pas la caméra) et ondule doucement comme des branches au vent.
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 

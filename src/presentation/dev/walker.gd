@@ -1,11 +1,3 @@
-## Outil de développement : fait marcher le héros le long de chaque chemin du lieu, en
-## poussant les touches de déplacement comme un joueur, et note chaque endroit où il
-## n'avance plus (décor qui accroche, pont infranchissable, berge...). À chaque arrêt, il
-## essaie huit directions : s'il ne peut aller nulle part, il est COINCÉ (le vrai bug) ;
-## sinon c'est un obstacle posé sur le chemin, qu'un joueur contourne. Quitte à la fin.
-## Avec --wander=N, il fait aussi N courtes marches de 8 m en ligne droite, depuis des
-## points tirés au hasard dans le lieu (forêt, reliefs, berges, abords des maisons).
-## Lancement : godot --path . -- --play --walk-paths [--wander=200]
 extends Node
 
 const LOOKAHEAD := 1.2
@@ -15,8 +7,6 @@ const SKIP := 2.5
 
 var player_world: GameWorld
 var wander_lines: int = 0
-## Avec --river-exits : le héros part du milieu de la rivière, tous les quelques mètres,
-## et doit en sortir par chaque rive.
 var river_exits: bool = false
 var _river_lines: int = 0
 var _path_count: int = 0
@@ -28,7 +18,6 @@ var _last := Vector3.ZERO
 var _stalls: Array[String] = []
 var _walked: float = 0.0
 var _trapped: int = 0
-## Essai d'évasion en cours : direction testée, temps restant, point de départ, meilleur écart.
 var _escape: int = -1
 var _escape_left: float = 0.0
 var _escape_from := Vector3.ZERO
@@ -64,7 +53,6 @@ func _ready() -> void:
 					var p: Vector2 = here + out * k * 0.5
 					line.append(Vector3(p.x, 0.0, p.y))
 				_paths.append(line)
-		# Puis des départs au hasard dans l'eau, dans une direction quelconque.
 		var dice := RandomNumberGenerator.new()
 		dice.seed = 11
 		for n in 160:
@@ -167,7 +155,6 @@ func _next_path() -> void:
 		return
 	_index = 0
 	_teleport(_paths[_path][0])
-	# Une marche d'errance qui commence sur un toit, un tronc ou dans l'eau profonde ne dit rien.
 	if _path >= _path_count and player_world.level.terrain != null:
 		var ground := player_world.level.terrain.on_ground(_paths[_path][0])
 		if player_world.player.global_position.y - ground.y > 0.9:
@@ -176,7 +163,6 @@ func _next_path() -> void:
 
 func _teleport(point: Vector3) -> void:
 	var player := player_world.player
-	# Le sol réel sous le point (pont compris), pas seulement le relief.
 	var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 60.0, point + Vector3.DOWN * 60.0)
 	query.exclude = [player.get_rid()]
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
@@ -218,7 +204,6 @@ static func _reversed(line: PackedVector3Array) -> PackedVector3Array:
 	return out
 
 
-## Même courbe que tools/spritegen/mapgen.py (Catmull-Rom uniforme, un point tous les 0,5 m).
 static func _catmull_rom(raw: Array, step: float = 0.5) -> PackedVector2Array:
 	var p := PackedVector2Array()
 	for point: Array in raw:

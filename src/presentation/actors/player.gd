@@ -1,7 +1,3 @@
-## Le héros, au clavier et à la souris ou à la manette : déplacement en 8
-## directions, visée, enchaînement léger, attaque lourde, compétences, mobilité
-## et Élan. Ce qui distingue les classes (geste lourd, mobilité, ressource,
-## mécaniques cachées) vit dans leur kit (ClassKit).
 class_name Player
 extends Actor
 
@@ -10,27 +6,19 @@ signal action_refused(reason: String)
 signal defeated
 
 const SPEED := 4.6
-## Eau : à gué au-delà de WADE (on ralentit, ça éclabousse), à la nage au-delà de SWIM
-## (plus lent, ni attaque ni roulade, la tête seule hors de l'eau).
 const WADE_DEPTH := 0.3
 const SWIM_DEPTH := 0.75
 const WADE_FACTOR := 0.75
 const SWIM_FACTOR := 0.55
-## Course (Maj maintenue) : plus vite, poussière aux pieds.
 const SPRINT_FACTOR := 1.55
-## Au-delà de cette durée, l'attaque maintenue devient le coup chargé de la classe.
 const HOLD_TIME := 0.22
 const COMBO_GRACE := 0.35
 const BUFFER_TIME := 0.28
-## Aide à la visée à la manette : angle et portée où l'on se cale sur un ennemi.
 const PAD_ASSIST := Vector2(70.0, 5.5)
-## Ciblage automatique : portée de recherche, et cône autour de la visée au-delà
-## duquel on « vise ailleurs » (la cible change, ou la visée devient libre).
 const TARGET_RANGE_MELEE := 7.0
 const TARGET_RANGE_RANGED := 15.0
 const TARGET_CONE := 62.0
 const TARGET_CONE_MOVING := 80.0
-## Une nouvelle cible ne remplace l'ancienne que si elle est nettement meilleure.
 const TARGET_SWITCH := 0.75
 const DRAWN_AFTER_COMBAT := 5.0
 const DRAW_RANGE := 9.0
@@ -47,16 +35,11 @@ var hotbar: Array[String] = InputSetup.hotbar()
 var cooldowns: Dictionary[String, float] = {}
 var armed: int = 0
 var input_enabled: bool = true
-## Point visé au sol : sous la souris, ou devant le héros à la manette.
 var aim_point := Vector3.ZERO
-## Vrai tant que la souris est le dernier outil de visée utilisé.
 var mouse_aim: bool = false
-## Ennemi visé par le ciblage automatique, ou null (visée libre).
 var target: Actor = null
 var target_marker := TargetMarker.new()
-## Voile de lumière (clerc) : absorbe les coups avant les PV.
 var veil: float = 0.0
-## Secondes depuis la dernière dépense de ressource, et depuis le dernier échange de coups.
 var since_spend: float = 99.0
 var since_combat: float = 99.0
 var moving: bool = false
@@ -119,7 +102,6 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or (event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0):
 		mouse_aim = true
 	elif event is InputEventKey and (event.is_action_pressed("attack") or event.is_action_pressed("dodge")):
-		# Frapper ou esquiver au clavier : on joue sans souris, la visée suit le héros.
 		mouse_aim = false
 	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4):
 		mouse_aim = false
@@ -129,8 +111,6 @@ func _exit_tree() -> void:
 	if kit != null:
 		kit.detach()
 
-
-# --- Boucle -------------------------------------------------------------------
 
 func _act(delta: float) -> Vector3:
 	_combo_timer = maxf(_combo_timer - delta, 0.0)
@@ -210,10 +190,6 @@ func _act(delta: float) -> Vector3:
 	return Vector3.ZERO
 
 
-## Le bouton d'attaque : appui bref, l'enchaînement (dès l'appui, pour la réactivité) ;
-## maintenu au-delà de HOLD_TIME, le coup chargé de la classe prend le relais, une fois
-## le coup en cours fini, comme l'épée tournoyante de Zelda. Une classe dont la charge
-## commence dès l'appui (l'arc) décide seule entre tir vif et tir bandé.
 func _attack_input(delta: float) -> void:
 	var pressed := Input.is_action_just_pressed("attack")
 	var held := Input.is_action_pressed("attack")
@@ -229,8 +205,6 @@ func _attack_input(delta: float) -> void:
 		_attack_hold += delta
 		if not _charge_started and _attack_hold >= HOLD_TIME:
 			kit.heavy_input(true, true, false)
-			# Une charge qui se tient (Lame) attend que le héros soit libre ; un coup
-			# lourd immédiat (Arcaniste, Clerc) part une fois, par la file d'actions.
 			_charge_started = kit.holding() or not kit.charges()
 	if released:
 		if _charge_started:
@@ -239,8 +213,6 @@ func _attack_input(delta: float) -> void:
 		_attack_hold = 0.0
 
 
-## Un pas à chaque appui du cycle (images 0 et 4 de la marche et de la course), avec
-## le son du sol sous le pied : herbe, pavés, bois d'un pont ou d'un plancher, eau.
 func _footstep() -> void:
 	var count := sprite.frame_count()
 	var contact := sprite.frame % maxi(count / 2, 1) == 0
@@ -259,7 +231,6 @@ func _footstep() -> void:
 	Sfx.play_at("step_" + surface, global_position, -2.0 if sprinting else -6.0)
 
 
-## Poussière soulevée à chaque foulée de course.
 func _stride(delta: float) -> void:
 	_stride_left -= delta
 	if _stride_left > 0.0:
@@ -311,7 +282,6 @@ func _threat_near() -> bool:
 	return false
 
 
-## Équipe une arme possédée : elle se voit aussitôt dans chaque geste.
 func equip_weapon(weapon_id: String) -> bool:
 	if not App.heroes.equip_weapon(hero, weapon_id).is_ok():
 		return false
@@ -319,7 +289,6 @@ func equip_weapon(weapon_id: String) -> bool:
 	return true
 
 
-## Ramasse une arme au sol ; vrai si le héros l'a empoignée.
 func pick_up_weapon(weapon_id: String) -> bool:
 	var result := App.heroes.pick_up_weapon(hero, weapon_id)
 	if result.is_ok() and bool(result.value):
@@ -342,9 +311,6 @@ func swimming() -> bool:
 	return water_depth >= SWIM_DEPTH
 
 
-## Nage, dans les fosses seulement (le gué se passe à pied, arme en main) : pas
-## d'attaque ni de geste de classe ; le héros flotte, la ligne d'eau à la poitrine, et
-## avance à la brasse, une éclaboussure et un bruit d'eau à chaque mouvement de bras.
 func _swim(delta: float) -> Vector3:
 	kit.release_all()
 	_buffered = ""
@@ -365,13 +331,11 @@ func _swim(delta: float) -> Vector3:
 		_stroke()
 		_climb_out(delta)
 		return _move.normalized() * SPEED * SWIM_FACTOR * minf(_move.length(), 1.0)
-	# Sur place : on se maintient à la surface, à petits gestes.
 	sprite.speed_scale = 0.35
 	_wake(delta, 0.9, 0.5)
 	return Vector3.ZERO
 
 
-## Une brasse : quand les bras s'ouvrent, l'eau gicle de chaque côté.
 func _stroke() -> void:
 	var stroke := sprite.frame == 2
 	if not stroke:
@@ -390,8 +354,6 @@ func _stroke() -> void:
 			"ramp": [Color(0.95, 1.0, 1.0, 0.9), Color(0.8, 0.92, 1.0, 0.0)]})
 
 
-## Si le héros nage contre une berge sans avancer, il s'y hisse : on ne reste jamais
-## prisonnier de l'eau.
 func _climb_out(delta: float) -> void:
 	var pushing := _move.normalized()
 	var progress := Vector2(get_real_velocity().x, get_real_velocity().z).length()
@@ -415,7 +377,6 @@ func _climb_out(delta: float) -> void:
 	tween.tween_property(self, "global_position", top + Vector3.UP * 0.05, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
-## Rides et gouttes autour du héros, à la surface de l'eau.
 func _wake(delta: float, every: float, strength: float) -> void:
 	_splash_left -= delta
 	if _splash_left > 0.0:
@@ -437,7 +398,6 @@ func _tick_resource(delta: float) -> void:
 		veil = maxf(veil - combatant.stats.max_hp * 0.01 * delta, 0.0)
 
 
-## Gain de ressource sur un événement (coup porté, coup reçu, tir parfait...).
 func gain(event: String, factor: float = 1.0) -> void:
 	var amount := job.resource.gain(event) * factor
 	if amount != 0.0:
@@ -448,12 +408,9 @@ func hp_ratio() -> float:
 	return combatant.hp / maxf(combatant.stats.max_hp, 1.0)
 
 
-## Vrai si le héros peut entamer un geste (ni roulade, ni étourdi, ni en pleine frappe).
 func can_act() -> bool:
 	return input_enabled and not swimming() and _dash.is_empty() and _stun_left <= 0.0 and (not runner.busy() or runner.recovering())
 
-
-# --- Actions ------------------------------------------------------------------
 
 func _try(action: String) -> bool:
 	_buffered = ""
@@ -489,7 +446,6 @@ func _try(action: String) -> bool:
 	return false
 
 
-## Lance une attaque : le kit peut la transformer (tir aérien, Cataclysme...).
 func perform(action: String, spec: AttackSpec, pips: int) -> void:
 	spec = kit.transform(action, spec)
 	since_combat = 0.0
@@ -501,13 +457,10 @@ func perform(action: String, spec: AttackSpec, pips: int) -> void:
 	kit.started(action, spec)
 
 
-## Met une action en attente, comme si sa touche venait d'être pressée.
 func queue_action(action: String) -> void:
 	_buffered = action
 	_buffer_left = BUFFER_TIME
 
-
-# --- Visée --------------------------------------------------------------------
 
 func _update_aim() -> void:
 	if mouse_aim:
@@ -523,16 +476,12 @@ func _update_aim() -> void:
 	aim_point = global_position + wanted * 4.0
 
 
-## Direction de la visée, à plat.
 func aim_direction() -> Vector3:
 	var to := aim_point - global_position
 	to.y = 0.0
 	return to.normalized() if to.length() > 0.2 else facing
 
 
-## Choisit la cible : parmi les ennemis à portée et dans le cône de la visée (tout autour
-## si l'on ne vise rien de précis), celui que préfère le joueur. La cible tient tant
-## qu'elle reste valable, sauf si une autre est nettement meilleure.
 func _update_target() -> void:
 	if target_marker.get_parent() == null and get_parent() != null:
 		get_parent().add_child(target_marker)
@@ -568,7 +517,6 @@ func _update_target() -> void:
 	target_marker.target = target
 
 
-## Plus le score est bas, plus l'ennemi est préféré.
 func _target_score(enemy: Actor, distance: float, reach: float, preference: String) -> float:
 	match preference:
 		"far":
@@ -579,8 +527,6 @@ func _target_score(enemy: Actor, distance: float, reach: float, preference: Stri
 	return distance + 0.1
 
 
-## Direction d'une attaque : vers la cible s'il y en a une, sinon la visée, attirée
-## vers un ennemi proche de l'axe.
 func _attack_aim() -> Vector3:
 	if target != null and is_instance_valid(target) and not target.dead:
 		var to_target := target.global_position - global_position
@@ -613,7 +559,6 @@ func _attack_aim() -> Vector3:
 	return wanted
 
 
-## Point d'impact d'un sort lancé au curseur, dans la limite de sa portée.
 func _cursor_target(spec: AttackSpec, direction: Vector3) -> Vector3:
 	var p := spec.presentation
 	if p.get("target", "") != "cursor":
@@ -635,12 +580,6 @@ func _cursor_target(spec: AttackSpec, direction: Vector3) -> Vector3:
 	return global_position + direction * minf(reach, 5.0)
 
 
-# --- Mobilité -----------------------------------------------------------------
-
-## Déplacement imposé : roulade, clignement, saut arrière.
-## Options : invulnerable, hop (hauteur du bond), ghost (sprite caché),
-## actions (on peut attaquer pendant), keep_facing, trail (couleur des images
-## rémanentes), anim, constant (vitesse constante).
 func dash(direction: Vector3, speed: float, duration: float, options: Dictionary = {}) -> void:
 	runner.cancel()
 	direction.y = 0.0
@@ -684,8 +623,6 @@ func _dash_step(delta: float) -> Vector3:
 	return velocity_now
 
 
-# --- Élan ---------------------------------------------------------------------
-
 func _arm_boost() -> void:
 	var available := mini(App.session.boost.pips(), BoostGauge.MAX_SPEND)
 	armed = 0 if armed >= available else armed + 1
@@ -703,9 +640,6 @@ func spend_boost() -> int:
 	return spent
 
 
-# --- Coups --------------------------------------------------------------------
-
-## Appelé par le directeur de combat quand un coup du héros a porté.
 func on_landed(target: Actor, spec: AttackSpec, result: HitResult) -> void:
 	if not result.healed:
 		since_combat = 0.0

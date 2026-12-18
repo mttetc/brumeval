@@ -1,5 +1,3 @@
-// Finition de l'image : vignette douce et léger étalonnage chaud/froid,
-// comme une vieille illustration éclairée à la bougie.
 shader_type canvas_item;
 
 uniform sampler2D screen : hint_screen_texture, filter_linear;

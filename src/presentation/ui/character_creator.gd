@@ -1,5 +1,3 @@
-## Créateur de personnage : nom, classe, carrure, coiffure et couleurs, avec
-## l'aperçu du sprite en jeu qui marche et se tourne.
 class_name CharacterCreator
 extends CanvasLayer
 

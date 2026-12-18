@@ -1,9 +1,3 @@
-## Un emplacement de la barre de compétences : cadre doré, icône, touche, coût,
-## recharge en balayage, et une bande d'indicateurs au-dessus du cadre (crans de
-## charge, runes, Élan).
-##
-## Mesures en pixels de la base 1080p : l'art est affiché à 2 pixels d'écran par
-## pixel (cadre de 40 px d'art = 80, icône de 32 = 64).
 class_name SkillSlot
 extends Control
 
@@ -17,12 +11,10 @@ const REFUSED := Color(1.0, 0.45, 0.38)
 const COST := Color(0.98, 0.95, 0.86)
 
 var action: String = ""
-## L'action dont l'appui fait réagir l'emplacement (vide : aucune).
 var input_action: String = ""
 var keyboard_key: String = ""
 var keys_key: String = ""
 var pad_key: String = ""
-## Coup à maintenir : un anneau entoure la touche, comme les invites « maintenir ».
 var hold: bool = false
 var cost: int = 0
 var cost_color := Color.WHITE
@@ -91,11 +83,6 @@ func _init() -> void:
 	set_process(false)
 
 
-## entry : action, input (l'action qui fait réagir l'emplacement, par défaut action),
-## icon (Texture2D), keyboard (avec la souris : "mouse_left", "mouse_right" ou texte),
-## keys (au clavier seul, par défaut keyboard), pad (texte), hold (coup à maintenir),
-## cost (entier, 0 = rien), cost_color (couleur de la ressource : elle teinte le contour
-## du coût ; un coût hors de portée passe en rouge et l'icône s'assombrit).
 func setup(entry: Dictionary) -> void:
 	action = entry.get("action", "")
 	input_action = entry.get("input", action)
@@ -120,8 +107,6 @@ func set_icon(texture: Texture2D) -> void:
 		pop(1.18)
 
 
-## Touches affichées : clavier et souris, ou manette.
-## mode : "mouse" (clavier et souris), "keys" (clavier seul) ou "pad" (manette).
 func show_keys(mode: String) -> void:
 	var text: String = {"pad": pad_key, "keys": keys_key}.get(mode, keyboard_key)
 	var mouse := text.begins_with("mouse_")
@@ -131,7 +116,6 @@ func show_keys(mode: String) -> void:
 	_hold_mark.queue_redraw()
 
 
-## Anneau aux trois quarts autour de la touche : « maintenir ».
 func _draw_hold() -> void:
 	if not hold:
 		return
@@ -145,7 +129,6 @@ func _draw_hold() -> void:
 	_hold_mark.draw_arc(center, radius, -PI * 0.5, PI, 28, KEY_COLOR, 2.5, true)
 
 
-## Recharge : secondes restantes sur la durée totale.
 func set_cooldown(left: float, total: float) -> void:
 	var cooling := left > 0.0 and total > 0.0
 	_sweep.value = clampf(left / total, 0.0, 1.0) if cooling else 0.0
@@ -164,8 +147,6 @@ func set_affordable(affordable: bool) -> void:
 	_cost.add_theme_color_override("font_outline_color", cost_color.darkened(0.55) if affordable else Color(0.04, 0.03, 0.07))
 
 
-## Bande au-dessus du cadre : pastilles (couleur alpha 0 = éteinte), jauge 0..1,
-## et halo autour du cadre (alpha 0 = aucun).
 func set_indicators(dots: Array[Color], meter: float, meter_color: Color, glow: Color) -> void:
 	var changed := dots != _dots or not is_equal_approx(meter, _meter) or meter_color != _meter_color or glow != _glow
 	_dots = dots
@@ -177,7 +158,6 @@ func set_indicators(dots: Array[Color], meter: float, meter_color: Color, glow: 
 		queue_redraw()
 
 
-## Touche pressée : l'icône s'enfonce un instant.
 func press() -> void:
 	pop(0.9)
 
@@ -232,8 +212,6 @@ func _ready_flash() -> void:
 	tween.tween_property(_icon, "self_modulate", Color.WHITE, 0.25)
 
 
-## Image en pixel art à taille fixe. Le mode d'expansion passe avant la taille :
-## sinon la taille minimale reste celle de la texture.
 func _picture(texture: Texture2D, at: Vector2, size_px: Vector2) -> TextureRect:
 	var rect := TextureRect.new()
 	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

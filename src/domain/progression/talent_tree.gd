@@ -1,5 +1,3 @@
-## Arbre de talents d'un job. Chaque nœud coûte des points et peut exiger des
-## nœuds précédents ; il donne des statistiques ou débloque une compétence.
 class_name TalentTree
 extends RefCounted
 
@@ -12,7 +10,6 @@ class Talent:
 	var requires: Array[String] = []
 	var stat_bonus: Stats
 	var unlocks_skill: String
-	## Place dans la grille de l'interface. Simple indication de mise en page.
 	var cell: Vector2i
 
 
@@ -43,7 +40,6 @@ static func from_dict(data: Dictionary) -> TalentTree:
 	return tree
 
 
-## Code d'erreur, ou chaîne vide si le héros peut débloquer ce talent.
 func check_unlock(hero: Hero, node_id: String) -> String:
 	if not nodes.has(node_id):
 		return "talent_unknown"

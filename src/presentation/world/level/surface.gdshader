@@ -1,12 +1,3 @@
-// Matériau du bâti (maisons, murs, ponts, escaliers, intérieurs), à la manière du
-// matériau maître d'Acquire :
-// - textures projetées depuis l'objet sur l'axe dominant de chaque face, sans UV ;
-// - pixels nets sans scintillement ;
-// - relief peint (carte de normales) qui accroche le soleil ;
-// - mousse sur les faces tournées vers le ciel ;
-// - lueur des fenêtres la nuit ;
-// - et, comme dans Octopath Traveler, ce qui passe devant le héros s'efface en
-//   trame dans un cercle autour de lui, pour qu'il ne soit jamais caché.
 shader_type spatial;
 render_mode specular_disabled, diffuse_lambert_wrap;
 
@@ -49,7 +40,6 @@ void fragment() {
 	if (fade_near_player && !IN_SHADOW_PASS) {
 		vec3 head = player_position + vec3(0.0, 0.9, 0.0);
 		vec3 head_view = (VIEW_MATRIX * vec4(head, 1.0)).xyz;
-		// Seulement ce qui est plus près de la caméra que le héros.
 		if (-VERTEX.z < -head_view.z - 0.8) {
 			vec4 clip = PROJECTION_MATRIX * vec4(head_view, 1.0);
 			vec2 head_uv = clip.xy / clip.w * 0.5 + 0.5;

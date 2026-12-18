@@ -1,14 +1,9 @@
-## Tous les objets dessinés d'un lieu, regroupés par image dans des MultiMesh :
-## un quad incliné face caméra pour l'image, un quad vertical pour l'ombre,
-## et un cylindre de collision pour ceux qui encombrent.
 class_name PropField
 extends Node3D
 
 const SHADER := preload("res://src/presentation/world/level/prop_sprite.gdshader")
 const PIXEL := 1.0 / 32.0
 
-## Les arbres et buissons du plan deviennent des volumes (TreeForms) :
-## nom de l'objet -> [forme, paramètres...]. Trois variantes par nom.
 const TREES := {
 	"pine_a": ["pine", 6.6, 1.55],
 	"pine_b": ["pine", 5.2, 1.25],
@@ -19,8 +14,6 @@ const TREES := {
 	"bush_b": ["bush", 0.72, "bush"],
 }
 const VARIANTS := 3
-## Matière de chaque objet, pour ce que font les projectiles qui le touchent (bois par
-## défaut, arbres compris).
 const MATERIALS := {
 	"rock_a": "stone", "rock_b": "stone", "well": "stone", "hearth": "stone",
 	"anvil": "metal", "lamp": "metal",
@@ -40,7 +33,6 @@ static func spec(name: String) -> Dictionary:
 	return _specs.get(name, {})
 
 
-## `items` : liste de [nom, x, z, retourné].
 func build(items: Array, camera_pitch: float, fade: bool = true) -> void:
 	add_child(obstacles)
 	var groups: Dictionary[String, Array] = {}
@@ -72,7 +64,6 @@ static func tree_mesh(name: String, variant: int, camera_pitch: float) -> ArrayM
 			"pine":
 				_tree_meshes[key] = TreeForms.pine(seed, camera_pitch, form[1], form[2])
 			"broadleaf":
-				# Une variante sur trois prend les couleurs de l'automne.
 				var species: String = "oak_autumn" if variant == 2 else form[3]
 				_tree_meshes[key] = TreeForms.broadleaf(seed, camera_pitch, form[1], form[2], species)
 			"bush":

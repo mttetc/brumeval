@@ -1,6 +1,3 @@
-## Arme lâchée par un ennemi vaincu : elle jaillit en tournoyant, retombe en sonnant sur le
-## sol, scintille, et le héros l'empoigne en passant dessus (elle se voit aussitôt dans ses
-## gestes : la planche de l'arme remplace l'ancienne).
 class_name WeaponDrop
 extends Node3D
 
@@ -9,7 +6,6 @@ signal picked(weapon_id: String)
 const PICK_RADIUS := 0.85
 const FLIGHT := 0.55
 const HOP := 1.1
-## Directions de la planche "loot" où l'arme se lit (en 2 et 6 elle est vue dans l'axe).
 const READABLE := [0, 1, 3, 4, 5, 7]
 
 var weapon_id: String
@@ -45,7 +41,6 @@ func _physics_process(delta: float) -> void:
 		var at := _from.lerp(_to, t)
 		at.y += sin(t * PI) * HOP
 		global_position = at
-		# L'arme tournoie en l'air : une direction de planche après l'autre.
 		_sprite.set_direction(int(_age / 0.055) % 8)
 		if t >= 1.0:
 			_land()

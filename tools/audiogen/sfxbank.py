@@ -2,19 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "scipy", "soundfile"]
 # ///
-"""Bruitages du jeu, montés à partir de vraies prises de son libres (CC0).
-
-Aucun son n'est synthétisé ici : chaque bruitage est fait de prises réelles,
-découpées, transposées, filtrées et superposées comme le ferait un monteur son.
-Les packs d'origine ne sont pas dans le dépôt ; ce script les lit dans un dossier
-local et écrit les .ogg finis dans assets/audio/sfx, avec CREDITS.md qui dit, pour
-chaque fichier, de quelles prises il est fait.
-
-Dossier des sources (--sources) : un sous-dossier par pack, nommé comme dans PACKS.
-Les fichiers sont cherchés par leur nom n'importe où dans le sous-dossier.
-
-  uv run tools/audiogen/sfxbank.py --sources ~/sons/brumeval [nom ...]
-"""
 
 import argparse
 import json
@@ -41,14 +28,10 @@ PACKS = {
 
 
 def L(pack, name, start=0.0, length=None, gain=0.0, pitch=0.0, delay=0.0, fade=0.04, hp=None, lp=None, pre=0.03, thr=0.3):
-    """Une couche : une prise, où la couper, comment la traiter, quand la poser.
-    start : secondes, ou "peak" (juste avant le maximum), ou "onset" (dès que le son
-    dépasse thr fois son maximum)."""
     return dict(pack=pack, name=name, start=start, length=length, gain=gain, pitch=pitch,
                 delay=delay, fade=fade, hp=hp, lp=lp, pre=pre, thr=thr)
 
 
-# Raccourcis vers les prises les plus employées.
 def cloth(i, **k):
     return L("kenney_rpg", f"cloth_{i}.ogg", start="onset", thr=0.08, pre=0.0, **k)
 
@@ -66,11 +49,7 @@ def spell(pack, family, i, **k):
     return L(pack, folder_name, **k)
 
 
-# Chaque bruitage : une liste de variantes, chaque variante une liste de couches.
-# "level" : intensité visée (dB RMS sur les 100 ms les plus fortes), "ui" : sans
-# spatialisation, "note" : ce que c'est, pour CREDITS.md.
 SOUNDS = {
-    # --- Gestes d'arme : un souffle d'air (tissu fouetté, transposé), propre à chaque famille.
     "swing_sword": dict(note="épée qui fend l'air, avec un frisson de lame", level=-17, variants=[
         [cloth(1, pitch=5, length=0.32, hp=500), L("kenney_rpg", "draw_knife_2.ogg", start="onset", thr=0.2, length=0.22, gain=-15, pitch=4)],
         [cloth(2, pitch=6, length=0.28, hp=500), L("kenney_rpg", "draw_knife_1.ogg", start="onset", thr=0.2, length=0.2, gain=-15, pitch=5)],
@@ -118,7 +97,6 @@ SOUNDS = {
         [spell("lentikula_healing", "Healing", 4, start="onset", thr=0.15, length=0.45, pitch=-3, fade=0.2)],
     ]),
 
-    # --- Impacts : le corps (coup de poing réel) et la matière de l'arme.
     "hit_sword": dict(note="lame qui entaille", level=-13, variants=[
         [punch("medium", 0), L("kenney_rpg", "knife_slice_2.ogg", length=0.22, gain=-7, fade=0.1)],
         [punch("medium", 2), L("kenney_rpg", "knife_slice.ogg", start="onset", length=0.22, gain=-7, fade=0.1)],
@@ -166,7 +144,6 @@ SOUNDS = {
         [impact("soft_heavy", 2), punch("heavy", 1, gain=-6, pitch=-5), impact("wood_medium", 0, gain=-10, pitch=-4, delay=0.12)],
     ]),
 
-    # --- Défense et mobilité.
     "block": dict(note="coup paré au bouclier", level=-12, variants=[
         [impact("metal_medium", 0), impact("plate_heavy", 0, gain=-4)],
         [impact("metal_medium", 2), impact("plate_heavy", 2, gain=-4)],
@@ -190,7 +167,6 @@ SOUNDS = {
          impact("bell_heavy", 2, gain=-14, pitch=12, length=0.6, fade=0.4, delay=0.12)],
     ]),
 
-    # --- Mécaniques de classe.
     "charge_1": dict(note="Lame, premier cran de charge : la lame chante", level=-18, variants=[
         [L("kenney_rpg", "draw_knife_3.ogg", start="onset", length=0.35)],
     ]),
@@ -214,7 +190,6 @@ SOUNDS = {
         [spell("lentikula_healing", "Healing", 2, start="peak", pre=0.15, length=1.1, fade=0.5)],
     ]),
 
-    # --- Éléments, à l'impact.
     "fire": dict(note="impact de feu", level=-14, variants=[
         [spell("lentikula_basic", "Fire", 4, start="peak", pre=0.05, length=0.9, fade=0.4)],
         [spell("lentikula_basic", "Fire", 5, start="peak", pre=0.05, length=0.9, fade=0.4)],
@@ -241,7 +216,6 @@ SOUNDS = {
         [spell("lentikula_druid", "Earth", 4, start="peak", pre=0.04, length=0.9, fade=0.4)],
     ]),
 
-    # --- Pas du héros, selon le sol.
     "step_grass": dict(note="pas dans l'herbe", level=-26, variants=[
         [L("kenney_impact", f"footstep_grass_00{i}.ogg", length=0.3, fade=0.1)] for i in range(5)]),
     "step_stone": dict(note="pas sur les pavés", level=-26, variants=[
@@ -255,8 +229,6 @@ SOUNDS = {
          L("kenney_impact", "footstep_snow_002.ogg", gain=-6)],
     ]),
 
-    # --- Projectiles qui touchent le décor : la flèche qui se plante, le sort qui
-    # s'écrase (son de l'élément par-dessus), selon ce qui est touché.
     "stick_wood": dict(note="flèche plantée dans le bois", level=-15, variants=[
         [impact("wood_medium", 0, pitch=4, length=0.28), L("kenney_rpg", "knife_slice.ogg", start="onset", pre=0.0, gain=-10, pitch=3, length=0.18)],
         [impact("wood_medium", 2, pitch=5, length=0.28), L("kenney_rpg", "knife_slice_2.ogg", start="onset", pre=0.0, gain=-10, pitch=3, length=0.18)],
@@ -293,7 +265,6 @@ SOUNDS = {
          impact("soft_medium", 0, gain=-8, pitch=-4)],
     ]),
 
-    # --- Monde et interface.
     "door": dict(note="porte", level=-16, ui=True, variants=[[L("kenney_rpg", "door_open_1.ogg")]]),
     "open": dict(note="menu ouvert : livre qu'on ouvre", level=-20, ui=True, variants=[[L("kenney_rpg", "book_flip_2.ogg")]]),
     "talk": dict(note="réplique qui s'affiche", level=-26, ui=True, variants=[[L("kenney_interface", "select_002.wav")]]),
@@ -326,7 +297,6 @@ SOUNDS = {
     ]),
 }
 
-# Anciens noms encore employés par le code, vers leur bruitage.
 ALIASES = {"swing": "swing_sword", "swing_heavy": "swing_sword_heavy", "hit": "hit_sword"}
 
 
@@ -383,14 +353,11 @@ def layer(sources: Path, spec: dict) -> np.ndarray:
 
 
 def master(x: np.ndarray, level: float) -> np.ndarray:
-    """Même intensité perçue d'un bruitage à l'autre : RMS des 100 ms les plus
-    fortes ramené à `level`, crêtes tenues sous -1 dBFS par un limiteur doux."""
     win = int(SR * 0.1)
     rms = np.sqrt(np.convolve(x * x, np.ones(win) / win, mode="valid").max() if len(x) > win else (x * x).mean())
     x = x * (10 ** (level / 20) / max(rms, 1e-6))
     ceiling = 10 ** (-1 / 20)
     x = np.tanh(x / ceiling) * ceiling
-    # Silence de fin retiré.
     loud = np.where(np.abs(x) > 10 ** (-60 / 20))[0]
     return x[: loud[-1] + 1] if len(loud) else x
 
@@ -437,7 +404,6 @@ def main() -> None:
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    # sfx.json : ce que le jeu lit (variantes par bruitage, alias) et la provenance.
     manifest_path = OUT / "sfx.json"
     previous = json.loads(manifest_path.read_text()).get("sounds", {}) if manifest_path.exists() else {}
     names = args.names or list(SOUNDS)

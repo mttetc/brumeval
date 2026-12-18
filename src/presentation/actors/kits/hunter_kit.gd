@@ -1,12 +1,7 @@
-## Chasseur : la Concentration, le tir bandé et le saut arrière.
-## Signature : bander l'arc (clic droit maintenu) ; lâcher pendant le
-## scintillement donne un tir parfait.
-## Cachées : Tir lointain, Embuscade, Point faible, et la flèche aérienne.
 class_name HunterKit
 extends ClassKit
 
 const DRAW_TIME := 0.7
-## En deçà, l'appui est un tir vif : ni jauge, ni bruit de corde.
 const QUICK_TIME := 0.2
 const PERFECT_WINDOW := 0.2
 const LEAP_DISTANCE := 3.5
@@ -52,15 +47,11 @@ func detach() -> void:
 	_drop_gauge()
 
 
-# --- Tir bandé ---------------------------------------------------------------
-
 func heavy_input(pressed: bool, _held: bool, released: bool) -> void:
 	if pressed and not (not drawing and player.can_act()):
-		# Héros occupé (tir en cours) : l'appui reste en file comme un tir vif.
 		player.queue_action("attack")
 		return
 	if released and drawing and draw < QUICK_TIME:
-		# Appui bref : tir vif de l'enchaînement, pas une flèche à demi bandée.
 		release_all()
 		player.queue_action("attack")
 		return
@@ -152,8 +143,6 @@ func _drop_gauge() -> void:
 	_gauge = null
 
 
-# --- Saut arrière ------------------------------------------------------------
-
 func mobility_input(pressed: bool, _held: bool, _released: bool) -> void:
 	if not pressed or mobility_cooldown > 0.0 or player.dashing():
 		return
@@ -174,8 +163,6 @@ func dash_ended() -> void:
 	airborne = false
 	Fx.dust(world(), player.global_position, 5)
 
-
-# --- Mécaniques cachées ------------------------------------------------------
 
 func transform(_action: String, spec: AttackSpec) -> AttackSpec:
 	if airborne and spec.presentation.has("projectile"):

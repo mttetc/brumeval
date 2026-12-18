@@ -1,4 +1,3 @@
-## Résultat d'un cas d'usage : une valeur, ou un code d'erreur lisible.
 class_name Result
 extends RefCounted
 

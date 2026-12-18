@@ -1,9 +1,6 @@
-## Météo et petites vies de l'air autour du héros : pluie certains jours,
-## feuilles en forêt, lucioles la nuit, poussières dorées au soleil.
 class_name Weather
 extends Node3D
 
-## Pluie forcée pour les tests (--rain=0.8) ; négatif = météo normale.
 static var force_rain: float = -1.0
 
 var raining: float = 0.0
@@ -88,7 +85,6 @@ func _ready() -> void:
 	add_child(_rain_sound)
 
 
-## Pluie du jour : un jour sur trois environ, quelques heures l'après-midi.
 static func rain_amount(day: int, hour: float) -> float:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = day * 7919 + 17

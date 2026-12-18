@@ -1,4 +1,3 @@
-## Adaptateur : lit les données du jeu dans des fichiers JSON (dossier content/).
 class_name JsonContentCatalog
 extends ContentCatalog
 
@@ -131,8 +130,6 @@ func get_materials() -> Dictionary:
 	return _palettes.get("materials", {})
 
 
-## Vérifie que chaque référence pointe vers un contenu existant.
-## Renvoie la liste des problèmes trouvés (vide si tout va bien).
 func validate() -> Array[String]:
 	var problems: Array[String] = []
 	for job: JobDefinition in _jobs.values():

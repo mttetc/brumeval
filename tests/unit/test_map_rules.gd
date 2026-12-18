@@ -1,10 +1,6 @@
-## Règles du relief des lieux générés (tools/spritegen/mapgen.py) : on doit toujours pouvoir
-## sortir de l'eau à pied, et la rivière offre des gués (où l'on se bat) et des fosses
-## (où l'on nage).
 extends GutTest
 
 const MAPS := ["brumeval", "testbed"]
-## Pente qu'on monte en marchant : la berge est taillée à 30°, le lit d'une fosse à 35°.
 const MAX_SLOPE_DEG := 37.0
 
 

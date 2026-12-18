@@ -1,7 +1,3 @@
-## Arcaniste : le Mana, la Résonance et le clignement. Combat à distance.
-## Signature : chaque sort d'élément allume une rune ; trois runes différentes
-## changent l'onde arcanique en Cataclysme.
-## Cachées : les réactions élémentaires (Vapeur, Embrasement, Conduction, Blizzard).
 class_name ArcanistKit
 extends ClassKit
 
@@ -17,11 +13,9 @@ const REACTION_NAMES := {
 	ElementalReaction.BLIZZARD: "BLIZZARD",
 }
 
-## Runes allumées, dans l'ordre.
 var runes: Array[String] = []
 var _rune_sprites: Dictionary[String, Sprite3D] = {}
 var _orbit: Node3D
-## Trace élémentaire par ennemi : [élément, instant].
 var _marks: Dictionary[int, Array] = {}
 var _pending: Dictionary[int, String] = {}
 var _clock: float = 0.0
@@ -58,8 +52,6 @@ func tick(delta: float) -> void:
 			_marks.erase(id)
 
 
-# --- Clignement --------------------------------------------------------------
-
 func mobility_input(pressed: bool, _held: bool, _released: bool) -> void:
 	if not pressed or mobility_cooldown > 0.0 or player.dashing():
 		return
@@ -86,8 +78,6 @@ func _sparkle(at: Vector3) -> void:
 		"color": Color(1.5, 1.0, 2.6), "size": 0.06, "sphere": 0.35, "damping": 3.0})
 	Fx.light(world(), at + Vector3.UP, Color(0.7, 0.5, 1.0), 2.5, 4.0, 0.25)
 
-
-# --- Résonance ---------------------------------------------------------------
 
 func transform(action: String, spec: AttackSpec) -> AttackSpec:
 	if action == "heavy" and runes.size() >= RESONANCE:
@@ -119,7 +109,6 @@ func _place_runes() -> void:
 		_rune_sprites[runes[i]].position = Vector3(cos(angle), 0.0, sin(angle)) * 0.75
 
 
-## Cataclysme : l'onde de foudre de l'attaque lourde, suivie des autres runes.
 func _unleash(spec: AttackSpec) -> void:
 	var lit := runes.duplicate()
 	for element in _rune_sprites:
@@ -141,8 +130,6 @@ func _unleash(spec: AttackSpec) -> void:
 				CombatDirector.instance.area_strike(player, follow, 0, player.global_position, float(follow.presentation["aoe"]), 1)
 		)
 
-
-# --- Réactions élémentaires --------------------------------------------------
 
 func outgoing(target: Actor, spec: AttackSpec, mods: HitModifiers) -> Array[String]:
 	var tags: Array[String] = []
@@ -186,7 +173,6 @@ func landed(target: Actor, spec: AttackSpec, result: HitResult) -> void:
 				Fx.element(world(), enemy.global_position + Vector3.UP * 0.5, "ice", 1.4)
 
 
-## Propage une réaction aux ennemis voisins (au plus `count`), un par un.
 func _spread(origin: Actor, attack_id: String, radius: float, count: int) -> void:
 	var spec := App.catalog.get_attack(attack_id)
 	var from := origin.global_position + Vector3.UP * 0.7

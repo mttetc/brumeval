@@ -1,5 +1,3 @@
-## Thème des menus : cadres sombres à liseré doré, titres en Cinzel, texte
-## en Pixelify. Un seul endroit pour l'identité visuelle de l'interface.
 class_name UiTheme
 extends RefCounted
 
@@ -52,7 +50,6 @@ static func get_theme() -> Theme:
 	return theme
 
 
-## Cadre de menu : fond d'encre, double liseré doré, ombre portée.
 static func frame(background: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = background

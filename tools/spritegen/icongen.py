@@ -2,21 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Icônes de compétences en pixel art, 32 × 32, pour la barre de compétences.
-
-Cadre technique (fiche create-game-assets) :
-- 32 × 32 pixels, opaques, peints jusqu'au bord. Le cadre est dessiné par l'interface.
-- Lumière en haut à gauche, comme les sprites ; contours colorés, jamais noirs.
-- Fond : dégradé radial dans la teinte de l'élément, en quatre tons. Les transitions
-  sont tramées sur une bande étroite, pour éviter les grands aplats.
-- Les objets (épées, bâton, arc, masse, bouclier, éclats de glace) sont modelés en
-  volume et rendus par le moteur SDF des sprites (render.py), avec les mêmes rampes
-  de tons. Les effets (flammes, entailles, éclairs, rayons) sont peints en 2D.
-- Une icône par compétence, plus les gestes communs (mobilité, Élan).
-
-Usage : uv run tools/spritegen/icongen.py [identifiant...]
-Écrit assets/ui/icons/<id>.png, une planche de contrôle et le manifeste icons.json.
-"""
 
 import json
 import sys
@@ -26,10 +11,10 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-from color import hex_to_rgb, ramp_array  # noqa: E402
-from palette import build_palette  # noqa: E402
-from render import MATERIALS, Camera, colorize, render  # noqa: E402
-from sdf import Scene, box, capsule, cone, ellipsoid, frame_from_axis, sphere  # noqa: E402
+from color import hex_to_rgb, ramp_array
+from palette import build_palette
+from render import MATERIALS, Camera, colorize, render
+from sdf import Scene, box, capsule, cone, ellipsoid, frame_from_axis, sphere
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "ui" / "icons"
@@ -41,7 +26,6 @@ def hexes(*values):
     return np.array([hex_to_rgb(v) for v in values], np.float32)
 
 
-# Rampes des effets, du plus sombre au plus clair.
 FIRE = hexes("#3a1010", "#7a1e14", "#c23a1c", "#e8702a", "#f6b24a", "#fff2c0")
 ICE = hexes("#14284a", "#24508a", "#3f86c8", "#7cc0ea", "#bfe6fa", "#ffffff")
 BOLT = hexes("#2a2440", "#5a4a8a", "#c8a83a", "#f0d850", "#fff4a0", "#ffffff")
@@ -52,10 +36,7 @@ STEEL = hexes("#1a2a3a", "#3a5a7a", "#7a9ab8", "#b8d0e6", "#e8f4ff", "#ffffff")
 DUST = hexes("#3a2e24", "#5a4a3a", "#8a7660", "#b8a68c", "#e0d4bc", "#fffaf0")
 
 
-# --- Outils ----------------------------------------------------------------------
-
 def noise(scale: float, seed: int, shape=(S, S)) -> np.ndarray:
-    """Bruit de valeur lissé, entre 0 et 1."""
     rng = np.random.default_rng(seed)
     h, w = shape
     grid = rng.random((int(h / scale) + 3, int(w / scale) + 3))
@@ -76,7 +57,6 @@ def grid():
 
 
 def quantize(value: np.ndarray, levels: int, spread: float = 0.45) -> np.ndarray:
-    """Valeur continue (0..levels-1) vers un indice entier, tramé sur une bande étroite."""
     dither = (np.tile(BAYER, (S // 4, S // 4)) - 0.5) * spread
     return np.clip(np.floor(value + 0.5 + dither), 0, levels - 1).astype(int)
 
@@ -86,10 +66,7 @@ class Icon:
         self.rgb = np.zeros((S, S, 3), np.float32)
         self.seed = seed
 
-    # Fond ------------------------------------------------------------------------
     def background(self, base: str, center=(11.0, 10.0), reach=34.0, contrast=1.0):
-        """Dégradé radial en quatre tons de la rampe de `base`, clair en haut à gauche,
-        assombri sur le pourtour. Le tramage ne touche que la frontière entre deux tons."""
         ramp = ramp_array(base, contrast)
         x, y = grid()
         d = np.hypot(x - center[0], y - center[1]) / reach
@@ -102,7 +79,6 @@ class Icon:
         return self
 
     def rays(self, center, count=9, strength=1, phase=0.0, fade=26.0):
-        """Rayons qui partent d'un point : un ton plus clair, en éventail."""
         x, y = grid()
         angle = np.arctan2(y - center[1], x - center[0]) + phase
         dist = np.hypot(x - center[0], y - center[1])
@@ -119,15 +95,12 @@ class Icon:
         return self
 
     def _shift(self, mask, steps):
-        """Décale d'un ou plusieurs tons dans la rampe du fond les pixels de `mask`."""
         flat = self.rgb.reshape(-1, 3)
         idx = np.argmin(((flat[:, None, :] - self.ramp[None, :, :]) ** 2).sum(-1), axis=1).reshape(S, S)
         idx = np.clip(idx + steps, 0, 5)
         self.rgb[mask] = self.ramp[idx[mask]]
 
-    # Objets en volume -------------------------------------------------------------
     def model(self, prims, colors=None, feet=(16.0, 16.0), shades=None):
-        """Rend des primitives SDF (unités : pixels, y vers le haut, origine à `feet`)."""
         camera = Camera(width=S, height=S, feet_x=feet[0], feet_y=feet[1], elevation=0.0)
         frame = render(Scene(prims, MATERIALS), 0.0, camera, shade_overrides=shades)
         rgba = colorize(frame, build_palette(colors or {}))
@@ -135,9 +108,7 @@ class Icon:
         self.rgb[alpha] = rgba[alpha, :3] / 255.0
         return alpha
 
-    # Effets peints ----------------------------------------------------------------
     def paint(self, field, ramp, low=0.12, levels=None, mask=None):
-        """Peint un champ d'intensité (0..1) avec une rampe d'effet. Sous `low` : rien."""
         levels = len(ramp) if levels is None else levels
         value = np.clip((field - low) / (1.0 - low), 0.0, 1.0) * (levels - 1)
         idx = quantize(value, levels, 0.6)
@@ -152,7 +123,6 @@ class Icon:
             self.rgb[int(y), int(x)] = color
 
     def sparkle(self, x, y, size, ramp):
-        """Étoile à quatre branches : centre blanc, branches dégradées."""
         self.pixel(x, y, ramp[-1])
         for k in range(1, size + 1):
             tone = ramp[max(len(ramp) - 1 - k, 2)]
@@ -163,7 +133,6 @@ class Icon:
                 self.pixel(x + dx, y + dy, ramp[-3])
 
     def head(self, x, y, dx, dy, size, ramp):
-        """Pointe de flèche pleine, dirigée selon (dx, dy) en pixels écran."""
         n = np.hypot(dx, dy)
         dx, dy = dx / n, dy / n
         px, py = -dy, dx
@@ -193,11 +162,7 @@ class Icon:
         return image
 
 
-# --- Champs d'effets ---------------------------------------------------------------
-
 def crescent(cx, cy, radius, width, start, end, taper=0.6, rise=False):
-    """Entaille en croissant : arc épais au milieu, effilé aux bouts.
-    Angles en degrés, sens trigonométrique, y vers le haut."""
     x, y = grid()
     dx, dy = x - cx, cy - y
     r = np.hypot(dx, dy)
@@ -209,13 +174,10 @@ def crescent(cx, cy, radius, width, start, end, taper=0.6, rise=False):
     thick = width * profile ** taper
     edge = radius - r
     field = np.where(inside & (edge >= 0) & (edge <= thick), 1.0 - edge / np.maximum(thick, 0.01) * 0.75, 0.0)
-    # La traîne (début de l'arc) s'éteint.
     return field * np.clip(t * 1.6, 0.0, 1.0)
 
 
 def tongues(roots, seed, height=(4.0, 8.0), width=(1.6, 2.6), sway=1.5):
-    """Langues de feu : chacune part d'un point (pixels), monte en s'effilant et
-    ondule. Renvoie (champ 0..1 au centre de la langue, hauteur relative 0..1)."""
     rng = np.random.default_rng(seed)
     x, y = grid()
     field = np.zeros((S, S), np.float32)
@@ -237,7 +199,6 @@ def tongues(roots, seed, height=(4.0, 8.0), width=(1.6, 2.6), sway=1.5):
 
 
 def paint_fire(icon, field, rise, ramp=FIRE, outline=True):
-    """Feu en couches : liseré sombre, rouge, orange, jaune, cœur clair près de la base."""
     inside = field > 0.02
     if outline:
         grown = inside.copy()
@@ -254,7 +215,6 @@ def paint_fire(icon, field, rise, ramp=FIRE, outline=True):
 
 
 def streak(p0, p1, width):
-    """Entaille droite, effilée aux deux bouts."""
     x, y = grid()
     ax, ay = p0
     vx, vy = p1[0] - ax, p1[1] - ay
@@ -305,8 +265,6 @@ def polyline_field(points, width):
         field = np.maximum(field, beam(a, b, width))
     return field
 
-
-# --- Objets ------------------------------------------------------------------------
 
 def v(*xyz):
     return np.array(xyz, np.float32)
@@ -382,7 +340,6 @@ def arrow(tail, d, length=24.0, s=1.0, head="metal", fletch="accent"):
 
 
 def bow(center, s=1.0, draw=0.0):
-    """Arc vertical dont la corde est à gauche ; `draw` tire la corde (0..1)."""
     pts = []
     for t in np.linspace(-1.0, 1.0, 9):
         pts.append(center + v(4.0 * s - t * t * 6.0 * s, t * 12.5 * s, 0.0))
@@ -419,13 +376,10 @@ DIAG = unit((1.0, 1.0, 0.0))
 SHINY = {"gem": (0.62, 0.2, -0.3)}
 
 
-# --- Icônes --------------------------------------------------------------------------
-
 WEAPON = {"blade": "#cfd8e4", "gold": "#d8a640", "leather": "#6e4630", "wood": "#8b6239", "metal": "#9aa6b8"}
 
 
 def along(px, py, origin, d):
-    """Distance, le long de la direction `d` (repère modèle), d'un pixel à `origin` (pixels)."""
     return (px - origin[0]) * d[0] - (py - origin[1]) * d[1]
 
 
@@ -437,7 +391,6 @@ def lame_flame(icon):
     x, y = grid()
     guard = (16 + hilt[0], 16 - hilt[1])
     blade = alpha & (along(x, y, guard, DIAG) > 3.0)
-    # Racines des langues : le bord supérieur de la lame, une sur deux ou trois colonnes.
     roots = []
     for col in range(S):
         rows = np.nonzero(blade[:, col])[0]
@@ -446,7 +399,6 @@ def lame_flame(icon):
     field, rise = tongues(roots, icon.seed, height=(6.0, 11.0), width=(1.8, 3.0), sway=2.0)
     paint_fire(icon, field, rise)
     icon.model(sword(hilt, DIAG), WEAPON)
-    # La lame chauffe : elle tire vers l'orange en allant vers la pointe.
     heat = np.clip(along(x, y, guard, DIAG) / 20.0, 0.0, 1.0)[..., None] * 0.55
     icon.rgb[blade] = (icon.rgb * (1.0 - heat) + FIRE[4] * heat)[blade]
     front, front_rise = tongues([r for r in roots[1::2]], icon.seed + 5, height=(3.0, 6.0), width=(1.2, 1.8), sway=1.0)
@@ -455,7 +407,6 @@ def lame_flame(icon):
     icon.rgb[lick & (front > 0.45)] = FIRE[4]
     icon.rgb[lick & (front > 0.75)] = FIRE[5]
     icon.specks(FIRE[3:], 6, area=(6, 1, 30, 12), seed=3)
-
 
 
 def slash(icon, cx, cy, radius, width, start, end, ramp=STEEL, taper=0.6):
@@ -785,8 +736,6 @@ ICONS = {
 
 
 def bevel_frame(size: int, name: str):
-    """Cadre doré de `size` pixels, intérieur transparent de size - 8 : liseré sombre,
-    biseau éclairé en haut à gauche, filet intérieur, rivets aux coins et au milieu des côtés."""
     rgba = np.zeros((size, size, 4), np.uint8)
     dark = (26, 20, 32, 255)
     inner = (42, 32, 48, 255)
@@ -819,8 +768,6 @@ def bevel_frame(size: int, name: str):
 
 
 def portrait_background(size: int = 40):
-    """Fond de portrait en gris, teinté en jeu par la couleur de la classe : halo
-    clair derrière la tête, quatre tons tramés, bord assombri."""
     ramp = np.array([[0.16] * 3, [0.3] * 3, [0.48] * 3, [0.68] * 3, [0.86] * 3], np.float32)
     ys, xs = np.mgrid[0:size, 0:size].astype(np.float32) + 0.5
     d = np.hypot(xs - size * 0.5, ys - size * 0.42) / (size * 0.62)
@@ -834,7 +781,6 @@ def portrait_background(size: int = 40):
 
 
 def object_sprite(name, prims, colors, feet=(16.0, 16.0)):
-    """Objet seul sur fond transparent (projectiles qui tournoient), même rendu que les icônes."""
     camera = Camera(width=S, height=S, feet_x=feet[0], feet_y=feet[1], elevation=0.0)
     frame = render(Scene(prims, MATERIALS), 0.0, camera)
     rgba = colorize(frame, build_palette(colors))
@@ -865,7 +811,6 @@ def main():
         ICONS[name](icon)
         icon.save(name)
     if len(wanted) == len(ICONS):
-        # Planche de contrôle de toute la famille, seulement quand tout est refait.
         sheet_dir = ROOT / "docs" / "art"
         sheet_dir.mkdir(parents=True, exist_ok=True)
         sheet(wanted).save(sheet_dir / "icon_sheet.png")

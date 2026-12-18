@@ -1,9 +1,3 @@
-## Barre de compétences à la MMORPG, en bas au centre : attaque, attaque lourde,
-## compétences 1 à 4, mobilité, Élan. Les touches suivent le dernier appareil
-## utilisé : clavier et souris, clavier seul (J, K...) ou manette.
-##
-## La barre se construit à partir d'entrées simples (configure), ce qui permet de
-## la tester sans héros ; bind() la relie au héros et la tient à jour.
 class_name SkillBar
 extends PanelContainer
 
@@ -45,8 +39,6 @@ func _init() -> void:
 	set_process(false)
 
 
-## entries : une entrée par emplacement (voir SkillSlot.setup), plus "group" : un
-## écart sépare deux groupes voisins.
 func configure(entries: Array[Dictionary]) -> void:
 	for child in _row.get_children():
 		_row.remove_child(child)
@@ -75,7 +67,6 @@ func bind(hero_player: Player) -> void:
 	set_process(true)
 
 
-## Reconstruit les emplacements depuis le héros (classe, compétences apprises).
 func refresh() -> void:
 	if player == null:
 		return
@@ -125,8 +116,6 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton:
 		mode = "mouse"
 	elif event is InputEventKey and event.pressed:
-		# Frapper ou esquiver au clavier : on joue sans souris. Les autres touches
-		# (déplacement, compétences) servent aussi avec la souris et ne disent rien.
 		if event.is_action("attack") or event.is_action("dodge"):
 			mode = "keys"
 		elif mode == "pad":
@@ -173,8 +162,6 @@ func _show_boost(slot: SkillSlot) -> void:
 	slot.set_affordable(pips > 0 or player.armed > 0)
 
 
-## Ce que la classe montre sur l'attaque lourde : crans de charge (Lame), runes et
-## Cataclysme (Arcaniste), arc bandé (Chasseur), riposte prête (Clerc).
 func _show_heavy(slot: SkillSlot, state: Dictionary) -> void:
 	var dots: Array[Color] = []
 	var meter := 0.0

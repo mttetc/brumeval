@@ -1,6 +1,3 @@
-## Sonde des trajets des habitants : un habitant va de chaque lieu du village (places,
-## portes, pont, quai) à chacun des autres, par le maillage de navigation, et l'on note
-## où il cale. Avec --npc-routes ; liste les arrêts puis quitte.
 extends Node
 
 const STALL_TIME := 1.5
@@ -37,12 +34,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Le maillage de navigation se cuit en tâche de fond : on lui laisse un instant.
 	if _wait > 0.0:
 		_wait -= delta
 		if _wait <= 0.0:
-			# Les habitants postés à leurs lieux gêneraient le passage : on ne teste ici
-			# que le décor et la navigation.
 			for other in get_tree().get_nodes_in_group("npcs"):
 				if other != _npc:
 					other.collision_layer = 0

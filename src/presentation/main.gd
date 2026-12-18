@@ -1,24 +1,3 @@
-## Point d'entrée : titre, puis créateur de personnage, puis le monde.
-## Options de développement (après `--`) :
-##   --play                  saute les menus avec un héros par défaut
-##   --map=inn               lieu de départ (brumeval par défaut, arena pour l'arène de test)
-##   --at=x,z                position de départ
-##   --job=lame              job du héros par défaut (avec --play)
-##   --weapon=sabre          arme équipée au départ (content/weapons.json)
-##   --loot                  chaque ennemi vaincu lâche une arme (tant qu'il en reste à trouver)
-##   --hour=19.5             heure de départ
-##   --rain=0.8              force la pluie (0 à 1)
-##   --screen=creator        ouvre directement un écran (title, creator, pause)
-##   --capture=chemin.png    capture d'écran après --capture-delay secondes, puis quitte
-##   --capture-count=8       prend plusieurs captures (chemin_0.png...) toutes les --capture-every secondes
-##   --bot                   le héros attaque tout seul l'ennemi le plus proche
-##   --log-hits              écrit chaque coup dans la console
-##   --walk-paths            le héros parcourt chaque chemin et liste où il se coince
-##   --wander=200            avec --walk-paths : autant de marches au hasard dans le lieu
-##   --river-exits           avec --walk-paths : sortir de la rivière par chaque rive, tout du long
-##   --npc-routes            un habitant fait chaque trajet entre deux lieux ; liste où il cale
-##   --fx=slam               rejoue un effet devant le héros toutes les --fx-every secondes
-##   --fx=shoot:<attaque> --fx-at=x,z   tire cette attaque vers ce point (impacts sur le décor)
 extends Node
 
 var _args := {}

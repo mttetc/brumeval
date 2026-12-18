@@ -1,5 +1,3 @@
-## Arène de test : un sol, quelques rochers, des torches et des monstres.
-## Sert à régler le rendu et le combat sans passer par le village.
 extends Level
 
 
@@ -26,7 +24,6 @@ func _init() -> void:
 	var props := PropField.new()
 	navigation.add_child(props)
 	var items := []
-	# Une couronne d'arbres et de rochers au fond seulement : rien entre la caméra et le combat.
 	for i in 14:
 		var angle := i * 0.45
 		if sin(angle) > 0.1:

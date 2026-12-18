@@ -1,6 +1,3 @@
-## Construit un intérieur : plancher, murs du fond et des côtés, soubassement,
-## poutres, tapis, meubles, feu de cheminée et chandelles. Le mur de devant
-## est omis, comme une maison de poupée ; la pièce flotte dans le noir.
 class_name InteriorBuilder
 extends RefCounted
 

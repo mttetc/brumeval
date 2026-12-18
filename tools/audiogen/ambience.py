@@ -2,21 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "soundfile"]
 # ///
-"""Sons de la nature et du village, synthétisés de zéro.
-
-Nappes en boucle (stéréo, sans couture) :
-- vent dans les feuilles ;
-- bourdonnement d'insectes du jour ;
-- grillons de la nuit ;
-- murmure de la rivière.
-
-Cris ponctuels (mono, joués en 3D autour du héros) :
-- le jour : quatre chants d'oiseaux, un pigeon ramier, un pic qui tambourine ;
-- la nuit : une chouette, des grenouilles ;
-- au village : un bruissement de feuilles et l'enclume du forgeron.
-
-Usage : uv run tools/audiogen/ambience.py
-"""
 
 from pathlib import Path
 
@@ -31,7 +16,6 @@ RNG = np.random.default_rng(31)
 
 
 def tone(freq, seconds, phase=0.0):
-    """Sinus à fréquence variable : `freq` est un nombre ou un tableau (Hz par échantillon)."""
     n = int(seconds * SR)
     f = np.broadcast_to(np.asarray(freq, np.float64), (n,))
     return np.sin(phase + 2 * np.pi * np.cumsum(f) / SR)
@@ -80,10 +64,7 @@ def save_call(name, mono, wet=0.25, tail=1.2):
     sf.write(OUT / f"{name}.ogg", left.astype(np.float32), SR, format="OGG", subtype="VORBIS")
 
 
-# --- Nappes ----------------------------------------------------------------------
-
 def wind_leaves(seconds=16.0):
-    """Le vent : souffle grave qui enfle par rafales, et le froissement aigu des feuilles."""
     n = int(seconds * SR)
     t = np.arange(n) / SR
     out = []
@@ -98,7 +79,6 @@ def wind_leaves(seconds=16.0):
 
 
 def day_insects(seconds=12.0):
-    """Bourdonnement lointain : des insectes qui stridulent par vagues, très bas dans le mix."""
     n = int(seconds * SR)
     t = np.arange(n) / SR
     out = []
@@ -112,7 +92,6 @@ def day_insects(seconds=12.0):
 
 
 def crickets(seconds=12.0):
-    """Grillons : chacun chante sa phrase (trois à cinq stridulations rapides), à sa hauteur."""
     n = int(seconds * SR)
     left, right = np.zeros(n), np.zeros(n)
     for c in range(7):
@@ -133,7 +112,6 @@ def crickets(seconds=12.0):
 
 
 def river(seconds=12.0):
-    """Rivière : un fond d'eau qui coule, et des clapotis (bulles qui montent d'un ton)."""
     n = int(seconds * SR)
     out = []
     for side in range(2):
@@ -148,8 +126,6 @@ def river(seconds=12.0):
     save_loop("river", *out, peak=0.45)
 
 
-# --- Cris ponctuels -------------------------------------------------------------
-
 def note(f0, f1, seconds, vibrato=0.0, vib_rate=30.0, harmonic=0.15):
     n = int(seconds * SR)
     t = np.arange(n) / SR
@@ -163,7 +139,6 @@ def silence(seconds):
 
 
 def bird_warbler():
-    """Fauvette : une phrase rapide de notes glissées, qui monte et redescend."""
     parts = []
     base = RNG.uniform(2600, 3400)
     for i in range(int(RNG.integers(7, 11))):
@@ -173,7 +148,6 @@ def bird_warbler():
 
 
 def bird_tit():
-    """Mésange : « ti-tu, ti-tu, ti-tu », deux notes alternées."""
     parts = []
     hi, lo = RNG.uniform(5200, 6200), RNG.uniform(3600, 4200)
     for _ in range(int(RNG.integers(3, 5))):
@@ -182,7 +156,6 @@ def bird_tit():
 
 
 def bird_trill():
-    """Roitelet : un trille serré qui file vers l'aigu."""
     parts = []
     f = RNG.uniform(4500, 5200)
     for i in range(int(RNG.integers(14, 22))):
@@ -192,7 +165,6 @@ def bird_trill():
 
 
 def bird_robin():
-    """Rouge-gorge : notes flûtées et liquides, en cascade descendante."""
     parts = []
     f = RNG.uniform(3800, 4600)
     for i in range(int(RNG.integers(5, 8))):
@@ -202,7 +174,6 @@ def bird_robin():
 
 
 def dove():
-    """Pigeon ramier : roucoulement grave et doux, « hou-houu hou-hou hou »."""
     parts = []
     for length in (0.32, 0.5, 0.26, 0.3, 0.45):
         f = RNG.uniform(430, 470)
@@ -212,7 +183,6 @@ def dove():
 
 
 def woodpecker():
-    """Pic : un roulement de coups secs sur le bois, qui ralentit et s'éteint."""
     parts = []
     gap = 0.045
     for i in range(int(RNG.integers(14, 20))):
@@ -225,7 +195,6 @@ def woodpecker():
 
 
 def owl():
-    """Chouette hulotte : « hou… hou-hou-houuu », grave, avec un léger trémolo."""
     parts = [note(400, 380, 0.5, 0.02, 7, 0.25), silence(0.6)]
     for length in (0.14, 0.14, 0.7):
         parts += [note(420, 395, length, 0.03, 12, 0.25), silence(0.09)]
@@ -233,7 +202,6 @@ def owl():
 
 
 def frog():
-    """Grenouille : coassement rauque, une rafale d'impulsions graves résonantes."""
     parts = []
     for _ in range(int(RNG.integers(2, 4))):
         n = int(0.22 * SR)
@@ -245,14 +213,12 @@ def frog():
 
 
 def rustle():
-    """Bruissement : une bouffée de vent dans un buisson proche."""
     n = int(1.4 * SR)
     t = np.arange(n) / SR
     return lowpass_noise(n, 6000, 1500) * np.sin(np.pi * t / 1.4) ** 2 * (0.6 + 0.4 * RNG.random(n) ** 4)
 
 
 def anvil():
-    """Enclume : un tintement métallique aux partiels inharmoniques, qui s'éteint vite."""
     n = int(1.2 * SR)
     t = np.arange(n) / SR
     f = RNG.uniform(820, 900)

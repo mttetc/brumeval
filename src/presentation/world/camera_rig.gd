@@ -1,5 +1,3 @@
-## Caméra HD-2D : téléobjectif plongeant, suivi amorti, tremblement, flou de
-## profondeur avant et arrière qui donne l'effet maquette.
 class_name CameraRig
 extends Node3D
 

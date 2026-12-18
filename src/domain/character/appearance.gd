@@ -1,4 +1,3 @@
-## Choix du créateur de personnage. Des index dans les catalogues de contenu.
 class_name Appearance
 extends RefCounted
 

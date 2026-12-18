@@ -1,6 +1,3 @@
-## Fait vivre les habitants : chacun suit son emploi du temps, même hors de vue.
-## Dans le lieu où se trouve le héros, on les voit sortir par les portes,
-## traverser la place et rentrer chez eux.
 class_name NpcDirector
 extends Node
 
@@ -23,7 +20,6 @@ func setup(ids: Array, pitch: float) -> void:
 		_schedules[id] = Schedule.from_list(data["schedule"])
 
 
-## Le héros arrive dans un lieu : chacun est déjà à sa place.
 func enter(new_level: Level) -> void:
 	level = new_level
 	present.clear()

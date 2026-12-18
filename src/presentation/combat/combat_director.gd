@@ -1,5 +1,3 @@
-## Fait le lien entre l'action à l'écran et les règles : chaque coup passe par
-## le cas d'usage CombatService, puis le directeur joue le retour visuel.
 class_name CombatDirector
 extends Node3D
 
@@ -7,11 +5,9 @@ signal enemy_defeated(enemy: Actor)
 signal hero_hit(result: HitResult)
 
 static var instance: CombatDirector
-## Journal des coups dans la console (option de développement --log-hits).
 static var log_hits: bool = false
 
 var camera_rig: CameraRig
-## Ralenti en cours : fin (microsecondes réelles) et vitesse à rendre ensuite.
 var _slow_until: int = 0
 var _speed_before: float = 1.0
 
@@ -31,8 +27,6 @@ func _process(_delta: float) -> void:
 		_end_slow_motion()
 
 
-## Résout un coup. Le kit du héros, qu'il frappe ou qu'il soit frappé, peut le
-## modifier (mécaniques cachées, garde) ou l'annuler (parade) : renvoie alors null.
 func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Vector3) -> HitResult:
 	var gauge: BoostGauge = App.session.boost if attacker.team == 0 else null
 	var mods := HitModifiers.new()
@@ -145,8 +139,6 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 	elif target.team == 0:
 		Sfx.play_at("hurt", at)
 	else:
-		# L'impact a la matière de l'arme : lame qui entaille, masse qui écrase,
-		# flèche qui se plante ; un sort élémentaire a déjà son propre son.
 		var hit := "hit_magic" if not element.is_empty() else (family.sound("hit", "hit") if family != null else "hit")
 		Sfx.play_at(hit, at, -4.0 if not element.is_empty() else 0.0)
 		if result.critical:
@@ -168,10 +160,6 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 		camera_rig.shake(shake)
 
 
-## Ralenti bref (brise, parade, exécution), en secondes réelles.
-## Les ralentis qui se chevauchent (parade puis brise) gardent la vitesse la plus
-## lente jusqu'à la dernière échéance ; un lieu quitté en plein ralenti rend la
-## vitesse normale.
 func slow_motion(scale: float, real_seconds: float) -> void:
 	if real_seconds <= 0.0 or not is_inside_tree():
 		return

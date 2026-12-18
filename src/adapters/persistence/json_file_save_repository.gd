@@ -1,4 +1,3 @@
-## Adaptateur : une sauvegarde par fichier JSON dans le dossier utilisateur.
 class_name JsonFileSaveRepository
 extends SaveRepository
 
@@ -17,7 +16,6 @@ func write(slot: int, data: Dictionary) -> Error:
 		return FileAccess.get_open_error()
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
-	# Écriture puis renommage : une coupure ne laisse jamais de fichier à moitié écrit.
 	return DirAccess.rename_absolute(temp_path, _path(slot))
 
 

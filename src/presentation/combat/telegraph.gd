@@ -1,4 +1,3 @@
-## Signal au sol d'une attaque ennemie : la zone se remplit pendant l'anticipation.
 class_name Telegraph
 extends MeshInstance3D
 
@@ -17,14 +16,12 @@ void vertex() {
 }
 
 void fragment() {
-	// Grille de 32 pixels par mètre, comme le reste du décor.
 	vec2 p = (floor(local.xz * 32.0) + 0.5) / 32.0;
 	float d = length(p);
 	float r = d / radius;
 	if (r > 1.0) {
 		discard;
 	}
-	// Distance au bord, en mètres : l'arc de cercle, et les deux côtés d'un cône.
 	float to_edge = (1.0 - r) * radius;
 	if (arc < 359.0) {
 		float off_side = radians(arc * 0.5 - abs(degrees(atan(p.x, p.y))));
@@ -35,12 +32,8 @@ void fragment() {
 	}
 	float pixel = 1.0 / 32.0;
 	float rim = step(to_edge, pixel * 2.0);
-	// Lueur qui part du bord et s'éteint vers l'intérieur, en paliers.
 	float glow = floor((1.0 - smoothstep(0.0, 0.6, to_edge)) * 4.0) / 4.0;
-	// Ondes qui courent vers l'extérieur, pas encore remplies.
 	float ripple = step(0.86, fract(d * 1.6 - TIME * 1.4));
-	// Front vif qui avance du centre au bord en laissant une courte traînée : l'intérieur
-	// reste à peine teinté (pas d'aplat), la zone se lit par son bord et son front.
 	float filled = step(r, progress);
 	float behind = progress * radius - d;
 	float front = filled * step(behind, pixel * 3.0);
@@ -113,6 +106,5 @@ static func _sector(radius: float, arc: float) -> ArrayMesh:
 func _process(delta: float) -> void:
 	_age += delta
 	var t := clampf(_age / _duration, 0.0, 1.0)
-	# Le front ralentit en approchant du bord, et la zone s'allume juste avant le coup.
 	_material.set_shader_parameter("progress", 1.0 - pow(1.0 - t, 1.6))
 	_material.set_shader_parameter("flash", smoothstep(0.88, 1.0, t))

@@ -1,4 +1,3 @@
-## Une classe jouable (le mot « job » évite la confusion avec les classes GDScript).
 class_name JobDefinition
 extends RefCounted
 
@@ -6,22 +5,16 @@ var id: String
 var name: String
 var title: String
 var description: String
-## Arme équipée au départ (identifiant de content/weapons.json).
 var starting_weapon: String
 var weapon_families: Array[String] = []
 var base_stats: Stats
-## Gain de statistiques par niveau.
 var growth: Stats
-## Identifiants d'attaques : enchaînement léger, attaque lourde, compétences de départ.
 var combo: Array[String] = []
 var heavy: String
 var skills: Array[String] = []
 var talent_tree: String
-## Ressource propre à la classe (Fureur, Mana, Concentration, Foi).
 var resource := JobResource.new()
-## Geste de mobilité : roll, blink, leap, guard.
 var mobility: String = "roll"
-## Mécanique signature : charge, resonance, draw, seals.
 var signature: String = ""
 
 

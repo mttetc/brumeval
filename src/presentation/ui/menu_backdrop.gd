@@ -1,5 +1,3 @@
-## Fond des menus : le vrai village à l'heure dorée, survolé lentement par la
-## caméra, avec des cendres qui montent.
 class_name MenuBackdrop
 extends Node3D
 

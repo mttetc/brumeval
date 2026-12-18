@@ -1,5 +1,3 @@
-## Aperçu 2D d'un sprite indexé (créateur de personnage, menus) : même
-## planche et même palette qu'en jeu, agrandies au pixel près.
 class_name SpritePreview
 extends TextureRect
 
@@ -8,7 +6,6 @@ const SHADER := preload("res://src/presentation/ui/sprite_preview.gdshader")
 var anim: String = "idle"
 var direction: int = 0
 var turn_every: float = 0.0
-## Partie de la case à montrer (portrait) ; vide = la case entière.
 var crop := Rect2()
 var _layout: Dictionary
 var _weapon_layout: Dictionary = {}
@@ -24,7 +21,6 @@ func _init() -> void:
 	(material as ShaderMaterial).shader = SHADER
 
 
-## `weapon_path` : planche de l'arme tenue (vide = aucune), avec sa palette.
 func show_sprite(sheet_path: String, palette: Texture2D, weapon_path: String = "", weapon_palette: Texture2D = null) -> void:
 	_layout = SpriteLibrary.layout(sheet_path)
 	_weapon_layout = {} if weapon_path.is_empty() else SpriteLibrary.layout(weapon_path)
@@ -34,7 +30,6 @@ func show_sprite(sheet_path: String, palette: Texture2D, weapon_path: String = "
 	var sheet := SpriteLibrary.sheet(sheet_path)
 	(material as ShaderMaterial).set_shader_parameter("sheet", sheet)
 	(material as ShaderMaterial).set_shader_parameter("palette", palette)
-	# Image de la bonne proportion pour que le cadre garde la forme d'une case.
 	var frame := Vector2(_layout["frame"][0], _layout["frame"][1])
 	texture = PlaceholderTexture2D.new()
 	(texture as PlaceholderTexture2D).size = crop.size if crop.has_area() else frame

@@ -1,4 +1,3 @@
-## Types de dégâts : armes et éléments, comme les faiblesses d'Octopath.
 class_name DamageType
 extends RefCounted
 

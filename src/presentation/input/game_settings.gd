@@ -1,10 +1,7 @@
-## Réglages du joueur, gardés d'une partie à l'autre (user://settings.cfg).
 class_name GameSettings
 extends RefCounted
 
 const PATH := "user://settings.cfg"
-## Préférence de ciblage automatique : l'ennemi le plus proche, le plus loin (dans la
-## portée), ou celui qui a le moins de PV.
 const TARGETING := ["near", "far", "weak"]
 const TARGETING_NAMES := ["le plus proche", "le plus loin", "le moins de PV"]
 

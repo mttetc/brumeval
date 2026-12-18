@@ -1,5 +1,3 @@
-"""Habitants du village : tenues civiles sur le même pantin que les héros."""
-
 from anims import pose_for
 from humanoid import SIDES, build_custom, capsule, cone, ellipsoid, v, box, sphere
 

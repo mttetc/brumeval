@@ -1,4 +1,3 @@
-## Ruban en arc qui suit le geste : taille, revers, estoc, coup vertical, tourbillon.
 class_name SlashTrail
 extends MeshInstance3D
 
@@ -59,8 +58,6 @@ static func spawn(actor: Actor, shape: String, aim: Vector3, p: Dictionary, swee
 	trail._material.shader = SHADER
 	var tint := Color.html(String(p.get("trail", "#fff3d0")))
 	if style == "dull":
-		# Arme contondante : pas de croissant lumineux, une traînée de mouvement étroite et
-		# sourde sur le chemin de la tête de l'arme.
 		trail._inner = maxf(trail._outer - 0.55, 0.3)
 		trail._material.set_shader_parameter("intensity", 0.9)
 		trail._material.set_shader_parameter("core_color", Color(0.86, 0.86, 0.84))
@@ -95,7 +92,6 @@ func _point(angle_deg: float, radius: float) -> Vector3:
 	var a := deg_to_rad(angle_deg)
 	if _vertical:
 		return _aim * cos(a) * radius + Vector3.UP * (_height + sin(a) * radius)
-	# Angle négatif : côté droit du personnage (main de l'arme). La taille part haut à droite.
 	var direction := _aim.rotated(Vector3.UP, a)
 	var lift := -sin(a) * sin(deg_to_rad(_tilt)) * radius
 	return direction * radius + Vector3.UP * (_height + lift)

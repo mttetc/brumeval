@@ -1,4 +1,3 @@
-## Faux dépôt de sauvegardes pour les tests : tout reste en mémoire.
 class_name InMemorySaveRepository
 extends SaveRepository
 

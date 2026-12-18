@@ -1,4 +1,3 @@
-## Habitant du village : suit son emploi du temps à pied, s'arrête pour parler.
 class_name Npc
 extends CharacterBody3D
 
@@ -6,8 +5,6 @@ signal arrived(npc: Npc)
 
 const SPEED := 1.8
 const GRAVITY := 22.0
-## Sans avancer de STUCK_DISTANCE en STUCK_TIME, l'habitant redemande son chemin et
-## fait un pas de côté.
 const STUCK_TIME := 1.0
 const STUCK_DISTANCE := 0.25
 const SIDESTEP_TIME := 0.35
@@ -50,7 +47,6 @@ func setup(npc_data: Dictionary, camera_pitch: float) -> void:
 	agent.path_desired_distance = 0.6
 	agent.target_desired_distance = 0.4
 	agent.radius = 0.35
-	# Le maillage pose ses points un peu au-dessus du sol.
 	agent.path_height_offset = 0.45
 	agent.path_changed.connect(func() -> void:
 		_route = agent.get_current_navigation_path()
@@ -88,8 +84,6 @@ func _physics_process(delta: float) -> void:
 	if walking and not talking:
 		var to_target := _target - global_position
 		to_target.y = 0.0
-		# Arrivé : sur le lieu, ou au bout du chemin tout près (un lieu contre un étal,
-		# une enclume ou un mur n'est pas toujours atteignable au centimètre).
 		if to_target.length() < 0.45 or (to_target.length() < 1.2 and agent.is_navigation_finished()):
 			walking = false
 			arrived.emit(self)
@@ -111,9 +105,6 @@ func _physics_process(delta: float) -> void:
 	sprite.advance(delta)
 
 
-## Le prochain point du chemin. Un point est atteint dès qu'on est dessus à
-## l'horizontale, même si le maillage le place un peu au-dessus ou au-dessous du sol.
-## Le chemin est suivi ici, point après point, sans jamais revenir en arrière.
 func _next_waypoint() -> Vector3:
 	var next := agent.get_next_path_position()
 	if _route.is_empty():
@@ -123,8 +114,6 @@ func _next_waypoint() -> Vector3:
 	return _route[_route_index]
 
 
-## Un habitant qui n'avance plus (un autre habitant, le héros, un objet sur son chemin)
-## redemande sa route et s'écarte d'un pas, d'un côté puis de l'autre.
 func _watch_progress(delta: float) -> void:
 	_stuck_clock += delta
 	if _stuck_clock < STUCK_TIME:

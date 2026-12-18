@@ -1,10 +1,6 @@
-## Construit un lieu extérieur : relief et sol, rivière et ponts, cascade,
-## falaises, maisons, objets, lanternes et monstres. Le plan vient de
-## content/maps, la géométrie précalculée de assets/maps (tools/spritegen/mapgen.py).
 class_name OutdoorBuilder
 extends RefCounted
 
-## Hauteur de l'eau par défaut, si le plan n'en donne pas.
 const WATER_LEVEL := -0.3
 
 
@@ -98,7 +94,6 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 			var up := heights[maxi(z - 1, 0) * nx + x]
 			var down := heights[mini(z + 1, nz - 1) * nx + x]
 			normals[i] = Vector3(left - right, 2.0 * spacing, up - down).normalized()
-			# Raideur réelle : la plus forte marche vers un voisin, en mètres par mètre.
 			var h := heights[i]
 			var drop := maxf(maxf(absf(h - left), absf(h - right)), maxf(absf(h - up), absf(h - down)))
 			steepness[i] = Color(clampf(drop / spacing / 4.0, 0.0, 1.0), wet[i] / 255.0 if not wet.is_empty() else 0.0,
@@ -145,7 +140,6 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	instance.material_override = material
 	parent.add_child(instance)
 
-	# Collision : les triangles du sol eux-mêmes, exacts au centimètre près.
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	shape.shape = mesh.create_trimesh_shape()
@@ -153,7 +147,6 @@ static func _ground(parent: Node3D, plan: Dictionary, data: Dictionary) -> void:
 	parent.add_child(body)
 
 
-## Niveau de l'eau au point `i` du tracé de la rivière.
 static func _level(river: Dictionary, i: int) -> float:
 	var levels: Array = river.get("levels", [])
 	if levels.is_empty():
@@ -169,7 +162,6 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 	for p: Array in center:
 		points.append(Vector2(p[0], p[1]))
 
-	# Surface de l'eau : un ruban le long du courant, un peu plus large que le lit.
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var half := width * 0.5 + 0.7
@@ -202,12 +194,8 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(water)
 
-	# Berges : un obstacle pour les monstres, les PNJ et la navigation (couche BANKS),
-	# que le héros ignore : lui entre dans l'eau, passe à gué sur les bords et nage au milieu.
 	var spans: Array[Vector2] = []
 	for bridge: Dictionary in data["bridges"]:
-		# Le lit reste ouvert sur toute la largeur du pont (deux points par mètre), plus une
-		# marge : un pont qui croise en biais couvre plus de rivière que sa largeur.
 		var reach := float(bridge["width"]) * 0.5 / 0.5 + 2.0
 		spans.append(Vector2(float(bridge["index"]) - reach, float(bridge["index"]) + reach))
 		_bridge(parent, bridge)
@@ -237,8 +225,6 @@ static func along_prev(along: float, points: PackedVector2Array, i: int) -> floa
 	return along - points[i].distance_to(points[i - 1])
 
 
-## Le sol sous un point, ponts compris : un lieu posé sur un pont est sur son tablier,
-## pas dans le lit de la rivière en dessous.
 static func _on_ground(terrain: Terrain, data: Dictionary, point: Vector3) -> Vector3:
 	var ground := terrain.on_ground(point)
 	for bridge: Dictionary in data.get("bridges", []):
@@ -260,7 +246,6 @@ static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 	var stone: bool = bridge["kind"] == "stone"
 	var deck := Textures.surface("cobble" if stone else "planks")
 	var side := Textures.surface("stone_wall" if stone else "timber")
-	# Le pont va le long de z local (d'une rive à l'autre).
 	BuildingBuilder.box(root, Vector3(width, 0.3, length), Vector3(0, -0.07, 0), deck)
 	if stone:
 		var drop := maxf(float(bridge.get("deck", 0.0)) - float(bridge.get("water", -1.0)) + 0.4, 1.0)
@@ -283,11 +268,9 @@ static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 		shape.shape = box
 		shape.position = Vector3(x, 1.0, 0)
 		body.add_child(shape)
-	# Le tablier est un bloc plein jusqu'au fond du lit : on ne se glisse pas dessous à la nage.
 	var water := float(bridge.get("water", -1.0)) - float(bridge.get("deck", 0.0))
 	var bottom := water - 2.5
 	_solid(body, Vector3(width, 0.08 - bottom, length), Transform3D(Basis.IDENTITY, Vector3(0, (0.08 + bottom) * 0.5, 0)))
-	# Aux deux bouts, une rampe douce relie le tablier au sol : pas de marche qui arrête le pas.
 	var run := 1.6
 	var drop := 0.5
 	var slope := atan2(drop, run)
@@ -309,8 +292,6 @@ static func _solid(body: StaticBody3D, size: Vector3, transform: Transform3D) ->
 	body.add_child(shape)
 
 
-## Escalier de pierre posé sur une rampe : des marches de 25 cm environ, avec
-## un muret de chaque côté. La collision reste le plan incliné du relief.
 static func _stairs(parent: Node3D, ramp: Dictionary) -> void:
 	var a := Vector3(ramp["from"][0], float(ramp["from_height"]), ramp["from"][1])
 	var b := Vector3(ramp["to"][0], float(ramp["to_height"]), ramp["to"][1])
@@ -340,9 +321,6 @@ static func _stairs(parent: Node3D, ramp: Dictionary) -> void:
 		BuildingBuilder.box(parent, Vector3(0.36, 0.5, length + 0.3), mid + Vector3.UP * 0.2, stone, tilt)
 
 
-## Chute d'eau : un rideau de filets qui tombent, et sa brume au pied. Le plan peut en
-## poser une à la main (`at`, `width`, `height`) ; la rivière pose les siennes à chaque
-## marche (`top`, `bottom`, `angle` : le sens du courant).
 static func _waterfall(parent: Node3D, spec: Dictionary) -> void:
 	var width := float(spec["width"])
 	var bottom := float(spec.get("bottom", WATER_LEVEL))

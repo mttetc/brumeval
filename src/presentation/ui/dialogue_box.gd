@@ -1,5 +1,3 @@
-## Boîte de dialogue en bas d'écran : nom en capitales dorées, texte qui
-## s'écrit lettre à lettre. « Interagir » termine la phrase, puis ferme.
 class_name DialogueBox
 extends CanvasLayer
 

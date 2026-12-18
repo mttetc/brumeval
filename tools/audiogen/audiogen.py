@@ -2,16 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "soundfile"]
 # ///
-"""Musiques du jeu, synthétisées de zéro. Les bruitages, eux, sont montés à partir de
-vraies prises de son libres : voir sfxbank.py.
-
-Instruments additifs (harpe, luth, flûte, cordes, célesta, accordéon, cuivres,
-tambours), réverbération par convolution, boucles sans couture : chaque
-morceau est rendu deux fois de suite et l'on garde la seconde, qui contient
-déjà la queue de réverbération de la première.
-
-Usage : uv run tools/audiogen/audiogen.py [music]
-"""
 
 import re
 import sys
@@ -46,7 +36,6 @@ def t_axis(seconds: float) -> np.ndarray:
 
 
 def env_adsr(n, attack, release, total):
-    """Montée, maintien, chute : enveloppe de `total` secondes, chute comprise."""
     t = np.arange(n) / SR
     env = np.clip(t / max(attack, 1e-4), 0, 1)
     hold = total - release
@@ -64,11 +53,8 @@ def lowpass_noise(n, cutoff, high=None):
     return np.fft.irfft(spectrum * mask, n)
 
 
-# --- Instruments -----------------------------------------------------------
-
 @lru_cache(maxsize=4096)
 def pluck(m, dur, bright=1.0, decay=1.4, harmonics=16):
-    """Corde pincée : harmoniques qui s'éteignent d'autant plus vite qu'elles sont aiguës."""
     f = hz(m)
     length = min(dur + 1.8, 4.0)
     t = t_axis(length)
@@ -237,8 +223,6 @@ def shaker(vel=1.0):
     return lowpass_noise(len(t), 9000, 3500) * np.exp(-t * 45) * vel * 0.15
 
 
-# --- Mixage --------------------------------------------------------------------
-
 class Mix:
     def __init__(self, seconds):
         self.left = np.zeros(int(seconds * SR) + SR * 5)
@@ -262,7 +246,6 @@ def reverb(left, right, seconds=2.4, wet=0.24):
         rng = np.random.default_rng(seed)
         ir = rng.standard_normal(n) * np.exp(-t * 6.9 / seconds)
         ir[: int(0.012 * SR)] = 0
-        # Les aigus s'éteignent plus vite que les graves.
         spectrum = np.fft.rfft(ir)
         freqs = np.fft.rfftfreq(n, 1 / SR)
         ir = np.fft.irfft(spectrum / (1 + (freqs / 5000) ** 2), n)
@@ -284,7 +267,6 @@ def master(left, right, peak=0.72):
 
 
 def render_loop(name, seconds, compose, wet=0.24):
-    """Rend deux passages et garde le second : la boucle se raccorde avec sa réverbération."""
     mix = Mix(seconds * 2)
     for offset in (0.0, seconds):
         compose(mix, offset)
@@ -295,8 +277,6 @@ def render_loop(name, seconds, compose, wet=0.24):
     sf.write(MUSIC / f"{name}.ogg", stereo, SR, format="OGG", subtype="VORBIS")
     print(f"musique {name} : {seconds:.1f} s")
 
-
-# --- Écriture ------------------------------------------------------------------
 
 CHORDS = {
     "D": ["D3", "F#3", "A3"], "Bm": ["B2", "D3", "F#3"], "G": ["G2", "B2", "D3"], "A": ["A2", "C#3", "E3"],
@@ -320,8 +300,7 @@ def play_melody(mix, offset, beat, start_beat, notes, instrument, pan=0.0, gain=
 
 
 def village(mix, offset, title=False):
-    """Brumeval : ré majeur, 6/8, une chanson de village au bord de l'eau."""
-    beat = 0.30  # une croche
+    beat = 0.30
     bar = 6
     a_chords = ["D", "Bm", "G", "A", "D", "Bm", "Em", "A"]
     b_chords = ["G", "A", "F#m", "Bm", "G", "A", "D", "D"]
@@ -360,7 +339,6 @@ def village(mix, offset, title=False):
 
 
 def forest(mix, offset):
-    """Bois de la Brume : la dorien, lent, harpe en vagues et célesta lointain."""
     beat = 0.82
     chords = ["Am", "Dmaj", "Am", "G", "F", "C", "Dm", "E"]
     melody = [("E5", 2), ("D5", 1), ("C5", 1), ("A4", 3), ("B4", 1), ("C5", 2), ("B4", 1), ("A4", 1), ("G4", 4),
@@ -384,7 +362,6 @@ def forest(mix, offset):
 
 
 def inn(mix, offset):
-    """Au Héron Gris : valse en sol, luth et accordéon."""
     beat = 0.44
     a = ["G", "G", "C", "G", "D", "D", "G", "G"]
     b = ["Em", "C", "G", "D", "C", "D", "G", "G"]
@@ -412,7 +389,6 @@ def inn(mix, offset):
 
 
 def boss(mix, offset):
-    """Le Gardien moussu : ré mineur, tambours, cordes en ostinato, cuivres."""
     beat = 0.43
     chords = ["Dm", "Bb", "C", "A"] * 4
     mel1 = [("D5", 2), ("F5", 1), ("E5", 1), ("D5", 2), ("C5", 2), ("Bb4", 2), ("C5", 1), ("D5", 1), ("A4", 4)]
@@ -437,7 +413,6 @@ def boss(mix, offset):
 
 
 def rain():
-    """Pluie en boucle : bruit filtré, gouttes éparses, fondu circulaire pour raccorder."""
     seconds = 8.0
     n = int(seconds * SR)
     left = lowpass_noise(n, 5000, 400) * 0.5

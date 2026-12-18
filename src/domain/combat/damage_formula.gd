@@ -1,4 +1,3 @@
-## Règles de calcul des dégâts. Pures : l'aléatoire est passé en paramètre.
 class_name DamageFormula
 extends RefCounted
 
@@ -7,11 +6,9 @@ const WEAKNESS_BONUS := 1.3
 const BROKEN_BONUS := 2.0
 const CRIT_BONUS := 1.5
 const VARIANCE := 0.08
-## Sous cette part de ses PV, un ennemi brisé peut être exécuté.
 const EXECUTE_THRESHOLD := 0.3
 
 
-## `variance_roll` et `crit_roll` sont des tirages entre 0 et 1.
 static func compute(
 	attacker: Combatant,
 	defender: Combatant,

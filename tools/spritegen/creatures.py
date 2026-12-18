@@ -1,9 +1,3 @@
-"""Monstres : gelée, loup de brume, feu follet, gardien moussu.
-
-Même moteur que les personnages ; chaque créature décrit ses formes pour une
-animation et une image données. Elle regarde vers +z.
-"""
-
 import math
 
 import numpy as np
@@ -12,7 +6,6 @@ from humanoid import unit, v
 from render import Camera
 from sdf import box, capsule, cone, ellipsoid, rot_x, rot_y, sphere
 
-# nom : (images, images par seconde, en boucle)
 ANIMS = {
     "idle": (4, 6, True),
     "move": (6, 10, True),

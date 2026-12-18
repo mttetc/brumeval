@@ -1,9 +1,3 @@
-"""Primitives à champ de distance signée (SDF), évaluées en lot avec numpy.
-
-Chaque primitive renvoie, pour un tableau de points (N, 3), leur distance à la
-surface. Les formules viennent des articles d'Inigo Quilez sur les SDF.
-"""
-
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -32,7 +26,6 @@ def rot_z(deg: float) -> np.ndarray:
 
 
 def frame_from_axis(axis) -> np.ndarray:
-    """Base orthonormée dont la colonne y suit `axis`."""
     y = np.asarray(axis, dtype=np.float32)
     y = y / max(np.linalg.norm(y), 1e-6)
     helper = np.array([0, 0, 1], dtype=np.float32) if abs(y[2]) < 0.9 else np.array([1, 0, 0], dtype=np.float32)
@@ -44,14 +37,12 @@ def frame_from_axis(axis) -> np.ndarray:
 
 @dataclass
 class Prim:
-    """Une forme, avec son matériau. `order` départage deux formes qui se touchent."""
 
     kind: str
     material: str
     params: dict = field(default_factory=dict)
     blend: float = 0.0
     group: str = ""
-    # Demi-espaces qui coupent la forme : liste de (normale, décalage). On garde n·p <= décalage.
     clips: list = field(default_factory=list)
 
     def distance(self, p: np.ndarray) -> np.ndarray:
@@ -81,7 +72,6 @@ def box(c, half, material, rot=None, round=0.0, **kw) -> Prim:
 
 
 def cone(a, b, ra, rb, material, squash=(1.0, 1.0), round=0.0, **kw) -> Prim:
-    """Tronc de cône de `a` (rayon ra) à `b` (rayon rb). `squash` aplatit la section (x, z)."""
     return Prim(
         "cone", material,
         {"a": np.asarray(a, np.float32), "b": np.asarray(b, np.float32), "ra": float(ra), "rb": float(rb),
@@ -124,7 +114,6 @@ def _cone(p, a, b, ra, rb, squash, round):
     h = float(np.linalg.norm(axis))
     x = np.sqrt(local[:, 0] ** 2 + local[:, 2] ** 2)
     y = local[:, 1]
-    # Tronc de cône exact (Quilez), dans le plan (x, y), axe de 0 à h.
     rba = rb - ra
     baba = h * h
     paba = y / h
@@ -156,8 +145,6 @@ def smin(a, b, k):
 
 
 class Scene:
-    """Union de primitives. Les primitives d'un même `group` sont fondues entre
-    elles (union lisse de rayon `blend`) ; les groupes s'assemblent par union dure."""
 
     def __init__(self, prims: list[Prim], materials: dict[str, int]):
         self.materials = materials
@@ -168,7 +155,6 @@ class Scene:
         self.groups = list(groups.values())
 
     def evaluate(self, p: np.ndarray):
-        """Renvoie (distance, identifiant de matériau, indice de groupe)."""
         best = np.full(len(p), 1e9, dtype=np.float32)
         mat = np.zeros(len(p), dtype=np.int32)
         grp = np.zeros(len(p), dtype=np.int32)

@@ -1,10 +1,3 @@
-## Sons de la nature et du village (assets/audio/ambience, voir ambience.py).
-##
-## Des nappes en boucle se fondent selon le lieu, l'heure et la pluie : vent dans
-## les feuilles, insectes du jour, grillons de la nuit. La rivière murmure depuis
-## le point de son cours le plus proche du héros. Des cris ponctuels naissent
-## dans les arbres autour de lui : oiseaux le jour (davantage en forêt), chouette
-## et grenouilles la nuit. L'enclume sonne à la forge aux heures de travail.
 class_name Ambience
 extends Node3D
 
@@ -39,7 +32,6 @@ func _ready() -> void:
 	add_child(_river)
 
 
-## Nouveau lieu : tracé de la rivière et forge, s'il y en a.
 func enter(level: Level) -> void:
 	_river_line = PackedVector2Array()
 	_river_levels = []

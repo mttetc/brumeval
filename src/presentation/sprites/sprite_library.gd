@@ -1,4 +1,3 @@
-## Charge et met en cache les planches de sprites et les palettes.
 class_name SpriteLibrary
 extends RefCounted
 
@@ -16,7 +15,6 @@ static func layout(path: String) -> Dictionary:
 	return _layouts[path]
 
 
-## Palette 16 x 16 : une ligne par matériau, une colonne par ton.
 static func palette(ramps: Dictionary, materials: Dictionary, overrides: Dictionary = {}) -> ImageTexture:
 	var image := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
 	var merged := ramps.duplicate()

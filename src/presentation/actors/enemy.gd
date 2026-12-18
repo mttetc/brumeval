@@ -1,5 +1,3 @@
-## Monstre : erre près de son point d'apparition, poursuit le héros, annonce ses
-## attaques. Brisé, il ne peut plus rien faire et subit des dégâts doublés.
 class_name Enemy
 extends Actor
 
@@ -99,12 +97,10 @@ func _act(delta: float) -> Vector3:
 	return Vector3.ZERO
 
 
-## Vrai pendant l'anticipation d'une attaque (le moment de la contrer).
 func winding_up() -> bool:
 	return runner.phase == AttackRunner.Phase.WINDUP
 
 
-## Interrompt l'attaque en cours et immobilise le monstre.
 func stun(seconds: float) -> void:
 	if dead:
 		return

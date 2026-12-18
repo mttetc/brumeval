@@ -1,11 +1,3 @@
-"""Animations : une fonction de pose par animation, image par image.
-
-Les positions des mains sont données dans le repère du haut du corps, relatives
-au bassin (l'épaule gauche est en (5, 11.5, 0)). Les pieds sont dans le repère
-du modèle. Les poses clés suivent les conventions des action-RPG 16 bits :
-anticipation lisible, frappe sur une image, image de suivi, retour.
-"""
-
 import math
 
 import numpy as np
@@ -13,12 +5,8 @@ import numpy as np
 from content import moves as _moves
 from humanoid import Pose, unit, v
 
-# geste : (images, images par seconde, en boucle), lu dans content/moves.json. Chaque geste
-# du contenu a sa fonction de pose ici (POSES) ; check() vérifie qu'il n'en manque aucune.
 ANIMS = {move: (spec["frames"], spec["fps"], bool(spec.get("loop", False))) for move, spec in _moves().items()}
 
-# Prises en main (champ "grip" d'une famille d'armes) : mains au repos, sens de l'arme au
-# repos, main qui la tient. "style" dit aux gestes partagés comment la porter.
 GRIPS = {
     "none": dict(style="none", hands={"r": v(-6.2, 0.8, 1.4)}),
     "one_hand": dict(style="one_hand", holds="r"),
@@ -77,17 +65,13 @@ def walk(i, n, grip):
 
 
 def run(i, n, grip):
-    """Course : buste penché, grande foulée avec une phase en l'air, bras qui pompent,
-    l'arme ramenée contre le corps."""
     pose = rest(grip)
     phi = 2 * math.pi * i / n
     stride, lift = 5.4, 3.4
     for k, sign in (("l", 1.0), ("r", -1.0)):
         swing = sign * math.sin(phi)
         recovering = sign * math.cos(phi) > 0
-        # La jambe qui revient se plie haut sous le bassin ; celle d'appui pousse loin derrière.
         pose.feet[k] = pose.feet[k] + v(0, lift * max(0.0, sign * math.cos(phi)) if recovering else 0.0, stride * swing)
-    # Deux appuis par cycle : le bassin descend à l'impact et remonte pendant le vol.
     pose.pelvis_y += 0.6 - 1.4 * abs(math.cos(phi))
     pose.lean = 13.0
     pose.head_pitch = -5.0
@@ -101,12 +85,8 @@ def run(i, n, grip):
 
 
 def swim(i, n, grip):
-    """Brasse : le buste penché vers l'avant, la tête hors de l'eau ; les bras s'allongent
-    ensemble, s'ouvrent en arc, reviennent sous la poitrine ; les jambes battent en
-    grenouille derrière. L'arme est rangée (voir _sheathed)."""
     pose = rest(grip)
     t = (i / n) % 1.0
-    # Mains (côté gauche ; le droit en miroir) : allongées, ouvertes, ramenées, allongées.
     keys = [(0.0, v(2.4, 11.0, 9.0)), (0.35, v(9.5, 11.6, 4.0)), (0.6, v(4.0, 9.4, 1.8)), (0.8, v(2.6, 10.2, 5.5)), (1.0, v(2.4, 11.0, 9.0))]
     for (t0, a), (t1, b) in zip(keys[:-1], keys[1:]):
         if t0 <= t <= t1:
@@ -116,7 +96,6 @@ def swim(i, n, grip):
             break
     pose.hands["l"] = hand
     pose.hands["r"] = v(-hand[0], hand[1], hand[2])
-    # Jambes : ouvertes pendant que les bras reviennent, serrées pendant la glisse.
     kick = 0.5 - 0.5 * math.cos(2 * math.pi * t)
     for k, sign in (("l", 1.0), ("r", -1.0)):
         pose.feet[k] = v(sign * (1.6 + 2.8 * kick), 6.0 - 1.4 * kick, -6.0 + 1.5 * kick)
@@ -156,7 +135,6 @@ def dash(i, n, grip):
 
 
 def slash_a(i, n, grip):
-    """Taille de droite à gauche : armée haute à droite, frappe devant, suivi bas à gauche."""
     pose = rest("one_hand" if style(grip) == "long" else grip)
     keys = [
         dict(twist=-34, lean=-3, hand=v(-7.0, 13.0, -0.5), d=v(-0.45, 0.8, -0.4), off=v(4.5, 6.0, 4.0)),
@@ -171,7 +149,6 @@ def slash_a(i, n, grip):
 
 
 def slash_b(i, n, grip):
-    """Revers de gauche à droite."""
     pose = rest("one_hand" if style(grip) == "long" else grip)
     keys = [
         dict(twist=30, lean=4, hand=v(4.5, 3.5, 4.0), d=v(0.8, -0.45, 0.35), off=v(6.0, 2.0, 0.0)),
@@ -215,7 +192,6 @@ def thrust(i, n, grip):
 
 
 def heavy(i, n, grip):
-    """Coup vertical à deux mains : armé au-dessus de la tête, écrasement, tenue basse."""
     pose = rest(grip)
     keys = [
         dict(lean=-8, y=0.0, r=v(-1.6, 18.5, -1.0), l=v(1.0, 18.0, -0.8), d=v(-0.1, 0.5, -0.86)),
@@ -250,9 +226,6 @@ def spin(i, n, grip):
     return pose
 
 
-# --- Masse : une arme lourde. Grande anticipation, frappe brève, la tête qui traîne
-# derrière le poignet puis l'emporte, et le poids du corps qui suit vers l'avant.
-
 def _mace_pose(pose, key):
     pose.twist, pose.lean = key["twist"], key["lean"]
     pose.pelvis_y += key.get("y", 0.0)
@@ -267,8 +240,6 @@ def _mace_pose(pose, key):
 
 
 def mace_a(i, n, grip):
-    """Coup d'assommoir : masse armée au-dessus de l'épaule droite, tête pendue dans le
-    dos ; elle passe par-dessus et s'abat en diagonale devant, le buste plonge avec elle."""
     keys = [
         dict(twist=-30, lean=-6, y=0.3, r=v(-6.5, 15.5, -2.5), l=v(5.5, 8.0, 4.5), d=v(-0.25, 0.55, -0.8),
              fl=v(2.8, 2.4, 2.2), fr=v(-2.6, 2.4, -2.0), pitch=-6),
@@ -285,8 +256,6 @@ def mace_a(i, n, grip):
 
 
 def mace_b(i, n, grip):
-    """Revers : la masse ramenée en travers à gauche, puis balayée de gauche à droite à
-    hauteur de poitrine ; le pied droit pivote, le buste suit loin derrière la frappe."""
     keys = [
         dict(twist=32, lean=3, r=v(3.0, 10.0, 4.5), l=v(6.0, 7.0, 2.0), d=v(0.85, 0.35, -0.4),
              fl=v(2.8, 2.4, -1.4), fr=v(-2.6, 2.4, 2.4)),
@@ -303,8 +272,6 @@ def mace_b(i, n, grip):
 
 
 def mace_c(i, n, grip):
-    """Écrasement : la masse levée à deux mains, un petit bond sur la pointe des pieds,
-    puis abattue jusqu'au sol, jambes écartées ; elle reste un instant au sol."""
     keys = [
         dict(twist=0, lean=-8, y=0.4, r=v(-2.2, 21.0, 1.6), l=v(1.6, 20.6, 1.8), d=v(-0.15, 0.85, -0.5),
              fl=v(2.8, 2.4, 1.6), fr=v(-2.6, 2.4, -1.6), pitch=-8),
@@ -378,8 +345,6 @@ def _staff_pose(pose, key):
 
 
 def staff_a(i, n, grip):
-    """Moulinet : le bâton fait un tour complet devant le buste, d'une main, puis la seconde
-    main le reprend et il s'abat en diagonale."""
     keys = [
         dict(twist=-16, lean=2, r=v(-2.5, 10.0, 6.0), l=v(5.0, 5.0, 2.0), d=v(0.05, 1.0, 0.15)),
         dict(twist=-8, lean=3, r=v(-1.5, 10.0, 6.5), l=v(5.0, 5.0, 2.0), d=v(-0.87, -0.5, 0.15)),
@@ -394,7 +359,6 @@ def staff_a(i, n, grip):
 
 
 def staff_point(i, n, grip):
-    """Le bâton pointé, gemme en avant, à deux mains : le sort part de la gemme."""
     keys = [
         dict(twist=-18, lean=-3, r=v(-3.0, 8.0, -0.5), l=v(2.0, 9.0, 2.0), d=v(0.0, 0.85, 0.5)),
         dict(twist=10, lean=9, r=v(-1.5, 10.0, 8.5), l=v(2.5, 9.5, 5.0), d=v(0.0, 0.22, 1.0),
@@ -407,7 +371,6 @@ def staff_point(i, n, grip):
 
 
 def staff_slam(i, n, grip):
-    """Le bâton levé à deux mains, puis planté au sol devant soi : le sort de zone en jaillit."""
     keys = [
         dict(lean=-3, r=v(-2.0, 10.0, 4.0), l=v(2.0, 9.0, 4.0), d=v(0.0, 1.0, 0.1)),
         dict(lean=-9, y=0.8, r=v(-1.5, 15.5, 2.5), l=v(1.5, 14.5, 2.5), d=v(0.0, 1.0, -0.05)),
@@ -429,14 +392,12 @@ POSES = {
 
 
 def pose_for(move: str, i: int, grip: str = "none", sheathed: bool = False) -> Pose:
-    """Pose de l'image i du geste `move`, l'arme tenue selon `grip` (ou rangée)."""
     pose = POSES[move](i, ANIMS[move][0], grip)
     pose.sheathed = sheathed
     return pose
 
 
 def check() -> None:
-    """Chaque geste du contenu a ses poses, et chaque pose écrite ici est déclarée."""
     missing, undeclared = set(ANIMS) - set(POSES), set(POSES) - set(ANIMS)
     assert not missing, f"gestes sans poses (anims.POSES) : {sorted(missing)}"
     assert not undeclared, f"poses sans geste dans content/moves.json : {sorted(undeclared)}"

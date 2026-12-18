@@ -1,12 +1,3 @@
-// Feuillage des arbres en volume : des cartes tournées vers la caméra, chacune
-// portant une touffe peinte au pixel (atlas de foliagegen.py).
-// - La normale de chaque carte part du cœur de la couronne : le volume entier
-//   s'éclaire comme une boule de feuillage (dessus et côté soleil clairs,
-//   dessous sombre), tandis que la touffe garde son propre modelé.
-// - Le cœur de la couronne est assombri (occlusion portée par la couleur des sommets).
-// - Le vent fait onduler les touffes, davantage en haut.
-// - Les ombres portées gardent la découpe des feuilles (taches de lumière).
-// - Un arbre devant le héros s'efface en trame autour de lui.
 shader_type spatial;
 render_mode cull_disabled, specular_disabled, diffuse_lambert_wrap;
 

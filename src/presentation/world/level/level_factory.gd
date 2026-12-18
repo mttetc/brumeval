@@ -1,4 +1,3 @@
-## Fabrique un lieu à partir de son identifiant.
 class_name LevelFactory
 extends RefCounted
 

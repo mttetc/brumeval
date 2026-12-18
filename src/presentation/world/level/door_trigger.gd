@@ -1,4 +1,3 @@
-## Zone devant une porte : le héros qui y entre change de lieu.
 class_name DoorTrigger
 extends Area3D
 

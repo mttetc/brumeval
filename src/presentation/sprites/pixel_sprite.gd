@@ -1,6 +1,3 @@
-## Sprite de personnage en HD-2D : un quad face caméra pour l'image, un quad
-## vertical invisible qui projette l'ombre. Lit une planche indexée et sa
-## disposition (animations, 8 directions) produites par tools/spritegen.
 class_name PixelSprite
 extends Node3D
 
@@ -56,8 +53,6 @@ func set_palette(palette: Texture2D) -> void:
 	_material.set_shader_parameter("palette", palette)
 
 
-## Arme tenue : sa planche (mêmes animations que le corps), sa disposition et sa palette.
-## La couche la plus proche de la caméra l'emporte pixel par pixel.
 func set_weapon(sheet: Texture2D, sheet_layout: Dictionary, palette: Texture2D) -> void:
 	_weapon_layout = sheet_layout
 	_material.set_shader_parameter("weapon_sheet", sheet)
@@ -86,7 +81,6 @@ func play(name: String, restart: bool = false) -> void:
 	_apply()
 
 
-## Montre une image précise et fige l'animation (anticipation tenue, par exemple).
 func hold(name: String, index: int) -> void:
 	if not has_anim(name):
 		return
@@ -159,7 +153,6 @@ func _apply() -> void:
 		_material.set_shader_parameter("weapon_rect", Vector4(weapon_frame * size.x, weapon_row * size.y, size.x, size.y))
 
 
-## Direction de sprite (0 = face caméra, sens horaire vu du dessus) pour un vecteur au sol.
 static func direction_for(vector: Vector3) -> int:
 	if vector.length_squared() < 0.0001:
 		return -1

@@ -1,6 +1,3 @@
-## Maisons du village en volumes simples habillés de textures pixel art :
-## murs, colombages, soubassement, toit à deux pans, porte, fenêtres qui
-## s'allument la nuit, cheminée qui fume, roue de moulin, clocher.
 class_name BuildingBuilder
 extends RefCounted
 
@@ -109,7 +106,6 @@ static func _roof(root: Node3D, w: float, h: float, d: float, roof: Material, wa
 		var center := Vector3(0.0, (eave_y + h + rise) * 0.5 + 0.12, side * half * 0.5)
 		box(root, Vector3(w + OVERHANG * 1.6, 0.24, length), center, roof, Basis(Vector3.RIGHT, slope * side))
 	box(root, Vector3(w + OVERHANG * 1.8, 0.3, 0.34), Vector3(0, h + rise + 0.2, 0), Textures.surface("timber"))
-	# Pignons : deux triangles de mur sous le toit.
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for x in [-w * 0.5, w * 0.5]:

@@ -1,8 +1,6 @@
-## Cas d'usage : résoudre un coup. Applique la formule, le bouclier, l'Élan.
 class_name CombatService
 extends RefCounted
 
-## Élan gagné par coup porté, et bonus quand le coup touche une faiblesse.
 const BOOST_PER_HIT := 9.0
 const BOOST_PER_WEAKNESS := 14.0
 

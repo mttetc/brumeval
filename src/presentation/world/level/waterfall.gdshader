@@ -1,4 +1,3 @@
-// Cascade : des filets d'eau qui tombent, posés en colonnes de pixels.
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley;
 

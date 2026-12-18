@@ -1,5 +1,3 @@
-## Racine de composition : le seul endroit qui choisit les adaptateurs et les
-## branche aux cas d'usage. La présentation passe par ici, jamais par un adaptateur.
 extends Node
 
 var catalog: ContentCatalog

@@ -1,4 +1,3 @@
-## Écran titre : nom du jeu, nouvelle partie, reprise de la sauvegarde.
 class_name TitleScreen
 extends CanvasLayer
 

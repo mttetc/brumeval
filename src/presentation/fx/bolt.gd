@@ -1,6 +1,3 @@
-## Éclair : ligne brisée qui tombe du ciel, ou arc qui saute d'un ennemi à l'autre.
-## Deux rubans tournés vers la caméra : un halo large et doux, un cœur fin presque
-## blanc. Quelques branches partent du tronc. L'éclair scintille avant de s'éteindre.
 class_name Bolt
 extends MeshInstance3D
 
@@ -13,7 +10,6 @@ static func strike(parent: Node3D, at: Vector3, color: Color) -> void:
 	_spawn(parent, top, at, color, 18, 0.55, 3)
 
 
-## Arc électrique entre deux points (la foudre qui rebondit d'un ennemi à l'autre).
 static func arc(parent: Node3D, from: Vector3, to: Vector3, color: Color) -> void:
 	_spawn(parent, from, to, color, maxi(8, int(from.distance_to(to) * 3.0)), 0.3, 1)
 
@@ -39,7 +35,6 @@ static func _spawn(parent: Node3D, from: Vector3, to: Vector3, color: Color, seg
 		var scale := 1.0 if i == 0 else 0.55
 		_ribbon(mesh, paths[i], GLOW_WIDTH * scale, eye, glow)
 		_ribbon(mesh, paths[i], CORE_WIDTH * scale, eye, core)
-	# Scintillement : allumé, presque éteint, rallumé, puis s'efface.
 	var tween := bolt.create_tween()
 	tween.tween_interval(0.05)
 	tween.tween_property(bolt, "transparency", 0.75, 0.0)
@@ -65,8 +60,6 @@ static func _path(from: Vector3, to: Vector3, segments: int, jag: float) -> Arra
 	return points
 
 
-## Ruban tourné vers l'œil : sa largeur suit la perpendiculaire au segment et au regard,
-## il garde donc la même épaisseur sous tous les angles. Il s'affine vers la pointe.
 static func _ribbon(mesh: ImmediateMesh, points: Array, width: float, eye: Vector3, material: Material) -> void:
 	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, material)
 	for i in points.size():

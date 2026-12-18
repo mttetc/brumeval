@@ -1,4 +1,3 @@
-## Un type d'ennemi : statistiques, bouclier, faiblesses et attaques.
 class_name EnemyDefinition
 extends RefCounted
 
@@ -10,7 +9,6 @@ var shield_points: int = 3
 var weaknesses: Array[String] = []
 var attacks: Array[String] = []
 var experience: int = 10
-## Chance de lâcher une arme que la classe du héros manie et qu'il n'a pas encore.
 var weapon_drop: float = 0.1
 var boss: bool = false
 var presentation: Dictionary = {}

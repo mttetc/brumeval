@@ -1,5 +1,3 @@
-## Exécute une attaque dans le temps : anticipation, frappe, fenêtre active,
-## élan, puis récupération. Sert aux héros comme aux monstres.
 class_name AttackRunner
 extends Node
 
@@ -8,16 +6,13 @@ signal finished(spec: AttackSpec)
 
 enum Phase { IDLE, WINDUP, STRIKE }
 
-## Images d'anticipation des planches de héros : la frappe démarre après elles.
 
 var actor: Actor
 var spec: AttackSpec
 var phase := Phase.IDLE
 var boost_pips: int = 0
 var aim := Vector3.BACK
-## Les monstres plus rapides anticipent moins longtemps.
 var windup_scale: float = 1.0
-## Point visé au sol, pour les sorts lancés au curseur.
 var target_point := Vector3.INF
 
 var _t: float = 0.0
@@ -31,7 +26,6 @@ func busy() -> bool:
 	return phase != Phase.IDLE
 
 
-## Vrai une fois la fenêtre active passée : on peut enchaîner.
 func recovering() -> bool:
 	return phase == Phase.STRIKE and _t > _active()[1]
 
@@ -67,7 +61,6 @@ func cancel() -> void:
 	phase = Phase.IDLE
 
 
-## Vitesse imposée par l'attaque (élan vers l'avant pendant la frappe).
 func motion() -> Vector3:
 	if phase != Phase.STRIKE:
 		return Vector3.ZERO
@@ -126,8 +119,6 @@ func _begin_strike() -> void:
 	Sfx.play_at(String(_p.get("sound", _swing_sound(move))), actor.global_position)
 
 
-## Le souffle du geste : celui de la famille d'arme du héros (épée, bâton, masse...),
-## plus ample pour un coup lourd ; la corde pour un tir, le scintillement pour un sort.
 func _swing_sound(move: MoveDefinition) -> String:
 	var kind := move.sound if move != null else ""
 	if kind in ["cast", "shoot"]:
@@ -165,7 +156,6 @@ func _physics_process(delta: float) -> void:
 		finished.emit(spec)
 
 
-## Le saut d'une attaque (Bond fendant) se termine au sol.
 func _land() -> void:
 	if _p.has("hop") and actor != null and actor.sprite != null:
 		actor.sprite.position.y = 0.0

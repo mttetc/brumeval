@@ -1,10 +1,3 @@
-## Arbres en volume, à la manière d'Octopath Traveler : un tronc, et une couronne
-## faite de centaines de touffes peintes (cartes tournées vers la caméra, qui ne
-## tourne jamais). Chaque carte reçoit une normale qui part du cœur de la couronne,
-## pour que le volume s'éclaire comme une boule de feuillage, et une occlusion qui
-## assombrit le dedans et le dessous.
-##
-## Couleur des sommets : r = occlusion, g = souplesse au vent, b = nuance.
 class_name TreeForms
 extends RefCounted
 
@@ -29,7 +22,6 @@ static func _cells(species: String) -> Array:
 	return _atlas["species"][species]
 
 
-## Repère des cartes : face à la caméra (inclinée de `pitch` degrés vers le bas).
 class Facing:
 	var right := Vector3.RIGHT
 	var up := Vector3.UP
@@ -54,7 +46,6 @@ class Builder:
 		var image: Texture2D = load("res://assets/sprites/foliage/leaves.png")
 		atlas_size = Vector2(image.get_width(), image.get_height())
 
-	## Une touffe : carte carrée de `size` mètres centrée en `at`.
 	func card(species: String, at: Vector3, size: float, normal: Vector3, occlusion: float, bend: float) -> void:
 		var cells := TreeForms._cells(species)
 		var cell: Array = cells[rng.randi() % cells.size()]
@@ -76,7 +67,6 @@ class Builder:
 			leaves.set_uv(uvs[i])
 			leaves.add_vertex(corners[i])
 
-	## Tronc ou branche : prisme effilé à huit pans.
 	func limb(from: Vector3, to: Vector3, r0: float, r1: float) -> void:
 		has_bark = true
 		var axis := (to - from).normalized()
@@ -106,7 +96,6 @@ class Builder:
 		return mesh
 
 
-## Sapin : un cône de rameaux en verticilles, plus serrés vers la cime.
 static func pine(seed: int, pitch: float, height: float, radius: float) -> ArrayMesh:
 	var b := Builder.new(seed, pitch)
 	var base := height * 0.16
@@ -126,7 +115,6 @@ static func pine(seed: int, pitch: float, height: float, radius: float) -> Array
 			var normal := Vector3(cos(a), 0.55, sin(a)).normalized()
 			var shade := 0.15 + (1.0 - t) * 0.25 + (0.25 if sin(a) < -0.3 else 0.0)
 			b.card("pine", at, b.rng.randf_range(0.38, 0.5), normal, shade, t * 0.8 + 0.2)
-		# Remplissage du cœur, plus sombre, pour que le cône soit plein.
 		for i in maxi(1, count / 3):
 			var a := b.rng.randf() * TAU
 			var reach := r * 0.45
@@ -138,7 +126,6 @@ static func pine(seed: int, pitch: float, height: float, radius: float) -> Array
 	return b.commit()
 
 
-## Feuillu : un tronc, deux ou trois branches maîtresses, une couronne en lobes.
 static func broadleaf(seed: int, pitch: float, height: float, crown: float, species: String) -> ArrayMesh:
 	var b := Builder.new(seed, pitch)
 	var top := Vector3(b.rng.randf_range(-0.2, 0.2), height * 0.58, 0)
@@ -156,7 +143,6 @@ static func broadleaf(seed: int, pitch: float, height: float, crown: float, spec
 		var r := lobe.w
 		var cards := int(4.0 * PI * r * r / 0.085)
 		for i in cards:
-			# Répartition de Fibonacci sur la sphère, un peu aplatie.
 			var k := (float(i) + 0.5) / cards
 			var phi := acos(1.0 - 2.0 * k)
 			var theta := PI * (1.0 + sqrt(5.0)) * i
@@ -175,7 +161,6 @@ static func at_height(y: float, height: float) -> float:
 	return y / height
 
 
-## Buisson : une ou deux boules de feuilles posées au sol.
 static func bush(seed: int, pitch: float, radius: float, species: String) -> ArrayMesh:
 	var b := Builder.new(seed, pitch)
 	var lobes := [Vector4(0, radius * 0.7, 0, radius)]

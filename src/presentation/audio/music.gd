@@ -1,5 +1,3 @@
-## Musique de fond : deux lecteurs en fondu enchaîné, morceaux en boucle
-## (assets/audio/music/<nom>.ogg). Survit aux changements d'écran.
 class_name Music
 extends Node
 
@@ -49,7 +47,6 @@ func _switch(track: String) -> void:
 	tween.chain().tween_callback(old.stop)
 
 
-## Bus de mixage : musique un peu en retrait, bruitages devant.
 static func install_buses() -> void:
 	for bus in [["Music", -7.0], ["Sfx", -2.0], ["Ambience", -5.0]]:
 		if AudioServer.get_bus_index(bus[0]) >= 0:

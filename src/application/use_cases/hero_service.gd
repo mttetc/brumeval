@@ -1,4 +1,3 @@
-## Cas d'usage autour du héros : création, statistiques, talents, expérience, armes.
 class_name HeroService
 extends RefCounted
 
@@ -27,7 +26,6 @@ func stats_of(hero: Hero) -> Stats:
 	return Leveling.stats_for(hero, job, _catalog.get_talent_tree(job.talent_tree))
 
 
-## Combo, attaque lourde et compétences disponibles, débloquées comprises.
 func moveset_of(hero: Hero) -> Dictionary:
 	var job := _catalog.get_job(hero.job_id)
 	var skills: Array[String] = job.skills.duplicate()
@@ -62,7 +60,6 @@ func family_of(hero: Hero) -> WeaponFamily:
 	return _catalog.get_weapon_family(weapon.family) if weapon != null else null
 
 
-## Armes que le héros possède : celle de départ, puis celles ramassées.
 func weapons_of(hero: Hero) -> Array[String]:
 	var owned: Array[String] = [_catalog.get_job(hero.job_id).starting_weapon]
 	for id in hero.found_weapons:
@@ -71,9 +68,6 @@ func weapons_of(hero: Hero) -> Array[String]:
 	return owned
 
 
-## Arme laissée par un ennemi vaincu : une arme que la classe manie et que le héros n'a
-## pas encore, ou "" si le tirage `roll` (dans [0, 1[) dépasse `chance`. `pick` (dans
-## [0, 1[) choisit parmi les candidates.
 func weapon_drop(hero: Hero, roll: float, pick: float, chance: float) -> String:
 	if roll >= chance:
 		return ""
@@ -88,8 +82,6 @@ func weapon_drop(hero: Hero, roll: float, pick: float, chance: float) -> String:
 	return candidates[mini(int(pick * candidates.size()), candidates.size() - 1)]
 
 
-## Ramasse une arme : elle rejoint les armes du héros, et il l'empoigne aussitôt si sa
-## classe la manie. Valeur : vrai si elle est équipée.
 func pick_up_weapon(hero: Hero, weapon_id: String) -> Result:
 	var weapon := _catalog.get_weapon(weapon_id)
 	if weapon == null:
@@ -102,7 +94,6 @@ func pick_up_weapon(hero: Hero, weapon_id: String) -> Result:
 	return Result.ok(true)
 
 
-## Équipe une arme possédée que la classe sait manier.
 func equip_weapon(hero: Hero, weapon_id: String) -> Result:
 	if weapon_id not in weapons_of(hero):
 		return Result.fail("weapon_not_owned")
@@ -144,6 +135,5 @@ func assign_skill(hero: Hero, slot: int, skill_id: String, size: int) -> Result:
 	return Result.ok(bar)
 
 
-## Renvoie le nombre de niveaux gagnés.
 func grant_experience(hero: Hero, amount: int) -> int:
 	return Leveling.grant(hero, amount)

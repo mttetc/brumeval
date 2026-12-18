@@ -1,5 +1,3 @@
-## Base de tout ce qui bouge et se bat : corps physique, sprite, gel d'impact,
-## recul, clignotement. Les sous-classes décident du mouvement dans `_act`.
 class_name Actor
 extends CharacterBody3D
 
@@ -68,7 +66,6 @@ func face(vector: Vector3) -> void:
 	sprite.set_direction(PixelSprite.direction_for(facing))
 
 
-## Vrai si `point` se trouve dans le dos de l'acteur.
 func is_behind(point: Vector3) -> bool:
 	var to := point - global_position
 	to.y = 0.0
@@ -108,7 +105,6 @@ func _physics_process(delta: float) -> void:
 	sprite.advance(delta)
 
 
-## Vitesse horizontale voulue pour cette frame. À redéfinir.
 func _act(_delta: float) -> Vector3:
 	return Vector3.ZERO
 

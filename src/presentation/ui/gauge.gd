@@ -1,13 +1,9 @@
-## Jauge animée (gauge.gdshader) : la valeur suit le jeu, la traînée montre ce
-## qu'on vient de perdre puis se vide, un éclat salue un gain franc.
 class_name Gauge
 extends ColorRect
 
 const SHADER := preload("res://src/presentation/ui/gauge.gdshader")
-## La traînée attend un instant avant de se vider : le coup reste lisible.
 const TRAIL_DELAY := 0.45
 const TRAIL_SPEED := 0.7
-## Un gain plus grand que ça (en part de la jauge) fait briller la barre.
 const FLASH_GAIN := 0.03
 
 var ratio: float = 1.0
@@ -32,14 +28,12 @@ func set_fill(fill: Color) -> void:
 	_shader.set_shader_parameter("fill_color", fill)
 
 
-## Matière de la jauge : vitesse d'écoulement, grain, nombre de crans.
 func set_look(flow: float, grain: float, ticks: int = 0) -> void:
 	_shader.set_shader_parameter("flow", flow)
 	_shader.set_shader_parameter("grain", grain)
 	_shader.set_shader_parameter("ticks", float(ticks))
 
 
-## Place la valeur sans animation (à l'ouverture, au changement de cible).
 func snap(value: float) -> void:
 	ratio = clampf(value, 0.0, 1.0)
 	_trail = ratio

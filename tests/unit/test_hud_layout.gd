@@ -1,6 +1,3 @@
-## Mise en page de la barre de compétences aux tailles que l'interface reçoit
-## vraiment : base 1920 × 1080 étirée en canvas_items, aspect « expand ».
-## 16:9, ultra-large 21:9 (2560 × 1080), 16:10 (Steam Deck, 1920 × 1200), 4:3.
 extends GutTest
 
 const SIZES: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1920, 1200), Vector2i(1920, 1440)]

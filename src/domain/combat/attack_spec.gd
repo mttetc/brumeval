@@ -1,4 +1,3 @@
-## Définition d'une attaque : coup de combo, attaque lourde ou compétence.
 class_name AttackSpec
 extends RefCounted
 
@@ -11,19 +10,13 @@ var description: String
 var kind: Kind = Kind.LIGHT
 var damage_type: String = "sword"
 var scaling: Scaling = Scaling.ATTACK
-## Multiplicateur appliqué à la statistique d'attaque ou de magie.
 var power: float = 1.0
-## Points de bouclier retirés quand le coup touche une faiblesse.
 var shield_hits: int = 1
 var sp_cost: int = 0
 var cooldown: float = 0.0
-## Soin au lieu de dégâts (compétences de clerc).
 var heals: bool = false
-## Toujours critique (tir parfait).
 var always_crit: bool = false
-## Achève un ennemi brisé dont les PV sont sous le seuil d'exécution.
 var executes: bool = false
-## Indications de mise en scène, sans effet sur les règles.
 var presentation: Dictionary = {}
 
 
@@ -47,8 +40,6 @@ static func from_dict(data: Dictionary) -> AttackSpec:
 	return spec
 
 
-## Copie renforcée : attaque chargée, tir parfait, flèche aérienne...
-## `overrides` remplace des indications de mise en scène.
 func empowered(power_factor: float, extra_shield_hits: int = 0, overrides: Dictionary = {}) -> AttackSpec:
 	var copy := AttackSpec.new()
 	for property in ["id", "name", "description", "kind", "damage_type", "scaling", "sp_cost", "cooldown", "heals", "always_crit", "executes"]:

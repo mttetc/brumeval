@@ -1,5 +1,3 @@
-## Repère de la cible du héros : un anneau doré sous ses pieds, avec quatre chevrons qui
-## tournent lentement. Suit la cible ; disparaît quand il n'y en a plus.
 class_name TargetMarker
 extends MeshInstance3D
 
@@ -14,7 +12,6 @@ void fragment() {
 	float r = length(p);
 	float a = atan(p.y, p.x) + spin;
 	float ring = smoothstep(0.86, 0.9, r) * (1.0 - smoothstep(0.94, 0.98, r)) * 0.55;
-	// Quatre chevrons pointés vers le centre.
 	float sector = abs(fract(a / (3.14159265 * 0.5)) - 0.5) * 2.0;
 	float chevron = (1.0 - smoothstep(0.1, 0.16, abs(r - 0.78 - sector * 0.12))) * step(sector, 0.55) * step(0.62, r) * step(r, 1.0);
 	float alpha = (ring + chevron) * (0.75 + pulse * 0.25);

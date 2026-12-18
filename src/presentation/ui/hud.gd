@@ -1,5 +1,3 @@
-## Interface en jeu : héros (PV, ressource de classe), barre de compétences, heure, plaques des
-## ennemis (PV, bouclier, faiblesses découvertes), barre du boss, messages.
 class_name Hud
 extends CanvasLayer
 
@@ -20,8 +18,6 @@ var _boss: Control
 var _boss_bar: Gauge
 var _boss_name: Label
 var _boss_shield: Label
-## Plaques des ennemis, par identifiant d'instance : un ennemi libéré (mort,
-## changement de carte) ne laisse pas de référence invalide derrière lui.
 var _plates: Dictionary[int, Control] = {}
 var _toast: Label
 var _prompt: Label
@@ -122,7 +118,6 @@ func toast(text: String, color: Color = GOLD) -> void:
 	tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
 
 
-## Nom du lieu, en grand, qui apparaît puis s'efface.
 func banner(text: String) -> void:
 	var label := _label(text, 52, Color(0.98, 0.9, 0.7))
 	label.add_theme_font_override("font", load("res://assets/fonts/Cinzel.ttf"))

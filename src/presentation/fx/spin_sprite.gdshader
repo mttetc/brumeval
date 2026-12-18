@@ -1,4 +1,3 @@
-// Objet en pixel art qui tournoie face caméra (marteau sacré lancé).
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_opaque, shadows_disabled;
 

@@ -1,18 +1,8 @@
-## Icônes de compétences (assets/ui/icons, 32 × 32, faites par tools/spritegen/icongen.py)
-## et petits glyphes de touches.
-##
-## Mise à l'échelle : l'interface est étirée (canvas_items) sur une base 1080p, avec une
-## échelle rarement entière (0,83 dans une fenêtre 1600 × 900). Un pixel art filtré au
-## plus proche y donnerait des pixels de tailles inégales. On agrandit donc chaque image
-## ×4 au plus proche, puis on la filtre en linéaire avec mipmaps : les pixels restent
-## carrés et nets à toutes les tailles de fenêtre.
 class_name SkillIcons
 extends RefCounted
 
 const UPSCALE := 4
 const FALLBACK := "lame_slash"
-## Souris vue de face : x = contour, a = bouton gauche, b = bouton droit, o = corps.
-## Corps clair et contour sombre : lisible sur n'importe quelle icône.
 const MOUSE := [
 	".xxxxxxx.",
 	"xaaaxbbbx",
@@ -30,8 +20,6 @@ const MOUSE := [
 static var _cache: Dictionary[String, Texture2D] = {}
 
 
-## Icône d'une compétence. Les coups d'un enchaînement partagent la leur
-## (lame_slash_1, lame_slash_2 → lame_slash).
 static func texture(id: String) -> Texture2D:
 	var name := _base(id)
 	if _cache.has(name):
@@ -50,7 +38,6 @@ static func frame() -> Texture2D:
 	return _cache["@frame"]
 
 
-## Glyphe de souris, bouton gauche ou droit allumé.
 static func mouse(left: bool) -> Texture2D:
 	var key := "@mouse_l" if left else "@mouse_r"
 	if _cache.has(key):
@@ -75,7 +62,6 @@ static func mouse(left: bool) -> Texture2D:
 	return _cache[key]
 
 
-## Agrandit une image de pixel art ×4 au plus proche, avec mipmaps pour un filtrage net.
 static func crisp(source: Image) -> ImageTexture:
 	var image := source.duplicate() as Image
 	if image.is_compressed():

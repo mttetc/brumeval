@@ -1,6 +1,3 @@
-## Armes équipables : chaque classe a son arme de départ, une arme ramassée remplace
-## celle-ci si la classe sait la manier, et chaque arme a sa planche avec tous les gestes
-## de sa famille (le jeu superpose l'arme au corps image par image).
 extends GutTest
 
 var catalog: JsonContentCatalog

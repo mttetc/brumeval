@@ -1,4 +1,3 @@
-## Le personnage du joueur, tel qu'il est sauvegardé.
 class_name Hero
 extends RefCounted
 
@@ -11,9 +10,7 @@ var level: int = 1
 var experience: int = 0
 var talent_points: int = 0
 var unlocked_talents: Array[String] = []
-## Arme équipée (content/weapons.json) ; vide = l'arme de départ de la classe.
 var weapon_id: String = ""
-## Armes ramassées (l'arme de départ n'y figure pas : on l'a toujours).
 var found_weapons: Array[String] = []
 var hotbar: Array[String] = []
 
@@ -48,7 +45,6 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Arme effectivement tenue : celle équipée, sinon l'arme de départ de la classe.
 func weapon_for(job: JobDefinition) -> String:
 	return weapon_id if not weapon_id.is_empty() else job.starting_weapon
 

@@ -1,5 +1,3 @@
-## Emploi du temps d'un PNJ : à partir de telle heure, être à tel endroit
-## pour telle activité. Le dernier créneau de la journée continue après minuit.
 class_name Schedule
 extends RefCounted
 

@@ -1,6 +1,3 @@
-## Pilote automatique pour les tests : s'approche de l'ennemi le plus proche (ou
-## garde ses distances pour les classes à distance) et joue un plan propre à sa
-## classe, touches maintenues comprises (charge, arc bandé, garde).
 extends Node
 
 const PLANS := {
@@ -33,7 +30,6 @@ func _physics_process(delta: float) -> void:
 		return
 	for action in ["move_left", "move_right", "move_up", "move_down", "sprint"]:
 		Input.action_release(action)
-	# Une arme au sol tout près : on va la ramasser avant de reprendre le combat.
 	for loot: Node3D in player.get_tree().get_nodes_in_group("loot"):
 		var to_loot := loot.global_position - player.global_position
 		to_loot.y = 0.0

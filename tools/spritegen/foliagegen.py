@@ -2,18 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Touffes de feuillage peintes au pixel, pour les arbres en volume.
-
-Comme dans Octopath Traveler, un arbre n'est pas une image plate : c'est un
-volume fait de centaines de petites touffes (rameaux d'aiguilles, grappes de
-feuilles). Chaque touffe porte son propre modelé (pointes claires en haut,
-dessous sombre, liseré foncé) ; le moteur ajoute la lumière du volume entier.
-
-Sortie : assets/sprites/foliage/leaves.png (atlas de cases de 32 × 32 pixels,
-à 64 pixels par mètre) et leaves.json (case de chaque espèce).
-
-Usage : uv run tools/spritegen/foliagegen.py
-"""
 
 import json
 from pathlib import Path
@@ -34,7 +22,6 @@ def tones(base: str, contrast: float = 1.0) -> np.ndarray:
 
 
 class Tuft:
-    """Une case : indices de ton (-1 = vide), dessinés puis colorés d'une rampe."""
 
     def __init__(self):
         self.tone = np.full((CELL, CELL), -1, int)
@@ -45,13 +32,11 @@ class Tuft:
             self.tone[y, x] = t
 
     def outline(self, t=0):
-        """Liseré sombre sous et autour de la touffe : sa silhouette se lit sur tout fond."""
         filled = self.tone >= 0
         edge = np.zeros_like(filled)
         for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, 1), (1, 1), (-1, 1)):
             edge |= np.roll(np.roll(filled, dy, 0), dx, 1)
         edge &= ~filled
-        # Seulement en bas et sur les côtés : le haut reste ouvert à la lumière.
         below = np.roll(filled, 1, 0) | np.roll(np.roll(filled, 1, 0), 1, 1) | np.roll(np.roll(filled, 1, 0), -1, 1)
         self.tone[edge & below] = t
 
@@ -64,7 +49,6 @@ class Tuft:
 
 
 def pine_sprig(rng, pal_size=6):
-    """Rameau de sapin vu de face : une nervure qui retombe, des aiguilles de part et d'autre."""
     t = Tuft()
     cx, cy = CELL / 2, CELL / 2 - 3
     width = rng.uniform(11, 14)
@@ -74,13 +58,11 @@ def pine_sprig(rng, pal_size=6):
             u = k / width
             x = cx + side * k
             y = cy + droop * u * u
-            # Aiguilles : vers le haut-dehors (claires) et vers le bas (sombres).
             for n in range(1, int(4 - u * 2) + 1):
                 t.put(x + side * n * 0.6, y - n, 4 if n == 1 else (5 if rng.random() < 0.35 else 4))
             for n in range(1, int(5 - u * 2) + 1):
                 t.put(x + side * n * 0.7, y + n, 2 if n < 3 else 1)
             t.put(x, y, 3)
-    # Bouquet central plus dense, pointe éclairée.
     for _ in range(26):
         x = cx + rng.normal(0, 3.2)
         y = cy + rng.normal(1.5, 2.2)
@@ -94,7 +76,6 @@ def pine_sprig(rng, pal_size=6):
 
 
 def leaf(t, x, y, angle, size, light):
-    """Une feuille : petit ovale pointu orienté, reflet sur le bord haut."""
     ca, sa = np.cos(angle), np.sin(angle)
     for i in range(-size, size + 1):
         half = int(round((1 - (i / (size + 0.5)) ** 2) * size * 0.55))
@@ -111,7 +92,6 @@ def leaf(t, x, y, angle, size, light):
 
 
 def leaf_cluster(rng, big=False):
-    """Grappe de feuilles en dôme : celles du haut au soleil, celles du bas dans l'ombre."""
     t = Tuft()
     cx, cy = CELL / 2, CELL / 2 + 1
     count = int(rng.integers(26, 34)) if not big else int(rng.integers(16, 21))
@@ -133,7 +113,6 @@ def leaf_cluster(rng, big=False):
 
 
 def needle_tip(rng):
-    """Cime de sapin : pointe étroite, aiguilles en chevrons."""
     t = Tuft()
     cx = CELL / 2
     for y in range(4, CELL - 4):
@@ -153,7 +132,6 @@ def needle_tip(rng):
 
 
 SPECIES = {
-    # nom : (fabrique, rampe de base, rampe des reflets, contraste)
     "pine": (pine_sprig, "#3f6b4d", "#a8c26a", 1.15),
     "pine_tip": (needle_tip, "#3f6b4d", "#a8c26a", 1.15),
     "oak": (leaf_cluster, "#5a8a3c", "#c3cf63", 1.1),
@@ -174,7 +152,6 @@ def main():
     for name, (make, base, tip, contrast) in SPECIES.items():
         pal = tones(base, contrast)
         light = tones(tip, contrast)
-        # Les deux tons les plus clairs glissent vers la rampe des reflets (jaune-vert).
         pal[4] = pal[4] * 0.5 + light[3] * 0.5
         pal[5] = light[4]
         rng = np.random.default_rng(sum(ord(c) * (i + 1) for i, c in enumerate(name)))

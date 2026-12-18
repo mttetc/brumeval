@@ -1,5 +1,3 @@
-## Menu de pause : arbre de talents, fiche du héros, commandes, sauvegarde.
-## Le monde est figé tant qu'il est ouvert.
 class_name PauseMenu
 extends CanvasLayer
 

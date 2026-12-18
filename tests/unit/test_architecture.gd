@@ -1,5 +1,3 @@
-## Garde-fou de l'architecture hexagonale : le domaine ne connaît ni le moteur
-## de scène ni les couches extérieures ; l'application ne connaît pas les adaptateurs.
 extends GutTest
 
 const FORBIDDEN_IN_DOMAIN: Array[String] = [

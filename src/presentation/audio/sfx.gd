@@ -1,7 +1,3 @@
-## Bruitages ponctuels, montés à partir de vraies prises de son (voir
-## assets/audio/sfx/CREDITS.md et tools/audiogen/sfxbank.py).
-## sfx.json donne, pour chaque bruitage, son nombre de variantes : à chaque lecture
-## on en tire une autre que la précédente, pour que rien ne sonne en boucle.
 class_name Sfx
 extends RefCounted
 
@@ -25,7 +21,6 @@ static func _load_manifest() -> void:
 		_variants[sound] = int(data["sounds"][sound]["variants"])
 
 
-## Vrai si ce bruitage existe (alias compris).
 static func has(sound: String) -> bool:
 	if not _loaded:
 		_load_manifest()

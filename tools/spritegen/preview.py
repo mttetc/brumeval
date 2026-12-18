@@ -2,11 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Aperçus agrandis pour juger les sprites à l'œil.
-
-  preview.py sortie.png job:corps:coiffure[:anim:image] ...   une ligne de 8 directions par spécification
-  preview.py sortie.png --anims job:corps:coiffure:direction   toutes les animations d'une direction
-"""
 
 import sys
 import time

@@ -1,4 +1,3 @@
-## Tout ce qui se bat : héros ou ennemi. Ne connaît ni la scène ni le moteur.
 class_name Combatant
 extends RefCounted
 
@@ -8,7 +7,6 @@ var level: int = 1
 var stats: Stats
 var hp: float
 var sp: float
-## Bouclier à briser ; null pour les héros.
 var shield: BreakShield
 
 
@@ -49,6 +47,5 @@ func restore_sp(amount: float) -> void:
 	sp = minf(sp + amount, stats.max_sp)
 
 
-## Ajoute ou retire des points de ressource, entre zéro et le maximum.
 func change_sp(amount: float) -> void:
 	sp = clampf(sp + amount, 0.0, stats.max_sp)

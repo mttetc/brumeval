@@ -1,9 +1,3 @@
-## Clerc : la Foi, les Sceaux et la garde de lumière.
-## Signature : chaque coup de masse pose un sceau ; le Châtiment les fait
-## éclater. La garde (Maj maintenue) bloque les coups de face ; au tout début,
-## elle pare.
-## Cachées : Contre-sacré (après une parade), Grâce (le soin en trop devient un
-## voile), Martyr (soins renforcés à l'agonie).
 class_name ClericKit
 extends ClassKit
 
@@ -23,7 +17,6 @@ const GOLD := Color(2.2, 1.8, 0.8)
 var guarding: bool = false
 var guard_time: float = 0.0
 var counter_left: float = 0.0
-## Sceaux par ennemi.
 var seals: Dictionary[int, int] = {}
 var _seal_marks: Dictionary[int, Node3D] = {}
 var _detonating: Dictionary[int, int] = {}
@@ -50,8 +43,6 @@ func detach() -> void:
 		if is_instance_valid(_seal_marks[id]):
 			_seal_marks[id].queue_free()
 
-
-# --- Garde -------------------------------------------------------------------
 
 func mobility_input(pressed: bool, held: bool, released: bool) -> void:
 	if pressed and not guarding and mobility_cooldown <= 0.0 and player.can_act():
@@ -97,7 +88,6 @@ func tick(delta: float) -> void:
 	if player.veil > 0.0:
 		_veil_timer -= delta
 		if _veil_timer <= 0.0:
-			# Voile de Grâce : quelques paillettes qui montent lentement, sans éblouir.
 			_veil_timer = 0.4
 			Fx.burst(world(), player.global_position + Vector3.UP * 0.7, {"amount": 2, "lifetime": 0.8, "speed_min": 0.15, "speed_max": 0.4,
 				"gravity": -0.8, "color": Color(1.25, 1.1, 0.75), "size": 0.035, "ring": 0.45})
@@ -146,8 +136,6 @@ func _parry(attacker: Actor) -> void:
 	if CombatDirector.instance != null:
 		CombatDirector.instance.slow_motion(0.2, 0.18)
 
-
-# --- Coups -------------------------------------------------------------------
 
 func transform(action: String, spec: AttackSpec) -> AttackSpec:
 	if action == "attack" and counter_left > 0.0:
@@ -220,7 +208,6 @@ func _show_seals(target: Actor, count: int) -> void:
 		sprite.position = Vector3(cos(angle), 0.0, sin(angle)) * (0.0 if count == 1 else 0.38)
 		mark.add_child(sprite)
 		if i == count - 1:
-			# Le nouveau sceau se frappe comme un tampon : il arrive grand et s'imprime.
 			sprite.scale = Vector3.ONE * 1.8
 			sprite.create_tween().tween_property(sprite, "scale", Vector3.ONE, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 

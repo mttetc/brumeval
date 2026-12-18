@@ -1,11 +1,7 @@
-## Lame errante : la Fureur et l'attaque lourde à trois crans.
-## Cachées : Contre (frapper un ennemi qui prépare son coup), Rage du désespoir
-## (sous 30 % des PV), Exécution (cran 3 sur un ennemi brisé et affaibli).
 class_name BladeKit
 extends ClassKit
 
 const LEVEL_TIME := 0.35
-## Par cran : puissance, points de bouclier en plus, indications de mise en scène.
 const LEVELS := [
 	[1.0, 0, {}],
 	[1.7, 1, {"reach": 2.6, "shake": 0.8, "hitstop": 0.16, "trail": "#ffb45a"}],

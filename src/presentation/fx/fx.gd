@@ -1,5 +1,3 @@
-## Fabrique d'effets ponctuels : chiffres, étincelles, éléments, ondes, brise.
-## Tout est créé à la volée puis se détruit seul.
 class_name Fx
 extends RefCounted
 
@@ -22,14 +20,11 @@ const STAR_SHADER := preload("res://src/presentation/fx/star.gdshader")
 const CARD_ADD := preload("res://src/presentation/fx/fx_card_add.gdshader")
 const CARD_MIX := preload("res://src/presentation/fx/fx_card_mix.gdshader")
 
-## Planches de particules (Kenney, CC0 ; tools/fxgen/particles.py) : colonnes, lignes,
-## et mélange par défaut : "add" pour ce qui brille, "mix" pour la matière.
 const SHEETS := {
 	"smoke": [4, 2, "mix"], "dust_ring": [2, 1, "mix"], "debris": [3, 1, "mix"], "crater": [3, 1, "mix"],
 	"shock": [2, 2, "add"], "flame": [3, 2, "add"], "tongue": [4, 1, "add"], "bolt": [4, 1, "add"],
 	"star": [4, 2, "add"], "slash": [4, 2, "add"], "streak": [4, 1, "add"],
 }
-## Cases de la planche "slash" : coups de lame, volutes, griffures.
 const SLASH_ARCS := [0, 1, 2, 3]
 const SLASH_TWIRLS := [4, 5, 6]
 const SLASH_CLAW := 7
@@ -60,8 +55,6 @@ static func color_for(damage_type: String) -> Color:
 		"heal": return Color(0.9, 2.2, 1.0)
 	return Color(1.8, 1.65, 1.35)
 
-
-# --- Texte ------------------------------------------------------------------
 
 static func number(parent: Node3D, at: Vector3, text: String, style: int) -> void:
 	var info: Dictionary = STYLE[style]
@@ -103,8 +96,6 @@ static func _label(text: String, size: int, color: Color) -> Label3D:
 	return label
 
 
-# --- Particules -------------------------------------------------------------
-
 static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUParticles3D:
 	var particles := GPUParticles3D.new()
 	var one_shot: bool = options.get("one_shot", true)
@@ -136,7 +127,6 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 		process.emission_ring_radius = options["ring"]
 		process.emission_ring_inner_radius = options["ring"] * 0.8
 		process.emission_ring_height = 0.1
-	# Planche : chaque particule tire une case au hasard et une orientation.
 	var sheet := String(options.get("sheet", "smoke" if options.get("soft", false) else ""))
 	if not sheet.is_empty():
 		var layout: Array = SHEETS[sheet]
@@ -155,8 +145,6 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 	if options.has("tangential"):
 		process.tangential_accel_min = options["tangential"]
 		process.tangential_accel_max = options["tangential"]
-	# Couleur au fil de la vie : une rampe donnée (braise : blanc, orange, rouge), sinon
-	# la couleur qui s'éteint.
 	var colors: Array = options.get("ramp", [Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
 	var ramp := Gradient.new()
 	ramp.offsets = PackedFloat32Array(range(colors.size()).map(func(i: int) -> float: return float(i) / (colors.size() - 1)))
@@ -189,7 +177,6 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 	return particles
 
 
-## Petit disque doux en pixels (fumée, brume, poussière).
 static func soft_dot() -> Texture2D:
 	if _soft_dot == null:
 		var image := Image.create(8, 8, false, Image.FORMAT_RGBA8)
@@ -201,8 +188,6 @@ static func soft_dot() -> Texture2D:
 	return _soft_dot
 
 
-## Petits signes en pixels, blancs, à teinter : sceau (cercle et croix), rune
-## (losange), bouclier de garde (disque cerclé).
 static func glyph(kind: String) -> Texture2D:
 	if _glyphs.has(kind):
 		return _glyphs[kind]
@@ -263,7 +248,6 @@ static func glyph(kind: String) -> Texture2D:
 	return texture
 
 
-## Signe flottant (sceau, rune) : un petit sprite lumineux tourné vers la caméra.
 static func glyph_sprite(kind: String, color: Color, size: float) -> Sprite3D:
 	var sprite := Sprite3D.new()
 	sprite.texture = glyph(kind)
@@ -275,7 +259,6 @@ static func glyph_sprite(kind: String, color: Color, size: float) -> Sprite3D:
 	sprite.no_depth_test = true
 	sprite.render_priority = 5
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Halo doux derrière le signe : il se lit de loin, même sur l'herbe claire.
 	var halo := MeshInstance3D.new()
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * size * 2.2
@@ -296,8 +279,6 @@ static func glyph_sprite(kind: String, color: Color, size: float) -> Sprite3D:
 	return sprite
 
 
-## Quad de particule. `size` garde le poids visuel des anciens carrés : les formes
-## adoucies ont un bord qui s'éteint, leur quad est donc plus grand.
 static func _quad(size: float, kind: String = "glow") -> QuadMesh:
 	var quad := QuadMesh.new()
 	var scale := {"glow": 2.2, "spark": 2.6, "shard": 1.8, "smoke": 1.5}
@@ -315,8 +296,6 @@ static func _quad(size: float, kind: String = "glow") -> QuadMesh:
 	return quad
 
 
-## Particule tirée d'une planche. La matière (fumée, terre) prend la lumière du décor ;
-## ce qui brille s'ajoute à l'image.
 static func _sheet_quad(size: float, sheet: String, blend: String) -> QuadMesh:
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * size * 2.4
@@ -344,11 +323,7 @@ static func sheet_texture(sheet: String) -> Texture2D:
 	return _sheets[sheet]
 
 
-## Une case de planche, seule : un éclat face à la caméra, ou une trace à plat au sol
-## (options "ground"). Elle passe de "from" à "grow" fois sa taille, tient "hold" de sa
-## durée puis s'efface. "spin" la fait tourner (radians par seconde).
 static func card(parent: Node3D, at: Vector3, sheet: String, cell: int, size: float, color: Color, duration: float, options: Dictionary = {}) -> MeshInstance3D:
-	# "normal" : carte posée à plat sur une surface quelconque (mur, tronc), face à elle.
 	var normal: Vector3 = options.get("normal", Vector3.ZERO)
 	var ground: bool = options.get("ground", false) or normal != Vector3.ZERO
 	var node := MeshInstance3D.new()
@@ -399,8 +374,6 @@ static func card(parent: Node3D, at: Vector3, sheet: String, cell: int, size: fl
 	return node
 
 
-## Formes des particules : halo rond (glow), étincelle à quatre branches (spark),
-## éclat de glace effilé (shard), volute de fumée irrégulière (smoke).
 static func particle_texture(kind: String) -> Texture2D:
 	if _particle_textures.has(kind):
 		return _particle_textures[kind]
@@ -486,10 +459,6 @@ static func ring(parent: Node3D, at: Vector3, radius: float, color: Color, durat
 	tween.tween_callback(disc.queue_free)
 
 
-# --- Effets composés --------------------------------------------------------
-
-## Impact d'un coup. Sa forme dit l'arme : une lame laisse une entaille de lumière en
-## travers de la cible, une arme contondante un éclat rond, une griffe trois sillons.
 static func impact(parent: Node3D, at: Vector3, color: Color, strength: float, style: String = "") -> void:
 	var hot := Color(minf(color.r * 1.4 + 0.4, 2.4), minf(color.g * 1.4 + 0.4, 2.4), minf(color.b * 1.4 + 0.4, 2.4))
 	card(parent, at, "star", [1, 2, 3].pick_random(), 1.1 + strength * 0.45, hot, 0.13, {"from": 0.35, "grow": 1.0, "expand": 0.4})
@@ -497,8 +466,6 @@ static func impact(parent: Node3D, at: Vector3, color: Color, strength: float, s
 		card(parent, at, "slash", SLASH_ARCS.pick_random(), 1.5 + strength * 0.4, Color(2.2, 2.1, 1.9), 0.17,
 			{"from": 0.8, "grow": 1.15, "angle": randf_range(-0.9, 0.9) + (PI if randf() < 0.5 else 0.0)})
 	elif style == "blunt":
-		# Coup sourd : une onde de choc brève, la poussière chassée et quelques éclats, pas
-		# de grande lueur (une masse écrase, elle ne brille pas).
 		card(parent, at, "shock", randi() % 4, 1.0 + strength * 0.35, Color(1.3, 1.2, 1.05, 0.7), 0.16, {"from": 0.25, "grow": 1.0, "expand": 0.9})
 		burst(parent, at, {"sheet": "smoke", "amount": 4, "lifetime": 0.5, "spread": 90.0, "speed_min": 0.6, "speed_max": 1.6,
 			"gravity": -0.4, "damping": 3.0, "size": 0.2 + strength * 0.05, "grow": 1.8,
@@ -513,9 +480,6 @@ static func impact(parent: Node3D, at: Vector3, color: Color, strength: float, s
 	light(parent, at, color, 1.6 * strength, 3.5, 0.14)
 
 
-## Coup porté au sol (Écrasement du gardien, Bond fendant) : éclair du choc, onde qui
-## court sur le sol, anneau de poussière, mottes de terre projetées, et la marque laissée
-## dans le sol, qui reste un instant.
 static func ground_slam(parent: Node3D, center: Vector3, radius: float) -> void:
 	var dust := Color(0.58, 0.52, 0.44)
 	var earth := Color(0.28, 0.22, 0.16)
@@ -560,13 +524,8 @@ static func element(parent: Node3D, at: Vector3, kind: String, scale: float) -> 
 	element_burst(parent, at, kind, scale)
 
 
-## Éclat d'un élément. Chaque élément a sa matière : braises qui montent et fumée
-## (feu), éclats qui retombent et brume (glace), étincelles (foudre), étoiles qui
-## s'élèvent lentement (lumière), volutes qui tournent (vent).
 static func element_burst(parent: Node3D, at: Vector3, kind: String, scale: float) -> void:
 	var color := color_for(kind)
-	# Fumée et brume se répartissent sur la zone sans grossir avec elle : un grand sort
-	# ne doit pas masquer le combat.
 	var puff := clampf(scale, 0.8, 1.3)
 	var puffs := int(5 * minf(scale, 2.0)) + 3
 	match kind:
@@ -612,9 +571,6 @@ static func element_burst(parent: Node3D, at: Vector3, kind: String, scale: floa
 				"size": 0.06, "ring": 0.5 * scale, "orbit": 1.6, "damping": 0.5})
 
 
-## Ce qui gicle de la surface touchée par un projectile, selon sa matière : copeaux
-## (bois), étincelles et poussière grise (pierre, métal), mottes et poussière (terre),
-## brins et feuilles (buisson, foin), gouttes et rond dans l'eau.
 static func surface_hit(parent: Node3D, at: Vector3, normal: Vector3, material: String, strength: float = 1.0) -> void:
 	var out := (normal + Vector3.UP * 0.4).normalized()
 	match material:
@@ -647,8 +603,6 @@ static func surface_hit(parent: Node3D, at: Vector3, normal: Vector3, material: 
 			ring(parent, at, 0.5 * strength, Color(0.9, 1.0, 1.05, 0.7), 0.5, 0.06)
 
 
-## Marque laissée par un sort sur ce qu'il touche, qui s'efface : suie (feu), givre
-## (glace), brûlure claire (lumière), trace violette (arcane), roussi (foudre).
 static func mark(parent: Node3D, at: Vector3, normal: Vector3, element: String, size: float = 1.0) -> void:
 	var tint: Color
 	match element:

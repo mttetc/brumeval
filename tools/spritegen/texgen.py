@@ -2,12 +2,6 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "pillow"]
 # ///
-"""Textures de décor en pixel art, raccordables, à 32 pixels par mètre.
-
-Chaque texture fait 64 x 64 pixels (2 m). Le bruit est périodique : les bords
-se raccordent. Les tons viennent des mêmes rampes à dérive de teinte que les
-personnages, pour que décor et sprites partagent une palette.
-"""
 
 from pathlib import Path
 
@@ -26,7 +20,6 @@ def tones(base: str, contrast: float = 1.0) -> np.ndarray:
 
 
 def periodic_noise(size: int, cells: int, seed: int, octaves: int = 3) -> np.ndarray:
-    """Bruit de valeur périodique, entre 0 et 1."""
     rng = np.random.default_rng(seed)
     total = np.zeros((size, size), np.float32)
     amp, norm = 1.0, 0.0
@@ -48,7 +41,6 @@ def periodic_noise(size: int, cells: int, seed: int, octaves: int = 3) -> np.nda
 
 
 def quantize(value: np.ndarray, palette: np.ndarray, levels: list[float], first: int) -> np.ndarray:
-    """Convertit un champ 0..1 en tons : seuils croissants, à partir du ton `first`."""
     index = np.full(value.shape, first, int)
     for i, threshold in enumerate(levels):
         index[value > threshold] = first + i + 1
@@ -66,8 +58,6 @@ def save(name: str, rgb: np.ndarray, alpha: np.ndarray | None = None):
 def stamp(img, x, y, color):
     img[y % SIZE, x % SIZE] = color
 
-
-# --- Sols ------------------------------------------------------------------
 
 def grass(name: str, base: str, seed: int, flowers: bool):
     pal = tones(base)
@@ -146,7 +136,6 @@ def cobble():
     img = np.zeros((SIZE, SIZE, 3), np.float32)
     base_tone = 2 + (shade[owner] * 2.2).astype(int)
     img[:] = pal[np.clip(base_tone, 2, 4)]
-    # Lumière en haut à gauche de chaque pavé, ombre en bas à droite.
     cx = pts[owner, 0]
     cy = pts[owner, 1]
     dx = ((xx - cx + SIZE / 2) % SIZE) - SIZE / 2
@@ -207,8 +196,6 @@ def cliff():
         stamp(img, x, y, pal[4])
     save("cliff", img)
 
-
-# --- Bâtiments ---------------------------------------------------------------
 
 def plaster(name: str, base: str, seed: int):
     pal = tones(base, 0.7)
@@ -349,13 +336,11 @@ def rug():
 
 
 def noise_texture():
-    """Bruit fin pour les transitions entre sols et l'eau."""
     n = periodic_noise(SIZE, 8, 99, 3)
     save("noise", np.dstack([n, periodic_noise(SIZE, 4, 98, 2), periodic_noise(SIZE, 16, 97, 2)]))
 
 
 def main():
-    # Sols, pavés, roche et murs de pierre : voir groundgen.py (64 pixels par mètre).
     blocks("stone_dark", "#6b6660", "#3c3834", 8, 9, 0.8)
     plaster("plaster", "#e2d6bc", 12)
     plaster("plaster_warm", "#d9b98f", 13)
