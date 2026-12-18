@@ -213,17 +213,43 @@ construit pas de version Windows depuis un Mac.
 
 ## 5. Demandes notées (backlog)
 
-**Priorité actuelle (18 décembre 2026)** : le gameplay propre à chaque classe.
-- Chaque classe se joue autrement : sa ressource, son rythme, sa portée, sa mécanique signature.
-- Les effets de sorts sont refaits : charge, projectile, impact, traînée et lumière pour
-  chaque élément.
-- Une barre de compétences à icônes en bas de l'écran, à la manière des MMORPG : raccourcis,
-  recharge qui tourne sur l'icône, coût, sort indisponible grisé.
+**Ordre de travail (retours de partie du 18 décembre 2026)**, du plus important au moins :
+
+1. **Bugs qui cassent la partie** :
+   - le héros se coince dans le décor et dans les reliefs, certains passages sont bloqués ;
+   - il traverse les textures des reliefs ;
+   - il entre dans les ruisseaux sans nager et s'y bloque.
+2. **Commandes** :
+   - Maj sert à sprinter ;
+   - tout se joue aussi au clavier seul, des touches doublent le clic et le clic droit ;
+   - la charge passe sur le clic gauche maintenu (appui court : enchaînement, appui long :
+     coup chargé), ce qui libère le clic droit pour autre chose.
+3. **Vrais sons et vrais effets** :
+   - plus aucun bruitage synthétisé : des banques gratuites et libres (Kenney en CC0 pour les
+     impacts, les pas et le métal ; packs gratuits pour l'épée, le feu, la glace, la foudre) ;
+   - effets faits de vraies textures (pack de particules Kenney, CC0) : entailles, flammes,
+     fumée, débris, ondes de choc, étincelles électriques ;
+   - les coups des monstres au sol sont refaits : onde de choc, poussière, débris, fissure au
+     sol, secousse ; les zones d'alerte cessent d'être des aplats orange ;
+   - chaque coup et chaque sort est peaufiné, dans un rendu moderne.
+4. **Interface** : encore trop pauvre, à reprendre en grand (cadres, textures, typographie,
+   menus, info-bulles).
+5. **Vie du village et du décor** :
+   - le forgeron frappe l'enclume, chaque PNJ fait quelque chose ;
+   - les maisons ne se ressemblent plus : des modèles avec leurs variantes (forge, écurie,
+     auberge, taverne, échoppe, moulin…) ;
+   - ruisseaux vivants : grenouilles, poissons, plusieurs profondeurs (gué, eau où l'on nage) ;
+   - fleurs et végétation plus abondantes.
+6. **Contenu** : monstres élites, embuscades, camps de bandits dans la forêt (feux, tentes,
+   palissades, sentinelles).
+
+Déjà fait le 18 décembre : chaque classe a sa ressource, sa mécanique signature et ses mécaniques
+cachées ; barre de compétences à icônes ; carte du héros avec portrait et jauges animées.
 
 - **Combat** :
   - attaque vers la souris ;
   - archer et arcaniste uniquement à distance, avec des flèches et des projectiles magiques refaits ;
-  - roulade ;
+  - roulade (sur une touche à part, Maj devenant le sprint) ;
   - parade, et parade parfaite qui étourdit ;
   - attaque lourde à charger sur trois crans, qu'on peut lâcher avant ;
   - course ;
