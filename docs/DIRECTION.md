@@ -240,8 +240,10 @@ construit pas de version Windows depuis un Mac.
      auberge, taverne, échoppe, moulin…) ;
    - ruisseaux vivants : grenouilles, poissons, plusieurs profondeurs (gué, eau où l'on nage) ;
    - fleurs et végétation plus abondantes.
-6. **Contenu** : monstres élites, embuscades, camps de bandits dans la forêt (feux, tentes,
-   palissades, sentinelles).
+6. **Contenu** :
+   - monstres élites, embuscades, camps de bandits dans la forêt (feux, tentes, palissades,
+     sentinelles) ;
+   - familles d'armes par classe (voir la section 7).
 
 Déjà fait le 18 décembre : chaque classe a sa ressource, sa mécanique signature et ses mécaniques
 cachées ; barre de compétences à icônes ; carte du héros avec portrait et jauges animées.
@@ -501,3 +503,33 @@ La barre de compétences en bas de l'écran montre ces sept gestes avec leurs ic
 
 Les talents restent libres : un guerrier peut devenir guerrier de feu, de glace ou de poison.
 Les affinités élémentaires ne sont réservées à aucune classe.
+
+### Familles d'armes (demande du 18 décembre 2026)
+
+Chaque classe manie quelques familles d'armes, comme dans Ragnarok Online et OT2. Une famille
+peut servir à plusieurs classes. Chaque classe a ses armes de prédilection, avec tout leur
+répertoire de coups, et des armes secondaires qu'elle peut porter avec moins d'atouts : la
+dague est l'arme du voleur, mais un guerrier peut en prendre une.
+
+La famille change le jeu, pas seulement les chiffres. Elle fixe :
+- l'enchaînement et le coup chargé ;
+- la portée et la vitesse ;
+- les animations du sprite et l'icône ;
+- les sons : souffle du geste, impact, son propre au métal ou au bois ;
+- le type de dégâts (tranchant, perforant, contondant), ce qui compte pour les faiblesses.
+
+| Famille | Dégâts | Geste | De prédilection | Aussi possible |
+|---|---|---|---|---|
+| Épée | tranchant | enchaînement équilibré, charge à trois crans | Lame errante, Chevalier, Chevalier noir | Voleur, Paladin |
+| Espadon (à deux mains) | tranchant | lent, large, brise les boucliers | Chevalier noir | Lame errante |
+| Dague | perforant | très rapide, coups dans le dos | Voleur, Assassin, Pillard | Lame errante, Chasseur, Arcaniste |
+| Poings, griffes | contondant | rafales, enchaînements longs | Moine (à venir) | Pillard, Voleur |
+| Lance | perforant | longue portée, estocades | Chevalier | Paladin, Lame errante |
+| Hache | tranchant | lourde, saignements | Pillard | Lame errante, Chevalier noir |
+| Masse, marteau | contondant | sonne, brise les gardes | Clerc, Paladin | Lame errante, Prêtre |
+| Bâton | contondant, magie | frappes courtes ; canalise les sorts | Arcaniste, Sorcier, Nécromancien, Prêtre | Clerc |
+| Arc | perforant | tir bandé, flèches spéciales | Chasseur, Rôdeur, Tireur d'élite | Voleur |
+| Fioles, bombes | élément | lancer en cloche | Alchimiste | Pillard |
+
+Aujourd'hui : épée (Lame), bâton (Arcaniste), arc (Chasseur), masse (Clerc). Les sons sont déjà
+rangés par famille (souffle et impact propres à chaque arme).
