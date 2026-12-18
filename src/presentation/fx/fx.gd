@@ -25,6 +25,7 @@ static var _additive_quad: QuadMesh
 static var _soft_quad: QuadMesh
 static var _soft_dot: Texture2D
 static var _glyphs: Dictionary[String, Texture2D] = {}
+static var _particle_textures: Dictionary[String, Texture2D] = {}
 
 
 static func font() -> Font:
@@ -126,20 +127,27 @@ static func burst(parent: Node3D, at: Vector3, options: Dictionary) -> GPUPartic
 	if options.has("tangential"):
 		process.tangential_accel_min = options["tangential"]
 		process.tangential_accel_max = options["tangential"]
+	# Couleur au fil de la vie : une rampe donnée (braise : blanc, orange, rouge), sinon
+	# la couleur qui s'éteint.
+	var colors: Array = options.get("ramp", [Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
 	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1, 1, 1, 1))
-	ramp.set_color(1, Color(1, 1, 1, 0))
+	ramp.offsets = PackedFloat32Array(range(colors.size()).map(func(i: int) -> float: return float(i) / (colors.size() - 1)))
+	ramp.colors = PackedColorArray(colors)
 	var ramp_texture := GradientTexture1D.new()
 	ramp_texture.gradient = ramp
 	process.color_ramp = ramp_texture
+	if options.has("ramp") and not options.has("color"):
+		process.color = Color.WHITE
+	if options.has("grow") or options.has("shrink"):
+		var curve := Curve.new()
+		curve.add_point(Vector2(0.0, 0.6 if options.has("grow") else 1.0))
+		curve.add_point(Vector2(1.0, float(options.get("grow", 0.0)) if options.has("grow") else 0.15))
+		var curve_texture := CurveTexture.new()
+		curve_texture.curve = curve
+		process.scale_curve = curve_texture
 	particles.process_material = process
-	var quad := _quad(float(options.get("size", 0.07)))
-	if options.get("soft", false):
-		var material := (quad.material as StandardMaterial3D).duplicate() as StandardMaterial3D
-		material.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
-		material.albedo_texture = soft_dot()
-		quad.material = material
-	particles.draw_pass_1 = quad
+	var kind: String = "smoke" if options.get("soft", false) else String(options.get("texture", "glow"))
+	particles.draw_pass_1 = _quad(float(options.get("size", 0.07)), kind)
 	parent.add_child(particles)
 	if particles.is_inside_tree():
 		particles.global_position = at
@@ -237,22 +245,77 @@ static func glyph_sprite(kind: String, color: Color, size: float) -> Sprite3D:
 	sprite.no_depth_test = true
 	sprite.render_priority = 5
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Halo doux derrière le signe : il se lit de loin, même sur l'herbe claire.
+	var halo := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * size * 2.2
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	material.albedo_texture = particle_texture("glow")
+	material.albedo_color = Color(color.clamp(), 0.55)
+	material.no_depth_test = true
+	material.disable_fog = true
+	material.render_priority = 4
+	quad.material = material
+	halo.mesh = quad
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sprite.add_child(halo)
 	return sprite
 
 
-static func _quad(size: float) -> QuadMesh:
+## Quad de particule. `size` garde le poids visuel des anciens carrés : les formes
+## adoucies ont un bord qui s'éteint, leur quad est donc plus grand.
+static func _quad(size: float, kind: String = "glow") -> QuadMesh:
 	var quad := QuadMesh.new()
-	quad.size = Vector2(size, size)
+	var scale := {"glow": 2.2, "spark": 2.6, "shard": 1.8, "smoke": 1.5}
+	quad.size = Vector2.ONE * size * float(scale.get(kind, 2.0))
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.vertex_color_use_as_albedo = true
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	material.disable_fog = true
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_MIX if kind == "smoke" else BaseMaterial3D.BLEND_MODE_ADD
+	material.disable_fog = kind != "smoke"
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	material.albedo_texture = particle_texture(kind)
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	quad.material = material
 	return quad
+
+
+## Formes des particules : halo rond (glow), étincelle à quatre branches (spark),
+## éclat de glace effilé (shard), volute de fumée irrégulière (smoke).
+static func particle_texture(kind: String) -> Texture2D:
+	if _particle_textures.has(kind):
+		return _particle_textures[kind]
+	var n := 32
+	var image := Image.create_empty(n, n, false, Image.FORMAT_RGBA8)
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.12
+	noise.seed = 3
+	for y in n:
+		for x in n:
+			var p := (Vector2(x, y) + Vector2(0.5, 0.5)) / float(n) * 2.0 - Vector2.ONE
+			var r := p.length()
+			var a := 0.0
+			match kind:
+				"glow":
+					a = exp(-r * r * 6.0) * 0.75 + clampf(1.0 - r * 3.2, 0.0, 1.0)
+				"spark":
+					var arms := maxf(exp(-absf(p.x) * 16.0 - absf(p.y) * 2.6), exp(-absf(p.y) * 16.0 - absf(p.x) * 2.6))
+					a = arms + exp(-r * r * 22.0) + exp(-r * r * 4.0) * 0.25
+				"shard":
+					var d := absf(p.x) * 3.0 + absf(p.y) * 1.05
+					a = clampf((1.0 - d) * 6.0, 0.0, 1.0) * (0.65 + 0.35 * clampf(1.0 - absf(p.x) * 6.0, 0.0, 1.0))
+				"smoke":
+					var wobble := noise.get_noise_2d(x, y) * 0.35
+					a = clampf((1.0 - r + wobble) * 1.6, 0.0, 1.0) * 0.8
+			image.set_pixel(x, y, Color(1, 1, 1, clampf(a, 0.0, 1.0)))
+	image.generate_mipmaps()
+	_particle_textures[kind] = ImageTexture.create_from_image(image)
+	return _particle_textures[kind]
 
 
 static func light(parent: Node3D, at: Vector3, color: Color, energy: float, radius: float, duration: float) -> void:
@@ -314,7 +377,7 @@ static func ring(parent: Node3D, at: Vector3, radius: float, color: Color, durat
 static func impact(parent: Node3D, at: Vector3, color: Color, strength: float) -> void:
 	star(parent, at, color, 0.9 + strength * 0.35, 0.16)
 	burst(parent, at, {"amount": int(8 + strength * 6), "lifetime": 0.35, "speed_min": 3.0, "speed_max": 6.0 + strength * 2.0,
-		"gravity": 12.0, "color": color, "size": 0.06, "damping": 4.0})
+		"gravity": 12.0, "color": color, "size": 0.05, "damping": 4.0, "texture": "spark", "shrink": true})
 	light(parent, at, color, 1.6 * strength, 3.5, 0.14)
 
 
@@ -346,27 +409,49 @@ static func element(parent: Node3D, at: Vector3, kind: String, scale: float) -> 
 	element_burst(parent, at, kind, scale)
 
 
+## Éclat d'un élément. Chaque élément a sa matière : braises qui montent et fumée
+## (feu), éclats qui retombent et brume (glace), étincelles (foudre), étoiles qui
+## s'élèvent lentement (lumière), volutes qui tournent (vent).
 static func element_burst(parent: Node3D, at: Vector3, kind: String, scale: float) -> void:
 	var color := color_for(kind)
+	# Fumée et brume se répartissent sur la zone sans grossir avec elle : un grand sort
+	# ne doit pas masquer le combat.
+	var puff := clampf(scale, 0.8, 1.3)
+	var puffs := int(5 * minf(scale, 2.0)) + 3
 	match kind:
 		"fire":
-			burst(parent, at, {"amount": int(20 * scale) + 6, "lifetime": 0.7, "speed_min": 1.0, "speed_max": 3.5, "gravity": -3.5,
-				"color": color, "size": 0.11, "sphere": 0.35 * scale, "damping": 1.5})
+			burst(parent, at, {"amount": int(22 * scale) + 8, "lifetime": 0.75, "speed_min": 1.0, "speed_max": 3.8, "gravity": -4.0,
+				"ramp": [Color(1.6, 1.45, 1.0, 1.0), Color(1.5, 0.7, 0.2, 1.0), Color(0.9, 0.2, 0.06, 0.8), Color(0.4, 0.05, 0.02, 0.0)],
+				"size": 0.1, "sphere": 0.35 * scale, "damping": 1.5, "shrink": true})
+			burst(parent, at + Vector3.UP * 0.3, {"amount": puffs, "lifetime": 1.0, "speed_min": 0.4, "speed_max": 1.2,
+				"gravity": -1.4, "soft": true, "size": 0.26 * puff, "sphere": 0.3 * scale, "damping": 1.0, "grow": 1.6,
+				"ramp": [Color(0.3, 0.26, 0.24, 0.0), Color(0.28, 0.24, 0.22, 0.3), Color(0.2, 0.19, 0.19, 0.0)]})
+			star(parent, at, Color(2.2, 1.3, 0.5), 1.4 * puff, 0.18)
 			light(parent, at, Color(1.0, 0.55, 0.2), 3.0, 5.0, 0.35)
 		"ice":
-			burst(parent, at, {"amount": int(18 * scale) + 6, "lifetime": 0.55, "speed_min": 3.0, "speed_max": 7.0, "gravity": 14.0,
-				"color": color, "size": 0.08, "damping": 2.5})
+			burst(parent, at, {"amount": int(16 * scale) + 6, "lifetime": 0.6, "speed_min": 3.0, "speed_max": 7.0, "gravity": 14.0,
+				"ramp": [Color(1.6, 1.9, 2.2, 1.0), Color(0.7, 1.3, 2.0, 1.0), Color(0.5, 0.9, 1.6, 0.0)],
+				"size": 0.09, "damping": 2.5, "texture": "shard"})
+			burst(parent, at, {"amount": puffs, "lifetime": 0.9, "speed_min": 0.3, "speed_max": 1.0, "gravity": -0.3,
+				"soft": true, "size": 0.3 * puff, "sphere": 0.4 * scale, "grow": 1.5,
+				"ramp": [Color(0.8, 0.92, 1.0, 0.0), Color(0.8, 0.92, 1.0, 0.28), Color(0.8, 0.92, 1.0, 0.0)]})
 			ring(parent, Vector3(at.x, at.y - 0.7, at.z) if at.y > 0.5 else at, 1.2 * scale, color, 0.5, 0.3)
 		"lightning":
 			Bolt.strike(parent, at, color)
+			burst(parent, at, {"amount": int(14 * scale) + 6, "lifetime": 0.3, "speed_min": 4.0, "speed_max": 9.0, "gravity": 6.0,
+				"ramp": [Color(2.0, 2.0, 1.6, 1.0), Color(1.4, 1.3, 2.2, 0.0)], "size": 0.05, "texture": "spark", "damping": 5.0})
 			light(parent, at, Color(0.9, 0.9, 1.0), 6.0, 8.0, 0.2)
 		"light", "heal":
-			burst(parent, at, {"amount": int(22 * scale) + 6, "lifetime": 0.9, "speed_min": 0.5, "speed_max": 2.0, "gravity": -2.5,
-				"color": color, "size": 0.07, "ring": 0.6 * scale, "damping": 0.5})
+			burst(parent, at, {"amount": int(20 * scale) + 6, "lifetime": 1.0, "speed_min": 0.4, "speed_max": 1.8, "gravity": -2.2,
+				"ramp": [Color(2.0, 1.9, 1.4, 0.0), Color(2.0, 1.8, 1.1, 1.0), Color(1.6, 1.3, 0.6, 0.0)],
+				"size": 0.06, "ring": 0.6 * scale, "damping": 0.5, "texture": "spark"})
+			burst(parent, at, {"amount": int(10 * scale) + 4, "lifetime": 0.7, "speed_min": 0.2, "speed_max": 0.8, "gravity": -1.0,
+				"ramp": [Color(1.4, 1.3, 0.9, 0.8), Color(1.2, 1.0, 0.5, 0.0)], "size": 0.12, "sphere": 0.4 * scale, "grow": 1.4})
 			light(parent, at, Color(1.0, 0.9, 0.6), 2.5, 5.0, 0.5)
 		"wind":
-			burst(parent, at, {"amount": int(24 * scale) + 6, "lifetime": 0.6, "speed_min": 1.0, "speed_max": 2.0, "gravity": -1.0,
-				"color": color, "size": 0.06, "ring": 0.5 * scale, "orbit": 1.6, "damping": 0.5})
+			burst(parent, at, {"amount": int(24 * scale) + 6, "lifetime": 0.65, "speed_min": 1.0, "speed_max": 2.2, "gravity": -1.0,
+				"ramp": [Color(1.4, 2.0, 1.5, 0.0), Color(1.2, 2.0, 1.3, 0.9), Color(0.8, 1.6, 1.0, 0.0)],
+				"size": 0.06, "ring": 0.5 * scale, "orbit": 1.6, "damping": 0.5})
 
 
 static func break_burst(parent: Node3D, target: Actor) -> void:

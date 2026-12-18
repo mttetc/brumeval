@@ -101,7 +101,7 @@ func started(action: String, spec: AttackSpec) -> void:
 		return
 	if action.begins_with("skill") and ElementalReaction.is_reactive(spec.damage_type) and spec.damage_type not in runes:
 		runes.append(spec.damage_type)
-		var sprite := Fx.glyph_sprite("rune", Fx.color_for(spec.damage_type), 0.26)
+		var sprite := Fx.glyph_sprite("rune", Fx.color_for(spec.damage_type), 0.4)
 		_orbit.add_child(sprite)
 		_rune_sprites[spec.damage_type] = sprite
 		_place_runes()

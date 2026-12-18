@@ -59,7 +59,7 @@ func mobility_input(pressed: bool, held: bool, released: bool) -> void:
 		guarding = true
 		guard_time = 0.0
 		player.sprite.hold("cast", 0)
-		_ward = Fx.glyph_sprite("ward", GOLD, 0.9)
+		_ward = Fx.glyph_sprite("ward", GOLD, 1.05)
 		_ward.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		_ward.no_depth_test = false
 		world().add_child(_ward)
@@ -214,9 +214,9 @@ func _show_seals(target: Actor, count: int) -> void:
 	for child in mark.get_children():
 		child.queue_free()
 	for i in count:
-		var sprite := Fx.glyph_sprite("seal", GOLD, 0.24)
+		var sprite := Fx.glyph_sprite("seal", GOLD, 0.34)
 		var angle := TAU * i / count
-		sprite.position = Vector3(cos(angle), 0.0, sin(angle)) * (0.0 if count == 1 else 0.32)
+		sprite.position = Vector3(cos(angle), 0.0, sin(angle)) * (0.0 if count == 1 else 0.38)
 		mark.add_child(sprite)
 	Fx.star(world(), target.global_position + Vector3.UP * mark.position.y, GOLD, 0.7, 0.15)
 

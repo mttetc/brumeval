@@ -833,6 +833,16 @@ def portrait_background(size: int = 40):
     Image.fromarray(rgb, "RGB").save(OUT.parent / "portrait_bg.png")
 
 
+def object_sprite(name, prims, colors, feet=(16.0, 16.0)):
+    """Objet seul sur fond transparent (projectiles qui tournoient), même rendu que les icônes."""
+    camera = Camera(width=S, height=S, feet_x=feet[0], feet_y=feet[1], elevation=0.0)
+    frame = render(Scene(prims, MATERIALS), 0.0, camera)
+    rgba = colorize(frame, build_palette(colors))
+    out = ROOT / "assets" / "fx"
+    out.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(rgba.astype(np.uint8), "RGBA").save(out / f"{name}.png")
+
+
 def sheet(names, scale=6):
     cols = min(len(names), 6)
     rows = (len(names) + cols - 1) // cols
@@ -847,6 +857,7 @@ def sheet(names, scale=6):
 def main():
     wanted = sys.argv[1:] or list(ICONS)
     bevel_frame(40, "slot_frame")
+    object_sprite("holy_hammer", hammer(v(-9.0, -10.0, 0), DIAG, s=0.85), WEAPON | {"metal": "#e8dcc0", "gold": "#f0c050"})
     bevel_frame(48, "portrait_frame")
     portrait_background()
     for name in wanted:
