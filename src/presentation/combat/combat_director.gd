@@ -11,6 +11,9 @@ static var instance: CombatDirector
 static var log_hits: bool = false
 
 var camera_rig: CameraRig
+## Ralenti en cours : fin (microsecondes réelles) et vitesse à rendre ensuite.
+var _slow_until: int = 0
+var _speed_before: float = 1.0
 
 
 func _enter_tree() -> void:
@@ -18,8 +21,14 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	_end_slow_motion()
 	if instance == self:
 		instance = null
+
+
+func _process(_delta: float) -> void:
+	if _slow_until > 0 and Time.get_ticks_usec() >= _slow_until:
+		_end_slow_motion()
 
 
 ## Résout un coup. Le kit du héros, qu'il frappe ou qu'il soit frappé, peut le
@@ -151,7 +160,19 @@ func _feedback(attacker: Actor, target: Actor, spec: AttackSpec, result: HitResu
 
 
 ## Ralenti bref (brise, parade, exécution), en secondes réelles.
+## Les ralentis qui se chevauchent (parade puis brise) gardent la vitesse la plus
+## lente jusqu'à la dernière échéance ; un lieu quitté en plein ralenti rend la
+## vitesse normale.
 func slow_motion(scale: float, real_seconds: float) -> void:
-	Engine.time_scale = scale
-	await get_tree().create_timer(real_seconds, true, false, true).timeout
-	Engine.time_scale = 1.0
+	if real_seconds <= 0.0 or not is_inside_tree():
+		return
+	if _slow_until == 0:
+		_speed_before = Engine.time_scale
+	_slow_until = maxi(_slow_until, Time.get_ticks_usec() + ceili(real_seconds * 1_000_000))
+	Engine.time_scale = minf(Engine.time_scale, maxf(scale, 0.0))
+
+
+func _end_slow_motion() -> void:
+	if _slow_until > 0:
+		Engine.time_scale = _speed_before
+		_slow_until = 0
