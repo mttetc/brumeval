@@ -185,11 +185,24 @@ construit pas de version Windows depuis un Mac.
   - combat en temps réel, combo et attaque chargée ;
   - roulade, parade et parade parfaite qui étourdit ;
   - classes aux styles distincts (épée au corps à corps, arc et magie à distance).
-- **Ragnarok Online** :
-  - butin qui jaillit du monstre et se ramasse au sol ;
-  - inventaire et équipement à emplacements, objets à icône ;
-  - chiffres de dégâts qui rebondissent ;
-  - villes pleines de vie : PNJ nombreux, bulles de dialogue, animaux.
+- **Ragnarok Online**, pour toute la progression et la personnalisation :
+  - **Évolutions de classe** : on commence Novice, on choisit une première classe (Épéiste,
+    Mage, Archer, Acolyte…), puis une classe avancée qui se divise en deux branches
+    (Chevalier ou Croisé, Sorcier ou Sage…).
+  - **Deux niveaux** : un niveau de personnage, qui donne des points de caractéristiques, et un
+    niveau de classe, qui donne des points de compétences. Chaque classe a son arbre de
+    compétences.
+  - **Caractéristiques à répartir soi-même** : Force, Agilité, Vitalité, Intelligence,
+    Dextérité, Chance.
+  - **Personnalisation visible sur le sprite** : coiffures et couleurs, couvre-chefs (haut,
+    milieu, bas), cape, arme.
+  - **Équipement à emplacements** :
+    - tête ×3, armure, arme, bouclier, cape, chaussures, accessoires ×2 ;
+    - objets à icône et à rareté ;
+    - cartes de monstres à sertir dans l'équipement.
+  - **Butin** qui jaillit du monstre et se ramasse au sol ; chiffres de dégâts qui
+    rebondissent.
+  - **Villes pleines de vie** : PNJ nombreux, bulles, animaux, marchands.
 - **Golden Sun 2** :
   - menus colorés, une icône pour tout ;
   - exploration avec des capacités utilisables sur le terrain (pousser, faire pousser, geler)
@@ -197,3 +210,33 @@ construit pas de version Windows depuis un Mac.
 - **Octopath Traveler II** :
   - le Break (bouclier, faiblesses révélées) et l'Élan ;
   - jour/nuit qui change le comportement des PNJ.
+
+## 5. Demandes notées (backlog)
+
+- **Combat** :
+  - attaque vers la souris ;
+  - archer et arcaniste uniquement à distance, avec des flèches et des projectiles magiques refaits ;
+  - roulade ;
+  - parade, et parade parfaite qui étourdit ;
+  - attaque lourde à charger sur trois crans, qu'on peut lâcher avant ;
+  - course ;
+  - impact des coups, des sorts et des compétences ;
+  - barres de vie des ennemis ;
+  - chiffres de dégâts vivants.
+- **Morts des monstres** :
+  - découpes : le sprite tranché en deux le long du coup, les moitiés qui glissent ;
+  - exécutions : un coup de grâce mis en scène sur un ennemi brisé ou presque mort ;
+  - éclats, giclées, dissolution selon le type de monstre.
+- **Personnages** : armes au fourreau hors combat ; sprites dans l'esprit d'OT2.
+- **Objets** : butin, rareté, équipement, consommables, une icône pour tout.
+- **Menus** refaits avec fonds, textures et icônes, une police plus belle, et la fenêtre de
+  talents qui se ferme. Dans le créateur, le personnage ne tourne plus tout seul.
+- **Carte** : carte du monde et mini-carte.
+- **Exploration à la Golden Sun 2** : platforming et énigmes (sauts, blocs à pousser, lianes,
+  pouvoirs utilisables sur le terrain).
+- **Émotions** : bulles au-dessus des personnages à la Golden Sun (« ! », « ? », goutte, cœur,
+  colère).
+- **Voix des dialogues** par synthèse vocale locale et libre (Piper, licence MIT, ou Kokoro,
+  licence Apache 2.0), générée au moment de la construction du jeu.
+- **Vie partout** : PNJ nombreux avec leurs routines, animaux, oiseaux, papillons, poissons.
+- **Musique** dans l'esprit d'Octopath Traveler : orchestre, piano, cordes.
