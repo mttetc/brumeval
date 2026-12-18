@@ -17,6 +17,7 @@ var hud := Hud.new()
 var dialogue := DialogueBox.new()
 var menu := PauseMenu.new()
 var weather := Weather.new()
+var canopy := Canopy.new()
 var player: Player
 var level: Level
 
@@ -32,6 +33,7 @@ func _ready() -> void:
 	add_child(rig)
 	add_child(npcs)
 	add_child(weather)
+	add_child(canopy)
 	director.camera_rig = rig
 	npcs.setup(NPCS, CameraRig.PITCH)
 
@@ -136,6 +138,7 @@ func _process(delta: float) -> void:
 	level.apply_night(atmosphere.night_factor)
 	var here := level.zone_at(player.global_position)
 	weather.update(App.session.clock.hour(), App.session.clock.day, String(here.get("music", level.music)), atmosphere.night_factor, level.kind == "interior")
+	canopy.update(player.global_position, 0.0 if level.kind == "interior" else float(here.get("canopy", 0.15)), delta)
 	if level.kind == "outdoor":
 		var zone := here
 		var name := String(zone.get("name", ""))

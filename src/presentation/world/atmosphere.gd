@@ -6,15 +6,15 @@ extends Node3D
 
 # heure : [élévation du soleil, couleur, énergie, couleur ambiante, énergie ambiante, couleur du brouillard]
 const KEYS := [
-	[0.0, 40.0, Color(0.55, 0.65, 1.0), 0.32, Color(0.2, 0.24, 0.42), 0.55, Color(0.1, 0.13, 0.24)],
-	[4.5, 40.0, Color(0.55, 0.65, 1.0), 0.32, Color(0.2, 0.24, 0.42), 0.55, Color(0.1, 0.13, 0.24)],
-	[6.0, 6.0, Color(1.0, 0.58, 0.42), 0.7, Color(0.48, 0.42, 0.55), 0.7, Color(0.62, 0.5, 0.52)],
-	[8.5, 28.0, Color(1.0, 0.86, 0.7), 1.35, Color(0.58, 0.62, 0.72), 0.8, Color(0.7, 0.74, 0.78)],
-	[12.5, 58.0, Color(1.0, 0.96, 0.88), 1.6, Color(0.62, 0.68, 0.78), 0.85, Color(0.74, 0.8, 0.86)],
-	[16.5, 32.0, Color(1.0, 0.84, 0.62), 1.4, Color(0.62, 0.6, 0.66), 0.8, Color(0.78, 0.72, 0.66)],
-	[19.0, 7.0, Color(1.0, 0.5, 0.3), 0.8, Color(0.5, 0.38, 0.52), 0.68, Color(0.66, 0.42, 0.42)],
-	[20.8, 40.0, Color(0.55, 0.65, 1.0), 0.32, Color(0.2, 0.24, 0.42), 0.55, Color(0.1, 0.13, 0.24)],
-	[24.0, 40.0, Color(0.55, 0.65, 1.0), 0.32, Color(0.2, 0.24, 0.42), 0.55, Color(0.1, 0.13, 0.24)],
+	[0.0, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
+	[4.5, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
+	[6.0, 6.0, Color(1.0, 0.56, 0.38), 1.1, Color(0.42, 0.4, 0.58), 0.5, Color(0.62, 0.5, 0.52)],
+	[8.5, 28.0, Color(1.0, 0.85, 0.64), 1.9, Color(0.44, 0.54, 0.72), 0.5, Color(0.7, 0.74, 0.78)],
+	[12.5, 58.0, Color(1.0, 0.95, 0.84), 2.2, Color(0.46, 0.57, 0.74), 0.5, Color(0.74, 0.8, 0.86)],
+	[16.5, 32.0, Color(1.0, 0.83, 0.58), 2.0, Color(0.48, 0.52, 0.68), 0.48, Color(0.78, 0.72, 0.66)],
+	[19.0, 7.0, Color(1.0, 0.48, 0.28), 1.2, Color(0.44, 0.36, 0.56), 0.48, Color(0.66, 0.42, 0.42)],
+	[20.8, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
+	[24.0, 40.0, Color(0.6, 0.72, 1.0), 0.7, Color(0.34, 0.44, 0.74), 0.8, Color(0.16, 0.21, 0.36)],
 ]
 
 var sun := DirectionalLight3D.new()
@@ -38,10 +38,10 @@ func _ready() -> void:
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
 	environment.tonemap_exposure = 1.05
 	environment.glow_enabled = true
-	environment.glow_intensity = 0.7
+	environment.glow_intensity = 0.9
 	environment.glow_strength = 1.0
-	environment.glow_bloom = 0.04
-	environment.glow_hdr_threshold = 0.95
+	environment.glow_bloom = 0.07
+	environment.glow_hdr_threshold = 0.85
 	environment.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	for level in 7:
 		environment.set_glow_level(level, 1.0 if level in [1, 2, 3, 4] else 0.0)
@@ -59,7 +59,7 @@ func _ready() -> void:
 	environment.volumetric_fog_length = 48.0
 	environment.adjustment_enabled = true
 	environment.adjustment_saturation = 1.1
-	environment.adjustment_contrast = 1.06
+	environment.adjustment_contrast = 1.12
 	_world.environment = environment
 	add_child(_world)
 
@@ -67,8 +67,8 @@ func _ready() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 45.0
 	sun.light_angular_distance = 1.2
-	sun.shadow_blur = 1.2
-	sun.light_volumetric_fog_energy = 1.6
+	sun.shadow_blur = 1.0
+	sun.light_volumetric_fog_energy = 2.6
 	add_child(sun)
 
 
@@ -92,7 +92,7 @@ func update(hour: float) -> void:
 	_sky.sky_top_color = fog.darkened(0.3)
 	_sky.sky_horizon_color = fog
 	_sky.ground_horizon_color = fog
-	night_factor = clampf(1.0 - inverse_lerp(0.35, 1.0, lerpf(a[3], b[3], t)), 0.0, 1.0)
+	night_factor = clampf(1.0 - inverse_lerp(0.7, 1.1, lerpf(a[3], b[3], t)), 0.0, 1.0)
 	if hour >= 20.0 or hour < 5.0:
 		night_factor = 1.0
 	# Soleil venant du fond à gauche : les ombres tombent vers le bas de l'écran, à droite.

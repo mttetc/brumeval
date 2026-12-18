@@ -23,7 +23,7 @@ func _ready() -> void:
 	camera.rotation_degrees.x = PITCH
 	attributes.dof_blur_far_enabled = true
 	attributes.dof_blur_near_enabled = true
-	attributes.dof_blur_amount = 0.09
+	attributes.dof_blur_amount = 0.12
 	camera.attributes = attributes
 	add_child(camera)
 	set_distance(distance)
@@ -31,10 +31,10 @@ func _ready() -> void:
 
 func set_distance(value: float) -> void:
 	distance = value
-	attributes.dof_blur_far_distance = distance + 3.0
-	attributes.dof_blur_far_transition = 9.0
-	attributes.dof_blur_near_distance = distance - 4.0
-	attributes.dof_blur_near_transition = 3.5
+	attributes.dof_blur_far_distance = distance + 2.0
+	attributes.dof_blur_far_transition = 7.0
+	attributes.dof_blur_near_distance = distance - 3.5
+	attributes.dof_blur_near_transition = 3.0
 
 
 func snap() -> void:
