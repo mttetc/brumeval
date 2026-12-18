@@ -213,6 +213,13 @@ construit pas de version Windows depuis un Mac.
 
 ## 5. Demandes notées (backlog)
 
+**Priorité actuelle (18 décembre 2026)** : le gameplay propre à chaque classe.
+- Chaque classe se joue autrement : sa ressource, son rythme, sa portée, sa mécanique signature.
+- Les effets de sorts sont refaits : charge, projectile, impact, traînée et lumière pour
+  chaque élément.
+- Une barre de compétences à icônes en bas de l'écran, à la manière des MMORPG : raccourcis,
+  recharge qui tourne sur l'icône, coût, sort indisponible grisé.
+
 - **Combat** :
   - attaque vers la souris ;
   - archer et arcaniste uniquement à distance, avec des flèches et des projectiles magiques refaits ;
@@ -239,6 +246,19 @@ construit pas de version Windows depuis un Mac.
 - **Voix des dialogues** par synthèse vocale locale et libre (Piper, licence MIT, ou Kokoro,
   licence Apache 2.0), générée au moment de la construction du jeu.
 - **Vie partout** : PNJ nombreux avec leurs routines, animaux, oiseaux, papillons, poissons.
+  Certains PNJ bougent selon une activité et un trajet : le forgeron va de l'enclume au tonneau,
+  la marchande fait le tour de son étal, un villageois traverse la place, un garde fait sa
+  ronde. Les autres restent à leur poste avec des gestes.
+- **Sons de vie** : vent dans les feuilles, insectes, grillons, rivière, oiseaux, chouette,
+  grenouilles et enclume sont en place. À venir : des cris liés aux animaux visibles (poules,
+  chiens, chevaux) et des bruits de village (porte, seau, conversations lointaines).
+- **Saut et nage** :
+  - Espace sert à sauter, avec des animations d'élan, de vol et de réception ;
+  - la roulade passe sur une autre touche ;
+  - le héros nage en eau profonde, avec des sprites de nage, des remous et des éclaboussures.
+- **Lumière naturelle** : ciels HDRI libres (Poly Haven, CC0) pour la lumière ambiante et les
+  reflets de l'eau, fondus selon l'heure (aube, jour, crépuscule, nuit).
+- **Moteur** : on reste sur Godot. On reconsidère si un besoin concret le bloque.
 - **Musique** dans l'esprit d'Octopath Traveler : orchestre, piano, cordes.
 - **Interface de jeu** : en haut à gauche, le portrait du héros avec ses barres de vie et de
   ressource, texturées et animées (reflet qui court, perte qui s'efface en traînée).
@@ -343,3 +363,115 @@ Kazan et Oboro, Mugen et Rai Mei, boss Zeto, Kaldena, Claude et Vide)
   - chaque PNJ reçoit des gestes ;
   - les traînées d'attaque sont dessinées dans les images de coup ;
   - les boss sont de grands sprites peints.
+
+## 7. Identité des classes
+
+Chaque classe se joue autrement. Cinq choses la définissent :
+- sa ressource et la façon de la remplir ;
+- sa mécanique signature, visible et apprise dès les premiers combats ;
+- son geste de mobilité ;
+- ses compétences ;
+- ses mécaniques cachées, jamais expliquées à l'écran. On les découvre en jouant, et des
+  PNJ ou des descriptions de talents y font allusion.
+
+**Commandes communes** :
+- visée à la souris, ou au stick avec une aide à la visée ;
+- clic gauche : coup léger ;
+- clic droit : coup lourd, ou geste signature ;
+- 1 à 4 : compétences ;
+- Maj : mobilité ;
+- R : Élan ;
+- Espace : saut (prévu).
+
+La barre de compétences en bas de l'écran montre ces sept gestes avec leurs icônes.
+
+### Lame errante (épéiste) : la Fureur
+- **Ressource**, la Fureur (0 à 100, démarre vide) :
+  - +7 par coup porté, +10 par coup reçu, +15 quand un bouclier se brise ;
+  - se vide de 6 par seconde après 4 secondes sans combattre.
+- **Signature**, l'attaque lourde à trois crans :
+  - maintenir le clic droit charge un cran toutes les 0,35 seconde ; on avance au tiers de la
+    vitesse pendant la charge ;
+  - cran 1 : ×1, un point de bouclier ;
+  - cran 2 : ×1,7, deux points et une onde ;
+  - cran 3 : ×2,6, trois points, une onde large et un ralenti.
+- **Mobilité** : roulade invulnérable.
+- **Compétences** (coût en Fureur) : Taille croisée (20), Lame ardente (35), Bond fendant
+  (30), et Tourbillon (45) par talent.
+- **Cachées** :
+  - *Contre* : toucher un ennemi pendant qu'il prépare son coup l'interrompt, retire un point
+    de bouclier de plus et double la Fureur gagnée ;
+  - *Rage du désespoir* : sous 30 % des PV, Fureur gagnée ×2 et +15 % de critique ;
+  - *Exécution* : un cran 3 sur un ennemi brisé sous 30 % des PV l'achève d'un coup mis en
+    scène.
+
+### Arcaniste (érudite) : le Mana et la Résonance
+- **Ressource**, le Mana (grande réserve) :
+  - se régénère vite (8 par seconde), mais seulement 1,2 seconde après le dernier sort ;
+  - chaque éclat qui touche rend 2.
+- **Signature**, la Résonance :
+  - chaque sort d'élément allume une rune autour du héros (feu, glace, foudre, vent) ;
+  - avec trois runes différentes, l'attaque lourde devient Cataclysme : rayon ×1,6, puissance
+    ×2,5, toutes les runes à la fois. Les runes s'éteignent ensuite.
+- **Mobilité** : clignement, une téléportation de 4 mètres vers la visée qui laisse un écho.
+- **Combat uniquement à distance** : les coups légers sont des éclats arcaniques.
+- **Compétences** (coût en Mana) : Boule de feu (8), Éventail de glace (12), Foudre au
+  curseur (14), et Bourrasque (14) par talent.
+- **Cachées**, les réactions élémentaires. Un ennemi garde 4 secondes la trace du dernier
+  élément qui l'a touché. Le sort suivant réagit avec elle :
+  - glace puis feu, *Vapeur* : dégâts ×1,6 ;
+  - feu puis vent, *Embrasement* : le feu saute sur les ennemis à moins de 2,5 mètres ;
+  - glace puis foudre, *Conduction* : la foudre rebondit sur deux ennemis proches ;
+  - vent puis glace, *Blizzard* : l'ennemi est figé 1,2 seconde.
+
+### Chasseur (archer) : la Concentration et le tir bandé
+- **Ressource**, la Concentration (0 à 100) :
+  - +6 par seconde à l'arrêt, +2 en marchant ;
+  - un tir parfait rend 15.
+- **Signature**, le tir bandé :
+  - maintenir le clic droit bande l'arc en 0,7 seconde ;
+  - une fois l'arc bandé, il scintille pendant 0,2 seconde ;
+  - lâcher pendant ce scintillement donne un tir parfait : critique assuré, flèche perçante ;
+  - lâcher trop tard : la flèche part avec 20 % de dégâts en moins, le bras tremble.
+- **Mobilité** : saut arrière de 3,5 mètres, à l'opposé de la visée, face à la cible. Une
+  flèche tirée pendant le saut est une flèche aérienne (+30 %).
+- **Compétences** (coût en Concentration) : Pluie de flèches au curseur (30), Flèche de givre
+  (20), Flèche explosive (25), et Volée en éventail (35) par talent.
+- **Cachées** :
+  - *Tir lointain* : au-delà de 8 mètres, +25 % de dégâts ;
+  - *Embuscade* : la première flèche sur un ennemi qui ne vous a pas repéré est un critique
+    assuré, doublé ;
+  - *Point faible* : une flèche dans le dos d'un ennemi qui prépare son coup retire un point de
+    bouclier de plus.
+
+### Clerc (gardien de l'aube) : la Foi et les Sceaux
+- **Ressource**, la Foi (0 à 100, démarre à 50) : +6 par coup de masse, +1 par seconde.
+- **Signature**, les Sceaux :
+  - chaque coup de masse pose un sceau sur l'ennemi (trois au plus) ;
+  - le Châtiment les fait éclater : +60 % de dégâts par sceau, et le clerc se soigne de 4 %
+    de ses PV par sceau.
+- **Mobilité**, la garde de lumière (maintenir Maj) :
+  - un bouclier frontal réduit les dégâts de 75 % ; on avance lentement ;
+  - *parade parfaite* : un coup reçu dans les 0,2 premières secondes de garde est annulé.
+    L'attaquant est étourdi 1,2 seconde et le clerc gagne 25 de Foi.
+- **Compétences** (coût en Foi) : Aube sacrée, un soin (35), Rayon d'aube (15), Marteau sacré
+  qui pose un sceau sur chaque ennemi traversé (25), et Jugement (45) par talent.
+- **Cachées** :
+  - *Contre-sacré* : après une parade parfaite, le prochain coup de masse dans les 1,5 seconde
+    est un Châtiment gratuit ;
+  - *Grâce* : un soin au-delà du maximum devient un voile de lumière qui absorbe les coups
+    (jusqu'à 20 % des PV) ;
+  - *Martyr* : sous 25 % des PV, les soins sont augmentés de 50 %.
+
+### Les classes à venir, et leurs deux évolutions
+| Famille | Ressource et signature | Évolutions | Exemple de mécanique cachée |
+|---|---|---|---|
+| Lame errante | Fureur, charge à trois crans | Chevalier, Chevalier noir (paie en PV) | Exécution |
+| Clerc | Foi, Sceaux, garde | Paladin (auras), Prêtre (soins à distance) | Grâce |
+| Arcaniste | Mana, Résonance | Sorcier élémentaire, Nécromancien (essence des morts, squelettes) | Réactions élémentaires |
+| Chasseur | Concentration, tir bandé | Rôdeur (pièges, compagnon), Tireur d'élite | Embuscade |
+| Voleur | Énergie qui revient vite, points de combo | Assassin, Pillard | *Dans le dos* : ×2,5 et critique assuré ; vol à la tire sur un coup dans le dos ; poisons qui se cumulent |
+| Alchimiste | Réactifs, fioles lancées | Apothicaire, Artificier | Mélanges : deux fioles au même endroit réagissent |
+
+Les talents restent libres : un guerrier peut devenir guerrier de feu, de glace ou de poison.
+Les affinités élémentaires ne sont réservées à aucune classe.
