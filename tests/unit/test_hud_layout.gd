@@ -1,0 +1,66 @@
+## Mise en page de la barre de compétences aux tailles que l'interface reçoit
+## vraiment : base 1920 × 1080 étirée en canvas_items, aspect « expand ».
+## 16:9, ultra-large 21:9 (2560 × 1080), 16:10 (Steam Deck, 1920 × 1200), 4:3.
+extends GutTest
+
+const SIZES: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1920, 1200), Vector2i(1920, 1440)]
+
+
+func _entries() -> Array[Dictionary]:
+	var icon := SkillIcons.texture("lame_slash")
+	var entries: Array[Dictionary] = [
+		{"action": "attack", "icon": icon, "keyboard": "mouse_left", "pad": "X", "group": 0},
+		{"action": "heavy", "icon": icon, "keyboard": "mouse_right", "pad": "Y", "group": 0},
+	]
+	for i in 4:
+		entries.append({"action": "skill_%d" % (i + 1), "icon": icon, "keyboard": str(i + 1), "pad": "LB", "cost": 45, "group": 1})
+	entries.append({"action": "dodge", "icon": icon, "keyboard": "Maj", "pad": "B", "group": 2})
+	entries.append({"action": "boost", "icon": icon, "keyboard": "R", "pad": "RT", "group": 2})
+	return entries
+
+
+func test_skill_bar_fits_and_stays_centred_at_every_size() -> void:
+	for size in SIZES:
+		var viewport := SubViewport.new()
+		viewport.size = size
+		add_child_autofree(viewport)
+		var root := Control.new()
+		root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		viewport.add_child(root)
+		var bar := SkillBar.new()
+		root.add_child(bar)
+		bar.configure(_entries())
+		await wait_process_frames(2)
+		var screen := Rect2(Vector2.ZERO, Vector2(size))
+		var rect := bar.get_global_rect()
+		assert_true(screen.encloses(rect), "barre hors de l'écran à %s : %s" % [size, rect])
+		assert_almost_eq(rect.get_center().x, size.x * 0.5, 1.0, "barre centrée à %s" % size)
+		assert_almost_eq(screen.end.y - rect.end.y, SkillBar.MARGIN_BOTTOM, 1.0, "marge basse à %s" % size)
+		assert_eq(bar.slots.size(), 8)
+		for slot: SkillSlot in bar.slots.values():
+			assert_true(rect.encloses(slot.get_global_rect()), "%s déborde de la barre à %s" % [slot.action, size])
+
+
+func test_slot_shows_cooldown_seconds_and_refused_cost() -> void:
+	var slot := SkillSlot.new()
+	add_child_autofree(slot)
+	slot.setup({"action": "skill_1", "icon": SkillIcons.texture("arc_fire"), "keyboard": "1", "pad": "LB", "cost": 12})
+	slot.set_cooldown(2.4, 6.0)
+	assert_eq(slot._seconds.text, "3")
+	assert_almost_eq(slot._sweep.value, 0.4, 0.001)
+	slot.set_cooldown(0.0, 6.0)
+	assert_eq(slot._seconds.text, "")
+	slot.set_affordable(false)
+	assert_ne(slot._icon.modulate, Color.WHITE, "une compétence hors de portée s'assombrit, pas seulement sa couleur de coût")
+
+
+func test_every_class_has_an_icon_for_each_action() -> void:
+	var catalog := JsonContentCatalog.new("res://content")
+	for job_id in ["lame", "arcaniste", "chasseur", "clerc"]:
+		var job := catalog.get_job(job_id)
+		var ids: Array[String] = [job.combo[0], job.heavy, job.mobility]
+		ids.append_array(job.skills)
+		for id in ids:
+			assert_true(ResourceLoader.exists("res://assets/ui/icons/%s.png" % SkillIcons._base(id)), "%s : icône de %s" % [job_id, id])
+	assert_true(ResourceLoader.exists("res://assets/ui/icons/arc_cata.png"))
+	assert_true(ResourceLoader.exists("res://assets/ui/icons/boost.png"))

@@ -13,6 +13,8 @@ const RANGED_ASSIST := Vector2(8.0, 14.0)
 
 var player: Player
 var mobility_cooldown: float = 0.0
+## Durée de la dernière recharge de mobilité, pour l'affichage.
+var mobility_cooldown_total: float = 0.0
 
 
 static func create(signature: String) -> ClassKit:
@@ -39,6 +41,11 @@ func detach() -> void:
 
 func tick(delta: float) -> void:
 	mobility_cooldown = maxf(mobility_cooldown - delta, 0.0)
+
+
+func start_mobility_cooldown(seconds: float) -> void:
+	mobility_cooldown = seconds
+	mobility_cooldown_total = seconds
 
 
 # --- Posture -----------------------------------------------------------------
@@ -95,7 +102,7 @@ func roll() -> void:
 		direction = Vector3(stick.x, 0.0, stick.y)
 	player.dash(direction if direction.length() > 0.1 else player.facing, ROLL_SPEED, ROLL_TIME,
 		{"invulnerable": ROLL_TIME + 0.06, "trail": Color(0.55, 0.8, 1.0), "anim": "dash"})
-	mobility_cooldown = ROLL_TIME + ROLL_COOLDOWN
+	start_mobility_cooldown(ROLL_TIME + ROLL_COOLDOWN)
 	Fx.dust(player.get_parent() as Node3D, player.global_position, 8)
 	Sfx.play_at("dodge", player.global_position)
 

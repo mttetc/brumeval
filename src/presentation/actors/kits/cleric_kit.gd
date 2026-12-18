@@ -74,7 +74,7 @@ func release_all() -> void:
 
 func _lower() -> void:
 	if guarding:
-		mobility_cooldown = GUARD_COOLDOWN
+		start_mobility_cooldown(GUARD_COOLDOWN)
 	guarding = false
 	if is_instance_valid(_ward):
 		_ward.queue_free()

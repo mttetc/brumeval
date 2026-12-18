@@ -143,7 +143,7 @@ func mobility_input(pressed: bool, _held: bool, _released: bool) -> void:
 	player.dash(-aim, LEAP_DISTANCE / LEAP_TIME * 1.35, LEAP_TIME,
 		{"invulnerable": 0.18, "hop": 0.55, "actions": true, "keep_facing": true, "anim": "dash"})
 	airborne = true
-	mobility_cooldown = LEAP_TIME + LEAP_COOLDOWN
+	start_mobility_cooldown(LEAP_TIME + LEAP_COOLDOWN)
 	Fx.dust(world(), player.global_position, 6)
 	Sfx.play_at("dodge", player.global_position)
 
@@ -186,4 +186,7 @@ func outgoing(target: Actor, spec: AttackSpec, mods: HitModifiers) -> Array[Stri
 
 
 func indicators() -> Dictionary:
-	return {"draw": clampf(draw / DRAW_TIME, 0.0, 1.0) if drawing else 0.0}
+	if not drawing:
+		return {"draw": 0.0}
+	var phase := 0 if draw < DRAW_TIME else (1 if draw <= DRAW_TIME + PERFECT_WINDOW else 2)
+	return {"draw": clampf(draw / DRAW_TIME, 0.0, 1.0), "phase": phase}

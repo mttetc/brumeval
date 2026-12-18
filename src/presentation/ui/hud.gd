@@ -1,4 +1,4 @@
-## Interface en jeu : héros (PV, ressource de classe, Élan), compétences, heure, plaques des
+## Interface en jeu : héros (PV, ressource de classe), barre de compétences, heure, plaques des
 ## ennemis (PV, bouclier, faiblesses découvertes), barre du boss, messages.
 class_name Hud
 extends CanvasLayer
@@ -17,8 +17,7 @@ var _hp: ProgressBar
 var _sp: ProgressBar
 var _hp_text: Label
 var _name: Label
-var _pips: Array[Panel] = []
-var _skills: Array[Dictionary] = []
+var _skill_bar := SkillBar.new()
 var _clock: Label
 var _boss: Control
 var _boss_bar: ProgressBar
@@ -45,7 +44,7 @@ func _ready() -> void:
 	_hurt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_hurt)
 
-	var card := _panel(Vector2(36, 30), Vector2(420, 132))
+	var card := _panel(Vector2(36, 30), Vector2(420, 104))
 	root.add_child(card)
 	_name = _label("", 30, GOLD)
 	_name.position = Vector2(18, 8)
@@ -57,41 +56,7 @@ func _ready() -> void:
 	card.add_child(_hp_text)
 	_sp = _bar(Vector2(18, 78), Vector2(384, 10), Color(0.45, 0.7, 1.0))
 	card.add_child(_sp)
-	for i in BoostGauge.MAX_PIPS:
-		var pip := Panel.new()
-		pip.position = Vector2(18 + i * 30, 100)
-		pip.size = Vector2(22, 22)
-		card.add_child(pip)
-		_pips.append(pip)
-	var elan := _label("ÉLAN", 16, Color(0.9, 0.8, 0.6, 0.8))
-	elan.position = Vector2(176, 101)
-	card.add_child(elan)
-
-	var keys := ["1", "2", "3", "4"]
-	for i in keys.size():
-		var slot := _panel(Vector2(36 + i * 152, 0), Vector2(140, 64))
-		slot.anchor_top = 1.0
-		slot.anchor_bottom = 1.0
-		slot.offset_top = -96
-		slot.offset_bottom = -32
-		root.add_child(slot)
-		var title := _label("", 18, Color(0.95, 0.92, 0.85))
-		title.position = Vector2(10, 6)
-		title.size = Vector2(124, 24)
-		title.clip_text = true
-		slot.add_child(title)
-		var cost := _label("", 16, Color(0.55, 0.75, 1.0))
-		cost.position = Vector2(10, 34)
-		slot.add_child(cost)
-		var key := _label(keys[i], 16, GOLD)
-		key.position = Vector2(118, 34)
-		slot.add_child(key)
-		var shade := ColorRect.new()
-		shade.color = Color(0, 0, 0, 0.55)
-		shade.position = Vector2.ZERO
-		shade.size = Vector2(140, 0)
-		slot.add_child(shade)
-		_skills.append({"title": title, "cost": cost, "shade": shade, "slot": slot})
+	root.add_child(_skill_bar)
 
 	_clock = _label("", 26, Color(0.95, 0.92, 0.85))
 	_clock.anchor_left = 1.0
@@ -153,18 +118,11 @@ func bind(hero_player: Player, world_camera: Camera3D) -> void:
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = Color.html(player.job.resource.color)
 	_sp.add_theme_stylebox_override("fill", fill)
-	refresh_skills()
+	_skill_bar.bind(player)
 
 
 func refresh_skills() -> void:
-	for i in _skills.size():
-		var slot: Dictionary = _skills[i]
-		var has := i < player.skills.size()
-		slot["slot"].visible = has
-		if has:
-			slot["title"].text = player.skills[i].name
-			slot["cost"].text = "%d %s" % [player.skills[i].sp_cost, player.job.resource.name]
-			slot["cost"].add_theme_color_override("font_color", Color.html(player.job.resource.color).lightened(0.25))
+	_skill_bar.refresh()
 
 
 func toast(text: String, color: Color = GOLD) -> void:
@@ -210,17 +168,6 @@ func _process(delta: float) -> void:
 	_hp_text.text = "%d / %d" % [int(c.hp), int(c.stats.max_hp)]
 	_sp.max_value = c.stats.max_sp
 	_sp.value = c.sp
-	var pips := App.session.boost.pips()
-	for i in _pips.size():
-		var lit := i < pips
-		var armed := i < player.armed
-		_pips[i].add_theme_stylebox_override("panel", _pip_style(lit, armed))
-	for i in mini(_skills.size(), player.skills.size()):
-		var skill := player.skills[i]
-		var left: float = player.cooldowns.get(skill.id, 0.0)
-		var ratio := left / maxf(skill.cooldown, 0.01)
-		_skills[i]["shade"].size.y = 64.0 * ratio
-		_skills[i]["slot"].modulate = Color(1, 1, 1) if c.can_pay(skill.sp_cost) else Color(0.6, 0.6, 0.7)
 	_clock.text = "Jour %d  %s" % [App.session.clock.day, App.session.clock.label()]
 	_hurt.color.a = maxf(_hurt.color.a - delta * 0.9, 0.0)
 	_update_plates()
@@ -285,18 +232,6 @@ func _shield_text(shield: BreakShield) -> String:
 	for weakness in shield.weaknesses:
 		parts.append(TYPE_ICONS[weakness] if weakness in shield.revealed else "?")
 	return "Bouclier %d   %s" % [shield.points, " ".join(parts)]
-
-
-func _pip_style(lit: bool, armed: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(1.0, 0.75, 0.3) if armed else (Color(0.75, 0.55, 0.25) if lit else Color(0.15, 0.13, 0.18))
-	style.border_color = GOLD if lit else Color(0.4, 0.35, 0.3)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(11)
-	if armed:
-		style.shadow_color = Color(1.0, 0.7, 0.3, 0.8)
-		style.shadow_size = 6
-	return style
 
 
 func _panel(at: Vector2, size: Vector2) -> Panel:

@@ -1,0 +1,242 @@
+{
+	"lame_slash": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"lame_cleave": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"lame_cross": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"lame_flame": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"lame_leap": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"lame_whirl": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"roll": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_bolt": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_nova": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_cata": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_fire": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_ice": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_storm": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"arc_wind": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"blink": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"hunt_shot": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"hunt_pierce": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"hunt_rain": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"hunt_frost": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"hunt_blast": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"hunt_volley": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"leap": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"clerc_mace": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"clerc_smite": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"clerc_heal": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"clerc_holy": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"clerc_hammer": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"clerc_judgement": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"guard": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	},
+	"boost": {
+		"size": [
+			32,
+			32
+		],
+		"source": "procédural : tools/spritegen/icongen.py",
+		"license": "projet"
+	}
+}

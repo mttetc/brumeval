@@ -72,7 +72,7 @@ func mobility_input(pressed: bool, _held: bool, _released: bool) -> void:
 	Afterimage.spawn(player, Color(0.75, 0.55, 1.0), 0.55)
 	_sparkle(player.global_position)
 	player.dash(direction, BLINK_DISTANCE / BLINK_TIME, BLINK_TIME, {"invulnerable": 0.22, "ghost": true, "constant": true})
-	mobility_cooldown = BLINK_TIME + BLINK_COOLDOWN
+	start_mobility_cooldown(BLINK_TIME + BLINK_COOLDOWN)
 	Sfx.play_at("blink", player.global_position)
 
 
