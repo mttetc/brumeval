@@ -21,6 +21,7 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/%s.json" % level.id))
 	var terrain := Terrain.from_data(data["ground"])
 	level.terrain = terrain
+	level.river = data.get("river")
 	level.spawn_point = terrain.on_ground(Vector3(plan["spawn"][0], 0.0, plan["spawn"][1]))
 	for name: String in plan.get("spots", {}):
 		var at: Array = plan["spots"][name]

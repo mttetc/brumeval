@@ -18,6 +18,10 @@ var dialogue := DialogueBox.new()
 var menu := PauseMenu.new()
 var weather := Weather.new()
 var canopy := Canopy.new()
+var ambience := Ambience.new()
+## L'oreille suit le héros, orientée comme la caméra : un oiseau à gauche de
+## l'écran chante à gauche.
+var ears := AudioListener3D.new()
 var player: Player
 var level: Level
 
@@ -34,6 +38,9 @@ func _ready() -> void:
 	add_child(npcs)
 	add_child(weather)
 	add_child(canopy)
+	add_child(ambience)
+	add_child(ears)
+	ears.make_current()
 	director.camera_rig = rig
 	npcs.setup(NPCS, CameraRig.PITCH)
 
@@ -104,6 +111,7 @@ func _load(level_id: String, coming_from: String) -> void:
 	atmosphere.interior = level.kind == "interior"
 	level.bake_navigation()
 	npcs.enter(level)
+	ambience.enter(level)
 	_zone = ""
 	if level.kind == "interior":
 		hud.banner(level.title)
@@ -139,6 +147,9 @@ func _process(delta: float) -> void:
 	var here := level.zone_at(player.global_position)
 	weather.update(App.session.clock.hour(), App.session.clock.day, String(here.get("music", level.music)), atmosphere.night_factor, level.kind == "interior")
 	canopy.update(player.global_position, 0.0 if level.kind == "interior" else float(here.get("canopy", 0.15)), delta)
+	ears.global_transform = Transform3D(rig.camera.global_basis, player.global_position + Vector3.UP * 1.5)
+	ambience.update(player.global_position, App.session.clock.hour(), atmosphere.night_factor,
+		clampf(float(here.get("canopy", 0.15)) / 0.5, 0.0, 1.0), weather.raining, level.kind == "interior", delta)
 	if level.kind == "outdoor":
 		var zone := here
 		var name := String(zone.get("name", ""))

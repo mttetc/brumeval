@@ -51,7 +51,7 @@ func _switch(track: String) -> void:
 
 ## Bus de mixage : musique un peu en retrait, bruitages devant.
 static func install_buses() -> void:
-	for bus in [["Music", -7.0], ["Sfx", -2.0]]:
+	for bus in [["Music", -7.0], ["Sfx", -2.0], ["Ambience", -5.0]]:
 		if AudioServer.get_bus_index(bus[0]) >= 0:
 			continue
 		AudioServer.add_bus()
