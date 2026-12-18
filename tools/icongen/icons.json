@@ -1,50 +1,296 @@
 {
 	"schools": {
-		"steel": { "bg": ["#2c3a4c", "#080b11"], "glow": "#8fb6e8", "fill": ["#ffffff", "#c9d6e6", "#6f86a3"], "edge": "#05070b" },
-		"fire": { "bg": ["#5a2210", "#0e0505"], "glow": "#ff7a2a", "fill": ["#fff4c4", "#ffb347", "#d2451c"], "edge": "#170402" },
-		"ice": { "bg": ["#1c4466", "#050b14"], "glow": "#6cd0ff", "fill": ["#ffffff", "#bfeaff", "#4a9cd6"], "edge": "#030a14" },
-		"lightning": { "bg": ["#3a3470", "#08071a"], "glow": "#ffe05a", "fill": ["#fffbe0", "#ffe46a", "#d89a1c"], "edge": "#0c0818" },
-		"wind": { "bg": ["#1c5040", "#04100c"], "glow": "#7dffc4", "fill": ["#f4fff8", "#a8f0c8", "#3fa878"], "edge": "#02100a" },
-		"arcane": { "bg": ["#3e2266", "#0b0516"], "glow": "#c08cff", "fill": ["#ffffff", "#dcc4ff", "#8e5ad8"], "edge": "#0b0418" },
-		"holy": { "bg": ["#5a4416", "#100b03"], "glow": "#ffe39a", "fill": ["#ffffff", "#ffeeb0", "#d6a23e"], "edge": "#140d02" },
-		"guard": { "bg": ["#243a5a", "#060a14"], "glow": "#7ab0ff", "fill": ["#ffffff", "#d0def2", "#7a90b8"], "edge": "#040812" },
-		"boost": { "bg": ["#5a2a10", "#120603"], "glow": "#ffb040", "fill": ["#fffbe8", "#ffd27a", "#e07a22"], "edge": "#160802" },
-		"nature": { "bg": ["#2c4a1c", "#070f04"], "glow": "#b4f05a", "fill": ["#f8ffe8", "#cdeb8a", "#6a9a32"], "edge": "#061003" },
-		"shadow": { "bg": ["#2a1838", "#06030a"], "glow": "#b05aff", "fill": ["#f0e4ff", "#a888c8", "#5a3a7a"], "edge": "#040208" },
-		"earth": { "bg": ["#4a3420", "#0e0904"], "glow": "#e0a860", "fill": ["#fff4e0", "#d8b48a", "#8a6440"], "edge": "#0e0703" },
-		"water": { "bg": ["#163c5a", "#030a12"], "glow": "#4ab4ff", "fill": ["#f0faff", "#8ad0ff", "#2a78c8"], "edge": "#020a14" }
+		"steel": {
+			"bg": [
+				"#2c3a4c",
+				"#080b11"
+			],
+			"glow": "#8fb6e8",
+			"fill": [
+				"#ffffff",
+				"#c9d6e6",
+				"#6f86a3"
+			],
+			"edge": "#05070b"
+		},
+		"fire": {
+			"bg": [
+				"#5a2210",
+				"#0e0505"
+			],
+			"glow": "#ff7a2a",
+			"fill": [
+				"#fff4c4",
+				"#ffb347",
+				"#d2451c"
+			],
+			"edge": "#170402"
+		},
+		"ice": {
+			"bg": [
+				"#1c4466",
+				"#050b14"
+			],
+			"glow": "#6cd0ff",
+			"fill": [
+				"#ffffff",
+				"#bfeaff",
+				"#4a9cd6"
+			],
+			"edge": "#030a14"
+		},
+		"lightning": {
+			"bg": [
+				"#3a3470",
+				"#08071a"
+			],
+			"glow": "#ffe05a",
+			"fill": [
+				"#fffbe0",
+				"#ffe46a",
+				"#d89a1c"
+			],
+			"edge": "#0c0818"
+		},
+		"wind": {
+			"bg": [
+				"#1c5040",
+				"#04100c"
+			],
+			"glow": "#7dffc4",
+			"fill": [
+				"#f4fff8",
+				"#a8f0c8",
+				"#3fa878"
+			],
+			"edge": "#02100a"
+		},
+		"arcane": {
+			"bg": [
+				"#3e2266",
+				"#0b0516"
+			],
+			"glow": "#c08cff",
+			"fill": [
+				"#ffffff",
+				"#dcc4ff",
+				"#8e5ad8"
+			],
+			"edge": "#0b0418"
+		},
+		"holy": {
+			"bg": [
+				"#5a4416",
+				"#100b03"
+			],
+			"glow": "#ffe39a",
+			"fill": [
+				"#ffffff",
+				"#ffeeb0",
+				"#d6a23e"
+			],
+			"edge": "#140d02"
+		},
+		"guard": {
+			"bg": [
+				"#243a5a",
+				"#060a14"
+			],
+			"glow": "#7ab0ff",
+			"fill": [
+				"#ffffff",
+				"#d0def2",
+				"#7a90b8"
+			],
+			"edge": "#040812"
+		},
+		"boost": {
+			"bg": [
+				"#5a2a10",
+				"#120603"
+			],
+			"glow": "#ffb040",
+			"fill": [
+				"#fffbe8",
+				"#ffd27a",
+				"#e07a22"
+			],
+			"edge": "#160802"
+		},
+		"nature": {
+			"bg": [
+				"#2c4a1c",
+				"#070f04"
+			],
+			"glow": "#b4f05a",
+			"fill": [
+				"#f8ffe8",
+				"#cdeb8a",
+				"#6a9a32"
+			],
+			"edge": "#061003"
+		},
+		"shadow": {
+			"bg": [
+				"#2a1838",
+				"#06030a"
+			],
+			"glow": "#b05aff",
+			"fill": [
+				"#f0e4ff",
+				"#a888c8",
+				"#5a3a7a"
+			],
+			"edge": "#040208"
+		},
+		"earth": {
+			"bg": [
+				"#4a3420",
+				"#0e0904"
+			],
+			"glow": "#e0a860",
+			"fill": [
+				"#fff4e0",
+				"#d8b48a",
+				"#8a6440"
+			],
+			"edge": "#0e0703"
+		},
+		"water": {
+			"bg": [
+				"#163c5a",
+				"#030a12"
+			],
+			"glow": "#4ab4ff",
+			"fill": [
+				"#f0faff",
+				"#8ad0ff",
+				"#2a78c8"
+			],
+			"edge": "#020a14"
+		}
 	},
 	"icons": {
-		"lame_slash": { "glyph": "lorc/saber-slash", "school": "steel" },
-		"lame_cleave": { "glyph": "lorc/blade-fall", "school": "steel" },
-		"lame_cross": { "glyph": "lorc/crossed-slashes", "school": "steel" },
-		"lame_flame": { "glyph": "lorc/fire-wave", "school": "fire" },
-		"lame_whirl": { "glyph": "lorc/spinning-sword", "school": "steel" },
-		"lame_leap": { "glyph": "lorc/impact-point", "school": "earth" },
-		"roll": { "glyph": "lorc/sprint", "school": "wind" },
-		"arc_bolt": { "glyph": "lorc/plasma-bolt", "school": "arcane" },
-		"arc_nova": { "glyph": "lorc/magic-swirl", "school": "lightning" },
-		"arc_cata": { "glyph": "lorc/rune-stone", "school": "arcane" },
-		"arc_fire": { "glyph": "lorc/fireball", "school": "fire" },
-		"arc_ice": { "glyph": "lorc/ice-spear", "school": "ice" },
-		"arc_storm": { "glyph": "lorc/lightning-storm", "school": "lightning" },
-		"arc_wind": { "glyph": "lorc/wind-slap", "school": "wind" },
-		"blink": { "glyph": "lorc/teleport", "school": "arcane" },
-		"hunt_shot": { "glyph": "lorc/high-shot", "school": "nature" },
-		"hunt_pierce": { "glyph": "lorc/fast-arrow", "school": "nature" },
-		"hunt_rain": { "glyph": "lorc/striking-arrows", "school": "nature" },
-		"hunt_frost": { "glyph": "lorc/frozen-arrow", "school": "ice" },
-		"hunt_blast": { "glyph": "lorc/flaming-arrow", "school": "fire" },
-		"hunt_volley": { "glyph": "lorc/imbricated-arrows", "school": "nature" },
-		"leap": { "glyph": "delapouite/jump-across", "school": "wind" },
-		"clerc_mace": { "glyph": "delapouite/flanged-mace", "school": "holy" },
-		"clerc_smite": { "glyph": "lorc/hammer-drop", "school": "holy" },
-		"clerc_heal": { "glyph": "delapouite/healing", "school": "nature" },
-		"clerc_holy": { "glyph": "delapouite/sun-spear", "school": "holy" },
-		"clerc_judgement": { "glyph": "lorc/sunbeams", "school": "holy" },
-		"clerc_hammer": { "glyph": "delapouite/thor-hammer", "school": "holy" },
-		"guard": { "glyph": "lorc/checked-shield", "school": "guard" },
-		"boost": { "glyph": "lorc/aura", "school": "boost" }
+		"lame_slash": {
+			"glyph": "lorc/saber-slash",
+			"school": "steel"
+		},
+		"lame_cleave": {
+			"glyph": "lorc/blade-fall",
+			"school": "steel"
+		},
+		"lame_cross": {
+			"glyph": "lorc/crossed-slashes",
+			"school": "steel"
+		},
+		"lame_flame": {
+			"glyph": "lorc/fire-wave",
+			"school": "fire"
+		},
+		"lame_whirl": {
+			"glyph": "lorc/spinning-sword",
+			"school": "steel"
+		},
+		"lame_leap": {
+			"glyph": "lorc/impact-point",
+			"school": "earth"
+		},
+		"roll": {
+			"glyph": "lorc/sprint",
+			"school": "wind"
+		},
+		"arc_bolt": {
+			"glyph": "lorc/plasma-bolt",
+			"school": "arcane"
+		},
+		"arc_nova": {
+			"glyph": "lorc/magic-swirl",
+			"school": "lightning"
+		},
+		"arc_cata": {
+			"glyph": "lorc/rune-stone",
+			"school": "arcane"
+		},
+		"arc_fire": {
+			"glyph": "lorc/fireball",
+			"school": "fire"
+		},
+		"arc_ice": {
+			"glyph": "lorc/ice-spear",
+			"school": "ice"
+		},
+		"arc_storm": {
+			"glyph": "lorc/lightning-storm",
+			"school": "lightning"
+		},
+		"arc_wind": {
+			"glyph": "lorc/wind-slap",
+			"school": "wind"
+		},
+		"blink": {
+			"glyph": "lorc/teleport",
+			"school": "arcane"
+		},
+		"hunt_shot": {
+			"glyph": "lorc/high-shot",
+			"school": "nature"
+		},
+		"hunt_pierce": {
+			"glyph": "lorc/fast-arrow",
+			"school": "nature"
+		},
+		"hunt_rain": {
+			"glyph": "lorc/striking-arrows",
+			"school": "nature"
+		},
+		"hunt_frost": {
+			"glyph": "lorc/frozen-arrow",
+			"school": "ice"
+		},
+		"hunt_blast": {
+			"glyph": "lorc/flaming-arrow",
+			"school": "fire"
+		},
+		"hunt_volley": {
+			"glyph": "lorc/imbricated-arrows",
+			"school": "nature"
+		},
+		"leap": {
+			"glyph": "delapouite/jump-across",
+			"school": "wind"
+		},
+		"clerc_mace": {
+			"glyph": "delapouite/flanged-mace",
+			"school": "holy"
+		},
+		"clerc_smite": {
+			"glyph": "lorc/hammer-drop",
+			"school": "holy"
+		},
+		"clerc_heal": {
+			"glyph": "delapouite/healing",
+			"school": "nature"
+		},
+		"clerc_holy": {
+			"glyph": "delapouite/sun-spear",
+			"school": "holy"
+		},
+		"clerc_judgement": {
+			"glyph": "lorc/sunbeams",
+			"school": "holy"
+		},
+		"clerc_hammer": {
+			"glyph": "delapouite/thor-hammer",
+			"school": "holy"
+		},
+		"guard": {
+			"glyph": "lorc/checked-shield",
+			"school": "guard"
+		},
+		"boost": {
+			"glyph": "lorc/aura",
+			"school": "boost"
+		}
 	},
 	"glyphs": {
 		"sword": "lorc/broadsword",
@@ -93,5 +339,19 @@
 		"exit": "delapouite/exit-door",
 		"resume": "lorc/return-arrow",
 		"level": "delapouite/upgrade"
+	},
+	"cursors": {
+		"pointer": {
+			"glyph": "lorc/pointing",
+			"rotate": 180,
+			"size": 44,
+			"hotspot": "tip"
+		},
+		"aim": {
+			"glyph": "delapouite/crosshair",
+			"rotate": 0,
+			"size": 40,
+			"hotspot": "center"
+		}
 	}
 }

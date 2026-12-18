@@ -20,6 +20,7 @@ SPEC = HERE / "icons.json"
 SVG = HERE / "svg"
 ICONS = ROOT / "assets" / "ui" / "icons"
 GLYPHS = ROOT / "assets" / "ui" / "glyphs"
+CURSORS = ROOT / "assets" / "ui" / "cursors"
 CREDITS = ROOT / "assets" / "ui" / "CREDITS.md"
 WORK = 512
 ICON_SIZE = 128
@@ -46,7 +47,8 @@ def hex_rgb(value: str) -> np.ndarray:
 
 
 def gather(spec: dict, source: Path | None) -> list[str]:
-    names = sorted({entry["glyph"] for entry in spec["icons"].values()} | set(spec["glyphs"].values()))
+    names = sorted({entry["glyph"] for entry in spec["icons"].values()} | set(spec["glyphs"].values())
+                   | {entry["glyph"] for entry in spec.get("cursors", {}).values()})
     for name in names:
         target = SVG / f"{name}.svg"
         if target.exists():
@@ -143,6 +145,26 @@ def glyph_icon(mask: np.ndarray) -> Image.Image:
     return Image.fromarray((np.clip(rgba, 0.0, 1.0) * 255).astype(np.uint8), "RGBA").resize((GLYPH_SIZE, GLYPH_SIZE), Image.LANCZOS)
 
 
+def cursor_icon(mask: np.ndarray, entry: dict) -> tuple[Image.Image, list[int]]:
+    glyph = np.rot90(placed(mask, 0.84), k=int(entry["rotate"]) // 90)
+    rim = grown(glyph, 22.0)
+    shadow = ndimage.gaussian_filter(ndimage.shift(rim, (14, 10), order=1), 8.0) * 0.6
+    alpha = np.maximum(np.maximum(glyph, rim), shadow)
+    rgb = np.where(glyph[..., None] > 0.0, np.ones(3, np.float32) * glyph[..., None], 0.0)
+    rgb = rgb + (1.0 - glyph[..., None]) * np.array([0.04, 0.035, 0.05], np.float32) * (rim[..., None] > 0)
+    tint = np.array([1.0, 0.97, 0.9], np.float32)
+    rgba = np.dstack([np.clip(rgb * tint, 0.0, 1.0), np.clip(alpha, 0.0, 1.0)])
+    size = int(entry["size"])
+    image = Image.fromarray((rgba * 255).astype(np.uint8), "RGBA").resize((size, size), Image.LANCZOS)
+    if entry["hotspot"] == "tip":
+        ys, xs = np.nonzero(rim > 0.5)
+        index = int(np.argmin(xs + ys))
+        hotspot = [int(xs[index] * size / WORK), int(ys[index] * size / WORK)]
+    else:
+        hotspot = [size // 2, size // 2]
+    return image, hotspot
+
+
 def credits(names: list[str]) -> None:
     by_author: dict[str, list[str]] = {}
     for name in names:
@@ -152,7 +174,7 @@ def credits(names: list[str]) -> None:
         "# Icônes",
         "",
         "Dessins de game-icons.net, sous licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
-        "Mis en forme pour le jeu par tools/icongen/build.py (fond, dégradé, relief, contour).",
+        "Mis en forme pour le jeu par tools/icongen/build.py (fond, dégradé, contour).",
         "",
     ]
     for author in sorted(by_author):
@@ -177,6 +199,13 @@ def main() -> None:
     (ICONS / "icons.json").write_text(json.dumps(manifest, indent="\t", ensure_ascii=False) + "\n")
     for glyph_id, name in sorted(spec["glyphs"].items()):
         glyph_icon(masks[name]).save(GLYPHS / f"{glyph_id}.png")
+    CURSORS.mkdir(parents=True, exist_ok=True)
+    hotspots = {}
+    for cursor_id, entry in sorted(spec.get("cursors", {}).items()):
+        image, hotspot = cursor_icon(masks[entry["glyph"]], entry)
+        image.save(CURSORS / f"{cursor_id}.png")
+        hotspots[cursor_id] = {"hotspot": hotspot}
+    (CURSORS / "cursors.json").write_text(json.dumps(hotspots, indent="\t") + "\n")
     credits(names)
     print(f"{len(spec['icons'])} icônes, {len(spec['glyphs'])} glyphes")
 

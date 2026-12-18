@@ -94,6 +94,7 @@ func open(current: Hero) -> void:
 	hero = current
 	visible = true
 	get_tree().paused = true
+	Cursors.use("pointer")
 	Sfx.play_ui("open")
 	_build_side()
 	_bar.set_prompts([["Enter", "Valider"], ["Escape", "Retour"]])
@@ -104,6 +105,7 @@ func close() -> void:
 	visible = false
 	_pointer.visible = false
 	get_tree().paused = false
+	Cursors.use("aim")
 	resumed.emit()
 
 

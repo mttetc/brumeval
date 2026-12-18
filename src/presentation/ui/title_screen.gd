@@ -9,6 +9,7 @@ var _first: Button
 
 
 func _ready() -> void:
+	Cursors.use("pointer")
 	layer = 5
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)

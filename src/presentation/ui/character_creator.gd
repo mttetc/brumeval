@@ -21,6 +21,7 @@ var _steppers: Array[OptionStepper] = []
 
 
 func _ready() -> void:
+	Cursors.use("pointer")
 	layer = 5
 	_jobs = App.catalog.list_jobs()
 	_options = App.catalog.get_appearance_options()

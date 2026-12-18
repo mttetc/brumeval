@@ -27,6 +27,7 @@ var _zone: String = ""
 
 
 func _ready() -> void:
+	Cursors.use("aim")
 	add_child(atmosphere)
 	add_child(director)
 	add_child(rig)
