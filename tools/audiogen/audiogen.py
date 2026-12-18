@@ -468,7 +468,7 @@ def music():
 
 # --- Bruitages -----------------------------------------------------------------
 
-def save_sfx(name, mono, wet=0.12, seconds=1.0):
+def save_sfx(name, mono, wet=0.12, seconds=1.0, limit=None):
     pad_len = int(seconds * SR)
     mono = np.concatenate([mono, np.zeros(pad_len)])
     left, right = reverb(mono.copy(), mono.copy(), seconds=seconds, wet=wet)
@@ -479,6 +479,11 @@ def save_sfx(name, mono, wet=0.12, seconds=1.0):
     energy = np.abs(stereo).max(axis=1)
     last = np.nonzero(energy > 0.002)[0]
     stereo = stereo[: (last[-1] + 1 if len(last) else len(stereo))]
+    if limit is not None and len(stereo) > int(limit * SR):
+        # Queue de réverbération écourtée : un son fréquent ne doit pas s'empiler.
+        stereo = stereo[: int(limit * SR)].copy()
+        fade = int(limit * SR * 0.35)
+        stereo[-fade:] *= np.linspace(1.0, 0.0, fade)[:, None] ** 2
     SFX.mkdir(parents=True, exist_ok=True)
     sf.write(SFX / f"{name}.ogg", stereo.astype(np.float32), SR, format="OGG", subtype="VORBIS")
 
@@ -572,9 +577,65 @@ def sfx():
     print("bruitages :", len(list(SFX.glob("*.ogg"))))
 
 
+def metal(freq, length, decay=6.0, partials=(1.0, 2.76, 5.40, 8.93), amps=(1.0, 0.6, 0.4, 0.22)):
+    """Résonance métallique : partiels inharmoniques (plaque, lame), les aigus s'éteignent plus vite."""
+    t = t_axis(length)
+    out = np.zeros(len(t))
+    for i, (ratio, amp) in enumerate(zip(partials, amps)):
+        out += np.sin(2 * np.pi * freq * ratio * t + i) * amp * np.exp(-t * decay * (1 + i * 0.6))
+    return out * np.clip(t / 0.002, 0, 1)
+
+
+def creak(length, rate0, rate1, pitch0, pitch1):
+    """Grincement (corde d'arc, bois) : frottements dont la cadence accélère, sur une plainte grave."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    rate = rate0 + (rate1 - rate0) * t / length
+    phase = np.cumsum(rate) / SR
+    ticks = np.zeros(n)
+    edges = np.nonzero(np.diff(np.floor(phase)) > 0)[0]
+    for e in edges:
+        burst = lowpass_noise(220, 2600, 500) * np.exp(-np.arange(220) / 40)
+        ticks[e:e + 220] += burst[: max(0, min(220, n - e))]
+    groan = np.sin(2 * np.pi * np.cumsum(pitch0 + (pitch1 - pitch0) * t / length) / SR)
+    groan *= 0.25 * (1 + 0.3 * np.sin(2 * np.pi * 7 * t))
+    env = np.clip(t / 0.05, 0, 1) * np.clip((length - t) / 0.06, 0, 1)
+    return (ticks * 0.8 + groan) * env
+
+
+def class_sfx():
+    """Bruitages des mécaniques de classe. Chaque geste a une signature reconnaissable :
+    la charge monte par paliers, le tir parfait tinte haut et court, la parade sonne
+    plus clair et plus longtemps qu'un simple blocage."""
+    # Lame : trois paliers de charge, de plus en plus aigus ; le dernier gronde.
+    for level, (note, extra) in enumerate(((64, 0.0), (69, 0.0), (76, 1.0)), start=1):
+        parts = [(0, click(0.03) * 0.6), (0, tone(hz(note), 0.28, "tri", 9) * 0.6), (0.01, metal(hz(note + 12), 0.4, 7.0) * 0.35)]
+        if extra:
+            parts += [(0, thump(55, 0.5, 1.5) * 0.8), (0.03, seq(*[(i * 0.03, celesta(m, 0.35) * 0.5) for i, m in enumerate((88, 91, 95))]))]
+        save_sfx(f"charge_{level}", seq(*parts), 0.15 + 0.05 * level, 0.6, limit=1.4)
+    # Arcaniste : la téléportation aspire puis claque ; la rune tinte, doublée à la quinte.
+    zip_ = whoosh(0.16, 6000, 1200, 0.8)[::-1].copy()
+    drop = np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 300, int(0.14 * SR))) / SR) * np.exp(-t_axis(0.14) * 18)
+    save_sfx("blink", seq((0, zip_), (0.12, drop * 0.5), (0.13, celesta(96, 0.25) * 0.5), (0.13, click(0.03) * 0.4)), 0.25, 0.6, limit=1.0)
+    save_sfx("rune", seq((0, celesta(84, 0.5) * 0.7), (0.014, celesta(91, 0.45) * 0.35), (0.0, whoosh(0.22, 2500, 6000, 0.25))), 0.35, 0.8, limit=1.1)
+    # Chasseur : la corde grince en se tendant ; le tir parfait tinte haut, avec la quinte.
+    save_sfx("draw", creak(0.62, 14, 46, 95, 150), 0.08, 0.3)
+    save_sfx("perfect", seq((0, bell(93, 0.5) * 0.8), (0.0, bell(100, 0.45) * 0.55), (0.02, tone(hz(105), 0.15, "sine", 20) * 0.3)), 0.3, 0.8, limit=1.4)
+    # Clerc : la garde se lève, le blocage cogne, la parade sonne clair et longtemps.
+    save_sfx("guard", seq((0, whoosh(0.18, 700, 2200, 0.5)), (0.1, thump(130, 0.15, 0.5) * 0.5), (0.1, metal(330, 0.25, 14.0) * 0.25)), 0.08, 0.3)
+    save_sfx("block", seq((0, thump(150, 0.18, 1.0)), (0, click(0.04) * 0.9), (0, metal(260, 0.3, 11.0) * 0.5)), 0.08, 0.4)
+    save_sfx("parry", seq((0, click(0.03)), (0, metal(620, 0.9, 3.2) * 0.9), (0, thump(120, 0.2) * 0.6),
+                         (0.005, whoosh(0.12, 5000, 9000, 0.5)), (0.04, bell(98, 0.5) * 0.4)), 0.3, 1.0, limit=1.6)
+    burst = [(i * 0.035, bell(m, 0.6) * 0.6) for i, m in enumerate((79, 83, 86, 91, 95))]
+    save_sfx("seal_burst", seq((0, thump(70, 0.4, 2.0) * 0.9), (0, lowpass_noise(int(0.3 * SR), 7000, 1500) * np.exp(-t_axis(0.3) * 10) * 0.5), *burst), 0.35, 1.2, limit=1.8)
+    print("bruitages de classe : charge_1-3, blink, rune, draw, perfect, guard, block, parry, seal_burst")
+
+
 if __name__ == "__main__":
-    targets = sys.argv[1:] or ["music", "sfx"]
+    targets = sys.argv[1:] or ["music", "sfx", "class_sfx"]
     if "sfx" in targets:
         sfx()
+    if "class_sfx" in targets:
+        class_sfx()
     if "music" in targets:
         music()
