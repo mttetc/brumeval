@@ -8,6 +8,7 @@ uniform float normal_up_bias : hint_range(0.0, 1.0) = 0.6;
 uniform float self_light = 0.08;
 uniform bool fade_near_player = true;
 global uniform vec3 player_position;
+#include "res://src/presentation/world/level/season.gdshaderinc"
 
 varying vec3 origin;
 varying float flip;
@@ -43,7 +44,8 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	vec3 up_view = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
 	NORMAL = normalize(mix(NORMAL, up_view, normal_up_bias));
-	ALBEDO = color.rgb;
+	vec3 tinted = season_tint(color.rgb, origin);
+	ALBEDO = tinted;
 	ROUGHNESS = 1.0;
-	EMISSION = color.rgb * self_light;
+	EMISSION = tinted * self_light;
 }

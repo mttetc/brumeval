@@ -6,6 +6,7 @@ uniform float sway = 1.0;
 uniform float translucency = 0.35;
 uniform bool fade_near_player = true;
 global uniform vec3 player_position;
+#include "res://src/presentation/world/level/season.gdshaderinc"
 
 varying float occlusion;
 varying float bend;
@@ -51,7 +52,7 @@ void fragment() {
 	}
 	ALPHA = alpha;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
-	vec3 albedo = color.rgb * mix(1.08, 0.55, occlusion) * (0.9 + tint * 0.2);
+	vec3 albedo = season_tint(color.rgb, tree_origin) * mix(1.08, 0.55, occlusion) * (0.9 + tint * 0.2);
 	ALBEDO = albedo;
 	BACKLIGHT = albedo * translucency;
 	ROUGHNESS = 1.0;

@@ -6,6 +6,7 @@ var _screen: Node
 
 func _ready() -> void:
 	Cursors.use("pointer")
+	SeasonMap.clear()
 	InputSetup.install()
 	Music.install_buses()
 	add_child(Music.new())

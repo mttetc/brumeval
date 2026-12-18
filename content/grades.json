@@ -1,0 +1,9 @@
+{
+	"fade": 0.6,
+	"default": "ete",
+	"grades": {
+		"ete": { "sun": "#fff6ea", "ambient": "#ffffff", "fog": "#ffffff", "shadows": [0.84, 0.93, 1.08], "lights": [1.1, 1.04, 0.88], "saturation": 1.2, "contrast": 1.05, "foliage": 0.0, "wash": 0.0, "lift": 0.0, "foliage_dark": "#2f4a1c", "foliage_light": "#b8c860" },
+		"automne": { "sun": "#ffcf94", "ambient": "#f4c8a8", "fog": "#f0a868", "shadows": [0.92, 0.84, 1.02], "lights": [1.18, 1.02, 0.78], "saturation": 1.32, "contrast": 1.07, "foliage": 0.9, "wash": 0.1, "lift": 0.06, "foliage_dark": "#6e200e", "foliage_light": "#f39a2a" },
+		"hiver": { "sun": "#e2ecff", "ambient": "#b4c8f2", "fog": "#cadcf4", "shadows": [0.8, 0.92, 1.22], "lights": [1.04, 1.06, 1.12], "saturation": 1.08, "contrast": 1.06, "foliage": 0.72, "wash": 0.32, "lift": 0.42, "foliage_dark": "#40607e", "foliage_light": "#eef6fc" }
+	}
+}

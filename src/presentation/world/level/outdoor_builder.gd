@@ -10,6 +10,7 @@ static func build(plan: Dictionary, camera_pitch: float) -> Level:
 	level.title = plan.get("name", "")
 	level.kind = "outdoor"
 	level.music = plan.get("music", "")
+	level.grade = plan.get("grade", "")
 	level.zones = plan.get("zones", [])
 	level.camera_distance = 19.0
 	var cb: Array = plan["camera_bounds"]

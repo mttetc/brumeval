@@ -24,6 +24,7 @@ var _fade := ColorRect.new()
 var _traveling: bool = false
 var _talking_to: Npc
 var _zone: String = ""
+var _post: ShaderMaterial
 
 
 func _ready() -> void:
@@ -68,8 +69,9 @@ func _ready() -> void:
 	var grade := ColorRect.new()
 	grade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grade.material = ShaderMaterial.new()
-	(grade.material as ShaderMaterial).shader = preload("res://src/presentation/world/post_fx.gdshader")
+	_post = ShaderMaterial.new()
+	_post.shader = preload("res://src/presentation/world/post_fx.gdshader")
+	grade.material = _post
 	post.add_child(grade)
 	add_child(post)
 
@@ -104,6 +106,8 @@ func _load(level_id: String, coming_from: String) -> void:
 	rig.set_distance(level.camera_distance)
 	rig.snap()
 	atmosphere.interior = level.kind == "interior"
+	SeasonMap.apply(level)
+	atmosphere.grade = ZoneGrade.named(_grade_id(level.zone_at(player.global_position)))
 	level.bake_navigation()
 	npcs.enter(level)
 	ambience.enter(level)
@@ -131,9 +135,16 @@ func _travel(destination: String) -> void:
 	_traveling = false
 
 
+func _grade_id(zone: Dictionary) -> String:
+	return String(zone.get("grade", level.grade if not level.grade.is_empty() else ZoneGrade.default_id()))
+
+
 func _process(delta: float) -> void:
 	App.session.clock.advance(delta)
 	atmosphere.overcast = weather.raining
+	if level != null:
+		atmosphere.grade.approach(ZoneGrade.named(_grade_id(level.zone_at(player.global_position))), 1.0 - exp(-delta * ZoneGrade.fade_rate()))
+		atmosphere.grade.apply_post(_post)
 	atmosphere.update(App.session.clock.hour())
 	RenderingServer.global_shader_parameter_set("player_position", player.global_position)
 	if level == null:

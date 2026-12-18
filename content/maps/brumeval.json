@@ -7,9 +7,9 @@
 	"camera_bounds": [-30, -84, 60, 108],
 	"spawn": [-2, 10],
 	"zones": [
-		{ "name": "Brumeval", "rect": [-40, -18, 80, 50], "music": "village", "canopy": 0.18 },
-		{ "name": "Bois de la Brume", "rect": [-40, -70, 80, 52], "music": "forest", "canopy": 0.52 },
-		{ "name": "Clairière du Gardien", "rect": [-40, -98, 80, 28], "music": "forest", "canopy": 0.38 }
+		{ "name": "Brumeval", "grade": "ete", "rect": [-40, -18, 80, 50], "music": "village", "canopy": 0.18 },
+		{ "name": "Bois de la Brume", "grade": "automne", "rect": [-40, -70, 80, 52], "music": "forest", "canopy": 0.52 },
+		{ "name": "Clairière du Gardien", "grade": "hiver", "rect": [-40, -98, 80, 28], "music": "forest", "canopy": 0.38 }
 	],
 	"river": {
 		"points": [[-14, -98], [-16, -80], [-10, -64], [2, -50], [10, -36], [14, -20], [14, -6], [12, 6], [13, 18], [18, 34]],

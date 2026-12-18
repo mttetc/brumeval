@@ -29,6 +29,8 @@ uniform vec2 ground_size = vec2(1.0);
 uniform float tile_m = 4.0;
 uniform float bump = 0.9;
 
+#include "res://src/presentation/world/level/season.gdshaderinc"
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 varying float steep;
@@ -91,6 +93,7 @@ void fragment() {
 	float warm = texture(noise_tex, world_pos.xz * 0.043 + vec2(0.37, 0.71)).b;
 	color *= mix(0.84, 1.1, broad);
 	color = mix(color, color * vec3(1.1, 1.05, 0.84), smoothstep(0.45, 0.8, warm) * 0.6);
+	color = season_tint(color, world_pos);
 
 	vec3 n = normalize(world_normal);
 	bool along_x = abs(n.x) > abs(n.z);

@@ -15,6 +15,7 @@ func _ready() -> void:
 	add_child(atmosphere)
 	level = LevelFactory.build("brumeval", CameraRig.PITCH)
 	add_child(level)
+	SeasonMap.apply(level)
 	add_child(_focus)
 	add_child(rig)
 	rig.target = _focus

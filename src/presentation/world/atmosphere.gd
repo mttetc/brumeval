@@ -18,6 +18,7 @@ var environment := Environment.new()
 var night_factor: float = 0.0
 var interior: bool = false
 var overcast: float = 0.0
+var grade := ZoneGrade.named(ZoneGrade.default_id())
 
 var _world := WorldEnvironment.new()
 var _sky := ProceduralSkyMaterial.new()
@@ -78,11 +79,11 @@ func update(hour: float) -> void:
 			break
 	var t := inverse_lerp(float(a[0]), float(b[0]), hour) if b[0] != a[0] else 0.0
 	var elevation := lerpf(a[1], b[1], t)
-	sun.light_color = (a[2] as Color).lerp(b[2], t)
+	sun.light_color = (a[2] as Color).lerp(b[2], t) * grade.sun
 	sun.light_energy = lerpf(a[3], b[3], t) * (0.0 if interior else 1.0)
-	environment.ambient_light_color = (a[4] as Color).lerp(b[4], t)
+	environment.ambient_light_color = (a[4] as Color).lerp(b[4], t) * grade.ambient
 	environment.ambient_light_energy = lerpf(a[5], b[5], t)
-	var fog: Color = (a[6] as Color).lerp(b[6], t)
+	var fog: Color = (a[6] as Color).lerp(b[6], t) * grade.fog
 	environment.fog_light_color = fog
 	environment.volumetric_fog_albedo = fog.lightened(0.2)
 	_sky.sky_top_color = fog.darkened(0.3)
@@ -99,7 +100,8 @@ func update(hour: float) -> void:
 		_sky.sky_top_color = _sky.sky_top_color.lerp(Color(0.4, 0.44, 0.5), overcast)
 	environment.volumetric_fog_density = (0.004 + 0.018 * night_factor + 0.02 * overcast) if not interior else 0.0
 	environment.fog_density = 0.0025 + 0.0045 * maxf(night_factor, overcast)
-	environment.adjustment_saturation = lerpf(1.1, 0.85, overcast)
+	environment.adjustment_saturation = grade.saturation * lerpf(1.0, 0.78, overcast)
+	environment.adjustment_contrast = grade.contrast
 	environment.background_mode = Environment.BG_COLOR if interior else Environment.BG_SKY
 	environment.background_color = Color(0.02, 0.015, 0.025)
 	environment.fog_enabled = not interior

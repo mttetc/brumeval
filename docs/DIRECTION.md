@@ -75,6 +75,13 @@ Ils viennent tous du volume de post-traitement d'Unreal Engine, et sont réglés
 L'écart entre la couleur brute, puis avec éclairage, puis avec post-effets est spectaculaire
 sur leurs diapositives.
 
+Chez nous, chaque zone a son étalonnage (`content/grades.json`, clé `grade` des zones de la
+carte) : couleur du soleil, de l'ambiance et du brouillard, teintes des ombres et des
+lumières, saturation, contraste. Il suit le héros avec un fondu quand il change de zone.
+Le feuillage prend la saison de l'endroit où il pousse (carte des saisons floutée aux
+lisières) : Brumeval en fin d'été, le Bois de la Brume en automne cuivré, la Clairière du
+Gardien sous le givre.
+
 ### Terrain
 - Les cartes importantes sont d'abord **dessinées par-dessus une maquette grise**, puis
   construites.

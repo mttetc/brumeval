@@ -7,6 +7,7 @@ var id: String
 var title: String
 var kind: String = "outdoor"
 var music: String = ""
+var grade: String = ""
 var spawn_point := Vector3.ZERO
 var camera_bounds := Rect2(-1000, -1000, 2000, 2000)
 var terrain: Terrain
