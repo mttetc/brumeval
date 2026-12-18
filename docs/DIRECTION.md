@@ -296,3 +296,20 @@ le tout en abondance.
     arme levée pour les techniques, blessure, à genoux, au sol, victoire, objet ;
   - la cape qui flotte ;
   - l'arme au fourreau sur le terrain, dégainée en combat.
+
+**Sprites (Osvald, érudit, Champions of the Continent)**
+- Format : environ 30 × 42 px dans des cases de 44 px, et seulement 93 couleurs pour toute
+  la planche. Le jeu mobile tient une palette fermée, ce qui est le bon modèle pour nous.
+- Contours bruns foncés (jamais noirs) autour du manteau. Les cheveux longs sont faits de
+  mèches de pixels clairs sur un fond moyen. Le regard est un éclat cyan de 2 px.
+- Animations :
+  - terrain : marche dans quatre directions, lanterne à la main dans l'ombre ; course
+    penchée en avant, cheveux et pans du manteau en retard ;
+  - incantation : les deux bras levés, mains lumineuses (la magie elle-même est un effet à
+    part) ;
+  - attaque au livre : le grimoire rouge sort et se lève au-dessus de la tête à deux mains,
+    passe par-dessus l'épaule puis s'abat vers l'avant. Les poses d'impact sont tenues
+    plusieurs images, et l'objet n'existe que pendant le coup ;
+  - fin : blessure, à genoux (vie basse), au sol, victoire, objet.
+- À retenir pour nos mages : un coup au corps à corps avec l'objet du métier (livre, bâton,
+  fiole), dégainé seulement pendant le coup, en plus des sorts à distance.
