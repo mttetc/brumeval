@@ -10,6 +10,12 @@ signal action_refused(reason: String)
 signal defeated
 
 const SPEED := 4.6
+## Eau : à gué au-delà de WADE (on ralentit, ça éclabousse), à la nage au-delà de SWIM
+## (plus lent, ni attaque ni roulade, la tête seule hors de l'eau).
+const WADE_DEPTH := 0.3
+const SWIM_DEPTH := 0.75
+const WADE_FACTOR := 0.75
+const SWIM_FACTOR := 0.55
 const COMBO_GRACE := 0.35
 const BUFFER_TIME := 0.28
 const SKILL_SLOTS := 4
@@ -45,6 +51,9 @@ var _stun_left: float = 0.0
 var _dash: Dictionary = {}
 var _afterimage_timer: float = 0.0
 var _move := Vector3.ZERO
+var water_depth: float = 0.0
+var _splash_left: float = 0.0
+var _swim_clock: float = 0.0
 
 
 func setup(player_hero: Hero, palette: Texture2D, camera_pitch: float) -> void:
@@ -103,6 +112,7 @@ func _act(delta: float) -> Vector3:
 		_combo_step = 0
 
 	_move = Vector3.ZERO
+	water_depth = Level.active.water_depth(global_position) if Level.active != null else 0.0
 	if input_enabled:
 		var stick := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		_move = Vector3(stick.x, 0.0, stick.y)
@@ -111,8 +121,9 @@ func _act(delta: float) -> Vector3:
 			if Input.is_action_just_pressed(action):
 				_buffered = action
 				_buffer_left = BUFFER_TIME
-		kit.heavy_input(Input.is_action_just_pressed("heavy"), Input.is_action_pressed("heavy"), Input.is_action_just_released("heavy"))
-		kit.mobility_input(Input.is_action_just_pressed("dodge"), Input.is_action_pressed("dodge"), Input.is_action_just_released("dodge"))
+		if not swimming():
+			kit.heavy_input(Input.is_action_just_pressed("heavy"), Input.is_action_pressed("heavy"), Input.is_action_just_released("heavy"))
+			kit.mobility_input(Input.is_action_just_pressed("dodge"), Input.is_action_pressed("dodge"), Input.is_action_just_released("dodge"))
 		if Input.is_action_just_pressed("boost"):
 			_arm_boost()
 	else:
@@ -124,6 +135,8 @@ func _act(delta: float) -> Vector3:
 	if _buffer_left <= 0.0:
 		_buffered = ""
 
+	if swimming() and _dash.is_empty():
+		return _swim(delta)
 	if not _dash.is_empty():
 		var velocity_now := _dash_step(delta)
 		if _dash.get("actions", false) and not _buffered.is_empty() and not runner.busy():
@@ -143,14 +156,58 @@ func _act(delta: float) -> Vector3:
 	if not _buffered.is_empty() and _try(_buffered):
 		return runner.motion()
 
+	sprite.position.y = 0.0
 	if moving:
 		face(_move)
 		sprite.play("walk")
 		sprite.speed_scale = clampf(_move.length(), 0.5, 1.0)
-		return _move.normalized() * SPEED * minf(_move.length(), 1.0)
+		var factor := 1.0
+		if water_depth >= WADE_DEPTH:
+			factor = WADE_FACTOR
+			_wake(delta, 0.3, 0.6)
+		return _move.normalized() * SPEED * factor * minf(_move.length(), 1.0)
 	sprite.play("idle")
 	sprite.speed_scale = 1.0
 	return Vector3.ZERO
+
+
+func swimming() -> bool:
+	return water_depth >= SWIM_DEPTH
+
+
+## Nage : pas d'attaque ni de geste de classe, on avance lentement en ondulant,
+## avec un sillage et des ronds dans l'eau.
+func _swim(delta: float) -> Vector3:
+	kit.release_all()
+	_buffered = ""
+	if runner.busy():
+		runner.cancel()
+	_swim_clock += delta
+	sprite.position.y = sin(_swim_clock * 4.2) * 0.035
+	if moving:
+		face(_move)
+		sprite.play("walk")
+		sprite.speed_scale = 0.55
+		_wake(delta, 0.42, 1.0)
+		return _move.normalized() * SPEED * SWIM_FACTOR * minf(_move.length(), 1.0)
+	sprite.play("idle")
+	sprite.speed_scale = 0.7
+	_wake(delta, 0.9, 0.6)
+	return Vector3.ZERO
+
+
+## Rides et gouttes autour du héros, à la surface de l'eau.
+func _wake(delta: float, every: float, strength: float) -> void:
+	_splash_left -= delta
+	if _splash_left > 0.0:
+		return
+	_splash_left = every
+	var surface := global_position + Vector3.UP * water_depth
+	Fx.ring(get_parent() as Node3D, surface + Vector3.UP * 0.03, 0.7 + strength * 0.5, Color(0.85, 0.95, 1.0), 0.7, 0.08)
+	if moving:
+		Fx.burst(get_parent() as Node3D, surface, {"amount": int(4 + strength * 6), "lifetime": 0.45, "speed_min": 1.0,
+			"speed_max": 2.2, "gravity": 9.0, "spread": 35.0, "size": 0.04, "damping": 1.0,
+			"ramp": [Color(0.95, 1.0, 1.0, 0.9), Color(0.8, 0.92, 1.0, 0.0)]})
 
 
 func _tick_resource(delta: float) -> void:
@@ -174,7 +231,7 @@ func hp_ratio() -> float:
 
 ## Vrai si le héros peut entamer un geste (ni roulade, ni étourdi, ni en pleine frappe).
 func can_act() -> bool:
-	return input_enabled and _dash.is_empty() and _stun_left <= 0.0 and (not runner.busy() or runner.recovering())
+	return input_enabled and not swimming() and _dash.is_empty() and _stun_left <= 0.0 and (not runner.busy() or runner.recovering())
 
 
 # --- Actions ------------------------------------------------------------------

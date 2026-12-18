@@ -196,13 +196,16 @@ static func _river(parent: Node3D, data: Dictionary) -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(water)
 
-	# Berges infranchissables, sauf sous les ponts.
+	# Berges : un obstacle pour les monstres, les PNJ et la navigation (couche BANKS),
+	# que le héros ignore : lui entre dans l'eau, passe à gué sur les bords et nage au milieu.
 	var spans: Array[Vector2] = []
 	for bridge: Dictionary in data["bridges"]:
 		var reach := float(bridge["width"]) * 0.5 / 0.5 + 0.4
 		spans.append(Vector2(float(bridge["index"]) - reach, float(bridge["index"]) + reach))
 		_bridge(parent, bridge)
 	var body := StaticBody3D.new()
+	body.collision_layer = Level.BANKS_LAYER
+	body.collision_mask = 0
 	parent.add_child(body)
 	for i in range(0, points.size() - 1, 2):
 		var blocked := true
@@ -258,12 +261,30 @@ static func _bridge(parent: Node3D, bridge: Dictionary) -> void:
 		shape.shape = box
 		shape.position = Vector3(x, 1.0, 0)
 		body.add_child(shape)
-	var deck_shape := CollisionShape3D.new()
-	var deck_box := BoxShape3D.new()
-	deck_box.size = Vector3(width, 0.3, length + 0.6)
-	deck_shape.shape = deck_box
-	deck_shape.position = Vector3(0, -0.07, 0)
-	body.add_child(deck_shape)
+	# Le tablier est un bloc plein jusqu'au fond du lit : on ne se glisse pas dessous à la nage.
+	var water := float(bridge.get("water", -1.0)) - float(bridge.get("deck", 0.0))
+	var bottom := water - 2.5
+	_solid(body, Vector3(width, 0.08 - bottom, length), Transform3D(Basis.IDENTITY, Vector3(0, (0.08 + bottom) * 0.5, 0)))
+	# Aux deux bouts, une rampe douce relie le tablier au sol : pas de marche qui arrête le pas.
+	var run := 1.6
+	var drop := 0.5
+	var slope := atan2(drop, run)
+	var ramp_length := sqrt(run * run + drop * drop) + 0.1
+	for end in [-1.0, 1.0]:
+		var tilt := Basis(Vector3.RIGHT, slope * end)
+		var surface := Vector3(0, 0.08 - drop * 0.5, end * (length * 0.5 + run * 0.5))
+		var at := surface - tilt.y * 0.15
+		_solid(body, Vector3(width, 0.3, ramp_length), Transform3D(tilt, at))
+		BuildingBuilder.box(root, Vector3(width, 0.3, ramp_length), at - tilt.y * 0.005, deck, tilt)
+
+
+static func _solid(body: StaticBody3D, size: Vector3, transform: Transform3D) -> void:
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	shape.transform = transform
+	body.add_child(shape)
 
 
 ## Escalier de pierre posé sur une rampe : des marches de 25 cm environ, avec

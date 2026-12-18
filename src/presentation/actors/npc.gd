@@ -28,6 +28,7 @@ func setup(npc_data: Dictionary, camera_pitch: float) -> void:
 	collider.shape = shape
 	collider.position.y = 0.7
 	add_child(collider)
+	set_collision_mask_value(4, true)
 	var sheet := "npcs/" + String(data["sprite"])
 	var palette := SpriteLibrary.cached_palette("npc_" + String(data["sprite"]), App.catalog.get_palette("npcs", data["sprite"]), App.catalog.get_materials())
 	sprite = PixelSprite.new()

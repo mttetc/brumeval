@@ -54,3 +54,7 @@ player_position={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
 }
+
+[physics]
+
+3d/physics_engine="Jolt Physics"

@@ -26,6 +26,7 @@ func setup(enemy: EnemyDefinition, camera_pitch: float) -> void:
 	add_to_group("enemies")
 	combatant = enemy.spawn()
 	_init_body(float(_p.get("radius", 0.45)), float(_p.get("radius", 0.45)) * 2.2)
+	set_collision_mask_value(4, true)
 	var sprite_name := String(_p.get("sprite", enemy.id))
 	var palette := SpriteLibrary.cached_palette("creature_" + sprite_name, App.catalog.get_palette("creatures", sprite_name), App.catalog.get_materials())
 	attach_sprite("creatures/" + sprite_name, palette, camera_pitch)

@@ -16,6 +16,23 @@ uniform float emission_strength = 0.0;
 uniform float normal_up_bias : hint_range(0.0, 1.0) = 0.55;
 // Lumière minimale, pour que les sprites restent lisibles dans l'ombre.
 uniform float self_light = 0.12;
+// Le sprite fait face à la caméra, donc penche en arrière : sa tête entrerait dans un mur
+// ou une falaise juste derrière lui. On le dessine à la profondeur qu'aurait un sprite
+// debout sur ses pieds (rapprochement vers la caméra proportionnel à la hauteur), sans
+// rien changer à sa place à l'écran ni à son éclairage.
+uniform float depth_pull = 0.65;
+
+void vertex() {
+	vec4 view = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	vec4 clip = PROJECTION_MATRIX * view;
+	if (IN_SHADOW_PASS) {
+		POSITION = clip;
+	} else {
+		vec3 toward_camera = normalize(-view.xyz);
+		vec4 pulled = PROJECTION_MATRIX * vec4(view.xyz + toward_camera * max(VERTEX.y, 0.0) * depth_pull, 1.0);
+		POSITION = vec4(clip.xy * (pulled.w / clip.w), pulled.z, pulled.w);
+	}
+}
 
 void fragment() {
 	ivec2 origin = ivec2(frame_rect.xy);

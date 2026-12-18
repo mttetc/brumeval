@@ -11,6 +11,8 @@
 ##   --capture-count=8       prend plusieurs captures (chemin_0.png...) toutes les --capture-every secondes
 ##   --bot                   le héros attaque tout seul l'ennemi le plus proche
 ##   --log-hits              écrit chaque coup dans la console
+##   --walk-paths            le héros parcourt chaque chemin et liste où il se coince
+##   --wander=200            avec --walk-paths : autant de marches au hasard dans le lieu
 extends Node
 
 var _args := {}
@@ -117,6 +119,11 @@ func _start_dev_game() -> void:
 		var bot: Node = load("res://src/presentation/dev/bot.gd").new()
 		bot.set("player_world", world)
 		add_child(bot)
+	if _args.has("walk-paths"):
+		var walker: Node = load("res://src/presentation/dev/walker.gd").new()
+		walker.set("player_world", world)
+		walker.set("wander_lines", int(_args.get("wander", "0")))
+		add_child(walker)
 
 
 func _capture(path: String, delay: float) -> void:

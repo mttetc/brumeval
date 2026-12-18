@@ -28,6 +28,43 @@ var navigation := NavigationRegion3D.new()
 var lamps: Array[OmniLight3D] = []
 var window_material: ShaderMaterial
 var _lamp_energy: Dictionary[OmniLight3D, float] = {}
+var _river_points := PackedVector2Array()
+
+## Couche de collision des berges : les monstres et les PNJ la voient, pas le héros.
+const BANKS_LAYER := 1 << 3
+## Le lieu où se trouve le héros.
+static var active: Level
+
+
+func _enter_tree() -> void:
+	active = self
+
+
+func _exit_tree() -> void:
+	if active == self:
+		active = null
+
+
+## Profondeur d'eau au-dessus d'un point (les pieds), en mètres ; 0 hors de l'eau.
+## La surface est celle du point le plus proche du tracé, comme le ruban d'eau affiché.
+func water_depth(point: Vector3) -> float:
+	if river == null:
+		return 0.0
+	if _river_points.is_empty():
+		for p: Array in river["center"]:
+			_river_points.append(Vector2(p[0], p[1]))
+	var at := Vector2(point.x, point.z)
+	var half := float(river["width"]) * 0.5 + 0.7
+	var best := INF
+	var index := -1
+	for i in _river_points.size():
+		var d := at.distance_squared_to(_river_points[i])
+		if d < best:
+			best = d
+			index = i
+	if index < 0 or best > half * half:
+		return 0.0
+	return maxf(OutdoorBuilder._level(river, index) - point.y, 0.0)
 
 
 func add_lamp(light: OmniLight3D, energy: float) -> void:

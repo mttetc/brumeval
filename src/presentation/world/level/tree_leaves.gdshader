@@ -51,10 +51,10 @@ void fragment() {
 		vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(head, 1.0);
 		vec2 head_uv = clip.xy / clip.w * 0.5 + 0.5;
 		vec2 delta = (SCREEN_UV - head_uv) * vec2(VIEWPORT_SIZE.x / VIEWPORT_SIZE.y, 1.0);
-		float near = 1.0 - smoothstep(0.08, 0.15, length(delta));
+		float near = 1.0 - smoothstep(0.1, 0.22, length(delta));
 		const float bayer[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
-		ivec2 f = ivec2(FRAGCOORD.xy) / 3 % 4;
-		if (near * 0.9 > (bayer[f.y * 4 + f.x] + 0.5) / 16.0) {
+		ivec2 f = ivec2(FRAGCOORD.xy) / 2 % 4;
+		if (near > (bayer[f.y * 4 + f.x] + 0.5) / 16.0) {
 			alpha = 0.0;
 		}
 	}
