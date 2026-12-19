@@ -35,10 +35,10 @@ func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Ve
 	var hero_target := target as Player
 	if hero_attacker != null:
 		var family_id := hero_attacker.family.id if hero_attacker.family != null else ""
-		var held := hero_attacker.hero.equipped_item()
-		if held != null and not held.element.is_empty() and spec.kind != AttackSpec.Kind.SKILL:
-			mods.extra_types.append(held.element)
-		hero_attacker.passives.outgoing(spec.damage_type, family_id, spec.heals, hero_attacker.hp_ratio(), mods)
+		if spec.kind != AttackSpec.Kind.SKILL:
+			mods.extra_types.append_array(hero_attacker.weapon_elements())
+		var unhurt := target.combatant.hp >= target.combatant.stats.max_hp - 0.5
+		hero_attacker.passives.outgoing(spec.damage_type, family_id, spec.heals, hero_attacker.hp_ratio(), mods, unhurt)
 		if hero_attacker.kit != null:
 			tags = hero_attacker.kit.outgoing(target, spec, mods)
 	if hero_target != null and hero_target.kit != null and attacker != target:
@@ -64,6 +64,9 @@ func resolve(attacker: Actor, target: Actor, spec: AttackSpec, pips: int, at: Ve
 		if not result.healed and attacker != target and hero_attacker.passives.lifesteal() > 0.0:
 			hero_attacker.combatant.heal(result.amount * hero_attacker.passives.lifesteal())
 		hero_attacker.on_landed(target, spec, result)
+		GridMechanics.after_hit(self, hero_attacker, target, spec, result)
+	elif hero_target != null and attacker != target:
+		GridMechanics.retaliate(self, hero_target, attacker, spec, result)
 	if target.team == 0:
 		hero_hit.emit(result)
 	if result.killed and target.team == 1:
@@ -75,6 +78,12 @@ func fire(attacker: Actor, spec: AttackSpec, pips: int, aim: Vector3) -> void:
 	var p := spec.presentation
 	var count := int(p.get("count", 1))
 	var spread := float(p.get("spread", 0.0))
+	var hero := attacker as Player
+	if hero != null and hero.passives.extra_projectiles() > 0:
+		var extra := hero.passives.extra_projectiles()
+		if count == 1:
+			spread = float(GridMechanics.settings("projectiles").get("spread", 12.0)) * extra
+		count += extra
 	for i in count:
 		var offset := 0.0 if count == 1 else lerpf(-spread * 0.5, spread * 0.5, float(i) / float(count - 1))
 		var direction := aim.rotated(Vector3.UP, deg_to_rad(offset))

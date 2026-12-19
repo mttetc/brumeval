@@ -88,5 +88,21 @@
 	{ "id": "golem_slam", "name": "Écrasement", "kind": "heavy", "damage_type": "axe", "power": 1.4,
 	  "presentation": { "ground_fx": "slam", "windup": 1.1, "duration": 0.6, "active": [0.0, 0.1], "aoe": 3.0, "at_distance": 1.6, "knockback": 7.0, "shake": 0.8, "telegraph": true } },
 	{ "id": "golem_sweep", "name": "Balayage", "kind": "light", "damage_type": "axe", "power": 1.0,
-	  "presentation": { "windup": 0.8, "duration": 0.5, "active": [0.0, 0.2], "reach": 3.2, "arc": 200, "knockback": 6.0, "shake": 0.4, "telegraph": true } }
+	  "presentation": { "windup": 0.8, "duration": 0.5, "active": [0.0, 0.2], "reach": 3.2, "arc": 200, "knockback": 6.0, "shake": 0.4, "telegraph": true } },
+	{ "id": "lame_wave", "name": "Onde tranchante", "description": "Une lame d'air tranchante qui traverse les rangs.", "kind": "skill", "damage_type": "sword", "power": 1.5, "shield_hits": 1, "sp_cost": 25, "cooldown": 4.0,
+	  "presentation": { "anim": "strike_1", "duration": 0.4, "active": [0.1, 0.12], "projectile": "wind_blade", "pierce": true, "speed": 18, "range": 9, "hitstop": 0.05, "knockback": 3.0 } },
+	{ "id": "lame_execute", "name": "Coup de grâce", "description": "Un coup lourd qui achève les ennemis brisés et affaiblis.", "kind": "skill", "damage_type": "sword", "power": 2.4, "shield_hits": 2, "executes": true, "sp_cost": 40, "cooldown": 7.0,
+	  "presentation": { "anim": "heavy", "arc": 100, "reach": 2.3, "duration": 0.6, "active": [0.24, 0.34], "lunge": 5.0, "hitstop": 0.14, "knockback": 6.0, "trail": "#ffd27a", "shake": 0.6 } },
+	{ "id": "arc_meteor", "name": "Météore", "description": "Un rocher en flammes s'écrase sur le point visé.", "kind": "skill", "damage_type": "fire", "scaling": "magic", "power": 3.0, "shield_hits": 2, "sp_cost": 30, "cooldown": 9.0,
+	  "presentation": { "anim": "area", "duration": 0.6, "active": [0.4, 0.42], "aoe": 2.6, "target": "cursor", "max_distance": 10, "element_fx": "fire", "hitstop": 0.12, "knockback": 5.0, "shake": 0.7 } },
+	{ "id": "arc_blizzard", "name": "Blizzard", "description": "Une tempête de glace s'abat plusieurs fois sur la zone visée.", "kind": "skill", "damage_type": "ice", "scaling": "magic", "power": 0.8, "shield_hits": 1, "sp_cost": 26, "cooldown": 7.0,
+	  "presentation": { "anim": "area", "duration": 0.55, "active": [0.25, 0.27], "aoe": 2.8, "hits": 4, "target": "cursor", "max_distance": 10, "element_fx": "ice", "hitstop": 0.03, "knockback": 1.0, "shake": 0.2 } },
+	{ "id": "hunt_storm", "name": "Flèche foudroyante", "description": "Une flèche chargée de foudre qui traverse les rangs.", "kind": "skill", "damage_type": "lightning", "power": 1.4, "shield_hits": 1, "sp_cost": 25, "cooldown": 3.5,
+	  "presentation": { "anim": "shoot", "duration": 0.36, "active": [0.1, 0.12], "projectile": "arrow_big", "pierce": true, "speed": 30, "range": 15, "hitstop": 0.05, "knockback": 2.5, "element_fx": "lightning" } },
+	{ "id": "hunt_snipe", "name": "Tir de précision", "description": "Un tir lent et lourd, toujours critique.", "kind": "skill", "damage_type": "bow", "power": 2.6, "shield_hits": 2, "always_crit": true, "sp_cost": 35, "cooldown": 7.0,
+	  "presentation": { "anim": "shoot", "duration": 0.6, "active": [0.3, 0.32], "projectile": "arrow_big", "speed": 40, "range": 18, "hitstop": 0.12, "knockback": 5.0, "shake": 0.4 } },
+	{ "id": "clerc_wave", "name": "Onde sacrée", "description": "Une onde de lumière frappe et repousse tout ce qui entoure le clerc.", "kind": "skill", "damage_type": "light", "scaling": "magic", "power": 1.6, "shield_hits": 1, "sp_cost": 30, "cooldown": 6.0,
+	  "presentation": { "anim": "cast", "duration": 0.5, "active": [0.2, 0.22], "aoe": 3.2, "at_distance": 0.0, "element_fx": "light", "hitstop": 0.08, "knockback": 7.0, "shake": 0.4 } },
+	{ "id": "clerc_grace", "name": "Grâce divine", "description": "Rend une grande partie des PV du lanceur.", "kind": "skill", "damage_type": "light", "scaling": "magic", "power": 5.5, "sp_cost": 55, "cooldown": 16.0, "heals": true,
+	  "presentation": { "anim": "cast", "duration": 0.8, "active": [0.4, 0.42], "self": true, "element_fx": "heal" } }
 ]

@@ -30,6 +30,14 @@ func stats_of(hero: Hero) -> Stats:
 	return Leveling.stats_for(hero, _catalog.get_job(hero.job_id), _catalog.get_sphere_grid())
 
 
+func stats_with(hero: Hero, extra_nodes: Array[String]) -> Stats:
+	var trial := Hero.from_dict(hero.to_dict())
+	for node_id in extra_nodes:
+		if node_id not in trial.grid_nodes:
+			trial.grid_nodes.append(node_id)
+	return stats_of(trial)
+
+
 func passives_of(hero: Hero) -> Passives:
 	return Leveling.passives_for(hero, _catalog.get_sphere_grid())
 

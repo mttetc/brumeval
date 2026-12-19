@@ -2,7 +2,7 @@ class_name GridLabels
 extends RefCounted
 
 const SOURCE := "res://content/grid_mods.json"
-const KINDS := {"minor": "Sphère", "notable": "Sphère majeure", "keystone": "Clé de voûte", "skill": "Compétence", "start": "Origine"}
+const KINDS := {"minor": "Sphère", "notable": "Sphère majeure", "talent": "Talent", "keystone": "Clé de voûte", "skill": "Compétence", "start": "Origine"}
 
 static var _specs: Dictionary = {}
 
@@ -19,10 +19,11 @@ static func line(key: String, value: float) -> String:
 	if not entry.get("signed", false):
 		shown = absf(shown)
 	var number := String.num(shown, 1).trim_suffix(".0").replace(".", ",")
-	var text := String(entry["format"]).replace("%%", "%").replace("%s", number)
+	var pattern := String(entry.get("format_one", entry["format"])) if is_equal_approx(absf(shown), 1.0) else String(entry["format"])
+	var text := pattern.replace("%%", "%").replace("%s", number)
 	if value < 0.0 and not entry.get("signed", false):
 		text = text.replace("+", "-")
-	return "%s %s" % [entry["name"], text]
+	return ("%s %s" % [entry["name"], text]).strip_edges()
 
 
 static func amount(key: String, value: float) -> String:

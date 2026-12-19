@@ -273,6 +273,13 @@ SOUNDS = {
     "cancel": dict(note="annuler", level=-23, ui=True, variants=[[L("kenney_interface", "back_002.wav")]]),
     "unlock": dict(note="talent appris", level=-18, ui=True, variants=[[L("kenney_jingles", "jingles_pizzi_16.ogg")]]),
     "level_up": dict(note="niveau gagné", level=-16, ui=True, variants=[[L("kenney_jingles", "jingles_pizzi_2.ogg")]]),
+    "grid_hover": dict(note="sphérier : survol d'une sphère", level=-31, ui=True, variants=[[L("kenney_interface", "glass_002.wav")]]),
+    "grid_node": dict(note="sphérier : une sphère s'allume", level=-24, ui=True, variants=[[L("kenney_interface", "glass_006.wav")]]),
+    "grid_major": dict(note="sphérier : talent, compétence ou clé de voûte acquis", level=-17, ui=True, variants=[[L("kenney_jingles", "jingles_steel_9.ogg")]]),
+    "grid_open": dict(note="sphérier : ouverture", level=-24, ui=True, variants=[[L("kenney_interface", "maximize_009.wav")]]),
+    "grid_close": dict(note="sphérier : fermeture", level=-24, ui=True, variants=[[L("kenney_interface", "minimize_009.wav")]]),
+    "grid_deny": dict(note="sphérier : chemin refusé", level=-24, ui=True, variants=[[L("kenney_interface", "error_008.wav")]]),
+    "grid_reset": dict(note="sphérier : réinitialisation", level=-21, ui=True, variants=[[L("kenney_interface", "minimize_006.wav")]]),
     "coins": dict(note="pièces ramassées", level=-20, ui=True, variants=[[L("kenney_rpg", "handle_coins.ogg")]]),
     "loot_drop": dict(note="arme lâchée par un ennemi : elle tombe et sonne au sol", level=-21, variants=[
         [L("kenney_rpg", "metal_pot_2.ogg", start="onset", thr=0.1, length=0.45, pitch=-4, fade=0.2),
@@ -297,7 +304,7 @@ SOUNDS = {
     ]),
 }
 
-ALIASES = {"swing": "swing_sword", "swing_heavy": "swing_sword_heavy", "hit": "hit_sword"}
+ALIASES = {"swing": "swing_sword", "swing_heavy": "swing_sword_heavy", "hit": "hit_sword", "loot_rare": "rune"}
 
 
 _cache: dict = {}

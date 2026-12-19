@@ -1,4 +1,12 @@
 {
+	"arc_blizzard": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/snowflake-2",
+		"license": "CC BY 3.0"
+	},
 	"arc_bolt": {
 		"size": [
 			128,
@@ -29,6 +37,14 @@
 			128
 		],
 		"source": "game-icons.net lorc/ice-spear",
+		"license": "CC BY 3.0"
+	},
+	"arc_meteor": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/burning-meteor",
 		"license": "CC BY 3.0"
 	},
 	"arc_nova": {
@@ -69,6 +85,14 @@
 			128
 		],
 		"source": "game-icons.net lorc/aura",
+		"license": "CC BY 3.0"
+	},
+	"clerc_grace": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/beams-aura",
 		"license": "CC BY 3.0"
 	},
 	"clerc_hammer": {
@@ -119,6 +143,14 @@
 		"source": "game-icons.net lorc/hammer-drop",
 		"license": "CC BY 3.0"
 	},
+	"clerc_wave": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/sunbeams",
+		"license": "CC BY 3.0"
+	},
 	"guard": {
 		"size": [
 			128,
@@ -167,6 +199,22 @@
 		"source": "game-icons.net lorc/high-shot",
 		"license": "CC BY 3.0"
 	},
+	"hunt_snipe": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/crosshair-arrow",
+		"license": "CC BY 3.0"
+	},
+	"hunt_storm": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/lightning-arc",
+		"license": "CC BY 3.0"
+	},
 	"hunt_volley": {
 		"size": [
 			128,
@@ -189,6 +237,14 @@
 			128
 		],
 		"source": "game-icons.net lorc/crossed-slashes",
+		"license": "CC BY 3.0"
+	},
+	"lame_execute": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/deadly-strike",
 		"license": "CC BY 3.0"
 	},
 	"lame_flame": {
@@ -215,6 +271,14 @@
 		"source": "game-icons.net lorc/saber-slash",
 		"license": "CC BY 3.0"
 	},
+	"lame_wave": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/wave-strike",
+		"license": "CC BY 3.0"
+	},
 	"lame_whirl": {
 		"size": [
 			128,
@@ -237,6 +301,126 @@
 			128
 		],
 		"source": "game-icons.net lorc/sprint",
+		"license": "CC BY 3.0"
+	},
+	"talent_chain": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net willdabeast/chain-lightning",
+		"license": "CC BY 3.0"
+	},
+	"talent_convert": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/cycle",
+		"license": "CC BY 3.0"
+	},
+	"talent_imbue_dark": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/relic-blade",
+		"license": "CC BY 3.0"
+	},
+	"talent_imbue_fire": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/relic-blade",
+		"license": "CC BY 3.0"
+	},
+	"talent_imbue_ice": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/relic-blade",
+		"license": "CC BY 3.0"
+	},
+	"talent_imbue_light": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/relic-blade",
+		"license": "CC BY 3.0"
+	},
+	"talent_imbue_lightning": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/relic-blade",
+		"license": "CC BY 3.0"
+	},
+	"talent_imbue_wind": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/relic-blade",
+		"license": "CC BY 3.0"
+	},
+	"talent_kill_burst": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/explosion-rays",
+		"license": "CC BY 3.0"
+	},
+	"talent_kill_heal": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/heart-drop",
+		"license": "CC BY 3.0"
+	},
+	"talent_opening": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/bloody-sword",
+		"license": "CC BY 3.0"
+	},
+	"talent_pierce": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/pierced-body",
+		"license": "CC BY 3.0"
+	},
+	"talent_projectiles": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net delapouite/split-arrows",
+		"license": "CC BY 3.0"
+	},
+	"talent_splash": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/impact-point",
+		"license": "CC BY 3.0"
+	},
+	"talent_thorns": {
+		"size": [
+			128,
+			128
+		],
+		"source": "game-icons.net lorc/thorny-vine",
 		"license": "CC BY 3.0"
 	}
 }

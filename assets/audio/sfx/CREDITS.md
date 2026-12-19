@@ -132,6 +132,13 @@ transposition, filtrage et superposition de ces prises.
 | `cancel.ogg` | annuler | Interface Sounds / back_002.wav |
 | `unlock.ogg` | talent appris | Music Jingles / jingles_pizzi_16.ogg |
 | `level_up.ogg` | niveau gagné | Music Jingles / jingles_pizzi_2.ogg |
+| `grid_hover.ogg` | sphérier : survol d'une sphère | Interface Sounds / glass_002.wav |
+| `grid_node.ogg` | sphérier : une sphère s'allume | Interface Sounds / glass_006.wav |
+| `grid_major.ogg` | sphérier : talent, compétence ou clé de voûte acquis | Music Jingles / jingles_steel_9.ogg |
+| `grid_open.ogg` | sphérier : ouverture | Interface Sounds / maximize_009.wav |
+| `grid_close.ogg` | sphérier : fermeture | Interface Sounds / minimize_009.wav |
+| `grid_deny.ogg` | sphérier : chemin refusé | Interface Sounds / error_008.wav |
+| `grid_reset.ogg` | sphérier : réinitialisation | Interface Sounds / minimize_006.wav |
 | `coins.ogg` | pièces ramassées | RPG Audio / handle_coins.ogg |
 | `loot_drop.ogg` | arme lâchée par un ennemi : elle tombe et sonne au sol | RPG Audio / metal_pot_2.ogg + RPG Audio / drop_leather.ogg |
 | `loot_drop_v2.ogg` | arme lâchée par un ennemi : elle tombe et sonne au sol | RPG Audio / metal_pot_3.ogg + RPG Audio / drop_leather.ogg |
@@ -145,4 +152,4 @@ transposition, filtrage et superposition de ces prises.
 | `equip.ogg` | arme ramassée et empoignée : on la tire, la poignée claque dans la main | RPG Audio / draw_knife_1.ogg + RPG Audio / belt_handle_1.ogg |
 | `equip_v2.ogg` | arme ramassée et empoignée : on la tire, la poignée claque dans la main | RPG Audio / draw_knife_2.ogg + RPG Audio / belt_handle_2.ogg |
 
-Alias employés par le code : `swing` → `swing_sword`, `swing_heavy` → `swing_sword_heavy`, `hit` → `hit_sword`.
+Alias employés par le code : `swing` → `swing_sword`, `swing_heavy` → `swing_sword_heavy`, `hit` → `hit_sword`, `loot_rare` → `rune`.

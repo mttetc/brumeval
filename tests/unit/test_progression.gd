@@ -34,17 +34,26 @@ func test_content_references_are_consistent() -> void:
 	assert_eq(catalog.list_jobs().size(), 4)
 
 
-func test_every_job_starts_on_the_grid_next_to_its_skill() -> void:
+func test_every_job_starts_on_the_grid_next_to_its_first_skill() -> void:
 	var grid := catalog.get_sphere_grid()
 	for job in catalog.list_jobs():
 		var hero := _hero(job.id)
-		hero.grid_points = 10
-		var skills: Array[String] = []
+		var costs: Array[int] = []
 		for node: SphereGrid.GridNode in grid.nodes.values():
 			if node.kind == "skill" and grid.skill_usable(hero, node):
-				skills.append(node.skill)
-				assert_lt(grid.path_to(hero, node.id).size(), 4, node.id)
-		assert_eq(skills.size(), 1, job.id)
+				costs.append(grid.path_to(hero, node.id).size())
+		costs.sort()
+		assert_eq(costs.size(), 3, job.id)
+		assert_lt(costs[0], 4, job.id)
+
+
+func _nearest_skill(hero: Hero, grid: SphereGrid) -> SphereGrid.GridNode:
+	var best: SphereGrid.GridNode = null
+	for node: SphereGrid.GridNode in grid.nodes.values():
+		if node.kind == "skill" and grid.skill_usable(hero, node):
+			if best == null or grid.path_to(hero, node.id).size() < grid.path_to(hero, best.id).size():
+				best = node
+	return best
 
 
 func test_create_rejects_bad_input() -> void:
@@ -113,22 +122,59 @@ func test_passives_shape_hits() -> void:
 	assert_almost_eq(passives.cooldown_factor(), 1.0 - Passives.MAX_COOLDOWN, 0.001)
 
 
+func test_talent_mechanics() -> void:
+	var passives := Passives.new()
+	passives.add({"convert_defense_to_attack": 0.5, "defense_pct": 1.0, "imbue_fire": 1, "imbue_ice": 1, "imbue_wind": 0,
+		"splash": 0.3, "chain": 2, "pierce": 1, "projectiles": 1, "kill_burst": 0.8, "kill_heal": 0.05, "thorns": 0.4, "opening": 0.5})
+	var stats := passives.scale_stats(Stats.from_dict({"attack": 10, "defense": 20}))
+	assert_almost_eq(stats.defense, 40.0, 0.001)
+	assert_almost_eq(stats.attack, 30.0, 0.001)
+	assert_eq(passives.imbued(), ["fire", "ice"] as Array[String])
+	assert_almost_eq(passives.splash(), 0.3, 0.001)
+	assert_eq(passives.chain(), 2)
+	assert_eq(passives.pierce(), 1)
+	assert_eq(passives.extra_projectiles(), 1)
+	assert_almost_eq(passives.kill_burst(), 0.8, 0.001)
+	assert_almost_eq(passives.kill_heal(), 0.05, 0.001)
+	assert_almost_eq(passives.thorns(), 0.4, 0.001)
+	var fresh := HitModifiers.new()
+	passives.outgoing("sword", "sword_1h", false, 1.0, fresh, true)
+	assert_almost_eq(fresh.power, 1.5, 0.001)
+	var worn := HitModifiers.new()
+	passives.outgoing("sword", "sword_1h", false, 1.0, worn, false)
+	assert_almost_eq(worn.power, 1.0, 0.001)
+
+
+func test_stat_preview_does_not_touch_the_hero() -> void:
+	var hero := _hero()
+	var grid := catalog.get_sphere_grid()
+	var target := ""
+	for node: SphereGrid.GridNode in grid.nodes.values():
+		if node.kind == "minor" and node.stats.max_hp > 0.0 and not grid.path_to(hero, node.id).is_empty():
+			target = node.id
+			break
+	var path := grid.path_to(hero, target)
+	var before := heroes.stats_of(hero).max_hp
+	var preview := heroes.stats_with(hero, path)
+	assert_gt(preview.max_hp, before)
+	assert_eq(hero.grid_nodes.size(), 0)
+	assert_almost_eq(heroes.stats_of(hero).max_hp, before, 0.001)
+
+
 func test_allocate_and_reset_through_the_service() -> void:
 	var hero := _hero()
 	var grid := catalog.get_sphere_grid()
-	var skill_node := ""
-	for node: SphereGrid.GridNode in grid.nodes.values():
-		if node.kind == "skill" and grid.skill_usable(hero, node):
-			skill_node = node.id
+	var nearest := _nearest_skill(hero, grid)
+	var skill_node := nearest.id
 	assert_eq(heroes.allocate(hero, skill_node).error, "grid_no_points")
 	hero.grid_points = 9
 	var cost := grid.path_to(hero, skill_node).size()
 	assert_true(heroes.allocate(hero, skill_node).is_ok())
 	assert_eq(hero.grid_points, 9 - cost)
-	assert_has(heroes.moveset_of(hero)["skills"], "lame_whirl")
+	assert_has(heroes.moveset_of(hero)["skills"], nearest.skill)
 	assert_eq(heroes.reset_grid(hero), cost)
 	assert_eq(hero.grid_points, 9)
-	assert_does_not_have(heroes.moveset_of(hero)["skills"], "lame_whirl")
+	assert_does_not_have(heroes.moveset_of(hero)["skills"], nearest.skill)
 
 
 func test_old_saves_get_their_points_back() -> void:

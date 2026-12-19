@@ -290,6 +290,98 @@
 		"boost": {
 			"glyph": "lorc/aura",
 			"school": "boost"
+		},
+		"lame_wave": {
+			"glyph": "lorc/wave-strike",
+			"school": "steel"
+		},
+		"lame_execute": {
+			"glyph": "lorc/deadly-strike",
+			"school": "steel"
+		},
+		"arc_meteor": {
+			"glyph": "lorc/burning-meteor",
+			"school": "fire"
+		},
+		"arc_blizzard": {
+			"glyph": "lorc/snowflake-2",
+			"school": "ice"
+		},
+		"hunt_storm": {
+			"glyph": "lorc/lightning-arc",
+			"school": "lightning"
+		},
+		"hunt_snipe": {
+			"glyph": "lorc/crosshair-arrow",
+			"school": "steel"
+		},
+		"clerc_wave": {
+			"glyph": "lorc/sunbeams",
+			"school": "holy"
+		},
+		"clerc_grace": {
+			"glyph": "lorc/beams-aura",
+			"school": "holy"
+		},
+		"talent_splash": {
+			"glyph": "lorc/impact-point",
+			"school": "steel"
+		},
+		"talent_chain": {
+			"glyph": "willdabeast/chain-lightning",
+			"school": "lightning"
+		},
+		"talent_pierce": {
+			"glyph": "lorc/pierced-body",
+			"school": "steel"
+		},
+		"talent_projectiles": {
+			"glyph": "delapouite/split-arrows",
+			"school": "wind"
+		},
+		"talent_kill_burst": {
+			"glyph": "lorc/explosion-rays",
+			"school": "fire"
+		},
+		"talent_kill_heal": {
+			"glyph": "lorc/heart-drop",
+			"school": "nature"
+		},
+		"talent_thorns": {
+			"glyph": "lorc/thorny-vine",
+			"school": "earth"
+		},
+		"talent_opening": {
+			"glyph": "lorc/bloody-sword",
+			"school": "shadow"
+		},
+		"talent_convert": {
+			"glyph": "lorc/cycle",
+			"school": "arcane"
+		},
+		"talent_imbue_fire": {
+			"glyph": "lorc/relic-blade",
+			"school": "fire"
+		},
+		"talent_imbue_ice": {
+			"glyph": "lorc/relic-blade",
+			"school": "ice"
+		},
+		"talent_imbue_lightning": {
+			"glyph": "lorc/relic-blade",
+			"school": "lightning"
+		},
+		"talent_imbue_wind": {
+			"glyph": "lorc/relic-blade",
+			"school": "wind"
+		},
+		"talent_imbue_light": {
+			"glyph": "lorc/relic-blade",
+			"school": "holy"
+		},
+		"talent_imbue_dark": {
+			"glyph": "lorc/relic-blade",
+			"school": "shadow"
 		}
 	},
 	"glyphs": {

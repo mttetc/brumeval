@@ -51,7 +51,21 @@ class Grid:
         key, value = next(iter(merged.items()))
         label = self.labels[key]
         shown = value * label.get("scale", 1)
-        return f"{label['name']} {label['format'] % number(abs(shown) if not label.get('signed') else shown)}".replace("%%", "%")
+        pattern = label.get("format_one", label["format"]) if abs(shown) == 1 else label["format"]
+        text = pattern.replace("%s", number(abs(shown) if not label.get("signed") else shown)).replace("%%", "%")
+        return f"{label['name']} {text}".strip()
+
+    def check_spacing(self, sizes: dict, spacing: float) -> None:
+        items = list(self.nodes.values())
+        clashes = []
+        for i, a in enumerate(items):
+            for b in items[i + 1:]:
+                room = sizes[a["kind"]] + sizes[b["kind"]] + spacing
+                gap = math.dist(a["pos"], b["pos"])
+                if gap < room:
+                    clashes.append(f"{a['id']} / {b['id']} : {gap:.2f} < {room:.2f}")
+        if clashes:
+            raise SystemExit("nœuds trop proches :\n" + "\n".join(clashes[:30]) + f"\n({len(clashes)} en tout)")
 
     def check(self) -> None:
         for key in {k for node in self.nodes.values() for k in list(node["stats"]) + list(node["mods"])}:
@@ -79,7 +93,8 @@ class Grid:
             adjacency[b].append(a)
         return adjacency
 
-    def export(self, points: int, sectors: list[dict]) -> dict:
+    def export(self, spec: dict) -> dict:
+        sectors = spec["sectors"]
         adjacency = self.adjacency()
         nodes = []
         for node_id in sorted(self.nodes):
@@ -88,7 +103,8 @@ class Grid:
             node = {k: v for k, v in node.items() if v not in ({}, "", None)}
             nodes.append(node)
         shown = [{"id": sector["id"], "name": sector["name"], "color": sector["color"], "angle": sector["angle"]} for sector in sectors]
-        return {"points_per_level": points, "sectors": shown, "starts": dict(sorted(self.starts.items())), "nodes": nodes}
+        return {"points_per_level": spec["points_per_level"], "sizes": spec["layout"]["sizes"], "mechanics": spec.get("mechanics", {}),
+                "sectors": shown, "starts": dict(sorted(self.starts.items())), "nodes": nodes}
 
 
 def radii_for(layout: dict) -> list[float]:
@@ -136,7 +152,7 @@ def build(spec: dict, labels: dict) -> Grid:
             grid.link(start, node)
 
         radii = radii_for(layout)
-        skills = list(sector.get("skills", []))
+        skills = dict(zip(layout["skill_slots"], sector.get("skills", [])))
         sector_lanes = []
         lane_angles = []
         for lane, offset in enumerate((-layout["lane_spread"], 0.0, layout["lane_spread"])):
@@ -146,9 +162,8 @@ def build(spec: dict, labels: dict) -> Grid:
                 wave = 0.0 if lane == 1 else layout["lane_wave"] * math.sin(index * 0.55 + lane * 1.3)
                 lane_angle = angle + offset + wave
                 node_id = f"{sid}_l{lane}_{index:02d}"
-                skill_index = index - layout["skill_lane"]
-                if lane == 1 and 0 <= skill_index < len(skills):
-                    grid.add(node_id, "skill", polar(r, lane_angle), sid, skill=skills[skill_index])
+                if lane == 1 and index in skills:
+                    grid.add(node_id, "skill", polar(r, lane_angle), sid, skill=skills[index])
                 else:
                     grid.add(node_id, "minor", polar(r, lane_angle), sid, pick(rng, minors))
                 grid.link(ids[-1] if ids else start, node_id)
@@ -183,6 +198,14 @@ def build(spec: dict, labels: dict) -> Grid:
             for lane in (left, right):
                 anchor = sector_lanes[lane][index]
                 grid.link(anchor, nearest(grid.nodes[anchor]["pos"]))
+        for number_, (slot, talent) in enumerate(zip(layout["talent_slots"], sector.get("talents", []))):
+            left, right = slot["between"]
+            index = slot["lane"]
+            middle = (lane_angles[left][index] + lane_angles[right][index]) * 0.5
+            talent_id = grid.add(f"{sid}_talent_{number_}", "talent", polar(radii[index], middle), sid, talent, name=talent["name"],
+                                 icon=talent["icon"], text=talent.get("text", ""))
+            for lane in (left, right):
+                grid.link(sector_lanes[lane][index], talent_id)
         for lane in (0, 2):
             notable = notables.pop(0)
             tip = sector_lanes[lane][-1]
@@ -191,7 +214,7 @@ def build(spec: dict, labels: dict) -> Grid:
             grid.link(tip, f"{sid}_notable_{lane}b")
         keystone = sector["keystone"]
         at = polar(layout["lane_end"] + layout["keystone_gap"], angle)
-        grid.add(f"{sid}_keystone", "keystone", at, sid, keystone, name=keystone["name"], text=keystone.get("text", ""))
+        grid.add(f"{sid}_keystone", "keystone", at, sid, keystone, name=keystone["name"], text=keystone.get("text", ""), icon=keystone.get("icon", ""))
         grid.link(sector_lanes[1][-1], f"{sid}_keystone")
 
     for i in range(len(inner)):
@@ -222,7 +245,8 @@ def main() -> None:
     labels = json.loads(MODS.read_text())
     grid = build(spec, labels)
     grid.check()
-    OUT.write_text(json.dumps(grid.export(spec["points_per_level"], spec["sectors"]), ensure_ascii=False, indent="\t") + "\n")
+    grid.check_spacing(spec["layout"]["sizes"], spec["layout"]["spacing"])
+    OUT.write_text(json.dumps(grid.export(spec), ensure_ascii=False, indent="\t") + "\n")
     kinds: dict[str, int] = {}
     for node in grid.nodes.values():
         kinds[node["kind"]] = kinds.get(node["kind"], 0) + 1

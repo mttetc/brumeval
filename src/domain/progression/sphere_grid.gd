@@ -12,6 +12,7 @@ class GridNode:
 	var stats: Stats
 	var mods: Dictionary = {}
 	var skill: String
+	var icon: String
 	var job: String
 	var links: Array[String] = []
 
@@ -27,6 +28,7 @@ class GridNode:
 		node.stats = Stats.from_dict(data.get("stats", {}))
 		node.mods = data.get("mods", {})
 		node.skill = data.get("skill", "")
+		node.icon = data.get("icon", "")
 		node.job = data.get("job", "")
 		node.links.assign(data.get("links", []))
 		return node
@@ -46,12 +48,16 @@ var points_per_level: int = 1
 var starts: Dictionary[String, String] = {}
 var sectors: Dictionary[String, Dictionary] = {}
 var nodes: Dictionary[String, GridNode] = {}
+var mechanics: Dictionary = {}
+var sizes: Dictionary = {}
 
 
 static func from_dict(data: Dictionary) -> SphereGrid:
 	var grid := SphereGrid.new()
 	grid.points_per_level = int(data.get("points_per_level", 1))
 	grid.starts.assign(data.get("starts", {}))
+	grid.mechanics = data.get("mechanics", {})
+	grid.sizes = data.get("sizes", {})
 	for sector: Dictionary in data.get("sectors", []):
 		grid.sectors[sector["id"]] = sector
 	for node_data: Dictionary in data.get("nodes", []):

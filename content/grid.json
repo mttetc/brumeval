@@ -1,5 +1,53 @@
 {
 	"points_per_level": 3,
+	"sizes": {
+		"minor": 0.3,
+		"notable": 0.5,
+		"skill": 0.62,
+		"talent": 0.78,
+		"keystone": 0.92,
+		"start": 0.85
+	},
+	"mechanics": {
+		"splash": {
+			"radius": 2.4,
+			"presentation": {
+				"hitstop": 0.03,
+				"knockback": 2.0,
+				"shake": 0.0,
+				"trail": ""
+			}
+		},
+		"chain": {
+			"range": 5.5,
+			"ratio": 0.6,
+			"delay": 0.08,
+			"presentation": {
+				"hitstop": 0.03,
+				"knockback": 1.2,
+				"shake": 0.0
+			}
+		},
+		"kill_burst": {
+			"radius": 2.8,
+			"delay": 0.14,
+			"presentation": {
+				"hitstop": 0.04,
+				"knockback": 4.0,
+				"shake": 0.3
+			}
+		},
+		"thorns": {
+			"color": "#b8d070",
+			"presentation": {
+				"hitstop": 0.0,
+				"knockback": 2.5
+			}
+		},
+		"projectiles": {
+			"spread": 12.0
+		}
+	},
 	"sectors": [
 		{
 			"id": "lame",
@@ -62,8 +110,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				4.904,
-				-0.975
+				5.885,
+				-1.171
 			],
 			"name": "Dégâts de foudre +3 %",
 			"mods": {
@@ -80,8 +128,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				4.904,
-				0.975
+				5.885,
+				1.171
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -98,7 +146,7 @@
 			"kind": "keystone",
 			"sector": "arcaniste",
 			"pos": [
-				34.4,
+				39.8,
 				0.0
 			],
 			"name": "Résonance infinie",
@@ -116,8 +164,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				10.779,
-				-2.193
+				11.692,
+				-2.699
 			],
 			"name": "Dégâts de foudre +3 %",
 			"mods": {
@@ -133,8 +181,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				12.762,
-				-2.475
+				14.054,
+				-3.137
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -150,8 +198,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				14.744,
-				-2.762
+				16.415,
+				-3.575
 			],
 			"name": "Dégâts de foudre +3 %",
 			"mods": {
@@ -160,7 +208,7 @@
 			"links": [
 				"arcaniste_l0_01",
 				"arcaniste_l0_03",
-				"necro_ring_02_1"
+				"necro_ring_02_0"
 			]
 		},
 		{
@@ -168,8 +216,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				16.715,
-				-3.099
+				18.766,
+				-4.058
 			],
 			"name": "Temps de recharge -2 %",
 			"mods": {
@@ -185,8 +233,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				18.67,
-				-3.525
+				21.1,
+				-4.621
 			],
 			"name": "Temps de recharge -2 %",
 			"mods": {
@@ -203,8 +251,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				20.606,
-				-4.05
+				23.413,
+				-5.274
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -220,8 +268,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				22.526,
-				-4.647
+				25.71,
+				-5.995
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -237,8 +285,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				24.44,
-				-5.262
+				28.002,
+				-6.733
 			],
 			"name": "Dégâts de foudre +3 %",
 			"mods": {
@@ -254,8 +302,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				26.365,
-				-5.822
+				30.304,
+				-7.422
 			],
 			"name": "Temps de recharge -2 %",
 			"mods": {
@@ -264,7 +312,8 @@
 			"links": [
 				"arcaniste_l0_07",
 				"arcaniste_l0_09",
-				"necro_ring_08_3"
+				"arcaniste_talent_1",
+				"necro_ring_08_2"
 			]
 		},
 		{
@@ -272,8 +321,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				28.316,
-				-6.263
+				32.633,
+				-8.002
 			],
 			"name": "Temps de recharge -2 %",
 			"mods": {
@@ -289,8 +338,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				30.299,
-				-6.554
+				34.996,
+				-8.443
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -306,7 +355,7 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				11.0,
+				12.0,
 				0.0
 			],
 			"name": "Dégâts de glace +3 %",
@@ -323,7 +372,7 @@
 			"kind": "skill",
 			"sector": "arcaniste",
 			"pos": [
-				13.0,
+				14.4,
 				0.0
 			],
 			"skill": "arc_wind",
@@ -337,7 +386,7 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				15.0,
+				16.8,
 				0.0
 			],
 			"name": "Magie +3",
@@ -346,7 +395,8 @@
 			},
 			"links": [
 				"arcaniste_l1_01",
-				"arcaniste_l1_03"
+				"arcaniste_l1_03",
+				"arcaniste_talent_0"
 			]
 		},
 		{
@@ -354,7 +404,7 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				17.0,
+				19.2,
 				0.0
 			],
 			"name": "Ressource +6",
@@ -371,7 +421,7 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				19.0,
+				21.6,
 				0.0
 			],
 			"name": "Ressource +6",
@@ -386,16 +436,13 @@
 		},
 		{
 			"id": "arcaniste_l1_05",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "arcaniste",
 			"pos": [
-				21.0,
+				24.0,
 				0.0
 			],
-			"name": "Dégâts de foudre +3 %",
-			"mods": {
-				"element_lightning": 0.03
-			},
+			"skill": "arc_meteor",
 			"links": [
 				"arcaniste_l1_04",
 				"arcaniste_l1_06"
@@ -406,12 +453,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				23.0,
+				26.4,
 				0.0
 			],
-			"name": "Dégâts de feu +3 %",
+			"name": "Dégâts de foudre +3 %",
 			"mods": {
-				"element_fire": 0.03
+				"element_lightning": 0.03
 			},
 			"links": [
 				"arcaniste_l1_05",
@@ -423,12 +470,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				25.0,
+				28.8,
 				0.0
 			],
-			"name": "Temps de recharge -2 %",
+			"name": "Dégâts de feu +3 %",
 			"mods": {
-				"cooldown": 0.02
+				"element_fire": 0.03
 			},
 			"links": [
 				"arcaniste_l1_06",
@@ -441,30 +488,28 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				27.0,
+				31.2,
 				0.0
 			],
-			"name": "Dégâts de glace +3 %",
+			"name": "Temps de recharge -2 %",
 			"mods": {
-				"element_ice": 0.03
+				"cooldown": 0.02
 			},
 			"links": [
 				"arcaniste_l1_07",
-				"arcaniste_l1_09"
+				"arcaniste_l1_09",
+				"arcaniste_talent_1"
 			]
 		},
 		{
 			"id": "arcaniste_l1_09",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "arcaniste",
 			"pos": [
-				29.0,
+				33.6,
 				0.0
 			],
-			"name": "Ressource +6",
-			"stats": {
-				"max_sp": 6
-			},
+			"skill": "arc_blizzard",
 			"links": [
 				"arcaniste_l1_08",
 				"arcaniste_l1_10"
@@ -475,16 +520,17 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				31.0,
+				36.0,
 				0.0
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Dégâts de glace +3 %",
+			"mods": {
+				"element_ice": 0.03
 			},
 			"links": [
 				"arcaniste_keystone",
-				"arcaniste_l1_09"
+				"arcaniste_l1_09",
+				"arcaniste_talent_2"
 			]
 		},
 		{
@@ -492,12 +538,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				10.759,
-				2.29
+				11.673,
+				2.784
 			],
-			"name": "Magie +3",
+			"name": "Ressource +6",
 			"stats": {
-				"magic": 3
+				"max_sp": 6
 			},
 			"links": [
 				"arcaniste_l2_01",
@@ -509,12 +555,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				12.739,
-				2.59
+				14.031,
+				3.238
 			],
-			"name": "Ressource +6",
+			"name": "Magie +3",
 			"stats": {
-				"max_sp": 6
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_l2_00",
@@ -526,17 +572,18 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				14.726,
-				2.854
+				16.397,
+				3.658
 			],
-			"name": "Ressource +6",
+			"name": "Magie +3",
 			"stats": {
-				"max_sp": 6
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_l2_01",
 				"arcaniste_l2_03",
-				"arcaniste_ring_02_0"
+				"arcaniste_ring_02_0",
+				"arcaniste_talent_0"
 			]
 		},
 		{
@@ -544,12 +591,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				16.71,
-				3.129
+				18.76,
+				4.085
 			],
-			"name": "Dégâts de glace +3 %",
-			"mods": {
-				"element_ice": 0.03
+			"name": "Ressource +6",
+			"stats": {
+				"max_sp": 6
 			},
 			"links": [
 				"arcaniste_l2_02",
@@ -561,8 +608,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				18.682,
-				3.464
+				21.112,
+				4.566
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -578,12 +625,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				20.635,
-				3.898
+				23.444,
+				5.136
 			],
-			"name": "Ressource +6",
-			"stats": {
-				"max_sp": 6
+			"name": "Dégâts de glace +3 %",
+			"mods": {
+				"element_ice": 0.03
 			},
 			"links": [
 				"arcaniste_l2_04",
@@ -595,8 +642,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				22.568,
-				4.438
+				25.754,
+				5.804
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -612,12 +659,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				24.484,
-				5.055
+				28.047,
+				6.544
 			],
-			"name": "Magie +3",
+			"name": "Ressource +6",
 			"stats": {
-				"magic": 3
+				"max_sp": 6
 			},
 			"links": [
 				"arcaniste_l2_06",
@@ -630,8 +677,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				26.395,
-				5.686
+				30.335,
+				7.297
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -648,12 +695,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				28.318,
-				6.254
+				32.635,
+				7.994
 			],
-			"name": "Dégâts de foudre +3 %",
-			"mods": {
-				"element_lightning": 0.03
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_l2_08",
@@ -665,16 +712,17 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				30.269,
-				6.694
+				34.964,
+				8.573
 			],
-			"name": "Dégâts de feu +3 %",
-			"mods": {
-				"element_fire": 0.03
+			"name": "Ressource +6",
+			"stats": {
+				"max_sp": 6
 			},
 			"links": [
 				"arcaniste_l2_09",
-				"arcaniste_notable_2b"
+				"arcaniste_notable_2b",
+				"arcaniste_talent_2"
 			]
 		},
 		{
@@ -682,8 +730,8 @@
 			"kind": "notable",
 			"sector": "arcaniste",
 			"pos": [
-				31.883,
-				-8.666
+				36.691,
+				-10.913
 			],
 			"name": "Tempête",
 			"stats": {
@@ -701,8 +749,8 @@
 			"kind": "notable",
 			"sector": "arcaniste",
 			"pos": [
-				31.843,
-				8.813
+				36.651,
+				11.049
 			],
 			"name": "Flux arcanique",
 			"mods": {
@@ -718,8 +766,8 @@
 			"kind": "notable",
 			"sector": "arcaniste",
 			"pos": [
-				19.216,
-				-1.798
+				21.773,
+				-2.356
 			],
 			"name": "Conflagration",
 			"stats": {
@@ -738,8 +786,8 @@
 			"kind": "notable",
 			"sector": "arcaniste",
 			"pos": [
-				25.169,
-				2.571
+				28.909,
+				3.328
 			],
 			"name": "Hiver éternel",
 			"stats": {
@@ -758,8 +806,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				14.202,
-				4.828
+				15.505,
+				6.468
 			],
 			"name": "Ressource +6",
 			"stats": {
@@ -767,23 +815,6 @@
 			},
 			"links": [
 				"arcaniste_l2_02",
-				"arcaniste_ring_02_1"
-			]
-		},
-		{
-			"id": "arcaniste_ring_02_1",
-			"kind": "minor",
-			"sector": "arcaniste",
-			"pos": [
-				13.414,
-				6.713
-			],
-			"name": "Défense +3",
-			"stats": {
-				"defense": 3
-			},
-			"links": [
-				"arcaniste_ring_02_0",
 				"moine_l0_02"
 			]
 		},
@@ -792,12 +823,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				25.923,
-				7.549
+				29.681,
+				9.617
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Dégâts de feu +3 %",
+			"mods": {
+				"element_fire": 0.03
 			},
 			"links": [
 				"arcaniste_l2_08",
@@ -809,12 +840,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				25.321,
-				9.373
+				28.85,
+				11.88
 			],
-			"name": "Dégâts de foudre +3 %",
-			"mods": {
-				"element_lightning": 0.03
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_ring_08_0",
@@ -826,32 +857,15 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				24.59,
-				11.15
+				27.846,
+				14.072
 			],
-			"name": "Vitesse +2",
-			"stats": {
-				"speed": 2
+			"name": "Dégâts à mains nues +3 %",
+			"mods": {
+				"family_fist": 0.03
 			},
 			"links": [
 				"arcaniste_ring_08_1",
-				"arcaniste_ring_08_3"
-			]
-		},
-		{
-			"id": "arcaniste_ring_08_3",
-			"kind": "minor",
-			"sector": "arcaniste",
-			"pos": [
-				23.735,
-				12.871
-			],
-			"name": "Défense +3",
-			"stats": {
-				"defense": 3
-			},
-			"links": [
-				"arcaniste_ring_08_2",
 				"moine_l0_08"
 			]
 		},
@@ -860,7 +874,7 @@
 			"kind": "start",
 			"sector": "arcaniste",
 			"pos": [
-				8.5,
+				9.5,
 				0.0
 			],
 			"name": "Voie des Arcanes",
@@ -874,16 +888,74 @@
 			]
 		},
 		{
+			"id": "arcaniste_talent_0",
+			"kind": "talent",
+			"sector": "arcaniste",
+			"pos": [
+				16.699,
+				1.84
+			],
+			"name": "Arc électrique",
+			"mods": {
+				"chain": 2
+			},
+			"icon": "talent_chain",
+			"text": "Vos coups et vos sorts rebondissent sur deux ennemis proches.",
+			"links": [
+				"arcaniste_l1_02",
+				"arcaniste_l2_02"
+			]
+		},
+		{
+			"id": "arcaniste_talent_1",
+			"kind": "talent",
+			"sector": "arcaniste",
+			"pos": [
+				30.975,
+				-3.738
+			],
+			"name": "Esprit cuirassé",
+			"mods": {
+				"convert_resistance_to_magic": 0.4
+			},
+			"icon": "talent_convert",
+			"text": "Une part de votre Résistance s'ajoute à votre Magie.",
+			"links": [
+				"arcaniste_l0_08",
+				"arcaniste_l1_08"
+			]
+		},
+		{
+			"id": "arcaniste_talent_2",
+			"kind": "talent",
+			"sector": "arcaniste",
+			"pos": [
+				35.74,
+				4.317
+			],
+			"name": "Mains d'orage",
+			"mods": {
+				"imbue_lightning": 1,
+				"element_lightning": 0.1
+			},
+			"icon": "talent_imbue_lightning",
+			"text": "Vos coups portent aussi la foudre.",
+			"links": [
+				"arcaniste_l1_10",
+				"arcaniste_l2_10"
+			]
+		},
+		{
 			"id": "arcaniste_w0_0",
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				20.816,
-				-1.798
+				23.223,
+				-2.356
 			],
-			"name": "Dégâts de feu +3 %",
+			"name": "Dégâts de foudre +3 %",
 			"mods": {
-				"element_fire": 0.03
+				"element_lightning": 0.03
 			},
 			"links": [
 				"arcaniste_notable_w0",
@@ -896,12 +968,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				20.016,
-				-0.412
+				22.498,
+				-1.1
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Dégâts de feu +3 %",
+			"mods": {
+				"element_fire": 0.03
 			},
 			"links": [
 				"arcaniste_w0_0",
@@ -913,12 +985,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				18.416,
-				-0.412
+				21.048,
+				-1.1
 			],
-			"name": "Dégâts de foudre +3 %",
+			"name": "Dégâts de feu +3 %",
 			"mods": {
-				"element_lightning": 0.03
+				"element_fire": 0.03
 			},
 			"links": [
 				"arcaniste_l1_04",
@@ -931,8 +1003,8 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				17.616,
-				-1.798
+				20.323,
+				-2.356
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -949,12 +1021,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				18.416,
-				-3.184
+				21.048,
+				-3.612
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Dégâts de foudre +3 %",
+			"mods": {
+				"element_lightning": 0.03
 			},
 			"links": [
 				"arcaniste_l0_04",
@@ -967,12 +1039,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				20.016,
-				-3.184
+				22.498,
+				-3.612
 			],
-			"name": "Dégâts de foudre +3 %",
-			"mods": {
-				"element_lightning": 0.03
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_w0_0",
@@ -984,12 +1056,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				26.969,
-				2.571
+				30.459,
+				3.328
 			],
-			"name": "Dégâts de glace +3 %",
-			"mods": {
-				"element_ice": 0.03
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_notable_w1",
@@ -1002,12 +1074,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				26.069,
-				4.13
+				29.684,
+				4.67
 			],
-			"name": "Dégâts de feu +3 %",
+			"name": "Dégâts de foudre +3 %",
 			"mods": {
-				"element_fire": 0.03
+				"element_lightning": 0.03
 			},
 			"links": [
 				"arcaniste_w1_0",
@@ -1019,12 +1091,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				24.269,
-				4.13
+				28.134,
+				4.67
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Dégâts de glace +3 %",
+			"mods": {
+				"element_ice": 0.03
 			},
 			"links": [
 				"arcaniste_l2_07",
@@ -1037,12 +1109,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				23.369,
-				2.571
+				27.359,
+				3.328
 			],
-			"name": "Temps de recharge -2 %",
+			"name": "Dégâts de feu +3 %",
 			"mods": {
-				"cooldown": 0.02
+				"element_fire": 0.03
 			},
 			"links": [
 				"arcaniste_notable_w1",
@@ -1055,12 +1127,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				24.269,
-				1.012
+				28.134,
+				1.986
 			],
-			"name": "Ressource +6",
+			"name": "Magie +3",
 			"stats": {
-				"max_sp": 6
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_l1_07",
@@ -1073,12 +1145,12 @@
 			"kind": "minor",
 			"sector": "arcaniste",
 			"pos": [
-				26.069,
-				1.012
+				29.684,
+				1.986
 			],
-			"name": "Dégâts de glace +3 %",
+			"name": "Temps de recharge -2 %",
 			"mods": {
-				"element_ice": 0.03
+				"cooldown": 0.02
 			},
 			"links": [
 				"arcaniste_w1_0",
@@ -1090,8 +1162,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-0.975,
-				-4.904
+				-1.171,
+				-5.885
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -1108,8 +1180,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				0.975,
-				-4.904
+				1.171,
+				-5.885
 			],
 			"name": "Dégâts à l'arc +3 %",
 			"mods": {
@@ -1127,7 +1199,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-34.4
+				-39.8
 			],
 			"name": "Élan perpétuel",
 			"stats": {
@@ -1146,8 +1218,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-2.193,
-				-10.779
+				-2.699,
+				-11.692
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1163,8 +1235,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-2.475,
-				-12.762
+				-3.137,
+				-14.054
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1180,8 +1252,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-2.762,
-				-14.744
+				-3.575,
+				-16.415
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -1190,7 +1262,7 @@
 			"links": [
 				"chasseur_l0_01",
 				"chasseur_l0_03",
-				"voleur_ring_02_1"
+				"voleur_ring_02_0"
 			]
 		},
 		{
@@ -1198,8 +1270,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-3.099,
-				-16.715
+				-4.058,
+				-18.766
 			],
 			"name": "Dégâts à l'arc +3 %",
 			"mods": {
@@ -1215,8 +1287,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-3.525,
-				-18.67
+				-4.621,
+				-21.1
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1233,8 +1305,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-4.05,
-				-20.606
+				-5.274,
+				-23.413
 			],
 			"name": "Dégâts de vent +3 %",
 			"mods": {
@@ -1250,8 +1322,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-4.647,
-				-22.526
+				-5.995,
+				-25.71
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -1267,8 +1339,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-5.262,
-				-24.44
+				-6.733,
+				-28.002
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -1284,8 +1356,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-5.822,
-				-26.365
+				-7.422,
+				-30.304
 			],
 			"name": "Dégâts à l'arc +3 %",
 			"mods": {
@@ -1294,7 +1366,8 @@
 			"links": [
 				"chasseur_l0_07",
 				"chasseur_l0_09",
-				"voleur_ring_08_3"
+				"chasseur_talent_1",
+				"voleur_ring_08_2"
 			]
 		},
 		{
@@ -1302,8 +1375,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-6.263,
-				-28.316
+				-8.002,
+				-32.633
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1319,8 +1392,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-6.554,
-				-30.299
+				-8.443,
+				-34.996
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1337,7 +1410,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-11.0
+				-12.0
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -1354,7 +1427,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-13.0
+				-14.4
 			],
 			"skill": "hunt_volley",
 			"links": [
@@ -1368,7 +1441,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-15.0
+				-16.8
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1376,7 +1449,8 @@
 			},
 			"links": [
 				"chasseur_l1_01",
-				"chasseur_l1_03"
+				"chasseur_l1_03",
+				"chasseur_talent_0"
 			]
 		},
 		{
@@ -1385,7 +1459,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-17.0
+				-19.2
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -1402,7 +1476,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-19.0
+				-21.6
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -1416,16 +1490,13 @@
 		},
 		{
 			"id": "chasseur_l1_05",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-21.0
+				-24.0
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
-			},
+			"skill": "hunt_storm",
 			"links": [
 				"chasseur_l1_04",
 				"chasseur_l1_06"
@@ -1437,11 +1508,11 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-23.0
+				-26.4
 			],
-			"name": "Vitesse +2",
+			"name": "Attaque +3",
 			"stats": {
-				"speed": 2
+				"attack": 3
 			},
 			"links": [
 				"chasseur_l1_05",
@@ -1454,11 +1525,11 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-25.0
+				-28.8
 			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Vitesse +2",
+			"stats": {
+				"speed": 2
 			},
 			"links": [
 				"chasseur_l1_06",
@@ -1472,29 +1543,27 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-27.0
+				-31.2
 			],
-			"name": "Critique +1 %",
-			"stats": {
-				"crit": 0.01
+			"name": "Dégâts à l'arc +3 %",
+			"mods": {
+				"family_bow": 0.03
 			},
 			"links": [
 				"chasseur_l1_07",
-				"chasseur_l1_09"
+				"chasseur_l1_09",
+				"chasseur_talent_1"
 			]
 		},
 		{
 			"id": "chasseur_l1_09",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-29.0
+				-33.6
 			],
-			"name": "Vitesse +2",
-			"stats": {
-				"speed": 2
-			},
+			"skill": "hunt_snipe",
 			"links": [
 				"chasseur_l1_08",
 				"chasseur_l1_10"
@@ -1506,15 +1575,16 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-31.0
+				-36.0
 			],
-			"name": "Attaque +3",
+			"name": "Critique +1 %",
 			"stats": {
-				"attack": 3
+				"crit": 0.01
 			},
 			"links": [
 				"chasseur_keystone",
-				"chasseur_l1_09"
+				"chasseur_l1_09",
+				"chasseur_talent_2"
 			]
 		},
 		{
@@ -1522,12 +1592,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				2.29,
-				-10.759
+				2.784,
+				-11.673
 			],
-			"name": "Attaque +3",
+			"name": "Vitesse +2",
 			"stats": {
-				"attack": 3
+				"speed": 2
 			},
 			"links": [
 				"chasseur_l2_01",
@@ -1539,12 +1609,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				2.59,
-				-12.739
+				3.238,
+				-14.031
 			],
-			"name": "Critique +1 %",
+			"name": "Attaque +3",
 			"stats": {
-				"crit": 0.01
+				"attack": 3
 			},
 			"links": [
 				"chasseur_l2_00",
@@ -1556,17 +1626,18 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				2.854,
-				-14.726
+				3.658,
+				-16.397
 			],
-			"name": "Dégâts de vent +3 %",
-			"mods": {
-				"element_wind": 0.03
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"chasseur_l2_01",
 				"chasseur_l2_03",
-				"chasseur_ring_02_0"
+				"chasseur_ring_02_0",
+				"chasseur_talent_0"
 			]
 		},
 		{
@@ -1574,12 +1645,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				3.129,
-				-16.71
+				4.085,
+				-18.76
 			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Critique +1 %",
+			"stats": {
+				"crit": 0.01
 			},
 			"links": [
 				"chasseur_l2_02",
@@ -1591,12 +1662,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				3.464,
-				-18.682
+				4.566,
+				-21.112
 			],
-			"name": "Vitesse +2",
-			"stats": {
-				"speed": 2
+			"name": "Dégâts de vent +3 %",
+			"mods": {
+				"element_wind": 0.03
 			},
 			"links": [
 				"chasseur_l2_03",
@@ -1608,12 +1679,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				3.898,
-				-20.635
+				5.136,
+				-23.444
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
+			"name": "Dégâts à l'arc +3 %",
+			"mods": {
+				"family_bow": 0.03
 			},
 			"links": [
 				"chasseur_l2_04",
@@ -1625,8 +1696,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				4.438,
-				-22.568
+				5.804,
+				-25.754
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1642,12 +1713,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				5.055,
-				-24.484
+				6.544,
+				-28.047
 			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"chasseur_l2_06",
@@ -1660,12 +1731,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				5.686,
-				-26.395
+				7.297,
+				-30.335
 			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Vitesse +2",
+			"stats": {
+				"speed": 2
 			},
 			"links": [
 				"chasseur_l2_07",
@@ -1678,8 +1749,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				6.254,
-				-28.318
+				7.994,
+				-32.635
 			],
 			"name": "Dégâts à l'arc +3 %",
 			"mods": {
@@ -1695,16 +1766,17 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				6.694,
-				-30.269
+				8.573,
+				-34.964
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
+			"name": "Dégâts à l'arc +3 %",
+			"mods": {
+				"family_bow": 0.03
 			},
 			"links": [
 				"chasseur_l2_09",
-				"chasseur_notable_2b"
+				"chasseur_notable_2b",
+				"chasseur_talent_2"
 			]
 		},
 		{
@@ -1712,8 +1784,8 @@
 			"kind": "notable",
 			"sector": "chasseur",
 			"pos": [
-				-8.666,
-				-31.883
+				-10.913,
+				-36.691
 			],
 			"name": "Vent arrière",
 			"stats": {
@@ -1731,8 +1803,8 @@
 			"kind": "notable",
 			"sector": "chasseur",
 			"pos": [
-				8.813,
-				-31.843
+				11.049,
+				-36.651
 			],
 			"name": "Patience du prédateur",
 			"mods": {
@@ -1748,8 +1820,8 @@
 			"kind": "notable",
 			"sector": "chasseur",
 			"pos": [
-				-1.798,
-				-19.216
+				-2.356,
+				-21.773
 			],
 			"name": "Œil de faucon",
 			"stats": {
@@ -1765,8 +1837,8 @@
 			"kind": "notable",
 			"sector": "chasseur",
 			"pos": [
-				2.571,
-				-25.169
+				3.328,
+				-28.909
 			],
 			"name": "Tir précis",
 			"stats": {
@@ -1785,8 +1857,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				4.828,
-				-14.202
+				6.468,
+				-15.505
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -1794,23 +1866,6 @@
 			},
 			"links": [
 				"chasseur_l2_02",
-				"chasseur_ring_02_1"
-			]
-		},
-		{
-			"id": "chasseur_ring_02_1",
-			"kind": "minor",
-			"sector": "chasseur",
-			"pos": [
-				6.713,
-				-13.414
-			],
-			"name": "Dégâts d'ombre +3 %",
-			"mods": {
-				"element_dark": 0.03
-			},
-			"links": [
-				"chasseur_ring_02_0",
 				"necro_l0_02"
 			]
 		},
@@ -1819,12 +1874,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				7.549,
-				-25.923
+				9.617,
+				-29.681
 			],
-			"name": "Vitesse +2",
+			"name": "Critique +1 %",
 			"stats": {
-				"speed": 2
+				"crit": 0.01
 			},
 			"links": [
 				"chasseur_l2_08",
@@ -1836,8 +1891,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				9.373,
-				-25.321
+				11.88,
+				-28.85
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -1853,32 +1908,15 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				11.15,
-				-24.59
+				14.072,
+				-27.846
 			],
-			"name": "Résistance +3",
-			"stats": {
-				"resistance": 3
+			"name": "Dégâts d'ombre +3 %",
+			"mods": {
+				"element_dark": 0.03
 			},
 			"links": [
 				"chasseur_ring_08_1",
-				"chasseur_ring_08_3"
-			]
-		},
-		{
-			"id": "chasseur_ring_08_3",
-			"kind": "minor",
-			"sector": "chasseur",
-			"pos": [
-				12.871,
-				-23.735
-			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
-			},
-			"links": [
-				"chasseur_ring_08_2",
 				"necro_l0_08"
 			]
 		},
@@ -1888,7 +1926,7 @@
 			"sector": "chasseur",
 			"pos": [
 				-0.0,
-				-8.5
+				-9.5
 			],
 			"name": "Voie du Chasseur",
 			"job": "chasseur",
@@ -1901,16 +1939,74 @@
 			]
 		},
 		{
+			"id": "chasseur_talent_0",
+			"kind": "talent",
+			"sector": "chasseur",
+			"pos": [
+				1.84,
+				-16.699
+			],
+			"name": "Flèches perforantes",
+			"mods": {
+				"pierce": 2
+			},
+			"icon": "talent_pierce",
+			"text": "Vos projectiles traversent deux ennemis avant de s'arrêter.",
+			"links": [
+				"chasseur_l1_02",
+				"chasseur_l2_02"
+			]
+		},
+		{
+			"id": "chasseur_talent_1",
+			"kind": "talent",
+			"sector": "chasseur",
+			"pos": [
+				-3.738,
+				-30.975
+			],
+			"name": "Tir double",
+			"mods": {
+				"projectiles": 1
+			},
+			"icon": "talent_projectiles",
+			"text": "Chaque tir et chaque sort lancé part en double, en éventail.",
+			"links": [
+				"chasseur_l0_08",
+				"chasseur_l1_08"
+			]
+		},
+		{
+			"id": "chasseur_talent_2",
+			"kind": "talent",
+			"sector": "chasseur",
+			"pos": [
+				4.317,
+				-35.74
+			],
+			"name": "Vent porteur",
+			"mods": {
+				"imbue_wind": 1,
+				"element_wind": 0.1
+			},
+			"icon": "talent_imbue_wind",
+			"text": "Vos coups portent aussi le vent.",
+			"links": [
+				"chasseur_l1_10",
+				"chasseur_l2_10"
+			]
+		},
+		{
 			"id": "chasseur_w0_0",
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-0.198,
-				-19.216
+				-0.906,
+				-21.773
 			],
-			"name": "Vitesse +2",
-			"stats": {
-				"speed": 2
+			"name": "Dégâts à l'arc +3 %",
+			"mods": {
+				"family_bow": 0.03
 			},
 			"links": [
 				"chasseur_l1_04",
@@ -1924,12 +2020,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-0.998,
-				-17.83
+				-1.631,
+				-20.517
 			],
-			"name": "Critique +1 %",
+			"name": "Attaque +3",
 			"stats": {
-				"crit": 0.01
+				"attack": 3
 			},
 			"links": [
 				"chasseur_w0_0",
@@ -1941,12 +2037,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-2.598,
-				-17.83
+				-3.081,
+				-20.517
 			],
-			"name": "Attaque +3",
+			"name": "Vitesse +2",
 			"stats": {
-				"attack": 3
+				"speed": 2
 			},
 			"links": [
 				"chasseur_w0_1",
@@ -1958,12 +2054,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-3.398,
-				-19.216
+				-3.806,
+				-21.773
 			],
-			"name": "Attaque +3",
+			"name": "Critique +1 %",
 			"stats": {
-				"attack": 3
+				"crit": 0.01
 			},
 			"links": [
 				"chasseur_l0_04",
@@ -1977,12 +2073,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-2.598,
-				-20.602
+				-3.081,
+				-23.029
 			],
-			"name": "Critique +1 %",
+			"name": "Attaque +3",
 			"stats": {
-				"crit": 0.01
+				"attack": 3
 			},
 			"links": [
 				"chasseur_w0_3",
@@ -1994,8 +2090,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				-0.998,
-				-20.602
+				-1.631,
+				-23.029
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -2011,12 +2107,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				4.371,
-				-25.169
+				4.878,
+				-28.909
 			],
-			"name": "Vitesse +2",
+			"name": "Critique +1 %",
 			"stats": {
-				"speed": 2
+				"crit": 0.01
 			},
 			"links": [
 				"chasseur_l2_07",
@@ -2030,12 +2126,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				3.471,
-				-23.61
+				4.103,
+				-27.567
 			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"chasseur_w1_0",
@@ -2047,8 +2143,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				1.671,
-				-23.61
+				2.553,
+				-27.567
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -2064,12 +2160,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				0.771,
-				-25.169
+				1.778,
+				-28.909
 			],
-			"name": "Critique +1 %",
-			"stats": {
-				"crit": 0.01
+			"name": "Dégâts à l'arc +3 %",
+			"mods": {
+				"family_bow": 0.03
 			},
 			"links": [
 				"chasseur_l1_07",
@@ -2083,12 +2179,12 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				1.671,
-				-26.728
+				2.553,
+				-30.251
 			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Vitesse +2",
+			"stats": {
+				"speed": 2
 			},
 			"links": [
 				"chasseur_w1_3",
@@ -2100,8 +2196,8 @@
 			"kind": "minor",
 			"sector": "chasseur",
 			"pos": [
-				3.471,
-				-26.728
+				4.103,
+				-30.251
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -2117,8 +2213,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-6.01,
-				6.01
+				-6.718,
+				6.718
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2137,8 +2233,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-2.778,
-				4.157
+				-3.333,
+				4.989
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2155,8 +2251,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-4.157,
-				2.778
+				-4.989,
+				3.333
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -2173,8 +2269,8 @@
 			"kind": "keystone",
 			"sector": "chevalier",
 			"pos": [
-				-24.324,
-				24.324
+				-28.143,
+				28.143
 			],
 			"name": "Briseur de remparts",
 			"mods": {
@@ -2191,8 +2287,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-6.071,
-				9.173
+				-6.359,
+				10.177
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2208,8 +2304,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-7.274,
-				10.775
+				-7.72,
+				12.156
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2225,8 +2321,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-8.473,
-				12.378
+				-9.079,
+				14.135
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2235,7 +2331,7 @@
 			"links": [
 				"chevalier_l0_01",
 				"chevalier_l0_03",
-				"clerc_ring_02_1"
+				"clerc_ring_02_0"
 			]
 		},
 		{
@@ -2243,8 +2339,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-9.628,
-				14.011
+				-10.4,
+				16.139
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2260,8 +2356,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-10.709,
-				15.694
+				-11.652,
+				18.187
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2278,8 +2374,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-11.707,
-				17.434
+				-12.826,
+				20.285
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2295,8 +2391,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-12.642,
-				19.214
+				-13.941,
+				22.419
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2312,8 +2408,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-13.561,
-				21.002
+				-15.039,
+				24.561
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2329,8 +2425,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-14.526,
-				22.759
+				-16.18,
+				26.676
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2339,7 +2435,8 @@
 			"links": [
 				"chevalier_l0_07",
 				"chevalier_l0_09",
-				"clerc_ring_08_3"
+				"chevalier_talent_1",
+				"clerc_ring_08_2"
 			]
 		},
 		{
@@ -2347,8 +2444,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-15.594,
-				24.451
+				-17.417,
+				28.733
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2364,8 +2461,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-16.79,
-				26.059
+				-18.775,
+				30.716
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2381,8 +2478,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-7.778,
-				7.778
+				-8.485,
+				8.485
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -2398,8 +2495,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-9.192,
-				9.192
+				-10.182,
+				10.182
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2415,8 +2512,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-10.607,
-				10.607
+				-11.879,
+				11.879
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -2424,7 +2521,8 @@
 			},
 			"links": [
 				"chevalier_l1_01",
-				"chevalier_l1_03"
+				"chevalier_l1_03",
+				"chevalier_talent_0"
 			]
 		},
 		{
@@ -2432,8 +2530,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-12.021,
-				12.021
+				-13.576,
+				13.576
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2449,8 +2547,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-13.435,
-				13.435
+				-15.274,
+				15.274
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2467,8 +2565,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-14.849,
-				14.849
+				-16.971,
+				16.971
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2484,8 +2582,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-16.263,
-				16.263
+				-18.668,
+				18.668
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2501,8 +2599,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-17.678,
-				17.678
+				-20.365,
+				20.365
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2519,8 +2617,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-19.092,
-				19.092
+				-22.062,
+				22.062
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2528,7 +2626,8 @@
 			},
 			"links": [
 				"chevalier_l1_07",
-				"chevalier_l1_09"
+				"chevalier_l1_09",
+				"chevalier_talent_1"
 			]
 		},
 		{
@@ -2536,8 +2635,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-20.506,
-				20.506
+				-23.759,
+				23.759
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -2553,8 +2652,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-21.92,
-				21.92
+				-25.456,
+				25.456
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2562,7 +2661,8 @@
 			},
 			"links": [
 				"chevalier_keystone",
-				"chevalier_l1_09"
+				"chevalier_l1_09",
+				"chevalier_talent_2"
 			]
 		},
 		{
@@ -2570,8 +2670,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-9.227,
-				5.989
+				-10.222,
+				6.286
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2587,8 +2687,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-10.839,
-				7.177
+				-12.211,
+				7.632
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2604,8 +2704,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-12.431,
-				8.394
+				-14.181,
+				9.008
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2614,7 +2714,8 @@
 			"links": [
 				"chevalier_l2_01",
 				"chevalier_l2_03",
-				"chevalier_ring_02_0"
+				"chevalier_ring_02_0",
+				"chevalier_talent_0"
 			]
 		},
 		{
@@ -2622,8 +2723,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-14.028,
-				9.603
+				-16.154,
+				10.377
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2639,8 +2740,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-15.659,
-				10.761
+				-18.157,
+				11.7
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2656,8 +2757,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-17.347,
-				11.835
+				-20.209,
+				12.946
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2673,8 +2774,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-19.096,
-				12.819
+				-22.315,
+				14.107
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2690,8 +2791,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-20.887,
-				13.738
+				-24.459,
+				15.205
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2708,8 +2809,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-22.684,
-				14.643
+				-26.61,
+				16.29
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2726,8 +2827,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-24.446,
-				15.601
+				-28.729,
+				17.424
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2743,8 +2844,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-26.136,
-				16.67
+				-30.785,
+				18.662
 			],
 			"name": "PV +30",
 			"stats": {
@@ -2752,7 +2853,8 @@
 			},
 			"links": [
 				"chevalier_l2_09",
-				"chevalier_notable_2b"
+				"chevalier_notable_2b",
+				"chevalier_talent_2"
 			]
 		},
 		{
@@ -2760,8 +2862,8 @@
 			"kind": "notable",
 			"sector": "chevalier",
 			"pos": [
-				-16.417,
-				28.673
+				-18.228,
+				33.662
 			],
 			"name": "Serment",
 			"stats": {
@@ -2779,8 +2881,8 @@
 			"kind": "notable",
 			"sector": "chevalier",
 			"pos": [
-				-28.748,
-				16.285
+				-33.729,
+				18.103
 			],
 			"name": "Charge",
 			"stats": {
@@ -2798,8 +2900,8 @@
 			"kind": "notable",
 			"sector": "chevalier",
 			"pos": [
-				-12.316,
-				14.859
+				-13.73,
+				17.062
 			],
 			"name": "Rempart",
 			"stats": {
@@ -2818,8 +2920,8 @@
 			"kind": "notable",
 			"sector": "chevalier",
 			"pos": [
-				-19.615,
-				15.979
+				-22.795,
+				18.089
 			],
 			"name": "Brise-garde",
 			"stats": {
@@ -2838,8 +2940,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-13.456,
-				6.628
+				-15.537,
+				6.39
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2847,23 +2949,6 @@
 			},
 			"links": [
 				"chevalier_l2_02",
-				"chevalier_ring_02_1"
-			]
-		},
-		{
-			"id": "chevalier_ring_02_1",
-			"kind": "minor",
-			"sector": "chevalier",
-			"pos": [
-				-14.232,
-				4.739
-			],
-			"name": "Dégâts à l'épée +3 %",
-			"mods": {
-				"family_sword_1h": 0.03
-			},
-			"links": [
-				"chevalier_ring_02_0",
 				"lame_l0_02"
 			]
 		},
@@ -2872,12 +2957,12 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-23.668,
-				12.993
+				-27.788,
+				14.187
 			],
-			"name": "PV +30",
+			"name": "Résistance +3",
 			"stats": {
-				"max_hp": 30
+				"resistance": 3
 			},
 			"links": [
 				"chevalier_l2_08",
@@ -2889,12 +2974,12 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-24.532,
-				11.277
+				-28.8,
+				11.999
 			],
-			"name": "Résistance +3",
+			"name": "PV +30",
 			"stats": {
-				"resistance": 3
+				"max_hp": 30
 			},
 			"links": [
 				"chevalier_ring_08_0",
@@ -2906,8 +2991,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-25.272,
-				9.503
+				-29.641,
+				9.739
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -2915,24 +3000,67 @@
 			},
 			"links": [
 				"chevalier_ring_08_1",
-				"chevalier_ring_08_3"
+				"lame_l0_08"
 			]
 		},
 		{
-			"id": "chevalier_ring_08_3",
-			"kind": "minor",
+			"id": "chevalier_talent_0",
+			"kind": "talent",
 			"sector": "chevalier",
 			"pos": [
-				-25.884,
-				7.682
+				-13.109,
+				10.507
 			],
-			"name": "Critique +1 %",
-			"stats": {
-				"crit": 0.01
+			"name": "Armure d'épines",
+			"mods": {
+				"thorns": 0.5
 			},
+			"icon": "talent_thorns",
+			"text": "Qui vous frappe au corps à corps reçoit une bonne part des dégâts.",
 			"links": [
-				"chevalier_ring_08_2",
-				"lame_l0_08"
+				"chevalier_l1_02",
+				"chevalier_l2_02"
+			]
+		},
+		{
+			"id": "chevalier_talent_1",
+			"kind": "talent",
+			"sector": "chevalier",
+			"pos": [
+				-19.26,
+				24.546
+			],
+			"name": "Balayage",
+			"stats": {
+				"attack": 3
+			},
+			"mods": {
+				"splash": 0.3
+			},
+			"icon": "talent_splash",
+			"text": "Vos coups au corps à corps touchent aussi les ennemis proches de la cible.",
+			"links": [
+				"chevalier_l0_08",
+				"chevalier_l1_08"
+			]
+		},
+		{
+			"id": "chevalier_talent_2",
+			"kind": "talent",
+			"sector": "chevalier",
+			"pos": [
+				-28.325,
+				22.219
+			],
+			"name": "Rempart vivant",
+			"mods": {
+				"convert_defense_to_max_hp": 3.0
+			},
+			"icon": "talent_convert",
+			"text": "Chaque point de Défense vous donne aussi des PV.",
+			"links": [
+				"chevalier_l1_10",
+				"chevalier_l2_10"
 			]
 		},
 		{
@@ -2940,8 +3068,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-10.716,
-				14.859
+				-12.28,
+				17.062
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2959,8 +3087,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-11.516,
-				16.245
+				-13.005,
+				18.318
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -2976,8 +3104,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-13.116,
-				16.245
+				-14.455,
+				18.318
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -2993,8 +3121,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-13.916,
-				14.859
+				-15.18,
+				17.062
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3011,8 +3139,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-13.116,
-				13.473
+				-14.455,
+				15.806
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3029,8 +3157,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-11.516,
-				13.473
+				-13.005,
+				15.806
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -3046,8 +3174,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-17.815,
-				15.979
+				-21.245,
+				18.089
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3064,8 +3192,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-18.715,
-				17.538
+				-22.02,
+				19.431
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3082,8 +3210,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-20.515,
-				17.538
+				-23.57,
+				19.431
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -3099,8 +3227,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-21.415,
-				15.979
+				-24.345,
+				18.089
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3117,8 +3245,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-20.515,
-				14.42
+				-23.57,
+				16.747
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3135,8 +3263,8 @@
 			"kind": "minor",
 			"sector": "chevalier",
 			"pos": [
-				-18.715,
-				14.42
+				-22.02,
+				16.747
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3152,8 +3280,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				0.975,
-				4.904
+				1.171,
+				5.885
 			],
 			"name": "Soins +4 %",
 			"mods": {
@@ -3170,8 +3298,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-0.975,
-				4.904
+				-1.171,
+				5.885
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3189,7 +3317,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				34.4
+				39.8
 			],
 			"name": "Exécuteur",
 			"mods": {
@@ -3206,8 +3334,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				2.193,
-				10.779
+				2.699,
+				11.692
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3223,8 +3351,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				2.475,
-				12.762
+				3.137,
+				14.054
 			],
 			"name": "Soins +4 %",
 			"mods": {
@@ -3240,8 +3368,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				2.762,
-				14.744
+				3.575,
+				16.415
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -3250,7 +3378,7 @@
 			"links": [
 				"clerc_l0_01",
 				"clerc_l0_03",
-				"moine_ring_02_1"
+				"moine_ring_02_0"
 			]
 		},
 		{
@@ -3258,8 +3386,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				3.099,
-				16.715
+				4.058,
+				18.766
 			],
 			"name": "Dégâts de lumière +3 %",
 			"mods": {
@@ -3275,8 +3403,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				3.525,
-				18.67
+				4.621,
+				21.1
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -3293,8 +3421,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				4.05,
-				20.606
+				5.274,
+				23.413
 			],
 			"name": "Soins +4 %",
 			"mods": {
@@ -3310,8 +3438,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				4.647,
-				22.526
+				5.995,
+				25.71
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3327,8 +3455,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				5.262,
-				24.44
+				6.733,
+				28.002
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3344,8 +3472,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				5.822,
-				26.365
+				7.422,
+				30.304
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3354,7 +3482,8 @@
 			"links": [
 				"clerc_l0_07",
 				"clerc_l0_09",
-				"moine_ring_08_3"
+				"clerc_talent_1",
+				"moine_ring_08_2"
 			]
 		},
 		{
@@ -3362,8 +3491,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				6.263,
-				28.316
+				8.002,
+				32.633
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -3379,8 +3508,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				6.554,
-				30.299
+				8.443,
+				34.996
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3397,7 +3526,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				11.0
+				12.0
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3414,7 +3543,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				13.0
+				14.4
 			],
 			"skill": "clerc_judgement",
 			"links": [
@@ -3428,7 +3557,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				15.0
+				16.8
 			],
 			"name": "Soins +4 %",
 			"mods": {
@@ -3436,7 +3565,8 @@
 			},
 			"links": [
 				"clerc_l1_01",
-				"clerc_l1_03"
+				"clerc_l1_03",
+				"clerc_talent_0"
 			]
 		},
 		{
@@ -3445,7 +3575,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				17.0
+				19.2
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3462,7 +3592,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				19.0
+				21.6
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -3476,16 +3606,13 @@
 		},
 		{
 			"id": "clerc_l1_05",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				21.0
+				24.0
 			],
-			"name": "Résistance +3",
-			"stats": {
-				"resistance": 3
-			},
+			"skill": "clerc_wave",
 			"links": [
 				"clerc_l1_04",
 				"clerc_l1_06"
@@ -3497,11 +3624,11 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				23.0
+				26.4
 			],
-			"name": "PV +30",
+			"name": "Résistance +3",
 			"stats": {
-				"max_hp": 30
+				"resistance": 3
 			},
 			"links": [
 				"clerc_l1_05",
@@ -3514,7 +3641,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				25.0
+				28.8
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3532,7 +3659,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				27.0
+				31.2
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3540,21 +3667,19 @@
 			},
 			"links": [
 				"clerc_l1_07",
-				"clerc_l1_09"
+				"clerc_l1_09",
+				"clerc_talent_1"
 			]
 		},
 		{
 			"id": "clerc_l1_09",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				29.0
+				33.6
 			],
-			"name": "PV +30",
-			"stats": {
-				"max_hp": 30
-			},
+			"skill": "clerc_grace",
 			"links": [
 				"clerc_l1_08",
 				"clerc_l1_10"
@@ -3566,15 +3691,16 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				31.0
+				36.0
 			],
-			"name": "Résistance +3",
+			"name": "PV +30",
 			"stats": {
-				"resistance": 3
+				"max_hp": 30
 			},
 			"links": [
 				"clerc_keystone",
-				"clerc_l1_09"
+				"clerc_l1_09",
+				"clerc_talent_2"
 			]
 		},
 		{
@@ -3582,8 +3708,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-2.29,
-				10.759
+				-2.784,
+				11.673
 			],
 			"name": "PV +30",
 			"stats": {
@@ -3599,12 +3725,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-2.59,
-				12.739
+				-3.238,
+				14.031
 			],
-			"name": "PV +30",
+			"name": "Résistance +3",
 			"stats": {
-				"max_hp": 30
+				"resistance": 3
 			},
 			"links": [
 				"clerc_l2_00",
@@ -3616,17 +3742,18 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-2.854,
-				14.726
+				-3.658,
+				16.397
 			],
-			"name": "Résistance +3",
+			"name": "PV +30",
 			"stats": {
-				"resistance": 3
+				"max_hp": 30
 			},
 			"links": [
 				"clerc_l2_01",
 				"clerc_l2_03",
-				"clerc_ring_02_0"
+				"clerc_ring_02_0",
+				"clerc_talent_0"
 			]
 		},
 		{
@@ -3634,12 +3761,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-3.129,
-				16.71
+				-4.085,
+				18.76
 			],
-			"name": "Résistance +3",
+			"name": "PV +30",
 			"stats": {
-				"resistance": 3
+				"max_hp": 30
 			},
 			"links": [
 				"clerc_l2_02",
@@ -3651,8 +3778,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-3.464,
-				18.682
+				-4.566,
+				21.112
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -3668,12 +3795,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-3.898,
-				20.635
+				-5.136,
+				23.444
 			],
-			"name": "Soins +4 %",
-			"mods": {
-				"heal_power": 0.04
+			"name": "Résistance +3",
+			"stats": {
+				"resistance": 3
 			},
 			"links": [
 				"clerc_l2_04",
@@ -3685,12 +3812,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-4.438,
-				22.568
+				-5.804,
+				25.754
 			],
-			"name": "PV +30",
+			"name": "Résistance +3",
 			"stats": {
-				"max_hp": 30
+				"resistance": 3
 			},
 			"links": [
 				"clerc_l2_05",
@@ -3702,12 +3829,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-5.055,
-				24.484
+				-6.544,
+				28.047
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Soins +4 %",
+			"mods": {
+				"heal_power": 0.04
 			},
 			"links": [
 				"clerc_l2_06",
@@ -3720,12 +3847,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-5.686,
-				26.395
+				-7.297,
+				30.335
 			],
-			"name": "Soins +4 %",
-			"mods": {
-				"heal_power": 0.04
+			"name": "PV +30",
+			"stats": {
+				"max_hp": 30
 			},
 			"links": [
 				"clerc_l2_07",
@@ -3738,8 +3865,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-6.254,
-				28.318
+				-7.994,
+				32.635
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -3755,8 +3882,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-6.694,
-				30.269
+				-8.573,
+				34.964
 			],
 			"name": "Soins +4 %",
 			"mods": {
@@ -3764,7 +3891,8 @@
 			},
 			"links": [
 				"clerc_l2_09",
-				"clerc_notable_2b"
+				"clerc_notable_2b",
+				"clerc_talent_2"
 			]
 		},
 		{
@@ -3772,8 +3900,8 @@
 			"kind": "notable",
 			"sector": "clerc",
 			"pos": [
-				8.666,
-				31.883
+				10.913,
+				36.691
 			],
 			"name": "Foi inébranlable",
 			"stats": {
@@ -3789,8 +3917,8 @@
 			"kind": "notable",
 			"sector": "clerc",
 			"pos": [
-				-8.813,
-				31.843
+				-11.049,
+				36.651
 			],
 			"name": "Marteau du juste",
 			"mods": {
@@ -3806,8 +3934,8 @@
 			"kind": "notable",
 			"sector": "clerc",
 			"pos": [
-				1.798,
-				19.216
+				2.356,
+				21.773
 			],
 			"name": "Aube éclatante",
 			"stats": {
@@ -3826,8 +3954,8 @@
 			"kind": "notable",
 			"sector": "clerc",
 			"pos": [
-				-2.571,
-				25.169
+				-3.328,
+				28.909
 			],
 			"name": "Main secourable",
 			"stats": {
@@ -3846,33 +3974,16 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-4.828,
-				14.202
+				-6.468,
+				15.505
 			],
 			"name": "Dégâts de lumière +3 %",
 			"mods": {
 				"element_light": 0.03
 			},
 			"links": [
-				"clerc_l2_02",
-				"clerc_ring_02_1"
-			]
-		},
-		{
-			"id": "clerc_ring_02_1",
-			"kind": "minor",
-			"sector": "clerc",
-			"pos": [
-				-6.713,
-				13.414
-			],
-			"name": "Défense +3",
-			"stats": {
-				"defense": 3
-			},
-			"links": [
 				"chevalier_l0_02",
-				"clerc_ring_02_0"
+				"clerc_l2_02"
 			]
 		},
 		{
@@ -3880,12 +3991,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-7.549,
-				25.923
+				-9.617,
+				29.681
 			],
-			"name": "Soins +4 %",
-			"mods": {
-				"heal_power": 0.04
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"clerc_l2_08",
@@ -3897,12 +4008,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-9.373,
-				25.321
+				-11.88,
+				28.85
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Soins +4 %",
+			"mods": {
+				"heal_power": 0.04
 			},
 			"links": [
 				"clerc_ring_08_0",
@@ -3914,25 +4025,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-11.15,
-				24.59
-			],
-			"name": "PV +30",
-			"stats": {
-				"max_hp": 30
-			},
-			"links": [
-				"clerc_ring_08_1",
-				"clerc_ring_08_3"
-			]
-		},
-		{
-			"id": "clerc_ring_08_3",
-			"kind": "minor",
-			"sector": "clerc",
-			"pos": [
-				-12.871,
-				23.735
+				-14.072,
+				27.846
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -3940,7 +4034,7 @@
 			},
 			"links": [
 				"chevalier_l0_08",
-				"clerc_ring_08_2"
+				"clerc_ring_08_1"
 			]
 		},
 		{
@@ -3949,7 +4043,7 @@
 			"sector": "clerc",
 			"pos": [
 				0.0,
-				8.5
+				9.5
 			],
 			"name": "Voie de l'Aube",
 			"job": "clerc",
@@ -3962,12 +4056,70 @@
 			]
 		},
 		{
+			"id": "clerc_talent_0",
+			"kind": "talent",
+			"sector": "clerc",
+			"pos": [
+				-1.84,
+				16.699
+			],
+			"name": "Lumière vive",
+			"mods": {
+				"imbue_light": 1,
+				"element_light": 0.1
+			},
+			"icon": "talent_imbue_light",
+			"text": "Vos coups portent aussi la lumière.",
+			"links": [
+				"clerc_l1_02",
+				"clerc_l2_02"
+			]
+		},
+		{
+			"id": "clerc_talent_1",
+			"kind": "talent",
+			"sector": "clerc",
+			"pos": [
+				3.738,
+				30.975
+			],
+			"name": "Ferveur",
+			"mods": {
+				"convert_defense_to_magic": 0.3
+			},
+			"icon": "talent_convert",
+			"text": "Une part de votre Défense s'ajoute à votre Magie.",
+			"links": [
+				"clerc_l0_08",
+				"clerc_l1_08"
+			]
+		},
+		{
+			"id": "clerc_talent_2",
+			"kind": "talent",
+			"sector": "clerc",
+			"pos": [
+				-4.317,
+				35.74
+			],
+			"name": "Éclat de l'aube",
+			"mods": {
+				"kill_burst": 0.8
+			},
+			"icon": "talent_kill_burst",
+			"text": "Les ennemis vaincus éclatent et blessent leurs voisins.",
+			"links": [
+				"clerc_l1_10",
+				"clerc_l2_10"
+			]
+		},
+		{
 			"id": "clerc_w0_0",
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				3.398,
-				19.216
+				3.806,
+				21.773
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -3985,12 +4137,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				2.598,
-				20.602
+				3.081,
+				23.029
 			],
-			"name": "Résistance +3",
-			"stats": {
-				"resistance": 3
+			"name": "Soins +4 %",
+			"mods": {
+				"heal_power": 0.04
 			},
 			"links": [
 				"clerc_w0_0",
@@ -4002,12 +4154,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				0.998,
-				20.602
+				1.631,
+				23.029
 			],
-			"name": "PV +30",
+			"name": "Magie +3",
 			"stats": {
-				"max_hp": 30
+				"magic": 3
 			},
 			"links": [
 				"clerc_w0_1",
@@ -4019,12 +4171,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				0.198,
-				19.216
+				0.906,
+				21.773
 			],
-			"name": "Magie +3",
+			"name": "Résistance +3",
 			"stats": {
-				"magic": 3
+				"resistance": 3
 			},
 			"links": [
 				"clerc_l1_04",
@@ -4038,12 +4190,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				0.998,
-				17.83
+				1.631,
+				20.517
 			],
-			"name": "Dégâts de lumière +3 %",
-			"mods": {
-				"element_light": 0.03
+			"name": "PV +30",
+			"stats": {
+				"max_hp": 30
 			},
 			"links": [
 				"clerc_w0_3",
@@ -4055,12 +4207,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				2.598,
-				17.83
+				3.081,
+				20.517
 			],
-			"name": "Dégâts de lumière +3 %",
-			"mods": {
-				"element_light": 0.03
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"clerc_w0_0",
@@ -4072,12 +4224,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-0.771,
-				25.169
+				-1.778,
+				28.909
 			],
-			"name": "Soins +4 %",
+			"name": "Dégâts de lumière +3 %",
 			"mods": {
-				"heal_power": 0.04
+				"element_light": 0.03
 			},
 			"links": [
 				"clerc_l1_07",
@@ -4091,12 +4243,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-1.671,
-				26.728
+				-2.553,
+				30.251
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Dégâts de lumière +3 %",
+			"mods": {
+				"element_light": 0.03
 			},
 			"links": [
 				"clerc_w1_0",
@@ -4108,12 +4260,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-3.471,
-				26.728
+				-4.103,
+				30.251
 			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
+			"name": "Soins +4 %",
+			"mods": {
+				"heal_power": 0.04
 			},
 			"links": [
 				"clerc_w1_1",
@@ -4125,12 +4277,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-4.371,
-				25.169
+				-4.878,
+				28.909
 			],
-			"name": "PV +30",
+			"name": "Magie +3",
 			"stats": {
-				"max_hp": 30
+				"magic": 3
 			},
 			"links": [
 				"clerc_l2_07",
@@ -4144,12 +4296,12 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-3.471,
-				23.61
+				-4.103,
+				27.567
 			],
-			"name": "Soins +4 %",
-			"mods": {
-				"heal_power": 0.04
+			"name": "Magie +3",
+			"stats": {
+				"magic": 3
 			},
 			"links": [
 				"clerc_w1_3",
@@ -4161,8 +4313,8 @@
 			"kind": "minor",
 			"sector": "clerc",
 			"pos": [
-				-1.671,
-				23.61
+				-2.553,
+				27.567
 			],
 			"name": "PV +30",
 			"stats": {
@@ -4178,8 +4330,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-4.904,
-				0.975
+				-5.885,
+				1.171
 			],
 			"name": "Dégâts à l'épée +3 %",
 			"mods": {
@@ -4196,8 +4348,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-4.904,
-				-0.975
+				-5.885,
+				-1.171
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4214,7 +4366,7 @@
 			"kind": "keystone",
 			"sector": "lame",
 			"pos": [
-				-34.4,
+				-39.8,
 				0.0
 			],
 			"name": "Lame de verre",
@@ -4232,8 +4384,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-10.779,
-				2.193
+				-11.692,
+				2.699
 			],
 			"name": "PV +30",
 			"stats": {
@@ -4249,8 +4401,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-12.762,
-				2.475
+				-14.054,
+				3.137
 			],
 			"name": "Dégâts à l'épée +3 %",
 			"mods": {
@@ -4266,15 +4418,15 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-14.744,
-				2.762
+				-16.415,
+				3.575
 			],
 			"name": "Puissance des critiques +4 %",
 			"mods": {
 				"crit_power": 0.04
 			},
 			"links": [
-				"chevalier_ring_02_1",
+				"chevalier_ring_02_0",
 				"lame_l0_01",
 				"lame_l0_03"
 			]
@@ -4284,8 +4436,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-16.715,
-				3.099
+				-18.766,
+				4.058
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4301,8 +4453,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-18.67,
-				3.525
+				-21.1,
+				4.621
 			],
 			"name": "Dégâts à l'épée +3 %",
 			"mods": {
@@ -4319,8 +4471,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-20.606,
-				4.05
+				-23.413,
+				5.274
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4336,8 +4488,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-22.526,
-				4.647
+				-25.71,
+				5.995
 			],
 			"name": "PV +30",
 			"stats": {
@@ -4353,8 +4505,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-24.44,
-				5.262
+				-28.002,
+				6.733
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4370,17 +4522,18 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-26.365,
-				5.822
+				-30.304,
+				7.422
 			],
 			"name": "PV +30",
 			"stats": {
 				"max_hp": 30
 			},
 			"links": [
-				"chevalier_ring_08_3",
+				"chevalier_ring_08_2",
 				"lame_l0_07",
-				"lame_l0_09"
+				"lame_l0_09",
+				"lame_talent_1"
 			]
 		},
 		{
@@ -4388,8 +4541,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-28.316,
-				6.263
+				-32.633,
+				8.002
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4405,8 +4558,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-30.299,
-				6.554
+				-34.996,
+				8.443
 			],
 			"name": "Dégâts à l'épée +3 %",
 			"mods": {
@@ -4422,7 +4575,7 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-11.0,
+				-12.0,
 				0.0
 			],
 			"name": "Dégâts à l'épée +3 %",
@@ -4439,7 +4592,7 @@
 			"kind": "skill",
 			"sector": "lame",
 			"pos": [
-				-13.0,
+				-14.4,
 				0.0
 			],
 			"skill": "lame_whirl",
@@ -4453,7 +4606,7 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-15.0,
+				-16.8,
 				0.0
 			],
 			"name": "Attaque +3",
@@ -4462,7 +4615,8 @@
 			},
 			"links": [
 				"lame_l1_01",
-				"lame_l1_03"
+				"lame_l1_03",
+				"lame_talent_0"
 			]
 		},
 		{
@@ -4470,7 +4624,7 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-17.0,
+				-19.2,
 				0.0
 			],
 			"name": "Critique +1 %",
@@ -4487,7 +4641,7 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-19.0,
+				-21.6,
 				0.0
 			],
 			"name": "PV +30",
@@ -4502,16 +4656,13 @@
 		},
 		{
 			"id": "lame_l1_05",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "lame",
 			"pos": [
-				-21.0,
+				-24.0,
 				0.0
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
-			},
+			"skill": "lame_wave",
 			"links": [
 				"lame_l1_04",
 				"lame_l1_06"
@@ -4522,12 +4673,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-23.0,
+				-26.4,
 				0.0
 			],
-			"name": "PV +30",
+			"name": "Attaque +3",
 			"stats": {
-				"max_hp": 30
+				"attack": 3
 			},
 			"links": [
 				"lame_l1_05",
@@ -4539,12 +4690,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-25.0,
+				-28.8,
 				0.0
 			],
-			"name": "Attaque +3",
+			"name": "PV +30",
 			"stats": {
-				"attack": 3
+				"max_hp": 30
 			},
 			"links": [
 				"lame_l1_06",
@@ -4557,30 +4708,28 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-27.0,
+				-31.2,
 				0.0
 			],
-			"name": "Dégâts à l'épée +3 %",
-			"mods": {
-				"family_sword_1h": 0.03
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"lame_l1_07",
-				"lame_l1_09"
+				"lame_l1_09",
+				"lame_talent_1"
 			]
 		},
 		{
 			"id": "lame_l1_09",
-			"kind": "minor",
+			"kind": "skill",
 			"sector": "lame",
 			"pos": [
-				-29.0,
+				-33.6,
 				0.0
 			],
-			"name": "Dégâts à l'épée +3 %",
-			"mods": {
-				"family_sword_1h": 0.03
-			},
+			"skill": "lame_execute",
 			"links": [
 				"lame_l1_08",
 				"lame_l1_10"
@@ -4591,16 +4740,17 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-31.0,
+				-36.0,
 				0.0
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
+			"name": "Dégâts à l'épée +3 %",
+			"mods": {
+				"family_sword_1h": 0.03
 			},
 			"links": [
 				"lame_keystone",
-				"lame_l1_09"
+				"lame_l1_09",
+				"lame_talent_2"
 			]
 		},
 		{
@@ -4608,12 +4758,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-10.759,
-				-2.29
+				-11.673,
+				-2.784
 			],
-			"name": "PV +30",
-			"stats": {
-				"max_hp": 30
+			"name": "Dégâts à l'épée +3 %",
+			"mods": {
+				"family_sword_1h": 0.03
 			},
 			"links": [
 				"lame_l2_01",
@@ -4625,12 +4775,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-12.739,
-				-2.59
+				-14.031,
+				-3.238
 			],
-			"name": "PV +30",
+			"name": "Attaque +3",
 			"stats": {
-				"max_hp": 30
+				"attack": 3
 			},
 			"links": [
 				"lame_l2_00",
@@ -4642,17 +4792,18 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-14.726,
-				-2.854
+				-16.397,
+				-3.658
 			],
-			"name": "Critique +1 %",
+			"name": "PV +30",
 			"stats": {
-				"crit": 0.01
+				"max_hp": 30
 			},
 			"links": [
 				"lame_l2_01",
 				"lame_l2_03",
-				"lame_ring_02_0"
+				"lame_ring_02_0",
+				"lame_talent_0"
 			]
 		},
 		{
@@ -4660,12 +4811,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-16.71,
-				-3.129
+				-18.76,
+				-4.085
 			],
-			"name": "Attaque +3",
+			"name": "PV +30",
 			"stats": {
-				"attack": 3
+				"max_hp": 30
 			},
 			"links": [
 				"lame_l2_02",
@@ -4677,12 +4828,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-18.682,
-				-3.464
+				-21.112,
+				-4.566
 			],
-			"name": "Attaque +3",
+			"name": "Critique +1 %",
 			"stats": {
-				"attack": 3
+				"crit": 0.01
 			},
 			"links": [
 				"lame_l2_03",
@@ -4694,8 +4845,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-20.635,
-				-3.898
+				-23.444,
+				-5.136
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4711,12 +4862,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-22.568,
-				-4.438
+				-25.754,
+				-5.804
 			],
-			"name": "Puissance des critiques +4 %",
-			"mods": {
-				"crit_power": 0.04
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"lame_l2_05",
@@ -4728,12 +4879,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-24.484,
-				-5.055
+				-28.047,
+				-6.544
 			],
-			"name": "Puissance des critiques +4 %",
-			"mods": {
-				"crit_power": 0.04
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"lame_l2_06",
@@ -4746,12 +4897,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-26.395,
-				-5.686
+				-30.335,
+				-7.297
 			],
-			"name": "Critique +1 %",
-			"stats": {
-				"crit": 0.01
+			"name": "Puissance des critiques +4 %",
+			"mods": {
+				"crit_power": 0.04
 			},
 			"links": [
 				"lame_l2_07",
@@ -4764,12 +4915,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-28.318,
-				-6.254
+				-32.635,
+				-7.994
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
+			"name": "Puissance des critiques +4 %",
+			"mods": {
+				"crit_power": 0.04
 			},
 			"links": [
 				"lame_l2_08",
@@ -4781,16 +4932,17 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-30.269,
-				-6.694
+				-34.964,
+				-8.573
 			],
-			"name": "Attaque +3",
+			"name": "Critique +1 %",
 			"stats": {
-				"attack": 3
+				"crit": 0.01
 			},
 			"links": [
 				"lame_l2_09",
-				"lame_notable_2b"
+				"lame_notable_2b",
+				"lame_talent_2"
 			]
 		},
 		{
@@ -4798,8 +4950,8 @@
 			"kind": "notable",
 			"sector": "lame",
 			"pos": [
-				-31.883,
-				8.666
+				-36.691,
+				10.913
 			],
 			"name": "Sang chaud",
 			"stats": {
@@ -4817,8 +4969,8 @@
 			"kind": "notable",
 			"sector": "lame",
 			"pos": [
-				-31.843,
-				-8.813
+				-36.651,
+				-11.049
 			],
 			"name": "Fendeur de garde",
 			"stats": {
@@ -4836,8 +4988,8 @@
 			"kind": "notable",
 			"sector": "lame",
 			"pos": [
-				-19.216,
-				1.798
+				-21.773,
+				2.356
 			],
 			"name": "Maître d'armes",
 			"stats": {
@@ -4856,8 +5008,8 @@
 			"kind": "notable",
 			"sector": "lame",
 			"pos": [
-				-25.169,
-				-2.571
+				-28.909,
+				-3.328
 			],
 			"name": "Danse des lames",
 			"stats": {
@@ -4876,8 +5028,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-14.202,
-				-4.828
+				-15.505,
+				-6.468
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -4885,23 +5037,6 @@
 			},
 			"links": [
 				"lame_l2_02",
-				"lame_ring_02_1"
-			]
-		},
-		{
-			"id": "lame_ring_02_1",
-			"kind": "minor",
-			"sector": "lame",
-			"pos": [
-				-13.414,
-				-6.713
-			],
-			"name": "Critique +1 %",
-			"stats": {
-				"crit": 0.01
-			},
-			"links": [
-				"lame_ring_02_0",
 				"voleur_l0_02"
 			]
 		},
@@ -4910,8 +5045,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-25.923,
-				-7.549
+				-29.681,
+				-9.617
 			],
 			"name": "PV +30",
 			"stats": {
@@ -4927,8 +5062,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-25.321,
-				-9.373
+				-28.85,
+				-11.88
 			],
 			"name": "PV +30",
 			"stats": {
@@ -4944,32 +5079,15 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-24.59,
-				-11.15
+				-27.846,
+				-14.072
 			],
-			"name": "Vol de vie 0,5 % des dégâts",
-			"mods": {
-				"lifesteal": 0.005
+			"name": "Critique +1 %",
+			"stats": {
+				"crit": 0.01
 			},
 			"links": [
 				"lame_ring_08_1",
-				"lame_ring_08_3"
-			]
-		},
-		{
-			"id": "lame_ring_08_3",
-			"kind": "minor",
-			"sector": "lame",
-			"pos": [
-				-23.735,
-				-12.871
-			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
-			},
-			"links": [
-				"lame_ring_08_2",
 				"voleur_l0_08"
 			]
 		},
@@ -4978,7 +5096,7 @@
 			"kind": "start",
 			"sector": "lame",
 			"pos": [
-				-8.5,
+				-9.5,
 				0.0
 			],
 			"name": "Voie de la Lame",
@@ -4992,16 +5110,80 @@
 			]
 		},
 		{
+			"id": "lame_talent_0",
+			"kind": "talent",
+			"sector": "lame",
+			"pos": [
+				-16.699,
+				-1.84
+			],
+			"name": "Taille large",
+			"stats": {
+				"attack": 4
+			},
+			"mods": {
+				"splash": 0.35
+			},
+			"icon": "talent_splash",
+			"text": "Vos coups au corps à corps fauchent aussi les ennemis proches de la cible.",
+			"links": [
+				"lame_l1_02",
+				"lame_l2_02"
+			]
+		},
+		{
+			"id": "lame_talent_1",
+			"kind": "talent",
+			"sector": "lame",
+			"pos": [
+				-30.975,
+				3.738
+			],
+			"name": "Acier embrasé",
+			"mods": {
+				"imbue_fire": 1,
+				"element_fire": 0.1
+			},
+			"icon": "talent_imbue_fire",
+			"text": "La lame s'embrase : vos coups portent aussi le feu, pour les faiblesses comme pour les réactions.",
+			"links": [
+				"lame_l0_08",
+				"lame_l1_08"
+			]
+		},
+		{
+			"id": "lame_talent_2",
+			"kind": "talent",
+			"sector": "lame",
+			"pos": [
+				-35.74,
+				-4.317
+			],
+			"name": "Soif de sang",
+			"stats": {
+				"max_hp": 40
+			},
+			"mods": {
+				"kill_heal": 0.06
+			},
+			"icon": "talent_kill_heal",
+			"text": "Chaque ennemi vaincu vous rend des PV.",
+			"links": [
+				"lame_l1_10",
+				"lame_l2_10"
+			]
+		},
+		{
 			"id": "lame_w0_0",
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-17.616,
-				1.798
+				-20.323,
+				2.356
 			],
-			"name": "Puissance des critiques +4 %",
-			"mods": {
-				"crit_power": 0.04
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"lame_notable_w0",
@@ -5014,12 +5196,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-18.416,
-				3.184
+				-21.048,
+				3.612
 			],
-			"name": "Critique +1 %",
+			"name": "Attaque +3",
 			"stats": {
-				"crit": 0.01
+				"attack": 3
 			},
 			"links": [
 				"lame_l0_04",
@@ -5032,12 +5214,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-20.016,
-				3.184
+				-22.498,
+				3.612
 			],
-			"name": "PV +30",
-			"stats": {
-				"max_hp": 30
+			"name": "Puissance des critiques +4 %",
+			"mods": {
+				"crit_power": 0.04
 			},
 			"links": [
 				"lame_w0_1",
@@ -5049,8 +5231,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-20.816,
-				1.798
+				-23.223,
+				2.356
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -5067,12 +5249,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-20.016,
-				0.412
+				-22.498,
+				1.1
 			],
-			"name": "Puissance des critiques +4 %",
-			"mods": {
-				"crit_power": 0.04
+			"name": "PV +30",
+			"stats": {
+				"max_hp": 30
 			},
 			"links": [
 				"lame_w0_3",
@@ -5084,12 +5266,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-18.416,
-				0.412
+				-21.048,
+				1.1
 			],
-			"name": "Attaque +3",
+			"name": "Critique +1 %",
 			"stats": {
-				"attack": 3
+				"crit": 0.01
 			},
 			"links": [
 				"lame_l1_04",
@@ -5102,12 +5284,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-23.369,
-				-2.571
+				-27.359,
+				-3.328
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
+			"name": "Puissance des critiques +4 %",
+			"mods": {
+				"crit_power": 0.04
 			},
 			"links": [
 				"lame_notable_w1",
@@ -5120,12 +5302,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-24.269,
-				-1.012
+				-28.134,
+				-1.986
 			],
-			"name": "Critique +1 %",
+			"name": "Attaque +3",
 			"stats": {
-				"crit": 0.01
+				"attack": 3
 			},
 			"links": [
 				"lame_l1_07",
@@ -5138,12 +5320,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-26.069,
-				-1.012
+				-29.684,
+				-1.986
 			],
-			"name": "Critique +1 %",
+			"name": "Attaque +3",
 			"stats": {
-				"crit": 0.01
+				"attack": 3
 			},
 			"links": [
 				"lame_w1_1",
@@ -5155,8 +5337,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-26.969,
-				-2.571
+				-30.459,
+				-3.328
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -5173,12 +5355,12 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-26.069,
-				-4.13
+				-29.684,
+				-4.67
 			],
-			"name": "Attaque +3",
+			"name": "Critique +1 %",
 			"stats": {
-				"attack": 3
+				"crit": 0.01
 			},
 			"links": [
 				"lame_w1_3",
@@ -5190,8 +5372,8 @@
 			"kind": "minor",
 			"sector": "lame",
 			"pos": [
-				-24.269,
-				-4.13
+				-28.134,
+				-4.67
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -5208,8 +5390,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				6.01,
-				6.01
+				6.718,
+				6.718
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5228,8 +5410,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				4.157,
-				2.778
+				4.989,
+				3.333
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5246,8 +5428,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				2.778,
-				4.157
+				3.333,
+				4.989
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5264,8 +5446,8 @@
 			"kind": "keystone",
 			"sector": "moine",
 			"pos": [
-				24.324,
-				24.324
+				28.143,
+				28.143
 			],
 			"name": "Bastion",
 			"mods": {
@@ -5282,8 +5464,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				9.173,
-				6.071
+				10.177,
+				6.359
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5299,8 +5481,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				10.775,
-				7.274
+				12.156,
+				7.72
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5316,15 +5498,15 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				12.378,
-				8.473
+				14.135,
+				9.079
 			],
 			"name": "Défense +3",
 			"stats": {
 				"defense": 3
 			},
 			"links": [
-				"arcaniste_ring_02_1",
+				"arcaniste_ring_02_0",
 				"moine_l0_01",
 				"moine_l0_03"
 			]
@@ -5334,8 +5516,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				14.011,
-				9.628
+				16.139,
+				10.4
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5351,8 +5533,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				15.694,
-				10.709
+				18.187,
+				11.652
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5369,8 +5551,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				17.434,
-				11.707
+				20.285,
+				12.826
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -5386,8 +5568,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				19.214,
-				12.642
+				22.419,
+				13.941
 			],
 			"name": "Dégâts à mains nues +3 %",
 			"mods": {
@@ -5403,8 +5585,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				21.002,
-				13.561
+				24.561,
+				15.039
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5420,17 +5602,18 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				22.759,
-				14.526
+				26.676,
+				16.18
 			],
 			"name": "PV +30",
 			"stats": {
 				"max_hp": 30
 			},
 			"links": [
-				"arcaniste_ring_08_3",
+				"arcaniste_ring_08_2",
 				"moine_l0_07",
-				"moine_l0_09"
+				"moine_l0_09",
+				"moine_talent_1"
 			]
 		},
 		{
@@ -5438,8 +5621,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				24.451,
-				15.594
+				28.733,
+				17.417
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5455,8 +5638,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				26.059,
-				16.79
+				30.716,
+				18.775
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5472,8 +5655,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				7.778,
-				7.778
+				8.485,
+				8.485
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5489,8 +5672,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				9.192,
-				9.192
+				10.182,
+				10.182
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5506,8 +5689,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				10.607,
-				10.607
+				11.879,
+				11.879
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5515,7 +5698,8 @@
 			},
 			"links": [
 				"moine_l1_01",
-				"moine_l1_03"
+				"moine_l1_03",
+				"moine_talent_0"
 			]
 		},
 		{
@@ -5523,8 +5707,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				12.021,
-				12.021
+				13.576,
+				13.576
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5540,8 +5724,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				13.435,
-				13.435
+				15.274,
+				15.274
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5558,8 +5742,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				14.849,
-				14.849
+				16.971,
+				16.971
 			],
 			"name": "Dégâts à mains nues +3 %",
 			"mods": {
@@ -5575,8 +5759,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				16.263,
-				16.263
+				18.668,
+				18.668
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5592,8 +5776,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				17.678,
-				17.678
+				20.365,
+				20.365
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5610,8 +5794,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				19.092,
-				19.092
+				22.062,
+				22.062
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5619,7 +5803,8 @@
 			},
 			"links": [
 				"moine_l1_07",
-				"moine_l1_09"
+				"moine_l1_09",
+				"moine_talent_1"
 			]
 		},
 		{
@@ -5627,8 +5812,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				20.506,
-				20.506
+				23.759,
+				23.759
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5644,8 +5829,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				21.92,
-				21.92
+				25.456,
+				25.456
 			],
 			"name": "Dégâts à mains nues +3 %",
 			"mods": {
@@ -5653,7 +5838,8 @@
 			},
 			"links": [
 				"moine_keystone",
-				"moine_l1_09"
+				"moine_l1_09",
+				"moine_talent_2"
 			]
 		},
 		{
@@ -5661,8 +5847,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				5.989,
-				9.227
+				6.286,
+				10.222
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5678,8 +5864,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				7.177,
-				10.839
+				7.632,
+				12.211
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5695,8 +5881,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				8.394,
-				12.431
+				9.008,
+				14.181
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5705,7 +5891,8 @@
 			"links": [
 				"moine_l2_01",
 				"moine_l2_03",
-				"moine_ring_02_0"
+				"moine_ring_02_0",
+				"moine_talent_0"
 			]
 		},
 		{
@@ -5713,8 +5900,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				9.603,
-				14.028
+				10.377,
+				16.154
 			],
 			"name": "Dégâts à mains nues +3 %",
 			"mods": {
@@ -5730,8 +5917,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				10.761,
-				15.659
+				11.7,
+				18.157
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5747,8 +5934,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				11.835,
-				17.347
+				12.946,
+				20.209
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5764,8 +5951,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				12.819,
-				19.096
+				14.107,
+				22.315
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5781,8 +5968,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				13.738,
-				20.887
+				15.205,
+				24.459
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -5799,8 +5986,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				14.643,
-				22.684
+				16.29,
+				26.61
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5817,8 +6004,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				15.601,
-				24.446
+				17.424,
+				28.729
 			],
 			"name": "PV +30",
 			"stats": {
@@ -5834,8 +6021,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				16.67,
-				26.136
+				18.662,
+				30.785
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -5843,7 +6030,8 @@
 			},
 			"links": [
 				"moine_l2_09",
-				"moine_notable_2b"
+				"moine_notable_2b",
+				"moine_talent_2"
 			]
 		},
 		{
@@ -5851,8 +6039,8 @@
 			"kind": "notable",
 			"sector": "moine",
 			"pos": [
-				28.673,
-				16.417
+				33.662,
+				18.228
 			],
 			"name": "Corps d'airain",
 			"stats": {
@@ -5868,8 +6056,8 @@
 			"kind": "notable",
 			"sector": "moine",
 			"pos": [
-				16.285,
-				28.748
+				18.103,
+				33.729
 			],
 			"name": "Pas du tigre",
 			"stats": {
@@ -5887,8 +6075,8 @@
 			"kind": "notable",
 			"sector": "moine",
 			"pos": [
-				14.859,
-				12.316
+				17.062,
+				13.73
 			],
 			"name": "Poings de pierre",
 			"stats": {
@@ -5907,8 +6095,8 @@
 			"kind": "notable",
 			"sector": "moine",
 			"pos": [
-				15.979,
-				19.615
+				18.089,
+				22.795
 			],
 			"name": "Souffle intérieur",
 			"stats": {
@@ -5927,33 +6115,16 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				6.628,
-				13.456
+				6.39,
+				15.537
 			],
 			"name": "PV +30",
 			"stats": {
 				"max_hp": 30
 			},
 			"links": [
-				"moine_l2_02",
-				"moine_ring_02_1"
-			]
-		},
-		{
-			"id": "moine_ring_02_1",
-			"kind": "minor",
-			"sector": "moine",
-			"pos": [
-				4.739,
-				14.232
-			],
-			"name": "Dégâts de lumière +3 %",
-			"mods": {
-				"element_light": 0.03
-			},
-			"links": [
 				"clerc_l0_02",
-				"moine_ring_02_0"
+				"moine_l2_02"
 			]
 		},
 		{
@@ -5961,12 +6132,12 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				12.993,
-				23.668
+				14.187,
+				27.788
 			],
-			"name": "Défense +3",
-			"stats": {
-				"defense": 3
+			"name": "Dégâts à mains nues +3 %",
+			"mods": {
+				"family_fist": 0.03
 			},
 			"links": [
 				"moine_l2_08",
@@ -5978,12 +6149,12 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				11.277,
-				24.532
+				11.999,
+				28.8
 			],
-			"name": "Vitesse +2",
+			"name": "Défense +3",
 			"stats": {
-				"speed": 2
+				"defense": 3
 			},
 			"links": [
 				"moine_ring_08_0",
@@ -5995,33 +6166,76 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				9.503,
-				25.272
+				9.739,
+				29.641
 			],
-			"name": "Résistance +3",
-			"stats": {
-				"resistance": 3
-			},
-			"links": [
-				"moine_ring_08_1",
-				"moine_ring_08_3"
-			]
-		},
-		{
-			"id": "moine_ring_08_3",
-			"kind": "minor",
-			"sector": "moine",
-			"pos": [
-				7.682,
-				25.884
-			],
-			"name": "Résistance +3",
-			"stats": {
-				"resistance": 3
+			"name": "Soins +4 %",
+			"mods": {
+				"heal_power": 0.04
 			},
 			"links": [
 				"clerc_l0_08",
-				"moine_ring_08_2"
+				"moine_ring_08_1"
+			]
+		},
+		{
+			"id": "moine_talent_0",
+			"kind": "talent",
+			"sector": "moine",
+			"pos": [
+				10.507,
+				13.109
+			],
+			"name": "Onde de choc",
+			"mods": {
+				"splash": 0.4
+			},
+			"icon": "talent_splash",
+			"text": "Vos coups au corps à corps se propagent aux ennemis proches de la cible.",
+			"links": [
+				"moine_l1_02",
+				"moine_l2_02"
+			]
+		},
+		{
+			"id": "moine_talent_1",
+			"kind": "talent",
+			"sector": "moine",
+			"pos": [
+				24.546,
+				19.26
+			],
+			"name": "Peau de fer",
+			"mods": {
+				"convert_defense_to_attack": 0.35
+			},
+			"icon": "talent_convert",
+			"text": "Une part de votre Défense s'ajoute à votre Attaque.",
+			"links": [
+				"moine_l0_08",
+				"moine_l1_08"
+			]
+		},
+		{
+			"id": "moine_talent_2",
+			"kind": "talent",
+			"sector": "moine",
+			"pos": [
+				22.219,
+				28.325
+			],
+			"name": "Paume renvoyée",
+			"stats": {
+				"defense": 4
+			},
+			"mods": {
+				"thorns": 0.3
+			},
+			"icon": "talent_thorns",
+			"text": "Qui vous frappe au corps à corps reçoit une part des dégâts.",
+			"links": [
+				"moine_l1_10",
+				"moine_l2_10"
 			]
 		},
 		{
@@ -6029,8 +6243,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				16.459,
-				12.316
+				18.512,
+				13.73
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -6047,8 +6261,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				15.659,
-				13.702
+				17.787,
+				14.986
 			],
 			"name": "PV +30",
 			"stats": {
@@ -6064,8 +6278,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				14.059,
-				13.702
+				16.337,
+				14.986
 			],
 			"name": "PV +30",
 			"stats": {
@@ -6082,8 +6296,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				13.259,
-				12.316
+				15.612,
+				13.73
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -6100,8 +6314,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				14.059,
-				10.93
+				16.337,
+				12.474
 			],
 			"name": "PV +30",
 			"stats": {
@@ -6117,8 +6331,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				15.659,
-				10.93
+				17.787,
+				12.474
 			],
 			"name": "PV +30",
 			"stats": {
@@ -6135,8 +6349,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				17.779,
-				19.615
+				19.639,
+				22.795
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -6153,8 +6367,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				16.879,
-				21.174
+				18.864,
+				24.137
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -6170,8 +6384,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				15.079,
-				21.174
+				17.314,
+				24.137
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -6187,8 +6401,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				14.179,
-				19.615
+				16.539,
+				22.795
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -6206,8 +6420,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				15.079,
-				18.056
+				17.314,
+				21.453
 			],
 			"name": "Défense +3",
 			"stats": {
@@ -6223,8 +6437,8 @@
 			"kind": "minor",
 			"sector": "moine",
 			"pos": [
-				16.879,
-				18.056
+				18.864,
+				21.453
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -6241,8 +6455,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				6.01,
-				-6.01
+				6.718,
+				-6.718
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6261,8 +6475,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				2.778,
-				-4.157
+				3.333,
+				-4.989
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6279,8 +6493,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				4.157,
-				-2.778
+				4.989,
+				-3.333
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6297,8 +6511,8 @@
 			"kind": "keystone",
 			"sector": "necro",
 			"pos": [
-				24.324,
-				-24.324
+				28.143,
+				-28.143
 			],
 			"name": "Sang bouillant",
 			"mods": {
@@ -6315,8 +6529,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				6.071,
-				-9.173
+				6.359,
+				-10.177
 			],
 			"name": "Dégâts d'ombre +3 %",
 			"mods": {
@@ -6332,8 +6546,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				7.274,
-				-10.775
+				7.72,
+				-12.156
 			],
 			"name": "PV +30",
 			"stats": {
@@ -6349,15 +6563,15 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				8.473,
-				-12.378
+				9.079,
+				-14.135
 			],
 			"name": "Magie +3",
 			"stats": {
 				"magic": 3
 			},
 			"links": [
-				"chasseur_ring_02_1",
+				"chasseur_ring_02_0",
 				"necro_l0_01",
 				"necro_l0_03"
 			]
@@ -6367,8 +6581,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				9.628,
-				-14.011
+				10.4,
+				-16.139
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6384,8 +6598,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				10.709,
-				-15.694
+				11.652,
+				-18.187
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6402,8 +6616,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				11.707,
-				-17.434
+				12.826,
+				-20.285
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6419,8 +6633,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				12.642,
-				-19.214
+				13.941,
+				-22.419
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -6436,8 +6650,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				13.561,
-				-21.002
+				15.039,
+				-24.561
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6453,17 +6667,18 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				14.526,
-				-22.759
+				16.18,
+				-26.676
 			],
 			"name": "Résistance +3",
 			"stats": {
 				"resistance": 3
 			},
 			"links": [
-				"chasseur_ring_08_3",
+				"chasseur_ring_08_2",
 				"necro_l0_07",
-				"necro_l0_09"
+				"necro_l0_09",
+				"necro_talent_1"
 			]
 		},
 		{
@@ -6471,8 +6686,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				15.594,
-				-24.451
+				17.417,
+				-28.733
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -6488,8 +6703,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				16.79,
-				-26.059
+				18.775,
+				-30.716
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6505,8 +6720,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				7.778,
-				-7.778
+				8.485,
+				-8.485
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -6522,8 +6737,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				9.192,
-				-9.192
+				10.182,
+				-10.182
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6539,8 +6754,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				10.607,
-				-10.607
+				11.879,
+				-11.879
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6548,7 +6763,8 @@
 			},
 			"links": [
 				"necro_l1_01",
-				"necro_l1_03"
+				"necro_l1_03",
+				"necro_talent_0"
 			]
 		},
 		{
@@ -6556,8 +6772,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				12.021,
-				-12.021
+				13.576,
+				-13.576
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6573,8 +6789,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				13.435,
-				-13.435
+				15.274,
+				-15.274
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6591,8 +6807,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				14.849,
-				-14.849
+				16.971,
+				-16.971
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6608,8 +6824,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				16.263,
-				-16.263
+				18.668,
+				-18.668
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6625,8 +6841,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				17.678,
-				-17.678
+				20.365,
+				-20.365
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6643,8 +6859,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				19.092,
-				-19.092
+				22.062,
+				-22.062
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -6652,7 +6868,8 @@
 			},
 			"links": [
 				"necro_l1_07",
-				"necro_l1_09"
+				"necro_l1_09",
+				"necro_talent_1"
 			]
 		},
 		{
@@ -6660,8 +6877,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				20.506,
-				-20.506
+				23.759,
+				-23.759
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6677,8 +6894,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				21.92,
-				-21.92
+				25.456,
+				-25.456
 			],
 			"name": "Dégâts d'ombre +3 %",
 			"mods": {
@@ -6686,7 +6903,8 @@
 			},
 			"links": [
 				"necro_keystone",
-				"necro_l1_09"
+				"necro_l1_09",
+				"necro_talent_2"
 			]
 		},
 		{
@@ -6694,8 +6912,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				9.227,
-				-5.989
+				10.222,
+				-6.286
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -6711,8 +6929,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				10.839,
-				-7.177
+				12.211,
+				-7.632
 			],
 			"name": "Dégâts d'ombre +3 %",
 			"mods": {
@@ -6728,8 +6946,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				12.431,
-				-8.394
+				14.181,
+				-9.008
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6738,7 +6956,8 @@
 			"links": [
 				"necro_l2_01",
 				"necro_l2_03",
-				"necro_ring_02_0"
+				"necro_ring_02_0",
+				"necro_talent_0"
 			]
 		},
 		{
@@ -6746,8 +6965,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				14.028,
-				-9.603
+				16.154,
+				-10.377
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6763,8 +6982,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				15.659,
-				-10.761
+				18.157,
+				-11.7
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6780,8 +6999,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				17.347,
-				-11.835
+				20.209,
+				-12.946
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6797,8 +7016,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				19.096,
-				-12.819
+				22.315,
+				-14.107
 			],
 			"name": "PV +30",
 			"stats": {
@@ -6814,8 +7033,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				20.887,
-				-13.738
+				24.459,
+				-15.205
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6832,8 +7051,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				22.684,
-				-14.643
+				26.61,
+				-16.29
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -6850,8 +7069,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				24.446,
-				-15.601
+				28.729,
+				-17.424
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6867,8 +7086,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				26.136,
-				-16.67
+				30.785,
+				-18.662
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -6876,7 +7095,8 @@
 			},
 			"links": [
 				"necro_l2_09",
-				"necro_notable_2b"
+				"necro_notable_2b",
+				"necro_talent_2"
 			]
 		},
 		{
@@ -6884,8 +7104,8 @@
 			"kind": "notable",
 			"sector": "necro",
 			"pos": [
-				16.417,
-				-28.673
+				18.228,
+				-33.662
 			],
 			"name": "Chair morte",
 			"stats": {
@@ -6901,8 +7121,8 @@
 			"kind": "notable",
 			"sector": "necro",
 			"pos": [
-				28.748,
-				-16.285
+				33.729,
+				-18.103
 			],
 			"name": "Murmures",
 			"mods": {
@@ -6918,8 +7138,8 @@
 			"kind": "notable",
 			"sector": "necro",
 			"pos": [
-				12.316,
-				-14.859
+				13.73,
+				-17.062
 			],
 			"name": "Pacte sombre",
 			"stats": {
@@ -6938,8 +7158,8 @@
 			"kind": "notable",
 			"sector": "necro",
 			"pos": [
-				19.615,
-				-15.979
+				22.795,
+				-18.089
 			],
 			"name": "Moisson",
 			"mods": {
@@ -6956,33 +7176,16 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				13.456,
-				-6.628
+				15.537,
+				-6.39
 			],
 			"name": "Dégâts d'ombre +3 %",
 			"mods": {
 				"element_dark": 0.03
 			},
 			"links": [
-				"necro_l2_02",
-				"necro_ring_02_1"
-			]
-		},
-		{
-			"id": "necro_ring_02_1",
-			"kind": "minor",
-			"sector": "necro",
-			"pos": [
-				14.232,
-				-4.739
-			],
-			"name": "Magie +3",
-			"stats": {
-				"magic": 3
-			},
-			"links": [
 				"arcaniste_l0_02",
-				"necro_ring_02_0"
+				"necro_l2_02"
 			]
 		},
 		{
@@ -6990,8 +7193,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				23.668,
-				-12.993
+				27.788,
+				-14.187
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7007,8 +7210,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				24.532,
-				-11.277
+				28.8,
+				-11.999
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7024,33 +7227,75 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				25.272,
-				-9.503
+				29.641,
+				-9.739
 			],
-			"name": "Ressource +6",
+			"name": "Magie +3",
 			"stats": {
-				"max_sp": 6
-			},
-			"links": [
-				"necro_ring_08_1",
-				"necro_ring_08_3"
-			]
-		},
-		{
-			"id": "necro_ring_08_3",
-			"kind": "minor",
-			"sector": "necro",
-			"pos": [
-				25.884,
-				-7.682
-			],
-			"name": "Dégâts de foudre +3 %",
-			"mods": {
-				"element_lightning": 0.03
+				"magic": 3
 			},
 			"links": [
 				"arcaniste_l0_08",
-				"necro_ring_08_2"
+				"necro_ring_08_1"
+			]
+		},
+		{
+			"id": "necro_talent_0",
+			"kind": "talent",
+			"sector": "necro",
+			"pos": [
+				13.109,
+				-10.507
+			],
+			"name": "Cadavres explosifs",
+			"mods": {
+				"kill_burst": 1.0
+			},
+			"icon": "talent_kill_burst",
+			"text": "Les ennemis vaincus explosent et blessent leurs voisins ; une explosion peut en déclencher une autre.",
+			"links": [
+				"necro_l1_02",
+				"necro_l2_02"
+			]
+		},
+		{
+			"id": "necro_talent_1",
+			"kind": "talent",
+			"sector": "necro",
+			"pos": [
+				19.26,
+				-24.546
+			],
+			"name": "Toucher glacial",
+			"mods": {
+				"imbue_ice": 1,
+				"element_ice": 0.1
+			},
+			"icon": "talent_imbue_ice",
+			"text": "Vos coups portent aussi la glace.",
+			"links": [
+				"necro_l0_08",
+				"necro_l1_08"
+			]
+		},
+		{
+			"id": "necro_talent_2",
+			"kind": "talent",
+			"sector": "necro",
+			"pos": [
+				28.325,
+				-22.219
+			],
+			"name": "Moisson d'âmes",
+			"mods": {
+				"kill_heal": 0.05,
+				"resource_gain": 0.1
+			},
+			"icon": "talent_kill_heal",
+			"text": "Chaque ennemi vaincu vous rend des PV.",
+			"links": [
+				"necro_l1_10",
+				"necro_l2_10"
 			]
 		},
 		{
@@ -7058,8 +7303,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				13.916,
-				-14.859
+				15.18,
+				-17.062
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7076,8 +7321,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				13.116,
-				-13.473
+				14.455,
+				-15.806
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7094,8 +7339,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				11.516,
-				-13.473
+				13.005,
+				-15.806
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7111,8 +7356,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				10.716,
-				-14.859
+				12.28,
+				-17.062
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -7130,8 +7375,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				11.516,
-				-16.245
+				13.005,
+				-18.318
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7147,8 +7392,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				13.116,
-				-16.245
+				14.455,
+				-18.318
 			],
 			"name": "PV +30",
 			"stats": {
@@ -7164,8 +7409,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				21.415,
-				-15.979
+				24.345,
+				-18.089
 			],
 			"name": "Dégâts d'ombre +3 %",
 			"mods": {
@@ -7182,8 +7427,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				20.515,
-				-14.42
+				23.57,
+				-16.747
 			],
 			"name": "Magie +3",
 			"stats": {
@@ -7200,8 +7445,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				18.715,
-				-14.42
+				22.02,
+				-16.747
 			],
 			"name": "PV +30",
 			"stats": {
@@ -7217,8 +7462,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				17.815,
-				-15.979
+				21.245,
+				-18.089
 			],
 			"name": "PV +30",
 			"stats": {
@@ -7235,8 +7480,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				18.715,
-				-17.538
+				22.02,
+				-19.431
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -7253,8 +7498,8 @@
 			"kind": "minor",
 			"sector": "necro",
 			"pos": [
-				20.515,
-				-17.538
+				23.57,
+				-19.431
 			],
 			"name": "Résistance +3",
 			"stats": {
@@ -7270,8 +7515,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-6.01,
-				-6.01
+				-6.718,
+				-6.718
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -7290,8 +7535,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-4.157,
-				-2.778
+				-4.989,
+				-3.333
 			],
 			"name": "Dégâts à la dague +3 %",
 			"mods": {
@@ -7308,8 +7553,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-2.778,
-				-4.157
+				-3.333,
+				-4.989
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7326,8 +7571,8 @@
 			"kind": "keystone",
 			"sector": "voleur",
 			"pos": [
-				-24.324,
-				-24.324
+				-28.143,
+				-28.143
 			],
 			"name": "Vampire",
 			"mods": {
@@ -7344,8 +7589,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-9.173,
-				-6.071
+				-10.177,
+				-6.359
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7361,8 +7606,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-10.775,
-				-7.274
+				-12.156,
+				-7.72
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7378,15 +7623,15 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-12.378,
-				-8.473
+				-14.135,
+				-9.079
 			],
 			"name": "Critique +1 %",
 			"stats": {
 				"crit": 0.01
 			},
 			"links": [
-				"lame_ring_02_1",
+				"lame_ring_02_0",
 				"voleur_l0_01",
 				"voleur_l0_03"
 			]
@@ -7396,8 +7641,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-14.011,
-				-9.628
+				-16.139,
+				-10.4
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -7413,8 +7658,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-15.694,
-				-10.709
+				-18.187,
+				-11.652
 			],
 			"name": "Dégâts à la dague +3 %",
 			"mods": {
@@ -7431,8 +7676,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-17.434,
-				-11.707
+				-20.285,
+				-12.826
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7448,8 +7693,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-19.214,
-				-12.642
+				-22.419,
+				-13.941
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -7465,8 +7710,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-21.002,
-				-13.561
+				-24.561,
+				-15.039
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7482,17 +7727,18 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-22.759,
-				-14.526
+				-26.676,
+				-16.18
 			],
 			"name": "Dégâts à la dague +3 %",
 			"mods": {
 				"family_dagger": 0.03
 			},
 			"links": [
-				"lame_ring_08_3",
+				"lame_ring_08_2",
 				"voleur_l0_07",
-				"voleur_l0_09"
+				"voleur_l0_09",
+				"voleur_talent_1"
 			]
 		},
 		{
@@ -7500,8 +7746,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-24.451,
-				-15.594
+				-28.733,
+				-17.417
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7517,8 +7763,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-26.059,
-				-16.79
+				-30.716,
+				-18.775
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7534,8 +7780,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-7.778,
-				-7.778
+				-8.485,
+				-8.485
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -7551,8 +7797,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-9.192,
-				-9.192
+				-10.182,
+				-10.182
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -7568,8 +7814,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-10.607,
-				-10.607
+				-11.879,
+				-11.879
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7577,7 +7823,8 @@
 			},
 			"links": [
 				"voleur_l1_01",
-				"voleur_l1_03"
+				"voleur_l1_03",
+				"voleur_talent_0"
 			]
 		},
 		{
@@ -7585,8 +7832,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-12.021,
-				-12.021
+				-13.576,
+				-13.576
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7602,8 +7849,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-13.435,
-				-13.435
+				-15.274,
+				-15.274
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -7620,8 +7867,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-14.849,
-				-14.849
+				-16.971,
+				-16.971
 			],
 			"name": "Vol de vie 0,5 % des dégâts",
 			"mods": {
@@ -7637,8 +7884,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-16.263,
-				-16.263
+				-18.668,
+				-18.668
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7654,8 +7901,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-17.678,
-				-17.678
+				-20.365,
+				-20.365
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -7672,8 +7919,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-19.092,
-				-19.092
+				-22.062,
+				-22.062
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7681,7 +7928,8 @@
 			},
 			"links": [
 				"voleur_l1_07",
-				"voleur_l1_09"
+				"voleur_l1_09",
+				"voleur_talent_1"
 			]
 		},
 		{
@@ -7689,8 +7937,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-20.506,
-				-20.506
+				-23.759,
+				-23.759
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7706,8 +7954,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-21.92,
-				-21.92
+				-25.456,
+				-25.456
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7715,7 +7963,8 @@
 			},
 			"links": [
 				"voleur_keystone",
-				"voleur_l1_09"
+				"voleur_l1_09",
+				"voleur_talent_2"
 			]
 		},
 		{
@@ -7723,8 +7972,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-5.989,
-				-9.227
+				-6.286,
+				-10.222
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7740,8 +7989,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-7.177,
-				-10.839
+				-7.632,
+				-12.211
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -7757,8 +8006,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-8.394,
-				-12.431
+				-9.008,
+				-14.181
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7767,7 +8016,8 @@
 			"links": [
 				"voleur_l2_01",
 				"voleur_l2_03",
-				"voleur_ring_02_0"
+				"voleur_ring_02_0",
+				"voleur_talent_0"
 			]
 		},
 		{
@@ -7775,8 +8025,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-9.603,
-				-14.028
+				-10.377,
+				-16.154
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7792,8 +8042,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-10.761,
-				-15.659
+				-11.7,
+				-18.157
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7809,8 +8059,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-11.835,
-				-17.347
+				-12.946,
+				-20.209
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7826,8 +8076,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-12.819,
-				-19.096
+				-14.107,
+				-22.315
 			],
 			"name": "Dégâts à la dague +3 %",
 			"mods": {
@@ -7843,8 +8093,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-13.738,
-				-20.887
+				-15.205,
+				-24.459
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7861,8 +8111,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-14.643,
-				-22.684
+				-16.29,
+				-26.61
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -7879,8 +8129,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-15.601,
-				-24.446
+				-17.424,
+				-28.729
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7896,8 +8146,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-16.67,
-				-26.136
+				-18.662,
+				-30.785
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -7905,7 +8155,8 @@
 			},
 			"links": [
 				"voleur_l2_09",
-				"voleur_notable_2b"
+				"voleur_notable_2b",
+				"voleur_talent_2"
 			]
 		},
 		{
@@ -7913,8 +8164,8 @@
 			"kind": "notable",
 			"sector": "voleur",
 			"pos": [
-				-28.673,
-				-16.417
+				-33.662,
+				-18.228
 			],
 			"name": "Sang pour sang",
 			"stats": {
@@ -7932,8 +8183,8 @@
 			"kind": "notable",
 			"sector": "voleur",
 			"pos": [
-				-16.285,
-				-28.748
+				-18.103,
+				-33.729
 			],
 			"name": "Lames empoisonnées",
 			"mods": {
@@ -7949,8 +8200,8 @@
 			"kind": "notable",
 			"sector": "voleur",
 			"pos": [
-				-14.859,
-				-12.316
+				-17.062,
+				-13.73
 			],
 			"name": "Ombre furtive",
 			"stats": {
@@ -7969,8 +8220,8 @@
 			"kind": "notable",
 			"sector": "voleur",
 			"pos": [
-				-15.979,
-				-19.615
+				-18.089,
+				-22.795
 			],
 			"name": "Coup bas",
 			"stats": {
@@ -7989,33 +8240,16 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-6.628,
-				-13.456
+				-6.39,
+				-15.537
 			],
 			"name": "Dégâts à la dague +3 %",
 			"mods": {
 				"family_dagger": 0.03
 			},
 			"links": [
-				"voleur_l2_02",
-				"voleur_ring_02_1"
-			]
-		},
-		{
-			"id": "voleur_ring_02_1",
-			"kind": "minor",
-			"sector": "voleur",
-			"pos": [
-				-4.739,
-				-14.232
-			],
-			"name": "Dégâts de vent +3 %",
-			"mods": {
-				"element_wind": 0.03
-			},
-			"links": [
 				"chasseur_l0_02",
-				"voleur_ring_02_0"
+				"voleur_l2_02"
 			]
 		},
 		{
@@ -8023,12 +8257,12 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-12.993,
-				-23.668
+				-14.187,
+				-27.788
 			],
-			"name": "Attaque +3",
-			"stats": {
-				"attack": 3
+			"name": "Vol de vie 0,5 % des dégâts",
+			"mods": {
+				"lifesteal": 0.005
 			},
 			"links": [
 				"voleur_l2_08",
@@ -8040,12 +8274,12 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-11.277,
-				-24.532
+				-11.999,
+				-28.8
 			],
-			"name": "Vitesse +2",
+			"name": "Attaque +3",
 			"stats": {
-				"speed": 2
+				"attack": 3
 			},
 			"links": [
 				"voleur_ring_08_0",
@@ -8057,33 +8291,77 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-9.503,
-				-25.272
+				-9.739,
+				-29.641
 			],
-			"name": "Dégâts de vent +3 %",
-			"mods": {
-				"element_wind": 0.03
-			},
-			"links": [
-				"voleur_ring_08_1",
-				"voleur_ring_08_3"
-			]
-		},
-		{
-			"id": "voleur_ring_08_3",
-			"kind": "minor",
-			"sector": "voleur",
-			"pos": [
-				-7.682,
-				-25.884
-			],
-			"name": "Dégâts à l'arc +3 %",
-			"mods": {
-				"family_bow": 0.03
+			"name": "Attaque +3",
+			"stats": {
+				"attack": 3
 			},
 			"links": [
 				"chasseur_l0_08",
-				"voleur_ring_08_2"
+				"voleur_ring_08_1"
+			]
+		},
+		{
+			"id": "voleur_talent_0",
+			"kind": "talent",
+			"sector": "voleur",
+			"pos": [
+				-10.507,
+				-13.109
+			],
+			"name": "Premier sang",
+			"mods": {
+				"opening": 0.5
+			},
+			"icon": "talent_opening",
+			"text": "Le premier coup porté à un ennemi indemne frappe bien plus fort.",
+			"links": [
+				"voleur_l1_02",
+				"voleur_l2_02"
+			]
+		},
+		{
+			"id": "voleur_talent_1",
+			"kind": "talent",
+			"sector": "voleur",
+			"pos": [
+				-24.546,
+				-19.26
+			],
+			"name": "Lame d'ombre",
+			"mods": {
+				"imbue_dark": 1,
+				"element_dark": 0.1
+			},
+			"icon": "talent_imbue_dark",
+			"text": "Vos coups portent aussi l'ombre.",
+			"links": [
+				"voleur_l0_08",
+				"voleur_l1_08"
+			]
+		},
+		{
+			"id": "voleur_talent_2",
+			"kind": "talent",
+			"sector": "voleur",
+			"pos": [
+				-22.219,
+				-28.325
+			],
+			"name": "Ricochet",
+			"stats": {
+				"speed": 3
+			},
+			"mods": {
+				"chain": 1
+			},
+			"icon": "talent_chain",
+			"text": "Chaque coup rebondit sur un ennemi proche.",
+			"links": [
+				"voleur_l1_10",
+				"voleur_l2_10"
 			]
 		},
 		{
@@ -8091,8 +8369,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-13.259,
-				-12.316
+				-15.612,
+				-13.73
 			],
 			"name": "Attaque +3",
 			"stats": {
@@ -8109,8 +8387,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-14.059,
-				-10.93
+				-16.337,
+				-12.474
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -8126,8 +8404,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-15.659,
-				-10.93
+				-17.787,
+				-12.474
 			],
 			"name": "Critique +1 %",
 			"stats": {
@@ -8144,8 +8422,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-16.459,
-				-12.316
+				-18.512,
+				-13.73
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8162,8 +8440,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-15.659,
-				-13.702
+				-17.787,
+				-14.986
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8179,8 +8457,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-14.059,
-				-13.702
+				-16.337,
+				-14.986
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8197,8 +8475,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-14.179,
-				-19.615
+				-16.539,
+				-22.795
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8216,8 +8494,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-15.079,
-				-18.056
+				-17.314,
+				-21.453
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8233,8 +8511,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-16.879,
-				-18.056
+				-18.864,
+				-21.453
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8251,8 +8529,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-17.779,
-				-19.615
+				-19.639,
+				-22.795
 			],
 			"name": "Dégâts à la dague +3 %",
 			"mods": {
@@ -8269,8 +8547,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-16.879,
-				-21.174
+				-18.864,
+				-24.137
 			],
 			"name": "Vitesse +2",
 			"stats": {
@@ -8286,8 +8564,8 @@
 			"kind": "minor",
 			"sector": "voleur",
 			"pos": [
-				-15.079,
-				-21.174
+				-17.314,
+				-24.137
 			],
 			"name": "Attaque +3",
 			"stats": {

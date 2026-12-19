@@ -248,8 +248,19 @@ func weapon_family() -> WeaponFamily:
 
 
 func weapon_element() -> String:
+	var elements := weapon_elements()
+	return elements[0] if not elements.is_empty() else ""
+
+
+func weapon_elements() -> Array[String]:
+	var found: Array[String] = []
 	var held := hero.equipped_item() if hero != null else null
-	return held.element if held != null else ""
+	if held != null and not held.element.is_empty():
+		found.append(held.element)
+	for element in passives.imbued():
+		if element not in found:
+			found.append(element)
+	return found
 
 
 func impact_style() -> String:

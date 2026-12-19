@@ -1,19 +1,18 @@
 {
 	"points_per_level": 3,
 	"layout": {
-		"inner_radius": 5.0,
-		"start_radius": 8.5,
-		"lane_start": 11.0,
-		"lane_end": 31.0,
-		"lane_step": 2.0,
-		"lane_spread": 11.5,
-		"lane_wave": 1.0,
+		"inner_radius": 6.0,
+		"start_radius": 9.5,
+		"lane_start": 12.0,
+		"lane_end": 36.0,
+		"lane_step": 2.4,
+		"lane_spread": 13.0,
+		"lane_wave": 0.8,
 		"ring_lanes": [
 			2,
 			8
 		],
-		"skill_lane": 1,
-		"keystone_gap": 3.4,
+		"keystone_gap": 3.8,
 		"wheels": [
 			{
 				"between": [
@@ -22,7 +21,7 @@
 				],
 				"lane": 4,
 				"size": 6,
-				"radius": 1.6
+				"radius": 1.45
 			},
 			{
 				"between": [
@@ -31,9 +30,46 @@
 				],
 				"lane": 7,
 				"size": 6,
-				"radius": 1.8
+				"radius": 1.55
 			}
-		]
+		],
+		"talent_slots": [
+			{
+				"between": [
+					1,
+					2
+				],
+				"lane": 2
+			},
+			{
+				"between": [
+					0,
+					1
+				],
+				"lane": 8
+			},
+			{
+				"between": [
+					1,
+					2
+				],
+				"lane": 10
+			}
+		],
+		"skill_slots": [
+			1,
+			5,
+			9
+		],
+		"sizes": {
+			"minor": 0.3,
+			"notable": 0.5,
+			"skill": 0.62,
+			"talent": 0.78,
+			"keystone": 0.92,
+			"start": 0.85
+		},
+		"spacing": 0.3
 	},
 	"sectors": [
 		{
@@ -120,9 +156,44 @@
 				}
 			},
 			"skills": [
-				"lame_whirl"
+				"lame_whirl",
+				"lame_wave",
+				"lame_execute"
 			],
-			"color": "#e0563f"
+			"color": "#e0563f",
+			"talents": [
+				{
+					"name": "Taille large",
+					"icon": "talent_splash",
+					"mods": {
+						"splash": 0.35
+					},
+					"stats": {
+						"attack": 4
+					},
+					"text": "Vos coups au corps à corps fauchent aussi les ennemis proches de la cible."
+				},
+				{
+					"name": "Acier embrasé",
+					"icon": "talent_imbue_fire",
+					"mods": {
+						"imbue_fire": 1,
+						"element_fire": 0.1
+					},
+					"text": "La lame s'embrase : vos coups portent aussi le feu, pour les faiblesses comme pour les réactions."
+				},
+				{
+					"name": "Soif de sang",
+					"icon": "talent_kill_heal",
+					"mods": {
+						"kill_heal": 0.06
+					},
+					"stats": {
+						"max_hp": 40
+					},
+					"text": "Chaque ennemi vaincu vous rend des PV."
+				}
+			]
 		},
 		{
 			"id": "voleur",
@@ -206,7 +277,37 @@
 				}
 			},
 			"skills": [],
-			"color": "#8f72e0"
+			"color": "#8f72e0",
+			"talents": [
+				{
+					"name": "Premier sang",
+					"icon": "talent_opening",
+					"mods": {
+						"opening": 0.5
+					},
+					"text": "Le premier coup porté à un ennemi indemne frappe bien plus fort."
+				},
+				{
+					"name": "Lame d'ombre",
+					"icon": "talent_imbue_dark",
+					"mods": {
+						"imbue_dark": 1,
+						"element_dark": 0.1
+					},
+					"text": "Vos coups portent aussi l'ombre."
+				},
+				{
+					"name": "Ricochet",
+					"icon": "talent_chain",
+					"mods": {
+						"chain": 1
+					},
+					"stats": {
+						"speed": 3
+					},
+					"text": "Chaque coup rebondit sur un ennemi proche."
+				}
+			]
 		},
 		{
 			"id": "chasseur",
@@ -289,9 +390,38 @@
 				}
 			},
 			"skills": [
-				"hunt_volley"
+				"hunt_volley",
+				"hunt_storm",
+				"hunt_snipe"
 			],
-			"color": "#62bf5c"
+			"color": "#62bf5c",
+			"talents": [
+				{
+					"name": "Flèches perforantes",
+					"icon": "talent_pierce",
+					"mods": {
+						"pierce": 2
+					},
+					"text": "Vos projectiles traversent deux ennemis avant de s'arrêter."
+				},
+				{
+					"name": "Tir double",
+					"icon": "talent_projectiles",
+					"mods": {
+						"projectiles": 1
+					},
+					"text": "Chaque tir et chaque sort lancé part en double, en éventail."
+				},
+				{
+					"name": "Vent porteur",
+					"icon": "talent_imbue_wind",
+					"mods": {
+						"imbue_wind": 1,
+						"element_wind": 0.1
+					},
+					"text": "Vos coups portent aussi le vent."
+				}
+			]
 		},
 		{
 			"id": "necro",
@@ -371,7 +501,35 @@
 				}
 			},
 			"skills": [],
-			"color": "#c04c8c"
+			"color": "#c04c8c",
+			"talents": [
+				{
+					"name": "Cadavres explosifs",
+					"icon": "talent_kill_burst",
+					"mods": {
+						"kill_burst": 1.0
+					},
+					"text": "Les ennemis vaincus explosent et blessent leurs voisins ; une explosion peut en déclencher une autre."
+				},
+				{
+					"name": "Toucher glacial",
+					"icon": "talent_imbue_ice",
+					"mods": {
+						"imbue_ice": 1,
+						"element_ice": 0.1
+					},
+					"text": "Vos coups portent aussi la glace."
+				},
+				{
+					"name": "Moisson d'âmes",
+					"icon": "talent_kill_heal",
+					"mods": {
+						"kill_heal": 0.05,
+						"resource_gain": 0.1
+					},
+					"text": "Chaque ennemi vaincu vous rend des PV."
+				}
+			]
 		},
 		{
 			"id": "arcaniste",
@@ -461,9 +619,38 @@
 				}
 			},
 			"skills": [
-				"arc_wind"
+				"arc_wind",
+				"arc_meteor",
+				"arc_blizzard"
 			],
-			"color": "#4c8ee6"
+			"color": "#4c8ee6",
+			"talents": [
+				{
+					"name": "Arc électrique",
+					"icon": "talent_chain",
+					"mods": {
+						"chain": 2
+					},
+					"text": "Vos coups et vos sorts rebondissent sur deux ennemis proches."
+				},
+				{
+					"name": "Esprit cuirassé",
+					"icon": "talent_convert",
+					"mods": {
+						"convert_resistance_to_magic": 0.4
+					},
+					"text": "Une part de votre Résistance s'ajoute à votre Magie."
+				},
+				{
+					"name": "Mains d'orage",
+					"icon": "talent_imbue_lightning",
+					"mods": {
+						"imbue_lightning": 1,
+						"element_lightning": 0.1
+					},
+					"text": "Vos coups portent aussi la foudre."
+				}
+			]
 		},
 		{
 			"id": "moine",
@@ -547,7 +734,36 @@
 				}
 			},
 			"skills": [],
-			"color": "#e8a040"
+			"color": "#e8a040",
+			"talents": [
+				{
+					"name": "Onde de choc",
+					"icon": "talent_splash",
+					"mods": {
+						"splash": 0.4
+					},
+					"text": "Vos coups au corps à corps se propagent aux ennemis proches de la cible."
+				},
+				{
+					"name": "Peau de fer",
+					"icon": "talent_convert",
+					"mods": {
+						"convert_defense_to_attack": 0.35
+					},
+					"text": "Une part de votre Défense s'ajoute à votre Attaque."
+				},
+				{
+					"name": "Paume renvoyée",
+					"icon": "talent_thorns",
+					"mods": {
+						"thorns": 0.3
+					},
+					"stats": {
+						"defense": 4
+					},
+					"text": "Qui vous frappe au corps à corps reçoit une part des dégâts."
+				}
+			]
 		},
 		{
 			"id": "clerc",
@@ -629,9 +845,38 @@
 				}
 			},
 			"skills": [
-				"clerc_judgement"
+				"clerc_judgement",
+				"clerc_wave",
+				"clerc_grace"
 			],
-			"color": "#f2d872"
+			"color": "#f2d872",
+			"talents": [
+				{
+					"name": "Lumière vive",
+					"icon": "talent_imbue_light",
+					"mods": {
+						"imbue_light": 1,
+						"element_light": 0.1
+					},
+					"text": "Vos coups portent aussi la lumière."
+				},
+				{
+					"name": "Ferveur",
+					"icon": "talent_convert",
+					"mods": {
+						"convert_defense_to_magic": 0.3
+					},
+					"text": "Une part de votre Défense s'ajoute à votre Magie."
+				},
+				{
+					"name": "Éclat de l'aube",
+					"icon": "talent_kill_burst",
+					"mods": {
+						"kill_burst": 0.8
+					},
+					"text": "Les ennemis vaincus éclatent et blessent leurs voisins."
+				}
+			]
 		},
 		{
 			"id": "chevalier",
@@ -711,7 +956,76 @@
 				}
 			},
 			"skills": [],
-			"color": "#a6b6cc"
+			"color": "#a6b6cc",
+			"talents": [
+				{
+					"name": "Armure d'épines",
+					"icon": "talent_thorns",
+					"mods": {
+						"thorns": 0.5
+					},
+					"text": "Qui vous frappe au corps à corps reçoit une bonne part des dégâts."
+				},
+				{
+					"name": "Balayage",
+					"icon": "talent_splash",
+					"mods": {
+						"splash": 0.3
+					},
+					"stats": {
+						"attack": 3
+					},
+					"text": "Vos coups au corps à corps touchent aussi les ennemis proches de la cible."
+				},
+				{
+					"name": "Rempart vivant",
+					"icon": "talent_convert",
+					"mods": {
+						"convert_defense_to_max_hp": 3.0
+					},
+					"text": "Chaque point de Défense vous donne aussi des PV."
+				}
+			]
 		}
-	]
+	],
+	"mechanics": {
+		"splash": {
+			"radius": 2.4,
+			"presentation": {
+				"hitstop": 0.03,
+				"knockback": 2.0,
+				"shake": 0.0,
+				"trail": ""
+			}
+		},
+		"chain": {
+			"range": 5.5,
+			"ratio": 0.6,
+			"delay": 0.08,
+			"presentation": {
+				"hitstop": 0.03,
+				"knockback": 1.2,
+				"shake": 0.0
+			}
+		},
+		"kill_burst": {
+			"radius": 2.8,
+			"delay": 0.14,
+			"presentation": {
+				"hitstop": 0.04,
+				"knockback": 4.0,
+				"shake": 0.3
+			}
+		},
+		"thorns": {
+			"color": "#b8d070",
+			"presentation": {
+				"hitstop": 0.0,
+				"knockback": 2.5
+			}
+		},
+		"projectiles": {
+			"spread": 12.0
+		}
+	}
 }

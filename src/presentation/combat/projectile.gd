@@ -11,6 +11,7 @@ var direction: Vector3
 var speed: float
 var range_left: float
 var pierce: bool
+var pierce_left: int = 0
 var splash: float
 var _struck: Dictionary = {}
 var _look: Dictionary
@@ -40,6 +41,8 @@ func setup(from: Actor, attack: AttackSpec, boost_pips: int, aim: Vector3) -> vo
 	speed = float(p.get("speed", 14.0))
 	range_left = float(p.get("range", 10.0))
 	pierce = bool(p.get("pierce", false))
+	var hero := from as Player
+	pierce_left = hero.passives.pierce() if hero != null else 0
 	splash = float(p.get("splash", 0.0))
 	_projectile_id = String(p.get("projectile", "spark"))
 	var data := App.catalog.get_projectile(_projectile_id)
@@ -272,7 +275,9 @@ func _strike_enemies() -> bool:
 		if flat <= target.radius + 0.3 and global_position.y < target.global_position.y + target.radius * 4.0 + 0.6:
 			_struck[target] = true
 			CombatDirector.instance.resolve(shooter, target, spec, pips, global_position)
-			if not pierce:
+			if not pierce and pierce_left > 0:
+				pierce_left -= 1
+			elif not pierce:
 				if _sticks:
 					_plant_in(target, global_position, 1.6)
 				_explode(global_position)

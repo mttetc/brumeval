@@ -1341,6 +1341,104 @@
 				}
 			]
 		},
+		"grid_hover": {
+			"note": "sphérier : survol d'une sphère",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_hover.ogg",
+					"seconds": 0.1,
+					"layers": [
+						"Interface Sounds / glass_002.wav"
+					]
+				}
+			]
+		},
+		"grid_node": {
+			"note": "sphérier : une sphère s'allume",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_node.ogg",
+					"seconds": 0.08,
+					"layers": [
+						"Interface Sounds / glass_006.wav"
+					]
+				}
+			]
+		},
+		"grid_major": {
+			"note": "sphérier : talent, compétence ou clé de voûte acquis",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_major.ogg",
+					"seconds": 0.58,
+					"layers": [
+						"Music Jingles / jingles_steel_9.ogg"
+					]
+				}
+			]
+		},
+		"grid_open": {
+			"note": "sphérier : ouverture",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_open.ogg",
+					"seconds": 0.2,
+					"layers": [
+						"Interface Sounds / maximize_009.wav"
+					]
+				}
+			]
+		},
+		"grid_close": {
+			"note": "sphérier : fermeture",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_close.ogg",
+					"seconds": 0.22,
+					"layers": [
+						"Interface Sounds / minimize_009.wav"
+					]
+				}
+			]
+		},
+		"grid_deny": {
+			"note": "sphérier : chemin refusé",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_deny.ogg",
+					"seconds": 0.13,
+					"layers": [
+						"Interface Sounds / error_008.wav"
+					]
+				}
+			]
+		},
+		"grid_reset": {
+			"note": "sphérier : réinitialisation",
+			"ui": true,
+			"variants": 1,
+			"files": [
+				{
+					"file": "grid_reset.ogg",
+					"seconds": 0.38,
+					"layers": [
+						"Interface Sounds / minimize_006.wav"
+					]
+				}
+			]
+		},
 		"coins": {
 			"note": "pièces ramassées",
 			"ui": true,
