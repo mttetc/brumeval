@@ -338,29 +338,6 @@ def village(mix, offset, title=False):
             play_melody(mix, offset, beat, start, melody, celesta, pan=-0.15, gain=0.8 if lead == "both" else 1.0, octave=1)
 
 
-def forest(mix, offset):
-    beat = 0.82
-    chords = ["Am", "Dmaj", "Am", "G", "F", "C", "Dm", "E"]
-    melody = [("E5", 2), ("D5", 1), ("C5", 1), ("A4", 3), ("B4", 1), ("C5", 2), ("B4", 1), ("A4", 1), ("G4", 4),
-              ("A4", 2), ("C5", 1), ("F5", 1), ("E5", 3), ("D5", 1), ("D5", 2), ("F5", 1), ("E5", 1), ("E5", 4)]
-    for section in range(2):
-        for i, name in enumerate(chords):
-            tones = [midi(n) for n in CHORDS[name]]
-            bar_start = (section * 32 + i * 4) * beat
-            wave = [tones[0], tones[1] + 12, tones[2] + 12, tones[0] + 24, tones[2] + 12, tones[1] + 12, tones[0] + 12, tones[1] + 12]
-            for k, note in enumerate(wave):
-                mix.add(harp(note, beat * 1.2, 0.45 + 0.1 * (k == 0)), offset + bar_start + k * beat * 0.5, pan=-0.35 + 0.1 * k)
-            mix.add(pad(tones[0] - 12, 4 * beat, 0.8, 2.5), offset + bar_start, 0.0)
-            mix.add(pad(tones[2], 4 * beat, 0.45, 2.5), offset + bar_start, 0.3)
-            if section == 1:
-                for k, note in enumerate([tones[2] + 24, tones[1] + 24, tones[0] + 24, tones[1] + 24]):
-                    mix.add(celesta(note, beat, 0.5), offset + bar_start + (k + 0.5) * beat, pan=0.5 - 0.3 * k)
-        if section == 0:
-            play_melody(mix, offset, beat, 0, melody, flute, pan=0.15, gain=0.9)
-        else:
-            play_melody(mix, offset, beat, 32, melody[:9], flute, pan=-0.2, gain=0.55, octave=-1)
-
-
 def inn(mix, offset):
     beat = 0.44
     a = ["G", "G", "C", "G", "D", "D", "G", "G"]
@@ -434,9 +411,7 @@ def rain():
 
 def music():
     rain()
-    render_loop("village", 32 * 6 * 0.30, village)
     render_loop("title", 16 * 6 * 0.30, lambda m, o: village(m, o, title=True), wet=0.3)
-    render_loop("forest", 64 * 0.82, forest, wet=0.34)
     render_loop("inn", 96 * 0.44, inn, wet=0.18)
     render_loop("boss", 64 * 0.43, boss, wet=0.2)
 

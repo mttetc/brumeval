@@ -74,7 +74,8 @@ uv run tools/spritegen/build.py        # héros, PNJ, créatures : 8 directions,
 uv run tools/spritegen/props.py        # arbres, rochers, mobilier…
 uv run tools/spritegen/texgen.py       # textures 64 px sans raccord
 uv run tools/spritegen/mapgen.py       # relief, chemins et décor des cartes de content/maps
-uv run tools/audiogen/audiogen.py      # musiques et bruitages
+uv run tools/audiogen/audiogen.py      # musiques générées et bruitages
+uv run --script tools/audiogen/import_music.py <morceau> <piste>   # importe une musique (forest, forest_2…)
 ```
 
 Les sprites sont stockés en **indices de matériau** (peau, cheveux, métal…) ; la couleur vient
@@ -109,7 +110,11 @@ d'interface, ses données et le générateur d'icônes sont décrits dans [docs/
 - Icônes : dessins de [game-icons.net](https://game-icons.net) (Lorc, Delapouite, Sbed et
   d'autres auteurs), sous licence CC BY 3.0, mis en forme par `tools/icongen/build.py`. Le détail,
   auteur par auteur, est dans `assets/ui/CREDITS.md`.
-- Sprites, textures, cartes et musiques : générés par les scripts de `tools/`.
+- Sprites, textures et cartes : générés par les scripts de `tools/`.
+- Musiques : le village (« Felt Motif in the Pines ») et la forêt (« Shadowed Introspection »), deux
+  versions chacune, sont des compositions originales du projet, importées par
+  `tools/audiogen/import_music.py` ; l'auberge, le combat de boss et l'écran titre sont générés par
+  `tools/audiogen/audiogen.py`.
 - Bruitages : montés par `tools/audiogen/sfxbank.py` à partir de prises de son en CC0 :
   [Kenney](https://kenney.nl) (Impact Sounds, RPG Audio, Interface Sounds, Music Jingles) et
   [lentikula](https://lentikula.itch.io) (Basic, Druid et Healing Spell Impacts). Le détail,

@@ -2,12 +2,16 @@ class_name Music
 extends Node
 
 const FADE := 1.6
+const FOLDER := "res://assets/audio/music/%s.ogg"
+const VARIANT := "%s_%d"
 
 static var instance: Music
 
 var current: String = ""
 var _players: Array[AudioStreamPlayer] = []
 var _active: int = 0
+var _queue: Array[String] = []
+var _turns: Dictionary[String, int] = {}
 
 
 func _init() -> void:
@@ -17,6 +21,7 @@ func _init() -> void:
 		var player := AudioStreamPlayer.new()
 		player.bus = &"Music"
 		player.volume_db = -80.0
+		player.finished.connect(_on_finished.bind(player))
 		add_child(player)
 		_players.append(player)
 
@@ -29,12 +34,35 @@ static func play(track: String) -> void:
 func _switch(track: String) -> void:
 	if track == current or track.is_empty():
 		return
-	var path := "res://assets/audio/music/%s.ogg" % track
-	if not ResourceLoader.exists(path):
+	var versions := _versions(track)
+	if versions.is_empty():
 		return
 	current = track
+	_queue = versions
+	_start(_queue[_turns.get(track, 0) % _queue.size()])
+
+
+func _versions(track: String) -> Array[String]:
+	var found: Array[String] = []
+	var path := FOLDER % track
+	var index := 2
+	while ResourceLoader.exists(path):
+		found.append(path)
+		path = FOLDER % (VARIANT % [track, index])
+		index += 1
+	return found
+
+
+func _on_finished(player: AudioStreamPlayer) -> void:
+	if player != _players[_active] or _queue.size() < 2:
+		return
+	_turns[current] = _turns.get(current, 0) + 1
+	_start(_queue[_turns[current] % _queue.size()])
+
+
+func _start(path: String) -> void:
 	var stream := load(path) as AudioStreamOggVorbis
-	stream.loop = true
+	stream.loop = _queue.size() == 1
 	var old := _players[_active]
 	_active = 1 - _active
 	var new := _players[_active]
